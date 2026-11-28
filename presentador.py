@@ -828,6 +828,9 @@ class Escena:
         self.V = V
         # PRUEBA_VISUAL: relevo sin hueco. Quien sale termina de irse justo cuando empieza a entrar el siguiente (nunca
         # dos a la vez): el presentador aguanta hasta que entra el personaje, y vuelve en cuanto el personaje se ha ido
+        # PRUEBA_VISUAL 3c (28-nov): el relevo es un CORTE SECO en la pausa (como un cambio de cámara), sin fundido ni
+        # desliz: el fundido dejaba 0,4 s el escenario medio vacío. self.duro guarda qué bordes de ventana son corte
+        self.duro = set()
         if PRUEBA_VISUAL:
             V.sort(key=lambda w: w[2])
             for j in range(1, len(V)):
@@ -837,23 +840,30 @@ class Escena:
                     continue
                 k = max(previos, key=lambda k: V[k][3])
                 w1 = V[k]
+                # el corte cae justo cuando cambia el fondo (0,3 s antes del tramo siguiente): figura, fondo y globo a la vez
                 if w1[0] == "P" and w2[0] != "P":
-                    V[k] = (w1[0], w1[1], w1[2], w2[2] - TRANS, w1[4])
+                    c = w2[2]
                 elif w1[0] != "P" and w2[0] == "P":
-                    V[j] = (w2[0], w2[1], max(w1[3] + TRANS, w2[2] - 0.08), w2[3], w2[4])
+                    tp = min((g["t0"] for g in tr if g["t0"] >= w1[3] - 0.05), default=w1[3] + 0.4)
+                    c = tp - 0.3 if tp - 0.3 > w1[3] - 0.1 else w1[3] + 0.1
+                else:
+                    continue
+                V[k] = (w1[0], w1[1], w1[2], c, w1[4])
+                V[j] = (w2[0], w2[1], c, w2[3], w2[4])
+                self.duro |= {(k, "out"), (j, "in")}
             self.V = V
-        # PRUEBA_VISUAL: en un tramo del presentador de más de 6 s, corte limpio de pose y plano al acabar una frase
-        # (tramos de 2,5 s como mínimo); sin zoom ni fundido, nunca dos figuras a la vez
+        # PRUEBA_VISUAL: en un tramo del presentador de más de 5 s, corte limpio de pose y plano al acabar una frase
+        # (2,5 s como mínimo antes, 1,4 s después); sin zoom ni fundido, nunca dos figuras a la vez
         self.cortes_p = []
         if PRUEBA_VISUAL:
             for g in tr:
-                if g["tipo"] != "P" or g.get("cierre") or g.get("puente") or g["t1"] - g["t0"] <= 6:
+                if g["tipo"] != "P" or g.get("cierre") or g.get("puente") or g["t1"] - g["t0"] <= 5:
                     continue
                 ult = g["t0"]
                 pal = g.get("pal") or []
                 for j, (w, a, b) in enumerate(pal[:-1]):
                     c = max(a + 0.25, pal[j + 1][1] - 0.2)  # en la pausa del punto (Whisper alarga el final)
-                    if w[-1:] in ".:?!" and c - ult >= 2.5 and g["t1"] - c >= 1.8:
+                    if w[-1:] in ".:?!" and c - ult >= 2.5 and g["t1"] - c >= 1.4:
                         self.cortes_p.append(c); ult = c
             print("PRUEBA_VISUAL cortes del presentador:", [round(c, 1) for c in self.cortes_p])
         self.grupos = grupos
@@ -926,8 +936,10 @@ class Escena:
         n = min(int(t * FPS), len(self.env) - 1)
         habla = self.env[n]
         g_act = next((g for g in self.tr if g["t0"] - 0.35 <= t <= g["t1"] + 0.65), None)
-        for clave, lado, t_in, t_out, pose in self.V:
-            a = min(ease((t - t_in) / TRANS), 1 - ease((t - t_out) / TRANS))
+        for iv, (clave, lado, t_in, t_out, pose) in enumerate(self.V):
+            a_in = float(t >= t_in) if (iv, "in") in self.duro else ease((t - t_in) / TRANS)
+            a_out = float(t < t_out) if (iv, "out") in self.duro else 1 - ease((t - t_out) / TRANS)
+            a = min(a_in, a_out)
             if a <= 0.01:
                 continue
             plano = 1.0
@@ -935,7 +947,7 @@ class Escena:
                 kc = sum(1 for c in self.cortes_p if t_in < c <= t)
                 pose, plano = pose + kc * 2, (1.25 if kc % 2 else 1.0)
             if clave != "P" and clave in self.figs_mas:   # la pose de la cita suya que va (o la última que dijo)
-                pose = max(0, sum(1 for g in self.tr if g["tipo"] == "Q" and g["quien"] == clave and g["t0"] - 0.3 <= t) - 1)
+                pose = max(0, sum(1 for g in self.tr if g["tipo"] == "Q" and g["quien"] == clave and g["t0"] - 0.45 <= t) - 1)
             fig = self._fig(clave, pose)
             en_cruce = clave != "P" and any(self.cruce.get(g["grupo"]) for g in self.tr
                                             if g["tipo"] == "Q" and g["quien"] == clave and g["t0"] - 0.4 <= t_out)
@@ -1336,7 +1348,7 @@ def short(fecha, n):
         golpes = _golpes(S.get("golpes") or [], tr)
         # PRUEBA (28-nov, el usuario: «puedes añadir efectos de sonido»): barrido suave al entrar cada figura, burbuja al
         # salir cada globo, golpe grave con cada palabra del remate
-        ef = [(w[2] + 0.1, "entrada") for w in esc.V if w[2] > 0.3]
+        ef = [(w[2] + (0.05 if (i, "in") in esc.duro else 0.1), "entrada") for i, w in enumerate(esc.V) if w[2] > 0.3]
         ef += [(max(0.0, g["t0"] - 0.25), "pop") for g in tr if g["tipo"] == "Q"]
         ef += [(g0, "golpe") for g0, _, _ in golpes]
         efectos = sorted(ef)
