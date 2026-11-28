@@ -1336,7 +1336,7 @@ def short(fecha, n):
         golpes = _golpes(S.get("golpes") or [], tr)
         # PRUEBA (28-nov, el usuario: «puedes añadir efectos de sonido»): barrido suave al entrar cada figura, burbuja al
         # salir cada globo, golpe grave con cada palabra del remate
-        ef = [(w[2] + 0.1, "whoosh") for w in esc.V if w[2] > 0.3]
+        ef = [(w[2] + 0.1, "entrada") for w in esc.V if w[2] > 0.3]
         ef += [(max(0.0, g["t0"] - 0.25), "pop") for g in tr if g["tipo"] == "Q"]
         ef += [(g0, "golpe") for g0, _, _ in golpes]
         efectos = sorted(ef)

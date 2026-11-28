@@ -151,6 +151,16 @@ def barrido(dur=0.6):
     return y * np.sin(np.pi * t / dur) ** 2 * 0.5
 
 
+def barrido_suave(dur=0.55):
+    """28-nov-2026 (el usuario: «el sonido cuando entra un personaje, que sea más suave»): soplo corto, más grave y
+    sin agudos (filtro hasta ~2,3 kHz en vez de ~5,4), con subida y bajada lentas."""
+    t = t_(dur)
+    x = rng.standard_normal(len(t))
+    trozos = np.array_split(x, 24)
+    y = np.concatenate([paso(tr, 250 + 2000 * np.sin(np.pi * (k + 0.5) / 24) ** 2, "low", 2) for k, tr in enumerate(trozos)])
+    return y * np.sin(np.pi * t / dur) ** 4 * 0.5
+
+
 def pop():
     """Efecto corto cuando entra un dato en pantalla: tono que cae rapido, como una burbuja."""
     t = t_(0.09)
@@ -241,6 +251,8 @@ def mezcla(voz_wav, salida, intro, outro, cortes, nivel_fondo=0.16, nivel_hablan
             suma(ef, bp, te, 0.13, pan=float(rng.uniform(-0.3, 0.3)))
         elif tipo == "clic":
             suma(ef, clic(), te, 0.35)
+        elif tipo == "entrada":                  # entrada de un personaje (prueba visual): soplo suave y bajo
+            suma(ef, barrido_suave(), te - 0.15, 0.09)
         elif tipo == "golpe":                    # 28-nov-2026 (prueba visual): golpe grave para la palabra del remate
             suma(ef, bombo(), te, 0.5)
         elif tipo == "campana":
