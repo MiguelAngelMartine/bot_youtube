@@ -8,5 +8,83 @@
   ],
   "estado": "hecha",
   "figura": "Imagenes/Políticos/IA/PilarAlegría.png"
+ },
+ "César Soto Grado": {
+  "fecha": "2026-11-29",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://s3.ppllstatics.com/larioja/www/multimedia/201907/02/media/cortadas/soto-grado-kf6B-U80661371852qYD-1248x1500@La Rioja.jpg",
+   "https://s3.ppllstatics.com/rc/www/multimedia/2025/10/25/Clipboard-k8FF-U2303496770318MNE-1200x840@RC.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/CesarSotoGrado.png",
+  "nota": "vestido de árbitro (equipación sin logos), a petición del usuario"
+ },
+ "Jorge Figueroa Vázquez": {
+  "fecha": "2026-11-29",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://www.5maseldescuento.es/wp-content/uploads/2018/12/94EAC05A-C514-4C57-A823-711C2138A3AE.jpeg",
+   "https://media.gettyimages.com/id/1750260008/photo/san-sebastian-spain-referee-jorge-figueroa-vazquez-reacts-during-the-laliga-ea-sports-match.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/JorgeFigueroaVazquez.png",
+  "nota": "vestido de árbitro (equipación sin logos), a petición del usuario"
+ },
+ "Imanol Pradales": {
+  "fecha": "2026-11-29",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Aitor Esteban": {
+  "fecha": "2026-11-29",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Carlos Iturgaiz": {
+  "fecha": "2026-11-29",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Oskar Matute": {
+  "fecha": "2026-11-29",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://img2.huffingtonpost.es/files/image_1200_800/uploads/2025/09/26/el-diputado-de-bildu-oskar-matute-1288.jpeg",
+   "https://www.hispanidad.com/uploads/s1/54/02/1/oskar-matute.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/OskarMatute.png"
+ },
+ "Vecinos del Bernabéu": {
+  "fecha": "2026-11-29",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Raphinha": {
+  "fecha": "2026-11-29",
+  "catalogo": "futbol/imagenes/Personajes",
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/Raphinha.png",
+  "fotos": [
+   "Wikipedia (Wikimedia Commons)"
+  ]
+ },
+ "José María Giménez": {
+  "fecha": "2026-11-29",
+  "catalogo": "futbol/imagenes/Personajes",
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/JoseMariaGimenez.png",
+  "fotos": [
+   "Wikipedia (Wikimedia Commons)"
+  ]
  }
 }

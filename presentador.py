@@ -1217,12 +1217,16 @@ def _cifras(lista, tr):
 
 def _golpe_img(texto):
     """28-nov: rótulo de una palabra del remate, en el hueco entre el subtítulo y la cabeza (como las cifras)."""
-    f = fuente("Inter-Black.ttf", 100)
-    w = int(f.getlength(texto)) + 80
-    c = Image.new("RGBA", (w, 120), (0, 0, 0, 0))
+    tam = 100
+    f = fuente("Inter-Black.ttf", tam)
+    while f.getlength(texto) + 80 > 960 and tam > 50:   # 29-nov-2026: «EL BLANCO NO COTIZA» se salía de la pantalla
+        tam -= 4
+        f = fuente("Inter-Black.ttf", tam)
+    w, h = int(f.getlength(texto)) + 80, int(tam * 1.2)
+    c = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(c)
-    d.rounded_rectangle((0, 0, w - 1, 119), 28, fill=ROJO + (240,))
-    d.text((w / 2, 58), texto, font=f, fill=AMARILLO + (255,), anchor="mm", stroke_width=4, stroke_fill=(20, 10, 10))
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=ROJO + (240,))
+    d.text((w / 2, h * 0.48), texto, font=f, fill=AMARILLO + (255,), anchor="mm", stroke_width=4, stroke_fill=(20, 10, 10))
     return c
 
 
