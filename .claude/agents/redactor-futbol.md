@@ -19,7 +19,16 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
      Deportivo): la columna `medios` de `candidatos.json` lo dice.
   3. Que hablen los protagonistas en X (`redes.md`: cuentas oficiales comprobadas).
   4. Que siga vivo (audios del VAR, recursos, sanciones) mejor que un rumor de una tarde.
+- **Si no hay polémica de partido** (árbitros, VAR, declaraciones tras el partido) con citas, o ya está contada, la
+  polémica **institucional** también vale (29-nov-2026, el usuario): algo negativo o controvertido de **Tebas y LaLiga**,
+  del **Madrid** o del **Barça** — sus deudas y palancas, las obras del Bernabéu y del Camp Nou (ruidos, retrasos,
+  sobrecostes), sus denuncias y juicios (Negreira, Superliga, Florentino contra Tebas…), elecciones, multas, límite
+  salarial, comunicados y cruces entre presidentes. En `candidatos.json`, «tipo»: «institucional». Igual de exigente:
+  citas literales comprobadas y neutralidad (si hoy es del Barça, la guasa también alcanza a quien toque). En lo judicial,
+  «investigado», «según la denuncia», «presuntamente»: nunca dar por cometido un delito sin sentencia.
 - Nada de vida privada, morbo ni rumores sin fuente. Nada que no esté en el material del día.
+- **Temas graves, fuera de Grada 47** (racismo, violencia, muertes, lesiones graves, salud mental, sucesos): el
+  presentador es sarcástico y no cabe guasa con eso. Si solo queda un tema grave, no se escribe Short.
 
 ## Neutralidad y tono (memoria del canal)
 - Neutral: ni Madrid ni Barça tienen trato de favor. La guasa reparte: si cae sobre uno, se reequilibra (al otro, al

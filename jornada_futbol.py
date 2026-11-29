@@ -55,6 +55,15 @@ CLUBES = {
 POLEMICA = ["var", "penalti", "arbitr", "polemic", "expuls", "roja", "denuncia", "critica", "estalla", "responde",
             "carga contra", "comunicado", "sancion", "recurso", "negreira", "cta", "tebas", "laliga", "audio", "robo",
             "escandalo", "bronca", "dardo", "zasca", "rajada", "acusa", "explota", "mano", "fuera de juego", "protesta"]
+# 29-nov-2026 (el usuario: «cuando no hay polémica arbitral o de partidos, otro tipo de noticias atractivas: algo negativo
+# de Tebas, del Barça y del Madrid, sus obras, sus deudas, sus denuncias, sus polémicas, algo controvertido»)
+INSTITUCIONAL = ["tebas", "laliga", "deuda", "palanca", "obras", "spotify camp nou", "montjuic", "conciertos", "ruido",
+                 "vecinos", "denuncia", "demanda", "querella", "juicio", "juzgado", "tribunal", "jueza", "juez", "fiscal",
+                 "negreira", "superliga", "a22", "florentino", "laporta", "auditor", "perdidas", "deficit", "fair play",
+                 "limite salarial", "inscrip", "elecciones", "asamblea", "compromisarios", "socios", "multa", "hacienda",
+                 "cuentas", "presupuesto", "patrocin", "nike", "limak", "goldman", "uefa", "rfef", "rubiales", "louzan",
+                 "censura", "dimision", "comunicado oficial", "cta", "medina cantalejo", "investigad", "imputad"]
+HORAS_PARTIDO = HORAS_INSTITUCIONAL = 30           # 29-nov (el usuario): «tienen que ser noticias recientes o del mismo día»
 # cuentas de X que se leen cada día (de la lista cerrada y comprobada de futbol/fuentes.py)
 X_DIA = {**F.X["Instituciones"], "Real Madrid": "realmadrid", "FC Barcelona": "FCBarcelona_es",
          **F.X["Presidentes y entrenadores"],
@@ -146,7 +155,8 @@ class JornadaFutbol:
         if (self.dia / "noticias.json").exists():
             return True
         import feedparser
-        desde = datetime.now(timezone.utc) - timedelta(hours=30)
+        ahora = datetime.now(timezone.utc)
+        desde = ahora - timedelta(hours=HORAS_INSTITUCIONAL)
         noticias, vistos, estado = [], set(), {}
         for medio, fuente in F.MEDIOS.items():
             try:
@@ -166,12 +176,16 @@ class JornadaFutbol:
                     vistos.add(e.get("link"))
                     res = re.sub(r"<[^>]+>", " ", e.get("summary") or "")[:500].strip() if not fuente.startswith("gnews") else ""
                     tn = _n(f"{tit} {res}")
+                    inst = sum(1 for p in INSTITUCIONAL if re.search(rf"\b{re.escape(_n(p))}", tn))
+                    if fecha and fecha < ahora - timedelta(hours=HORAS_PARTIDO) and not inst:
+                        continue                       # todo, de las últimas 30 h (29-nov: noticias del mismo día)
                     club = [c for c, ks in CLUBES.items() if any(re.search(rf"\b{re.escape(_n(k))}\b", tn) for k in ks)]
                     if "madrid" in club and "atletico" in tn and "real madrid" not in tn:
                         club.remove("madrid")
                     noticias.append({"medio": medio, "titular": tit, "resumen": res, "enlace": e.get("link"),
                                      "hora": fecha.isoformat() if fecha else None, "club": club,
                                      "polemica": sum(1 for p in POLEMICA if re.search(rf"\b{p}", tn)),
+                                     "institucional": inst,
                                      "comillas": bool(re.search(r"[«\"“'‘]", tit))})
                     n += 1
                 estado[medio] = n
@@ -201,8 +215,10 @@ class JornadaFutbol:
         if (self.dia / "candidatos.json").exists():
             return True
         N = self.json(self.dia / "noticias.json") or []
+        lim = datetime.now(timezone.utc) - timedelta(hours=HORAS_PARTIDO)     # solo lo reciente (también si se reutiliza)
+        N = [x for x in N if not x.get("hora") or datetime.fromisoformat(x["hora"]) >= lim]
         # primero Madrid y Barça; del resto, solo lo muy cubierto o muy polémico (un tema de otro club puede colarse si es grande)
-        idx = [i for i, x in enumerate(N) if x["club"] or x["polemica"] >= 2][:400]
+        idx = [i for i, x in enumerate(N) if x["club"] or x["polemica"] >= 2 or x.get("institucional", 0) >= 2][:450]
         lista = "\n".join(f"{i}. [{N[i]['medio']}] {N[i]['titular']}" for i in idx)
         pide = ("Agrupa estos titulares de fútbol de hoy por NOTICIA (mismo hecho concreto, no por club). Devuelve JSON: "
                 "{\"temas\": [{\"tema\": \"frase corta del hecho\", \"noticias\": [números]}]} solo con temas de 2 o más "
@@ -221,27 +237,39 @@ class JornadaFutbol:
                             f"en dia/{self.f}/grupos.json. Responde en una línea.", "--model", "sonnet",
                             "--permission-mode", "auto"], cwd=RAIZ, capture_output=True, timeout=CLAUDE_MIN)
             grupos = (self.json(sal) or {}).get("temas") or []
+        vistos_t = set()
+        for i in idx:                                   # 29-nov: lo institucional del Madrid/Barça vale aunque lo dé un solo medio,
+            if N[i]["club"] and N[i].get("institucional", 0) >= 2 and N[i]["titular"][:40] not in vistos_t:   # siempre aparte
+                vistos_t.add(N[i]["titular"][:40])
+                grupos.append({"tema": N[i]["titular"], "noticias": [i], "solo": True})
         cands = []
         for g in grupos:
             ns = [N[i] for i in g.get("noticias", []) if isinstance(i, int) and 0 <= i < len(N)]
-            if len(ns) < 2:
+            if len(ns) < 2 and not g.get("solo"):
                 continue
             medios = sorted({x["medio"] for x in ns})
             clubes = sorted({c for x in ns for c in x["club"]})
             ambos = bool(set(medios) & PRENSA_MADRID) and bool(set(medios) & PRENSA_BARNA)
             pol = max(x["polemica"] for x in ns)
+            inst = max(x.get("institucional", 0) for x in ns)
+            if inst >= 2 and not clubes and any(k in _n(" ".join(x["titular"] for x in ns)) for k in ("tebas", "laliga", "rfef", "uefa", "superliga", "cta")):
+                clubes = ["institucional"]             # Tebas, LaLiga, la RFEF o la Superliga cuentan como los dos grandes
             # 29-nov-2026 (prueba: el 1-5 en Riazor salía primero solo por volumen): la polémica y las frases entre comillas
             # pesan más que el número de medios; un resultado sin polémica no gana a un choque con citas
             citas = sum(1 for x in ns if x["comillas"])
             puntos = (min(len(medios), 12) + (5 if ambos else 0) + min(pol, 5) * 4 + min(citas, 4) * 2)
-            if pol == 0:
+            puntos += min(inst, 4) * 3                  # lo controvertido de los clubes y de Tebas también es polémica
+            if pol == 0 and inst == 0:
                 puntos *= 0.5
             puntos *= 2.0 if clubes else 0.6           # NORMAS (29-nov): Madrid y Barça primero; otro club, solo si es grande
             cands.append({"tema": g.get("tema", ""), "puntos": round(puntos, 1), "clubes": clubes, "medios": medios,
-                          "prensa_de_los_dos": ambos, "polemica": pol,
+                          "prensa_de_los_dos": ambos, "polemica": pol, "institucional": inst,
+                          "tipo": "institucional" if inst > pol else "partido",
                           "noticias": [{k: x[k] for k in ("medio", "titular", "enlace", "resumen")} for x in ns]})
         cands.sort(key=lambda c: -c["puntos"])
-        (self.dia / "candidatos.json").write_text(json.dumps(cands[:8], ensure_ascii=False, indent=1), encoding="utf-8")
+        inst = [c for c in cands[12:] if c.get("tipo") == "institucional" and set(c["clubes"]) & {"madrid", "barca"}]
+        cands = cands[:12] + inst[:6]                  # 29-nov: lo institucional de los dos grandes nunca se queda fuera
+        (self.dia / "candidatos.json").write_text(json.dumps(cands, ensure_ascii=False, indent=1), encoding="utf-8")
         self.parte("candidatos: " + "; ".join(f"{c['tema'][:50]} ({c['puntos']})" for c in cands[:5]))
         return bool(cands)
 
@@ -252,6 +280,7 @@ class JornadaFutbol:
         # los 5 primeros que no son «misma_historia» (29-nov: si no, el guionista no tenía texto de la otra polémica);
         # lo ya bajado no se repite
         vivos = [c for c in cands if not c.get("misma_historia")][:5]
+        vivos += [c for c in cands if c.get("tipo") == "institucional" and c not in vivos][:6]
         todas = [n for c in vivos for n in c["noticias"] if not n.get("texto")][:60]
         if not todas:
             return True
@@ -278,7 +307,10 @@ class JornadaFutbol:
         """29-nov-2026 (el usuario: «veo todas las noticias muy parecidas en el mismo vídeo continuamente»): el Madrid-Alavés
         salía como tres temas (resultado, Mourinho, VAR) y copaba los Shorts. Los candidatos que comparten protagonistas
         o palabras clave con un Short ya hecho o publicado se marcan «misma_historia» y bajan al fondo."""
-        textos = [json.dumps(self.json(self.dia / "shorts" / f"short_{k}.json") or {}, ensure_ascii=False) for k in hechos]
+        textos = []
+        for k in hechos:                               # 29-nov: solo título, kicker, tema y protagonistas (no todo el texto)
+            S = self.json(self.dia / "shorts" / f"short_{k}.json") or {}
+            textos.append(" ".join([S.get("titulo", ""), S.get("kicker", ""), " ".join(S.get("personajes") or [])]))
         textos += self.publicados()
         vacias = {"real", "madrid", "barca", "barcelona", "partido", "liga", "laliga", "futbol", "contra", "sobre", "tras",
                   "despues", "entre", "jornada", "equipo", "shorts", "desde", "porque", "cuando"}
@@ -287,8 +319,8 @@ class JornadaFutbol:
         hechas = [claves(x) for x in textos]
         cands = self.json(self.dia / "candidatos.json") or []
         for c in cands:
-            k = claves(c["tema"] + " " + " ".join(x["titular"] for x in c["noticias"]))
-            c["misma_historia"] = any(len(k & h) >= 3 for h in hechas)
+            k = claves(c["tema"])                      # solo el tema: los grupos del modelo gratuito mezclan titulares
+            c["misma_historia"] = any(len(k & h) >= 2 for h in hechas)
         cands.sort(key=lambda c: (c.get("misma_historia", False), -c["puntos"]))
         (self.dia / "candidatos.json").write_text(json.dumps(cands, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -336,6 +368,8 @@ class JornadaFutbol:
                                     if ya else "") +
                       (" Si el Short ya hecho es del Madrid y hay una polémica del Barça con citas literales (o al revés), "
                        "elige esa: uno de cada club." if hechos else "") +
+                      " Si no queda polémica de partido con citas, busca una INSTITUCIONAL (candidatos con «tipo»: "
+                      "«institucional»: Tebas y LaLiga, deudas, obras, denuncias, juicios, elecciones, multas…)." +
                       f" y escribe dia/{self.f}/shorts/short_{n}.json y fondo_short_{n}.json. Las citas, letra a letra "
                       "como en los artículos o en redes.md. Si no hay otra polémica con citas literales comprobadas, no "
                       "escribas nada.", f"guion del Short {n}")
@@ -387,6 +421,8 @@ class JornadaFutbol:
         nombres = sorted({*S.get("quien_citas", {}).values()})
         hay = {_n(p.stem) for p in (CATALOGO / "Personajes").rglob("*.png")}
         for q in nombres:
+            if len(q.split()) < 2:                     # un club o LaLiga: sin figura (lo lee el presentador)
+                continue
             claves = {_n(x) for x in q.split() if len(x) > 3} | {_n((S.get("nombres_cortos") or {}).get(q, ""))}
             if any(k and any(k.replace(" ", "") in h for h in hay) for k in claves):
                 continue
