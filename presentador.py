@@ -1295,7 +1295,9 @@ def short(fecha, n):
             # 28-nov-2026 (fallo real: a Cayetana le salió «número tres», del archivo del 23-nov, cuando el Short del día y
             # las noticias decían «número dos»): manda el cargo que trae el Short (sale de la noticia de hoy); el archivo,
             # solo si el Short no lo trae.
-            propio = S.get("cargo") if g["quien"] == quien else (rep.get("cargo") if g["quien"] == rep.get("quien") else "")
+            # 29-nov-2026: «cargos» = {persona: cargo} para los Shorts con varios personajes (Soto Grado y Figueroa)
+            propio = (S.get("cargos") or {}).get(g["quien"]) or \
+                (S.get("cargo") if g["quien"] == quien else (rep.get("cargo") if g["quien"] == rep.get("quien") else ""))
             if propio:
                 cargos[g["quien"]] = propio
             cargos.setdefault(g["quien"], _cargo_de(g["quien"], cargos) or "")
