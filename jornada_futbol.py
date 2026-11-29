@@ -281,7 +281,8 @@ class JornadaFutbol:
         # lo ya bajado no se repite
         vivos = [c for c in cands if not c.get("misma_historia")][:5]
         vivos += [c for c in cands if c.get("tipo") == "institucional" and c not in vivos][:6]
-        todas = [n for c in vivos for n in c["noticias"] if not n.get("texto")][:60]
+        horas = {x["enlace"]: x.get("hora") for x in self.json(self.dia / "noticias.json") or []}
+        todas = [{**n, "hora": horas.get(n["enlace"])} for c in vivos for n in c["noticias"] if not n.get("texto")][:60]
         if not todas:
             return True
         base = len(list((self.dia / "articulos").glob("*.txt")))
@@ -293,7 +294,8 @@ class JornadaFutbol:
             if txt:
                 k += base
                 (self.dia / "articulos" / f"{k:03d}.txt").write_text(
-                    f"MEDIO: {n['medio']}\nTITULAR: {n['titular']}\nENLACE: {n['enlace']}\n\n{txt}\n", encoding="utf-8")
+                    f"MEDIO: {n['medio']}\nTITULAR: {n['titular']}\nENLACE: {n['enlace']}\nFECHA: {n.get('hora') or ''}\n\n{txt}\n",
+                    encoding="utf-8")
                 for c in cands:
                     for x in c["noticias"]:
                         if x["enlace"] == n["enlace"]:
@@ -392,6 +394,8 @@ class JornadaFutbol:
                 base = PQ._fuentes(self.f)
                 fallos = [f"cita que no está literal en el material: «{c}»" for c in re.findall(r"«([^»]+)»", voz)
                           if PQ._n(c) not in base]
+                fallos += [f"cita de una noticia antigua (más de 30 h; solo noticias del mismo día): «{c}»"
+                           for c in re.findall(r"«([^»]+)»", voz) if self.antigua(c)]
                 fallos += [f"cita sin quien_citas: «{c}»" for c in re.findall(r"«([^»]+)»", voz)
                            if c not in S["quien_citas"]]
                 fallos += [f"repetición o palabra vetada: {r}" for r in SG.repeticiones(voz) + SG.vetadas(voz)]
@@ -415,6 +419,21 @@ class JornadaFutbol:
         self.figuras(n)
         self.voz(n)
         return True
+
+    def antigua(self, cita):
+        """29-nov-2026: True si la cita solo está en artículos con FECHA de hace más de 30 h (y en ninguno reciente)."""
+        import prechequeo as PQ
+        lim = datetime.now(timezone.utc) - timedelta(hours=HORAS_PARTIDO)
+        nc, fechas = PQ._n(cita), []
+        for f in (self.dia / "articulos").glob("*.txt"):
+            t = f.read_text(encoding="utf-8", errors="ignore")
+            if nc in PQ._n(t):
+                m = re.search(r"^FECHA: (\S+)", t, re.M)
+                try:
+                    fechas.append(datetime.fromisoformat(m.group(1)) if m else None)
+                except ValueError:
+                    fechas.append(None)
+        return bool(fechas) and all(f is not None and f < lim for f in fechas)
 
     def figuras(self, n):
         S = self.json(self.dia / "shorts" / f"short_{n}.json") or {}

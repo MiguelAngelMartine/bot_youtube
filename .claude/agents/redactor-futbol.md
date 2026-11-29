@@ -26,6 +26,7 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
   salarial, comunicados y cruces entre presidentes. En `candidatos.json`, «tipo»: «institucional». Igual de exigente:
   citas literales comprobadas y neutralidad (si hoy es del Barça, la guasa también alcanza a quien toque). En lo judicial,
   «investigado», «según la denuncia», «presuntamente»: nunca dar por cometido un delito sin sentencia.
+- **Solo noticias del mismo día** (últimas 30 h; el usuario, 29-nov): mira la «FECHA» de cada artículo; nada de días anteriores.
 - Nada de vida privada, morbo ni rumores sin fuente. Nada que no esté en el material del día.
 - **Temas graves, fuera de Grada 47** (racismo, violencia, muertes, lesiones graves, salud mental, sucesos): el
   presentador es sarcástico y no cabe guasa con eso. Si solo queda un tema grave, no se escribe Short.
