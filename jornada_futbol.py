@@ -437,7 +437,7 @@ class JornadaFutbol:
         for nombre, desc in list(nuevos.items())[:3]:
             d = CATALOGO / "Fondos" / (nombre if nombre.endswith(".png") else nombre + ".png")
             try:
-                if imagen_fondo._openai(base + desc, d):
+                if imagen_fondo.genera(base + desc, d):   # OpenAI -> Gemini -> FLUX (29-nov: OpenAI se quedó sin crédito)
                     im = Image.open(d).convert("RGB")
                     im = im.resize((1672, int(im.height * 1672 / im.width)))
                     top = max(0, (im.height - 941) // 2)

@@ -114,6 +114,21 @@ def busca_fotos(nombre, n=2, contexto=""):
                 break
         if len(buenas) >= n:
             break
+    if len(buenas) < n:                                  # 29-nov-2026: Bing a veces devuelve basura; foto libre de Wikipedia
+        for lang in ("es", "en"):
+            try:
+                j = requests.get(f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{nombre.replace(' ', '_')}",
+                                 headers={"User-Agent": "GradaBot/1.0 (canal de noticias)"}, timeout=20).json()
+                url = (j.get("originalimage") or {}).get("source")
+                if not url or url in vistos:
+                    continue
+                vistos.add(url)
+                im = Image.open(io.BytesIO(requests.get(url, headers={"User-Agent": "GradaBot/1.0"}, timeout=30).content)).convert("RGB")
+                c = _cara(im)
+                if c:
+                    buenas.append((max(c, 0.06), url, im))
+            except Exception:
+                continue
     buenas.sort(key=lambda x: -x[0])
     return [(u, im) for _, u, im in buenas[:n]]
 
