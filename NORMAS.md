@@ -535,7 +535,7 @@ y no se usa hasta nueva orden del usuario.**
 - **Canal propio para el fútbol** (29-nov-2026, el usuario: «he creado un canal nuevo de YouTube para los vídeos de
   fútbol»): lo de `dia/*-futbol` se sube a ese canal, nunca al de política, con su autorización aparte
   (`subir.py autorizar futbol` → `token_youtube_futbol.json`) y sus franjas (`archivo/programacion_futbol.json`); categoría
-  Deportes, sin la marca El Hoyformativo ni hashtags de política, y sin las listas de reproducción del canal de política.
+  Deportes, con el nombre del canal, «Grada 47» (#Grada47), sin la marca El Hoyformativo ni hashtags de política; `subir.py` comprueba que la autorización es de Grada 47 y si no, no sube nada, y sin las listas de reproducción del canal de política.
 - De cada día queda solo la última versión (se borra la anterior si sigue privada). **Antes de rehacer algo se comprueba si ya está publicado: lo publicado no
   se toca.**
 - Aviso por Telegram al terminar o si algo falla, en lenguaje llano. Nunca se muestran claves ni secretos.

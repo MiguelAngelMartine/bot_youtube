@@ -24,6 +24,7 @@ TOKEN = RAIZ / "token_youtube.json"
 # 29-nov-2026 (el usuario: «he creado un canal nuevo de YouTube para los vídeos de fútbol»): lo de dia/*-futbol va a
 # ESE canal, con su propia autorización (`subir.py autorizar futbol` -> token_youtube_futbol.json) y sus franjas.
 CANAL = "futbol" if any(a == "futbol" or a.endswith("-futbol") for a in sys.argv[1:]) else ""
+NOMBRE_CANAL = "Grada 47" if CANAL else "El Hoyformativo"
 if CANAL:
     TOKEN = RAIZ / "token_youtube_futbol.json"
 PERMISOS = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl",
@@ -59,6 +60,13 @@ def credenciales():
         c.refresh(Request())
         TOKEN.write_text(c.to_json(), encoding="utf-8")
         TOKEN.chmod(0o600)
+    if CANAL:                                           # 29-nov-2026: nunca subir fútbol a otro canal que no sea el suyo
+        from googleapiclient.discovery import build
+        r = build("youtube", "v3", credentials=c).channels().list(part="snippet", mine=True).execute().get("items", [])
+        nombre = r[0]["snippet"]["title"] if r else ""
+        if nombre.strip().lower() != NOMBRE_CANAL.lower():
+            raise SystemExit(f"La autorización de fútbol es del canal «{nombre}», no de «{NOMBRE_CANAL}»: no se sube nada. "
+                             "Vuelve a autorizar con `subir.py autorizar futbol` y elige Grada 47.")
     return c
 
 
@@ -71,6 +79,9 @@ def autorizar():
     TOKEN.write_text(c.to_json(), encoding="utf-8")
     TOKEN.chmod(0o600)
     print(f"Autorizacion guardada en {TOKEN.name}")
+    if CANAL:
+        credenciales()
+        print(f"Canal comprobado: {NOMBRE_CANAL}")
 
 
 def bloque(md, seccion):
@@ -336,7 +347,7 @@ def subir_shorts(dia_txt, solo=None):
                  ([] if CANAL else ["Más información en el vídeo de hoy" + (f": {largo['url']}" if largo.get("url") else ".")]) + [
                   "¿Qué opinas? Te leo en comentarios.",
                   "",
-                  "Frases literales y comprobadas en su fuente. Contenido revisado por el equipo editorial" + ("" if CANAL else " de El Hoyformativo") + " antes de publicarse.",
+                  f"Frases literales y comprobadas en su fuente. Contenido revisado por el equipo editorial de {NOMBRE_CANAL} antes de publicarse.",
                   "", f"Fuente: {S.get('fuente', '')}" + (f" {S['enlace']}" if S.get("enlace") else "")]
         cr = S.get("creditos") or []
         if cr:
@@ -360,7 +371,7 @@ def subir_shorts(dia_txt, solo=None):
             busc, hs_busc = [], []
         hs, vistos = [], set()                          # 7-nov: más hashtags (máx. 15: con más, YouTube los ignora)
         propios = list(S.get("hashtags") or [])
-        marca = [] if CANAL else ["#ElHoyformativo"]
+        marca = ["#Grada47"] if CANAL else ["#ElHoyformativo"]
         for h in ["#Shorts"] + propios[:2] + hs_busc + propios[2:] + (["#Fútbol", "#LaLiga"] if CANAL else ["#PolíticaEspañola", "#NoticiasDeHoy"]) + marca:
             h = "#" + re.sub(r"[\s#]+", "", str(h))
             if len(h) > 1 and h.lower() not in vistos:
@@ -371,7 +382,7 @@ def subir_shorts(dia_txt, solo=None):
         partes += ["", " ".join(hs)]
         tags = list(dict.fromkeys(busc + [t.strip() for t in (S.get("etiquetas") or []) if str(t).strip()] +
                                   [S["quien"], (S.get("replica") or {}).get("quien", ""), S.get("partido", ""),
-                                   *(["fútbol", "LaLiga", "Shorts"] if CANAL else ["política española", "noticias de hoy", "Shorts", "El Hoyformativo"])]))
+                                   *(["fútbol", "LaLiga", "Shorts", "Grada 47"] if CANAL else ["política española", "noticias de hoy", "Shorts", "El Hoyformativo"])]))
         tags = _limpia_tags([t for t in tags if t])
         cuerpo = {"snippet": {"title": titulo[:100], "description": "\n".join(partes)[:5000], "categoryId": "17" if CANAL else "25",
                               "tags": tags,
