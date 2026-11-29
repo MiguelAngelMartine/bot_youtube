@@ -532,6 +532,9 @@ y no se usa hasta nueva orden del usuario.**
   los Shorts (`subir.py FECHA shorts`), privados y PROGRAMADOS en su franja, y avisa por Telegram con el enlace y la hora.
   Hasta esa hora el usuario puede pedir que se pare o se cambie. Antes de subir, el control de calidad y los fotogramas
   se revisan igual. La versión anterior se borra después de subir la nueva, nunca antes.
+- **Títulos: quien dijo la frase, por el nombre con que se le conoce** (29-nov-2026: salió «…: Vázquez» por Jorge
+  Figueroa Vázquez): si el título se rehace para nombrar a quien la dijo, conserva el resto del título; en el Short,
+  `nombres_cortos` = {nombre completo: como se le conoce} («Figueroa», «Soto Grado») cuando no es el último apellido.
 - **Canal propio para el fútbol** (29-nov-2026, el usuario: «he creado un canal nuevo de YouTube para los vídeos de
   fútbol»): lo de `dia/*-futbol` se sube a ese canal, nunca al de política, con su autorización aparte
   (proyecto de Google Cloud PROPIO de la cuenta de Grada 47 → `client_secret_futbol.json`; `subir.py autorizar futbol` → `token_youtube_futbol.json`; 29-nov, el usuario: «trata los canales como independientes») y sus franjas (`archivo/programacion_futbol.json`); categoría

@@ -29,8 +29,11 @@ def quien_dijo(frag, citas):
     return None
 
 
-def revisa(titulo, citas, sufijo=""):
-    """Devuelve (titulo_bueno, aviso o "")."""
+def revisa(titulo, citas, sufijo="", cortos=None):
+    """Devuelve (titulo_bueno, aviso o ""). cortos = {nombre completo: como se le conoce} (29-nov-2026: «Jorge Figueroa
+    Vázquez» es «Figueroa», no «Vázquez»)."""
+    cortos = cortos or {}
+    ap = lambda nombre: cortos.get(nombre) or _apellido(nombre)
     m = re.search(r"«([^»]+)»", titulo) or re.search(r"\"([^\"]+)\"", titulo)
     if not m:
         return titulo, ""
@@ -38,7 +41,7 @@ def revisa(titulo, citas, sufijo=""):
     if not q:
         return titulo, ""
     antes, despues = _n(titulo[:m.start()]), _n(titulo[m.end():])
-    claves = [k for k in {_n(x) for x in q.split() if len(x) > 3} | {_n(_apellido(q))} if k]
+    claves = [k for k in {_n(x) for x in q.split() if len(x) > 3} | {_n(ap(q))} if k]
     destinatario = r"(?:^|\s)(?:a|al|contra|frente a|ante|sobre|para|con)\s+(?:\w+\s+){0,2}$"
     for k in claves:
         i = antes.find(k)
@@ -52,7 +55,10 @@ def revisa(titulo, citas, sufijo=""):
             if w in claves and (i == 0 or toks[i - 1] not in ("a", "al", "contra", "frente", "ante", "con", "para", "sobre")):
                 return titulo, ""
             break
-    nuevo = f"«{m.group(1).strip()}»: {_apellido(q)}"      # 23-nov-2026: primero la frase, después quién
+    nuevo = f"«{m.group(1).strip()}»: {ap(q)}"      # 23-nov-2026: primero la frase, después quién
+    resto = re.sub(r"^[\s:,.\-–—]+", "", titulo[m.end():].replace(sufijo, "") if sufijo else titulo[m.end():]).strip()
+    if resto and len(nuevo) + len(resto) + 2 + len(sufijo) <= 100:   # 29-nov-2026: sin comerse el resto del título
+        nuevo += f", {resto}"
     if sufijo:
         nuevo += sufijo
     return nuevo, f"título rehecho: la frase es de {q} y el título no lo decía bien («{titulo}»)"

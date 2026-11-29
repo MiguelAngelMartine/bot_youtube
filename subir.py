@@ -335,7 +335,8 @@ def subir_shorts(dia_txt, solo=None):
             cs += list((S.get("quien_citas") or {}).items()) + [(f.get("cita", ""), S.get("quien", ""))
                                                                 for f in S.get("frases") or []]
             suf = " #Shorts" if titulo.endswith("#Shorts") else ""
-            nuevo, aviso_t = TT.revisa(titulo.removesuffix(" #Shorts"), [c for c in cs if c[0] and c[1]], suf)
+            nuevo, aviso_t = TT.revisa(titulo.removesuffix(" #Shorts"), [c for c in cs if c[0] and c[1]], suf,
+                                      S.get("nombres_cortos"))
             if aviso_t:
                 print("  " + aviso_t)
                 titulo = nuevo
