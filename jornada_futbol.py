@@ -1,0 +1,467 @@
+"""JORNADA DE GRADA 47, el canal de fútbol (29-nov-2026, el usuario: «monta el sistema para generar vídeos del canal de
+fútbol con esta premisa y calidad que hemos ido desarrollando hasta ahora»).
+
+Todo en dia/<fecha>-futbol/ y, al final, a Grada 47 (subir.py lo sube a ese canal y nunca a otro). Fases:
+  1. recogida   — los medios de futbol/fuentes.py (últimas 30 h) -> noticias.json, cada una con su club y sus palabras
+                  de polémica; las cuentas oficiales de X del Madrid, del Barça, LaLiga y la RFEF -> redes.md
+  2. candidatos — Gemini agrupa por tema (Claude si no responde); la puntuación es medible: club (Madrid y Barça
+                  primero, NORMAS), nº de medios, si lo cubren a la vez la prensa de Madrid y la de Barcelona, palabras
+                  de polémica y si hay frases entre comillas -> candidatos.json
+  3. articulos  — texto completo de los temas con más puntos (la base para comprobar las citas)
+  4. guion      — Opus con .claude/agents/redactor-futbol.md escribe shorts/short_N.json, de uno en uno
+  5. controles  — citas literales en el material (si no, Opus las corrige; si sigue, ese Short no sale), cada cita con
+                  quién la dice, repeticiones y palabras vetadas, figura de cada persona (si falta, figura_ia),
+                  control de voz con Whisper (prevuelo_voz) y arreglo con Opus
+  6. montaje    — presentador.py con las imágenes de futbol/imagenes, sin marca, y revisión visual (Gemini mira la hoja
+                  de fotogramas) + sonoridad
+  7. subida     — subir.py <fecha>-futbol shorts: privados y PROGRAMADOS en sus franjas de Grada 47; aviso y vídeo por
+                  Telegram
+Uso: python jornada_futbol.py [AAAA-MM-DD] [num_shorts]   (por defecto hoy y 2). Lanzador del cron: jornada_futbol.sh"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import unicodedata
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+RAIZ = Path(__file__).parent
+PY = str(RAIZ / ".venv" / "bin" / "python")
+FF = str(RAIZ / ".venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2")
+sys.path.insert(0, str(RAIZ))
+sys.path.insert(0, str(RAIZ / "futbol"))
+import fuentes as F                                     # noqa: E402  (futbol/fuentes.py)
+
+CATALOGO = RAIZ / "futbol" / "imagenes"
+ENV_MONTAJE = {**os.environ, "EH_IMAGENES": "futbol/imagenes", "EH_SIN_MARCA": "1", "EH_VELO": "1", "EH_SIN_FIGURA_IA": "1"}
+CLAUDE_MIN = 30 * 60
+
+PRENSA_MADRID = {"Marca", "AS", "AS · Primera", "Defensa Central"}
+PRENSA_BARNA = {"Sport", "Mundo Deportivo", "Culemanía"}
+CLUBES = {
+    "madrid": ["real madrid", "madridista", "bernabeu", "florentino", "mbappe", "vinicius", "bellingham", "courtois",
+               "valverde", "rodrygo", "carvajal", "camavinga", "tchouameni", "arda guler", "huijsen", "militao", "rudiger",
+               "alexander-arnold", "mourinho", "merengue", "blancos"],
+    "barca": ["barca", "barcelona", "fc barcelona", "cule", "azulgrana", "blaugrana", "laporta", "flick", "lamine",
+              "raphinha", "pedri", "lewandowski", "gavi", "de jong", "araujo", "cubarsi", "koundé", "kounde", "olmo",
+              "ferran torres", "joan garcia", "spotify camp nou", "camp nou"],
+}
+POLEMICA = ["var", "penalti", "arbitr", "polemic", "expuls", "roja", "denuncia", "critica", "estalla", "responde",
+            "carga contra", "comunicado", "sancion", "recurso", "negreira", "cta", "tebas", "laliga", "audio", "robo",
+            "escandalo", "bronca", "dardo", "zasca", "rajada", "acusa", "explota", "mano", "fuera de juego", "protesta"]
+# cuentas de X que se leen cada día (de la lista cerrada y comprobada de futbol/fuentes.py)
+X_DIA = {**F.X["Instituciones"], "Real Madrid": "realmadrid", "FC Barcelona": "FCBarcelona_es",
+         **F.X["Presidentes y entrenadores"],
+         **{n: h for n, h in F.X["Futbolistas"].items() if n in {
+             "Kylian Mbappé", "Vinícius Júnior", "Jude Bellingham", "Thibaut Courtois", "Fede Valverde", "Rodrygo",
+             "Dani Carvajal", "Pedri", "Robert Lewandowski", "Frenkie de Jong", "Marc-André ter Stegen"}}}
+
+
+def _n(t):
+    t = unicodedata.normalize("NFKD", (t or "").lower())
+    return "".join(c for c in t if not unicodedata.combining(c))
+
+
+class JornadaFutbol:
+    def __init__(self, fecha, num=2):
+        self.fecha = fecha
+        self.f = f"{fecha}-futbol"
+        self.dia = RAIZ / "dia" / self.f
+        self.num = num
+        (self.dia / "shorts").mkdir(parents=True, exist_ok=True)
+        (self.dia / "articulos").mkdir(exist_ok=True)
+
+    # ------------------------------------------------------------ utilidades
+    def parte(self, txt):
+        with open(self.dia / "parte_del_dia.md", "a", encoding="utf-8") as fh:
+            fh.write(f"{time.strftime('%H:%M')} {txt}\n")
+        print(f"[{time.strftime('%H:%M')}] {txt}", flush=True)
+
+    def aviso(self, txt):
+        try:
+            import notifica
+            notifica.aviso(self.f, txt)
+        except (SystemExit, Exception) as e:
+            print(f"(Telegram: {e})")
+
+    def py(self, *args, log=None, env=None, timeout=3600):
+        out = open(self.dia / log, "a") if log else subprocess.DEVNULL
+        try:
+            return subprocess.run([PY, "-u", *map(str, args)], cwd=RAIZ, stdout=out, stderr=subprocess.STDOUT,
+                                  env=env, timeout=timeout).returncode
+        except subprocess.TimeoutExpired:
+            return 124
+
+    def opus(self, encargo, motivo):
+        self.parte(f"redactor-futbol (Opus): {motivo}")
+        prompt = (f"Eres el agente «redactor-futbol» de Grada 47: lee y sigue .claude/agents/redactor-futbol.md y NORMAS.md. "
+                  f"Fecha {self.fecha}; carpeta dia/{self.f}/. {encargo} Responde en una línea.")
+        try:
+            r = subprocess.run(["claude", "-p", prompt, "--model", "opus", "--permission-mode", "auto"], cwd=RAIZ,
+                               capture_output=True, text=True, timeout=CLAUDE_MIN)
+            if r.stdout.strip():
+                self.parte(f"  {r.stdout.strip().splitlines()[-1][:220]}")
+        except subprocess.TimeoutExpired:
+            self.parte("  Opus no terminó a tiempo")
+
+    def json(self, f):
+        try:
+            return json.loads(Path(f).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+
+    # ------------------------------------------------------------ 1. recogida
+    def recogida(self):
+        if (self.dia / "noticias.json").exists():
+            return True
+        import feedparser
+        desde = datetime.now(timezone.utc) - timedelta(hours=30)
+        noticias, vistos, estado = [], set(), {}
+        for medio, fuente in F.MEDIOS.items():
+            try:
+                r = requests.get(F.url_de(fuente), headers=F.UA, timeout=20)
+                n = 0
+                for e in feedparser.parse(r.content).entries:
+                    t = e.get("published_parsed") or e.get("updated_parsed")
+                    fecha = datetime(*t[:6], tzinfo=timezone.utc) if t else None
+                    if fecha and fecha < desde:
+                        continue
+                    tit = re.sub(r"<[^>]+>", "", e.get("title") or "").strip()
+                    if fuente.startswith("gnews"):
+                        tit = re.sub(r"\s+-\s+[^-]+$", "", tit)
+                    if not tit or e.get("link") in vistos:
+                        continue
+                    vistos.add(e.get("link"))
+                    res = re.sub(r"<[^>]+>", " ", e.get("summary") or "")[:500].strip() if not fuente.startswith("gnews") else ""
+                    tn = _n(f"{tit} {res}")
+                    club = [c for c, ks in CLUBES.items() if any(re.search(rf"\b{re.escape(_n(k))}\b", tn) for k in ks)]
+                    if "madrid" in club and "atletico" in tn and "real madrid" not in tn:
+                        club.remove("madrid")
+                    noticias.append({"medio": medio, "titular": tit, "resumen": res, "enlace": e.get("link"),
+                                     "hora": fecha.isoformat() if fecha else None, "club": club,
+                                     "polemica": sum(1 for p in POLEMICA if re.search(rf"\b{p}", tn)),
+                                     "comillas": bool(re.search(r"[«\"“'‘]", tit))})
+                    n += 1
+                estado[medio] = n
+            except Exception as ex:                    # un medio caído no para a los demás
+                estado[medio] = f"fallo {type(ex).__name__}"
+        (self.dia / "noticias.json").write_text(json.dumps(noticias, ensure_ascii=False, indent=1), encoding="utf-8")
+        mb = sum(1 for x in noticias if x["club"])
+        self.parte(f"recogida: {len(noticias)} noticias de {sum(1 for v in estado.values() if isinstance(v, int) and v)} "
+                   f"medios ({mb} del Madrid o del Barça)")
+        self.redes()
+        return bool(noticias)
+
+    def redes(self):
+        try:
+            import x_oficiales as XO
+            tuits, fallos = XO.encargo(X_DIA, horas=36, por_cuenta=6)
+        except Exception as ex:
+            tuits, fallos = [], [type(ex).__name__]
+        md = ["# Redes del día (cuentas oficiales comprobadas, futbol/fuentes.py)", ""]
+        for t in tuits:
+            md += [f"- **{t['quien']}** ({t['fecha'][:16]}): «{t['texto']}» {t['enlace']}"]
+        (self.dia / "redes.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+        self.parte(f"redes: {len(tuits)} publicaciones de cuentas oficiales" + (f" ({len(fallos)} sin leer)" if fallos else ""))
+
+    # ------------------------------------------------------------ 2. candidatos
+    def candidatos(self):
+        if (self.dia / "candidatos.json").exists():
+            return True
+        N = self.json(self.dia / "noticias.json") or []
+        # primero Madrid y Barça; del resto, solo lo muy cubierto o muy polémico (un tema de otro club puede colarse si es grande)
+        idx = [i for i, x in enumerate(N) if x["club"] or x["polemica"] >= 2][:400]
+        lista = "\n".join(f"{i}. [{N[i]['medio']}] {N[i]['titular']}" for i in idx)
+        pide = ("Agrupa estos titulares de fútbol de hoy por NOTICIA (mismo hecho concreto, no por club). Devuelve JSON: "
+                "{\"temas\": [{\"tema\": \"frase corta del hecho\", \"noticias\": [números]}]} solo con temas de 2 o más "
+                "titulares, sin repetir números. Titulares:\n" + lista)
+        grupos = None
+        try:
+            import gem
+            r = gem.pide([pide], como_json=True)
+            grupos = (r or {}).get("temas") if isinstance(r, dict) else None
+        except Exception:
+            grupos = None
+        if not grupos:
+            sal = self.dia / "grupos.json"
+            (self.dia / "titulares.txt").write_text(lista, encoding="utf-8")
+            subprocess.run(["claude", "-p", f"Lee dia/{self.f}/titulares.txt. {pide.split('Titulares:')[0]} Escribe el JSON "
+                            f"en dia/{self.f}/grupos.json. Responde en una línea.", "--model", "sonnet",
+                            "--permission-mode", "auto"], cwd=RAIZ, capture_output=True, timeout=CLAUDE_MIN)
+            grupos = (self.json(sal) or {}).get("temas") or []
+        cands = []
+        for g in grupos:
+            ns = [N[i] for i in g.get("noticias", []) if isinstance(i, int) and 0 <= i < len(N)]
+            if len(ns) < 2:
+                continue
+            medios = sorted({x["medio"] for x in ns})
+            clubes = sorted({c for x in ns for c in x["club"]})
+            ambos = bool(set(medios) & PRENSA_MADRID) and bool(set(medios) & PRENSA_BARNA)
+            pol = max(x["polemica"] for x in ns)
+            # 29-nov-2026 (prueba: el 1-5 en Riazor salía primero solo por volumen): la polémica y las frases entre comillas
+            # pesan más que el número de medios; un resultado sin polémica no gana a un choque con citas
+            citas = sum(1 for x in ns if x["comillas"])
+            puntos = (min(len(medios), 12) + (5 if ambos else 0) + min(pol, 5) * 4 + min(citas, 4) * 2)
+            if pol == 0:
+                puntos *= 0.5
+            puntos *= 2.0 if clubes else 0.6           # NORMAS (29-nov): Madrid y Barça primero; otro club, solo si es grande
+            cands.append({"tema": g.get("tema", ""), "puntos": round(puntos, 1), "clubes": clubes, "medios": medios,
+                          "prensa_de_los_dos": ambos, "polemica": pol,
+                          "noticias": [{k: x[k] for k in ("medio", "titular", "enlace", "resumen")} for x in ns]})
+        cands.sort(key=lambda c: -c["puntos"])
+        (self.dia / "candidatos.json").write_text(json.dumps(cands[:8], ensure_ascii=False, indent=1), encoding="utf-8")
+        self.parte("candidatos: " + "; ".join(f"{c['tema'][:50]} ({c['puntos']})" for c in cands[:5]))
+        return bool(cands)
+
+    # ------------------------------------------------------------ 3. artículos
+    def articulos(self):
+        import articulos as A
+        if list((self.dia / "articulos").glob("*.txt")):
+            return True
+        cands = self.json(self.dia / "candidatos.json") or []
+        todas = [n for c in cands[:5] for n in c["noticias"]][:60]
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(8) as ex:
+            res = list(ex.map(A.baja, todas))
+        ok = 0
+        for k, (n, (txt, _)) in enumerate(zip(todas, res)):
+            if txt:
+                (self.dia / "articulos" / f"{k:03d}.txt").write_text(
+                    f"MEDIO: {n['medio']}\nTITULAR: {n['titular']}\nENLACE: {n['enlace']}\n\n{txt}\n", encoding="utf-8")
+                for c in cands:
+                    for x in c["noticias"]:
+                        if x["enlace"] == n["enlace"]:
+                            x["texto"] = f"articulos/{k:03d}.txt"
+                ok += 1
+        (self.dia / "candidatos.json").write_text(json.dumps(cands, ensure_ascii=False, indent=1), encoding="utf-8")
+        self.parte(f"artículos: {ok}/{len(todas)} con texto completo")
+        return ok > 0
+
+    def material(self):
+        fondos = sorted(p.name for p in (CATALOGO / "Fondos").glob("*.png"))
+        pers = sorted(p.stem for p in (CATALOGO / "Personajes").rglob("*.png") if "_originales" not in p.parts
+                      and "poses" not in p.parts)
+        md = [f"# Material de Grada 47 · {self.fecha}", "",
+              "- Candidatos con puntuación (más puntos = más polémica medible): `candidatos.json` (cada noticia con su "
+              "`texto` en articulos/ si se pudo bajar).", "- Redes: `redes.md`. Titulares del día: `noticias.json`.",
+              "", "## Fondos disponibles (futbol/imagenes/Fondos/)", *[f"- {f}" for f in fondos],
+              "", "## Personajes con figura (futbol/imagenes/Personajes/)", ", ".join(pers)]
+        (self.dia / "material.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+    # ------------------------------------------------------------ 4-5. guion y controles
+    def guiones(self):
+        self.material()
+        hechos = []
+        for n in range(1, self.num + 1):
+            sal = self.dia / "shorts" / f"short_{n}.json"
+            if sal.exists():
+                hechos.append(n)
+                continue
+            ya = [(self.json(self.dia / "shorts" / f"short_{k}.json") or {}).get("titulo", "") for k in hechos]
+            self.opus(f"Lee dia/{self.f}/material.md, candidatos.json, redes.md y los artículos. Elige la polémica nº {n} "
+                      f"del día" + (f" (DISTINTA de la ya hecha: {'; '.join(ya)})" if ya else "") +
+                      f" y escribe dia/{self.f}/shorts/short_{n}.json y fondo_short_{n}.json. Las citas, letra a letra "
+                      "como en los artículos o en redes.md. Si no hay otra polémica con citas literales comprobadas, no "
+                      "escribas nada.", f"guion del Short {n}")
+            if sal.exists() and self.control(n):
+                hechos.append(n)
+            elif sal.exists():
+                sal.rename(sal.with_name(f"descartado_{n}.json"))
+        return hechos
+
+    def control(self, n):
+        import prechequeo as PQ
+        import shorts_guion as SG
+        sal = self.dia / "shorts" / f"short_{n}.json"
+        for intento in range(2):
+            S = self.json(sal)
+            if not isinstance(S, dict) or not S.get("voz") or not S.get("quien_citas"):
+                fallos = ["el fichero no es válido o le faltan «voz» o «quien_citas»"]
+            else:
+                voz = S["voz"]
+                base = PQ._fuentes(self.f)
+                fallos = [f"cita que no está literal en el material: «{c}»" for c in re.findall(r"«([^»]+)»", voz)
+                          if PQ._n(c) not in base]
+                fallos += [f"cita sin quien_citas: «{c}»" for c in re.findall(r"«([^»]+)»", voz)
+                           if c not in S["quien_citas"]]
+                fallos += [f"repetición o palabra vetada: {r}" for r in SG.repeticiones(voz) + SG.vetadas(voz)]
+                fallos += [f"fondo que no existe: {f}" for f in (S.get("fondos_quien") or {}).values()
+                           if not (CATALOGO / "Fondos" / f).exists()]
+                fallos += ["menciona El Hoyformativo"] if "hoyformativo" in _n(json.dumps(S, ensure_ascii=False)) else []
+            if not fallos:
+                break
+            self.parte(f"short_{n}: {'; '.join(fallos)[:300]}")
+            if intento == 0:
+                self.opus(f"Corrige dia/{self.f}/shorts/short_{n}.json: {'; '.join(fallos)}. Las citas tienen que estar "
+                          "LETRA A LETRA en articulos/ o redes.md (si no se puede, quita esa cita y reescribe el puente).",
+                          f"corrección del Short {n}")
+        else:
+            self.parte(f"short_{n}: DESCARTADO (no pasa los controles)")
+            return False
+        self.figuras(n)
+        self.voz(n)
+        return True
+
+    def figuras(self, n):
+        S = self.json(self.dia / "shorts" / f"short_{n}.json") or {}
+        nombres = sorted({*S.get("quien_citas", {}).values()})
+        hay = {_n(p.stem) for p in (CATALOGO / "Personajes").rglob("*.png")}
+        for q in nombres:
+            claves = {_n(x) for x in q.split() if len(x) > 3} | {_n((S.get("nombres_cortos") or {}).get(q, ""))}
+            if any(k and any(k.replace(" ", "") in h for h in hay) for k in claves):
+                continue
+            try:
+                import figura_ia
+                os.environ.pop("EH_SIN_FIGURA_IA", None)
+                r = figura_ia.crea(q, CATALOGO / "Personajes", self.f, contexto=(S.get("cargos") or {}).get(q, "fútbol"))
+                self.parte(f"short_{n}: figura de {q}: {'hecha con IA' if r else 'no se pudo (su cita la lee el presentador)'}")
+            except Exception as ex:
+                self.parte(f"short_{n}: figura de {q} sin hacer ({type(ex).__name__})")
+
+    def voz(self, n):
+        import prechequeo as PQ
+        import prevuelo_voz as PV
+        sal = self.dia / "shorts" / f"short_{n}.json"
+
+        def reales(v):                                 # lo que se puede arreglar escribiendo (fuera de las citas)
+            return [p for p in v.get("problemas", []) if p.get("tipo") not in ("nombre propio",)
+                    and not (p.get("tipo") == "cambio de ritmo" and "comentarios" in (p.get("texto") or ""))
+                    and not (p.get("tipo") == "pronunciación" and (p.get("texto") or "")[:1].isupper())]
+        for vuelta in range(2):
+            S = self.json(sal)
+            v = PV.revisa(S["voz"])
+            fuera = reales(v)
+            if not fuera:
+                self.parte(f"short_{n}: control de voz: suena fluido")
+                return
+            lista = "; ".join(f"[{p.get('tipo')}] «{(p.get('texto') or '')[:80]}»: {p.get('detalle', '')}" for p in fuera)
+            if vuelta == 1:
+                self.parte(f"short_{n}: AVISO, tras corregir aún suena raro: {lista[:250]}")
+                return
+            antes = S["voz"]
+            self.opus(f"Control de VOZ de dia/{self.f}/shorts/short_{n}.json (Whisper): no suena fluido en: {lista}. Arregla "
+                      "cada punto en «voz» según la partitura de NORMAS §4 (otra palabra, punto y nexo, integrar la frase de "
+                      "enlace corta en la anterior, partir la frase). Las citas «» no se tocan. Si cambias una palabra que "
+                      "sale en «golpes», actualízalo.", f"control de voz del Short {n}")
+            S2 = self.json(sal) or {}
+            if sorted(PQ._n(c) for c in re.findall(r"«([^»]+)»", S2.get("voz", ""))) != \
+                    sorted(PQ._n(c) for c in re.findall(r"«([^»]+)»", antes)):
+                S2["voz"] = antes
+                sal.write_text(json.dumps(S2, ensure_ascii=False, indent=1), encoding="utf-8")
+                self.parte(f"short_{n}: Opus tocó una cita al arreglar la voz: se queda el texto anterior")
+                return
+
+    # ------------------------------------------------------------ 6. montaje y revisión
+    def montaje(self, hechos):
+        listos = []
+        for n in hechos:
+            mp4 = self.dia / "shorts" / f"short_{n}.mp4"
+            if self.py("presentador.py", self.f, n, log="shorts.log", env=ENV_MONTAJE, timeout=2400) != 0 or not mp4.exists():
+                self.parte(f"short_{n}: FALLO al montar (mira shorts.log)")
+                continue
+            ok, nota = self.revisa(n, mp4)
+            self.parte(f"short_{n}: montado; revisión: {nota}")
+            if ok:
+                listos.append(n)
+        return listos
+
+    def revisa(self, n, mp4):
+        from PIL import Image
+        dur = float(re.search(r"Duration: (\d+):(\d+):([\d.]+)", subprocess.run(
+            [FF, "-i", str(mp4)], capture_output=True, text=True).stderr).groups()[2])
+        tmp = self.dia / "shorts" / f"hoja_{n}"
+        tmp.mkdir(exist_ok=True)
+        ims = []
+        for k in range(12):
+            t = 0.5 + k * (dur - 1) / 11
+            f = tmp / f"{k:02d}.png"
+            subprocess.run([FF, "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1", "-vf",
+                            "scale=300:-1", str(f)])
+            if f.exists():
+                ims.append(Image.open(f).convert("RGB"))
+        hoja = self.dia / "shorts" / f"hoja_{n}.jpg"
+        if ims:
+            w, h = ims[0].size
+            H = Image.new("RGB", (w * 6, h * 2))
+            for k, im in enumerate(ims):
+                H.paste(im, ((k % 6) * w, (k // 6) * h))
+            H.save(hoja, quality=85)
+        lufs = re.search(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(
+            [FF, "-hide_banner", "-i", str(mp4), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr)
+        lufs = float(lufs.group(1)) if lufs else None
+        nota = f"{dur:.0f} s, {lufs} LUFS"
+        if lufs is None or not -17 <= lufs <= -12:
+            return False, nota + " (sonido fuera de rango)"
+        try:                                           # revisión visual con Gemini (gratis); si no responde, no bloquea
+            import gem
+            r = gem.pide([gem.imagen(Image.open(hoja)),
+                          "Hoja de 12 fotogramas de un Short vertical de fútbol (presentador ficticio y figuras ilustradas "
+                          "con globos de cita). ¿Hay algo roto: textos que se salen o se cortan, globos o figuras que se "
+                          "pisan, una figura cortada por el borde, una imagen en blanco o negro, la marca «El Hoyformativo»? "
+                          "Responde JSON {\"veredicto\": \"APTO\"|\"CORREGIR\", \"motivo\": \"...\"}."], como_json=True)
+            if isinstance(r, dict) and r.get("veredicto") == "CORREGIR":
+                return False, nota + f"; revisión visual: {r.get('motivo', '')[:160]}"
+            nota += "; revisión visual APTO" if isinstance(r, dict) else "; revisión visual sin hacer"
+        except Exception as ex:
+            nota += f"; revisión visual sin hacer ({type(ex).__name__})"
+        return True, nota
+
+    # ------------------------------------------------------------ 7. subida
+    def subida(self, listos):
+        if (self.dia / "shorts" / "youtube.json").exists():
+            return
+        if self.py("subir.py", self.f, "shorts", log="publicacion.log", timeout=3600) != 0:
+            self.parte("NO SE PUDIERON SUBIR LOS SHORTS A GRADA 47 (mira publicacion.log)")
+            self.aviso("⚽ Grada 47: los Shorts de hoy están montados pero no se han podido subir (mira publicacion.log).")
+            return
+        self.parte("Shorts subidos a Grada 47, privados y programados")
+        try:
+            import notifica
+            tok, chat = notifica.credenciales()
+            reg = {x["short"]: x for x in self.json(self.dia / "shorts" / "youtube.json") or []}
+            for n in listos:
+                x = reg.get(f"short_{n}", {})
+                notifica.manda_video(f"https://api.telegram.org/bot{tok}", chat, self.dia / "shorts" / f"short_{n}.mp4",
+                                     f"⚽ Grada 47 · {x.get('titulo', '')}\nSale {x.get('publica') or 'cuando lo publiques'}: "
+                                     f"{x.get('url', '')}. Si no te gusta, dímelo antes de esa hora.")
+        except (SystemExit, Exception) as e:
+            print(f"(Telegram: {e})")
+
+    # ------------------------------------------------------------
+    def corre(self):
+        self.parte(f"jornada de Grada 47 en marcha ({self.num} Shorts)")
+        for fase in (self.recogida, self.candidatos, self.articulos):
+            if not fase():
+                self.parte(f"FALLO en {fase.__name__}")
+                self.aviso(f"⚽ Grada 47: la jornada de hoy se paró en «{fase.__name__}».")
+                return 1
+        hechos = self.guiones()
+        if not hechos:
+            self.aviso("⚽ Grada 47: hoy no hay ninguna polémica con citas literales comprobadas; no sale Short.")
+            return 0
+        listos = self.montaje(hechos)
+        for n in set(hechos) - set(listos):          # lo que no pasa la revisión no se sube
+            mp4 = self.dia / "shorts" / f"short_{n}.mp4"
+            if mp4.exists():
+                mp4.rename(mp4.with_name(f"revisar_{n}.mp4"))
+        if listos:
+            self.subida(listos)
+        malos = sorted(set(hechos) - set(listos))
+        if malos:
+            self.aviso(f"⚽ Grada 47: {len(malos)} Short(s) no pasaron la revisión y no se suben: "
+                       + ", ".join(f"revisar_{n}.mp4" for n in malos) + ". Míralo en el parte del día.")
+        self.parte("jornada de Grada 47 terminada")
+        return 0
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    fecha = a[0] if a and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a[0]) else time.strftime("%Y-%m-%d")
+    num = int(a[1]) if len(a) > 1 else (int(a[0]) if a and a[0].isdigit() else 2)
+    sys.exit(JornadaFutbol(fecha, num).corre())
