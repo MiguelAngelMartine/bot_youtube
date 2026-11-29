@@ -353,7 +353,7 @@ Fuera de la paleta, para siempre: «zasca» en cualquier forma, «ladrillazo va,
   prioridad»): el día de unas elecciones, el largo es monográfico de las declaraciones de los principales candidatos al
   votar (cada uno con su cita literal, contrastada en dos medios si se puede, y la guasa repartida por igual) y un Short
   también, con el contraste más vistoso entre ellos. Es crónica, nunca petición de voto: nada de encuestas, ganadores ni
-  resultados. Fondos de colegio electoral en `Imagenes/Fondos/Fondos/` («Colegio electoral con urnas», «Mesa electoral con
+  resultados. Fondos de colegio electoral en `Imagenes/Fondos/` («Colegio electoral con urnas», «Mesa electoral con
   urna y papeletas»).
 - **Las grafías para la voz no son erratas** (29-nov-2026): lo que va escrito a propósito para Tristán (p. ej. «Estér»,
   «Chirin-guito», «Bélingam») no se «corrige» en el vídeo siguiente ni se anuncia como error.
