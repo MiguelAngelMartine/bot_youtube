@@ -21,6 +21,11 @@ from pathlib import Path
 RAIZ = Path(__file__).parent
 SECRETO = RAIZ / "client_secret.json"
 TOKEN = RAIZ / "token_youtube.json"
+# 29-nov-2026 (el usuario: «he creado un canal nuevo de YouTube para los vídeos de fútbol»): lo de dia/*-futbol va a
+# ESE canal, con su propia autorización (`subir.py autorizar futbol` -> token_youtube_futbol.json) y sus franjas.
+CANAL = "futbol" if any(a == "futbol" or a.endswith("-futbol") for a in sys.argv[1:]) else ""
+if CANAL:
+    TOKEN = RAIZ / "token_youtube_futbol.json"
 PERMISOS = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl",
             "https://www.googleapis.com/auth/yt-analytics.readonly"]   # 10-nov-2026: estadísticas, solo lectura
 PUERTO = 8765
@@ -65,7 +70,7 @@ def autorizar():
                                success_message="Autorizado. Ya puedes cerrar esta pestana.")
     TOKEN.write_text(c.to_json(), encoding="utf-8")
     TOKEN.chmod(0o600)
-    print("Autorizacion guardada en token_youtube.json")
+    print(f"Autorizacion guardada en {TOKEN.name}")
 
 
 def bloque(md, seccion):
@@ -133,7 +138,7 @@ def hueco(tipo, despues=None):
     from datetime import datetime, timedelta, timezone
     from zoneinfo import ZoneInfo
     mad = ZoneInfo("Europe/Madrid")
-    reg = RAIZ / "archivo" / "programacion.json"
+    reg = RAIZ / "archivo" / ("programacion_futbol.json" if CANAL else "programacion.json")
     usados = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {}
     ahora = datetime.now(mad) + timedelta(minutes=40)
     if despues:                                         # 27-nov-2026: los Shorts, después del largo del día
@@ -327,11 +332,11 @@ def subir_shorts(dia_txt, solo=None):
         if S.get("replica"):
             cita += f"\n«{S['replica']['cita'].strip().rstrip('.')}», responde {S['replica']['quien']}"
         partes = ([f"▶ Más información en el vídeo de hoy: {largo['url']}", ""] if largo.get("url") else []) + \
-                 [cita, "", S["contexto"].strip(), "",
-                  "Más información en el vídeo de hoy" + (f": {largo['url']}" if largo.get("url") else "."),
+                 [cita, "", S["contexto"].strip(), ""] + \
+                 ([] if CANAL else ["Más información en el vídeo de hoy" + (f": {largo['url']}" if largo.get("url") else ".")]) + [
                   "¿Qué opinas? Te leo en comentarios.",
                   "",
-                  "Frases literales y comprobadas en su fuente. Contenido revisado por el equipo editorial de El Hoyformativo antes de publicarse.",
+                  "Frases literales y comprobadas en su fuente. Contenido revisado por el equipo editorial" + ("" if CANAL else " de El Hoyformativo") + " antes de publicarse.",
                   "", f"Fuente: {S.get('fuente', '')}" + (f" {S['enlace']}" if S.get("enlace") else "")]
         cr = S.get("creditos") or []
         if cr:
@@ -343,7 +348,7 @@ def subir_shorts(dia_txt, solo=None):
             partes += ["Las viñetas son ilustraciones generadas con IA a partir de los hechos contados; las personas "
                        "dibujadas salen de fotos con licencia libre."]
         if S.get("personajes"):                         # 21-nov-2026: formato presentador
-            partes += ["El fondo, el presentador (un personaje ficticio) y las ilustraciones de los políticos están "
+            partes += [f"El fondo, el presentador (un personaje ficticio) y las ilustraciones de los {'protagonistas' if CANAL else 'políticos'} están "
                        "generados con IA; las frases que se les atribuyen son citas literales publicadas por los medios."]
         try:                                            # 22-nov-2026: búsquedas REALES de YouTube que describen el Short
             import palabras_clave as PK
@@ -355,18 +360,20 @@ def subir_shorts(dia_txt, solo=None):
             busc, hs_busc = [], []
         hs, vistos = [], set()                          # 7-nov: más hashtags (máx. 15: con más, YouTube los ignora)
         propios = list(S.get("hashtags") or [])
-        for h in ["#Shorts"] + propios[:2] + hs_busc + propios[2:] + ["#PolíticaEspañola", "#NoticiasDeHoy", "#ElHoyformativo"]:
+        marca = [] if CANAL else ["#ElHoyformativo"]
+        for h in ["#Shorts"] + propios[:2] + hs_busc + propios[2:] + (["#Fútbol", "#LaLiga"] if CANAL else ["#PolíticaEspañola", "#NoticiasDeHoy"]) + marca:
             h = "#" + re.sub(r"[\s#]+", "", str(h))
             if len(h) > 1 and h.lower() not in vistos:
                 vistos.add(h.lower())
                 hs.append(h)
-        hs = hs[:15] if "#elhoyformativo" in {h.lower() for h in hs[:15]} else hs[:14] + ["#ElHoyformativo"]
+        hs = [h for h in hs if not CANAL or "hoyformativo" not in h.lower()]
+        hs = hs[:15] if CANAL or "#elhoyformativo" in {h.lower() for h in hs[:15]} else hs[:14] + ["#ElHoyformativo"]
         partes += ["", " ".join(hs)]
         tags = list(dict.fromkeys(busc + [t.strip() for t in (S.get("etiquetas") or []) if str(t).strip()] +
                                   [S["quien"], (S.get("replica") or {}).get("quien", ""), S.get("partido", ""),
-                                   "política española", "noticias de hoy", "Shorts", "El Hoyformativo"]))
+                                   *(["fútbol", "LaLiga", "Shorts"] if CANAL else ["política española", "noticias de hoy", "Shorts", "El Hoyformativo"])]))
         tags = _limpia_tags([t for t in tags if t])
-        cuerpo = {"snippet": {"title": titulo[:100], "description": "\n".join(partes)[:5000], "categoryId": "25",
+        cuerpo = {"snippet": {"title": titulo[:100], "description": "\n".join(partes)[:5000], "categoryId": "17" if CANAL else "25",
                               "tags": tags,
                               "defaultLanguage": "es", "defaultAudioLanguage": "es"},
                   "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "embeddable": True}}
@@ -385,6 +392,8 @@ def subir_shorts(dia_txt, solo=None):
             except Exception as e:
                 aviso = f"miniatura no puesta ({type(e).__name__})"
         try:                                            # 23-nov-2026: listas de reproducción (la general y por persona)
+            if CANAL:                                   # 29-nov: las listas guardadas son del canal de política
+                raise RuntimeError("listas solo en el canal de política")
             import listas
             listas.anade(yt, vid, "short", list(S.get("personajes") or []) + [S.get("quien", ""),
                                                                            (S.get("replica") or {}).get("quien", "")])
