@@ -243,6 +243,19 @@ class JornadaFutbol:
         self.parte(f"artículos: {ok}/{len(todas)} con texto completo")
         return ok > 0
 
+    def publicados(self, dias=7):
+        """29-nov-2026 (prueba: el 2º Short repetía los audios del VAR ya publicados): títulos de los Shorts de Grada 47
+        subidos los últimos días, para no repetir historia."""
+        out = []
+        for d in sorted((RAIZ / "dia").glob("*-futbol")):
+            try:
+                if (datetime.now() - datetime.strptime(d.name[:10], "%Y-%m-%d")).days > dias:
+                    continue
+            except ValueError:
+                continue
+            out += [x.get("titulo", "") for x in (self.json(d / "shorts" / "youtube.json") or [])]
+        return [x for x in out if x]
+
     def material(self):
         fondos = sorted(p.name for p in (CATALOGO / "Fondos").glob("*.png"))
         pers = sorted(p.stem for p in (CATALOGO / "Personajes").rglob("*.png") if "_originales" not in p.parts
@@ -264,8 +277,10 @@ class JornadaFutbol:
                 hechos.append(n)
                 continue
             ya = [(self.json(self.dia / "shorts" / f"short_{k}.json") or {}).get("titulo", "") for k in hechos]
+            ya += self.publicados()
             self.opus(f"Lee dia/{self.f}/material.md, candidatos.json, redes.md y los artículos. Elige la polémica nº {n} "
-                      f"del día" + (f" (DISTINTA de la ya hecha: {'; '.join(ya)})" if ya else "") +
+                      f"del día" + (f" (que NO repita una historia ya contada en estos Shorts de Grada 47, salvo que haya "
+                                    f"un hecho NUEVO de peso: {'; '.join(ya)})" if ya else "") +
                       f" y escribe dia/{self.f}/shorts/short_{n}.json y fondo_short_{n}.json. Las citas, letra a letra "
                       "como en los artículos o en redes.md. Si no hay otra polémica con citas literales comprobadas, no "
                       "escribas nada.", f"guion del Short {n}")
@@ -295,6 +310,10 @@ class JornadaFutbol:
                            if not (CATALOGO / "Fondos" / f).exists()]
                 fallos += ["menciona El Hoyformativo"] if "hoyformativo" in _n(json.dumps(S, ensure_ascii=False)) else []
             if not fallos:
+                for g in S.get("golpes") or []:          # «cuando» = la palabra tal cual, sin puntuación
+                    g["cuando"] = re.sub(r"[^\w\sáéíóúñü]", "", g.get("cuando", ""), flags=re.I).strip()
+                S["golpes"] = [g for g in S.get("golpes") or [] if g["cuando"] and _n(g["cuando"]) in _n(S["voz"])]
+                sal.write_text(json.dumps(S, ensure_ascii=False, indent=1), encoding="utf-8")
                 break
             self.parte(f"short_{n}: {'; '.join(fallos)[:300]}")
             if intento == 0:
