@@ -387,6 +387,8 @@ class JornadaFutbol:
         sal = self.dia / "shorts" / f"short_{n}.json"
         for intento in range(2):
             S = self.json(sal)
+            if isinstance(S, dict):
+                self.fondos_nuevos(n, S)
             if not isinstance(S, dict) or not S.get("voz") or not S.get("quien_citas"):
                 fallos = ["el fichero no es válido o le faltan «voz» o «quien_citas»"]
             else:
@@ -419,6 +421,31 @@ class JornadaFutbol:
         self.figuras(n)
         self.voz(n)
         return True
+
+    def fondos_nuevos(self, n, S):
+        """29-nov-2026 (el usuario: «los fondos que sean distintos y relacionados con la noticia; si no los tienes,
+        generarlos igual que haces con los personajes»): «fondos_nuevos» = {"Nombre descriptivo.png": "descripción"}; se
+        generan con gpt-image-2 y se guardan en futbol/imagenes/Fondos/ para reutilizarlos."""
+        nuevos = {k: v for k, v in (S.get("fondos_nuevos") or {}).items() if not (CATALOGO / "Fondos" / k).exists()}
+        if not nuevos:
+            return
+        import imagen_fondo
+        from PIL import Image
+        base = ("Photorealistic, 16:9, cinematic news background. No text, no logos, no club crests, no brand names, no "
+                "recognizable faces. ")
+        for nombre, desc in list(nuevos.items())[:3]:
+            d = CATALOGO / "Fondos" / (nombre if nombre.endswith(".png") else nombre + ".png")
+            try:
+                if imagen_fondo._openai(base + desc, d):
+                    im = Image.open(d).convert("RGB")
+                    im = im.resize((1672, int(im.height * 1672 / im.width)))
+                    top = max(0, (im.height - 941) // 2)
+                    im.crop((0, top, 1672, top + 941)).save(d)
+                    self.parte(f"short_{n}: fondo nuevo «{d.name}» generado y guardado en el catálogo")
+                else:
+                    self.parte(f"short_{n}: no se pudo generar el fondo «{d.name}»")
+            except Exception as ex:
+                self.parte(f"short_{n}: fondo «{d.name}» sin hacer ({type(ex).__name__})")
 
     def antigua(self, cita):
         """29-nov-2026: True si la cita solo está en artículos con FECHA de hace más de 30 h (y en ninguno reciente)."""

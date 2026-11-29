@@ -64,6 +64,12 @@ Mira `dia/2026-11-29-futbol/shorts/short_3.json` como modelo. Campos:
 - `fuentes_citas` {cita: medio} (el globo dice «según <medio>»; nombre corto: «Sport», «Mundo Deportivo», «X»).
 - `fondos_quien` {persona: fondo}: SOLO ficheros de `futbol/imagenes/Fondos/` (lista en `material.md`), el de su papel
   (jugador del Madrid → vestuario o Bernabéu; árbitro de VAR → sala VAR; entrenador → sala de prensa de su club…).
+- **Fondos distintos y relacionados con la noticia** (29-nov-2026, el usuario): cada persona en el fondo de SU papel en
+  ESTA noticia, y el del presentador (`fondo_short_N.json`) relacionado con el tema, no siempre el mismo estadio. Si
+  ninguno de `material.md` encaja, invéntalo en `fondos_nuevos` {"Nombre descriptivo.png": "descripción en inglés del
+  lugar, fotorrealista, sin personas reconocibles ni logos"} (máx. 3) y úsalo por ese nombre en `fondos_quien` o en
+  `fondo_short_N.json`: la jornada lo genera y lo guarda en el catálogo. Ej.: «Balcón de vecinos frente al estadio con
+  sonómetro.png», «Asamblea de socios compromisarios del club.png».
 - `nombres_cortos` {nombre completo: como se le conoce} cuando no es su último apellido («Figueroa», «Soto Grado»).
 - `golpes`: 1-2 palabras clave del remate (no del cierre) [{"cuando": palabra tal cual en voz, "texto": "MAYÚSCULAS"}].
 - `personajes` (las personas con cita), `sintetico`: true.

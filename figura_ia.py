@@ -87,7 +87,10 @@ def busca_fotos(nombre, n=2, contexto=""):
     """Fotos reales de la persona (PIL), las de cara más grande primero."""
     ape = _n(nombre.split()[-1])
     vistos, buenas = set(), []
-    for q in (nombre, f"{nombre} {contexto}".strip()):
+    # 29-nov-2026: Bing devuelve poco con una sola consulta (Soto Grado, Figueroa, José Ángel Sánchez): varias consultas
+    partes = nombre.split()
+    qs = [nombre, f"{nombre} {contexto}".strip(), f"{' '.join(partes[1:])} {contexto}".strip(), f"{nombre} foto"]
+    for q in dict.fromkeys(q for q in qs if q):
         try:
             r = requests.get("https://www.bing.com/images/search", params={"q": q}, headers=UA, timeout=25)
         except requests.RequestException:
@@ -105,7 +108,7 @@ def busca_fotos(nombre, n=2, contexto=""):
             if min(im.size) < 300:
                 continue
             c = _cara(im)
-            if c and c >= 0.08:
+            if c and c >= 0.06:
                 buenas.append((c, url, im))
             if len(buenas) >= n + 3 or len(vistos) >= 25:
                 break

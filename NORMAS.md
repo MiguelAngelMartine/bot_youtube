@@ -546,6 +546,10 @@ y no se usa hasta nueva orden del usuario.**
   obras, denuncias y juicios, elecciones, multas). Mismas exigencias: citas literales, neutralidad entre Madrid y Barça y,
   en lo judicial, nada se da por cometido sin sentencia. Una historia, un Short: nunca dos ángulos del mismo partido. Solo noticias recientes, del mismo día (últimas 30 h; el usuario, 29-nov: «tienen que ser noticias recientes o del mismo día»).
   Los temas graves (racismo, violencia, muertes, lesiones graves, sucesos) no van en Grada 47: no cabe guasa con eso.
+- **Jornada diaria de Grada 47** (29-nov-2026, el usuario: «monta el cron y deja todo bien montado para que empiecen a
+  generar vídeos a partir de mañana»): cada día a las 16:30 (Madrid) `jornada_futbol.sh`: hasta 2 Shorts, privados y
+  programados en las franjas de Grada 47 (20:00 y 22:00), con el vídeo y su enlace por Telegram para pararlo si hace falta.
+  Si no hay polémica con citas literales del día, ese día sale uno o ninguno.
 - **Canal propio para el fútbol** (29-nov-2026, el usuario: «he creado un canal nuevo de YouTube para los vídeos de
   fútbol»): lo de `dia/*-futbol` se sube a ese canal, nunca al de política, con su autorización aparte
   (proyecto de Google Cloud PROPIO de la cuenta de Grada 47 → `client_secret_futbol.json`; `subir.py autorizar futbol` → `token_youtube_futbol.json`; 29-nov, el usuario: «trata los canales como independientes») y sus franjas (`archivo/programacion_futbol.json`); categoría
