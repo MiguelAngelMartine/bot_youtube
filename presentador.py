@@ -1343,6 +1343,12 @@ def short(fecha, n):
         cab = Image.new("RGBA", (1080, 150 + 112), (0, 0, 0, 0))
         cab.alpha_composite(limpia, (0, 0))
         cab.alpha_composite(eti, (1080 - 420, 150))
+        # 29-nov-2026 (fallo real: «MOURINHO VS SOTO GRADO» tapaba «POLÉMICA»): si el kicker no cabe hasta la etiqueta,
+        # se encoge (nada se solapa)
+        bb = eti.getchannel("A").getbbox()
+        hueco = (1080 - 420 + (bb[0] if bb else 0)) - 50 - 24
+        if kick.width > hueco:
+            kick = kick.resize((hueco, max(1, round(kick.height * hueco / kick.width))), Image.LANCZOS)
     t_fin = next((g["t0"] for g in tr if g.get("cierre")), total)
     cortes = [g["t0"] - 0.3 for g in tr[1:] if g["tipo"] == "Q" or tr[tr.index(g) - 1]["tipo"] == "Q"]
     golpes, efectos = [], ()
