@@ -759,8 +759,8 @@ class Jornada:
             # 27-nov-2026 (el usuario): la portada va en el fotograma 1 y de miniatura; se suben SOLOS y programados
             # en sus franjas (aviso por Telegram con enlaces y horas). Sustituye al OK previo del 21-nov-2026.
             # 27-nov-2026 (el usuario): se suben DESPUÉS del largo (en publicacion), con su enlace y en franjas posteriores
-            self.py("portada_short.py", self.f, *hechos, log="shorts.log", timeout=900)
-            self.parte(f"{len(hechos)} Shorts listos con su portada; se suben después del vídeo largo")
+            # 29-nov-2026 (el usuario: «a los shorts no le pongas miniatura, no funciona»): sin portada ni miniatura
+            self.parte(f"{len(hechos)} Shorts listos; se suben después del vídeo largo")
         else:
             self.parte("hoy sin Shorts (fallo al renderizar)")
         return True

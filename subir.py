@@ -402,11 +402,7 @@ def subir_shorts(dia_txt, solo=None):
         print(f"short {f.stem} -> {vid} (PRIVADO)")
         aviso = ""
         portada = carpeta / f"{f.stem}_portada.png"
-        if portada.exists():                                # YouTube no siempre la muestra en los Shorts; se intenta
-            try:
-                yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(portada), mimetype="image/png")).execute()
-            except Exception as e:
-                aviso = f"miniatura no puesta ({type(e).__name__})"
+        # 29-nov-2026 (el usuario: «a los shorts no le pongas miniatura, no funciona»): ya no se pone miniatura
         try:                                            # 23-nov-2026: listas de reproducción (la general y por persona)
             if CANAL:                                   # 29-nov: las listas guardadas son del canal de política
                 raise RuntimeError("listas solo en el canal de política")

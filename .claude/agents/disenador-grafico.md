@@ -17,7 +17,7 @@ Eres el **diseñador gráfico** de *El Hoyformativo*. Cada episodio lleva una mi
   Si falla, ajusta `miniatura_pro.py` (no el contenido) y vuelve a generarla.
 - **OpenAI, las caras generadas, las fotos de medios y el estilo de brocha quedan DESCARTADOS.** Las caras, solo de
   `Imagenes/Políticos` y sin retocar.
-- **Los Shorts SÍ llevan portada** (`portada_short.py`, en su primer fotograma y de miniatura).
+- **Los Shorts NO llevan portada ni miniatura** (29-nov-2026, el usuario: «no funciona»). Solo el vídeo largo lleva miniatura.
 
 Lo de abajo es historia (estilos anteriores); no se aplica.
 
