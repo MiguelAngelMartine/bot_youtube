@@ -114,9 +114,12 @@ def portada(fecha, n):
     d.rectangle([0, 0, W, 12], fill=P.ROJO + (255,))
     d.rectangle([0, 12, W, 18], fill=P.AMARILLO + (255,))
     fm = P.fuente("Inter-Black.ttf", 40)
-    d.text((W // 2 - fm.getlength("EL HOY FORMATIVO") / 2, 70), "EL HOY ", font=fm, fill=BLANCO + (255,), anchor="lm")
-    d.text((W // 2 - fm.getlength("EL HOY FORMATIVO") / 2 + fm.getlength("EL HOY "), 70), "FORMATIVO", font=fm,
-           fill=P.AMARILLO + (255,), anchor="lm")
+    # 29-nov-2026: el fútbol va en su propio canal, Grada 47: nunca la marca de El Hoyformativo
+    m1, m2, c2 = (("GRADA ", "47", (150, 240, 30)) if any(str(a).endswith("-futbol") for a in sys.argv[1:])
+                  else ("EL HOY ", "FORMATIVO", P.AMARILLO))
+    d.text((W // 2 - fm.getlength(m1 + m2) / 2, 70), m1, font=fm, fill=BLANCO + (255,), anchor="lm")
+    d.text((W // 2 - fm.getlength(m1 + m2) / 2 + fm.getlength(m1), 70), m2, font=fm,
+           fill=c2 + (255,), anchor="lm")
     # la frase, grande, en el hueco sobre las cabezas (si no cabe, se reduce la letra; nunca pisa una cara)
     frase = "«" + _frase(S) + "»"
     limite = (top_cabeza if gente else int(H * 0.62)) - 40
