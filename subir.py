@@ -25,8 +25,9 @@ TOKEN = RAIZ / "token_youtube.json"
 # ESE canal, con su propia autorización (`subir.py autorizar futbol` -> token_youtube_futbol.json) y sus franjas.
 CANAL = "futbol" if any(a == "futbol" or a.endswith("-futbol") for a in sys.argv[1:]) else ""
 NOMBRE_CANAL = "Grada 47" if CANAL else "El Hoyformativo"
-if CANAL:
+if CANAL:                                               # canales independientes: su propio proyecto de Google
     TOKEN = RAIZ / "token_youtube_futbol.json"
+    SECRETO = RAIZ / "client_secret_futbol.json"
 PERMISOS = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl",
             "https://www.googleapis.com/auth/yt-analytics.readonly"]   # 10-nov-2026: estadísticas, solo lectura
 PUERTO = 8765
@@ -72,6 +73,8 @@ def credenciales():
 
 def autorizar():
     from google_auth_oauthlib.flow import InstalledAppFlow
+    if not SECRETO.exists():
+        raise SystemExit(f"Falta {SECRETO.name}: créalo en Google Cloud con la cuenta del canal (ver NORMAS, canal de fútbol).")
     flujo = InstalledAppFlow.from_client_secrets_file(str(SECRETO), PERMISOS)
     c = flujo.run_local_server(host="localhost", port=PUERTO, open_browser=False, bind_addr="127.0.0.1",
                                authorization_prompt_message="ENLACE: {url}",

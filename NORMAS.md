@@ -534,7 +534,7 @@ y no se usa hasta nueva orden del usuario.**
   se revisan igual. La versión anterior se borra después de subir la nueva, nunca antes.
 - **Canal propio para el fútbol** (29-nov-2026, el usuario: «he creado un canal nuevo de YouTube para los vídeos de
   fútbol»): lo de `dia/*-futbol` se sube a ese canal, nunca al de política, con su autorización aparte
-  (`subir.py autorizar futbol` → `token_youtube_futbol.json`) y sus franjas (`archivo/programacion_futbol.json`); categoría
+  (proyecto de Google Cloud PROPIO de la cuenta de Grada 47 → `client_secret_futbol.json`; `subir.py autorizar futbol` → `token_youtube_futbol.json`; 29-nov, el usuario: «trata los canales como independientes») y sus franjas (`archivo/programacion_futbol.json`); categoría
   Deportes, con el nombre del canal, «Grada 47» (#Grada47), sin la marca El Hoyformativo ni hashtags de política; `subir.py` comprueba que la autorización es de Grada 47 y si no, no sube nada, y sin las listas de reproducción del canal de política.
 - De cada día queda solo la última versión (se borra la anterior si sigue privada). **Antes de rehacer algo se comprueba si ya está publicado: lo publicado no
   se toca.**
