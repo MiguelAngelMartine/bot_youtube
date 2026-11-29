@@ -6,7 +6,8 @@ Catálogo SEPARADO del canal de política (no lo usa la jornada de El Hoyformati
 (memoria «demo-deportes-tono»): por eso hay prensa de Madrid y de Barcelona, que se compensan.
 
   MEDIOS: nombre -> RSS, o búsqueda de Google Noticias del último día si no hay RSS útil: «gnews:dominio[/ruta]» (por
-  web) o «gnewsq:texto» (por palabras, p. ej. «site:cadenaser.com fútbol»). Se piden con UA de navegador (Sport da 406
+  web) o «gnewsq:texto» (por palabras), o «sitemap:URL» (mapa de noticias de Google del medio). 29-nov-2026: Google
+  Noticias solo da el titular (sin artículo, no sirve para comprobar citas): se usa solo si el medio no tiene RSS ni mapa. Se piden con UA de navegador (Sport da 406
   con otro).
   X: grupo -> {nombre: cuenta}. Igual que en política, lista CERRADA: solo se cita una cuenta que pasó «comprueba.py»
   (existe, el nombre cuadra y tiene seguidores de cuenta real), para no citar nunca una parodia.
@@ -20,17 +21,17 @@ MEDIOS = {
     "Sport": "https://www.sport.es/es/rss/last-news/news.xml",
     "Mundo Deportivo": "https://www.mundodeportivo.com/rss/home",
     "Culemanía": "gnewsq:culemania",                       # sin RSS propio (404) ni índice por dominio
-    "Relevo": "gnews:relevo.com",
-    "Estadio Deportivo": "gnews:estadiodeportivo.com",
+    "Relevo": "https://www.relevo.com/rss",                          # 29-nov: RSS propio (trae el enlace real)
+    "Estadio Deportivo": "sitemap:https://www.estadiodeportivo.com/sitemaps/noticias_sitemap.xml",
     "Defensa Central": "gnews:defensacentral.com",
     "El Desmarque": "gnews:eldesmarque.com",
     # televisión y radio
     "El Chiringuito": "gnewsq:\"El Chiringuito\"",          # lo que se publica sobre el programa (trae también ecos de sociedad)
-    "esRadio / Libertad Digital Deportes": "gnews:libertaddigital.com/deportes",
-    "Cadena SER (deportes)": "gnewsq:site:cadenaser.com fútbol",
-    "COPE (deportes)": "gnewsq:site:cope.es fútbol",
-    "Onda Cero (deportes)": "gnews:ondacero.es/deportes",
-    "RTVE Deportes": "gnews:rtve.es/deportes",
+    "esRadio / Libertad Digital Deportes": "https://www.libertaddigital.com/deportes/rss.xml",
+    "Cadena SER (deportes)": "https://cadenaser.com/arc/outboundfeeds/rss/category/deportes/?outputType=xml",
+    "COPE (deportes)": "https://www.cope.es/api/es/news/rss.xml",
+    "Onda Cero (deportes)": "sitemap:https://www.ondacero.es/sitemaps/news.xml",
+    "RTVE Deportes": "https://api2.rtve.es/rss/temas_deportes.xml",
     # sección de deportes de los generalistas (los mismos del canal de política)
     "El País · Deportes": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/deportes/portada",
     "El Mundo · Deportes": "https://e00-elmundo.uecdn.es/elmundodeporte/rss/portada.xml",
@@ -39,7 +40,7 @@ MEDIOS = {
     "20minutos · Deportes": "https://www.20minutos.es/rss/deportes/",
     "El Confidencial · Deportes": "https://rss.elconfidencial.com/deportes/",
     "Europa Press · Deportes": "https://www.europapress.es/rss/rss.aspx?ch=00067",
-    "EFE · Deportes": "gnews:efe.com/deportes",
+    "EFE · Deportes": "sitemap:https://efe.com/news-sitemap.xml",
 }
 
 X = {

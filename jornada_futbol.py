@@ -68,6 +68,31 @@ def _n(t):
     return "".join(c for c in t if not unicodedata.combining(c))
 
 
+def _mapa(xml):
+    """Mapa de noticias de Google (sitemap con <news:title>) -> entradas como las de feedparser."""
+    import email.utils
+    out = []
+    for u in re.findall(r"<url>(.*?)</url>", xml, re.S):
+        loc = re.search(r"<loc>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</loc>", u, re.S)
+        tit = re.search(r"<news:title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</news:title>", u, re.S)
+        fec = re.search(r"<news:publication_date>(.*?)</news:publication_date>", u)
+        if not (loc and tit):
+            continue
+        t = None
+        if fec:
+            try:
+                t = datetime.fromisoformat(fec.group(1).strip().replace("Z", "+00:00")).astimezone(timezone.utc).timetuple()
+            except ValueError:
+                t = None
+        out.append({"title": html_unescape(tit.group(1).strip()), "link": loc.group(1).strip(), "published_parsed": t})
+    return out
+
+
+def html_unescape(s):
+    import html
+    return html.unescape(s)
+
+
 class JornadaFutbol:
     def __init__(self, fecha, num=2):
         self.fecha = fecha
@@ -125,9 +150,10 @@ class JornadaFutbol:
         noticias, vistos, estado = [], set(), {}
         for medio, fuente in F.MEDIOS.items():
             try:
-                r = requests.get(F.url_de(fuente), headers=F.UA, timeout=20)
+                r = requests.get(F.url_de(fuente.removeprefix("sitemap:")), headers=F.UA, timeout=20)
                 n = 0
-                for e in feedparser.parse(r.content).entries:
+                entradas = feedparser.parse(r.content).entries if not fuente.startswith("sitemap:") else _mapa(r.text)
+                for e in entradas:
                     t = e.get("published_parsed") or e.get("updated_parsed")
                     fecha = datetime(*t[:6], tzinfo=timezone.utc) if t else None
                     if fecha and fecha < desde:
@@ -222,16 +248,21 @@ class JornadaFutbol:
     # ------------------------------------------------------------ 3. artículos
     def articulos(self):
         import articulos as A
-        if list((self.dia / "articulos").glob("*.txt")):
-            return True
         cands = self.json(self.dia / "candidatos.json") or []
-        todas = [n for c in cands[:5] for n in c["noticias"]][:60]
+        # los 5 primeros que no son «misma_historia» (29-nov: si no, el guionista no tenía texto de la otra polémica);
+        # lo ya bajado no se repite
+        vivos = [c for c in cands if not c.get("misma_historia")][:5]
+        todas = [n for c in vivos for n in c["noticias"] if not n.get("texto")][:60]
+        if not todas:
+            return True
+        base = len(list((self.dia / "articulos").glob("*.txt")))
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(8) as ex:
             res = list(ex.map(A.baja, todas))
         ok = 0
         for k, (n, (txt, _)) in enumerate(zip(todas, res)):
             if txt:
+                k += base
                 (self.dia / "articulos" / f"{k:03d}.txt").write_text(
                     f"MEDIO: {n['medio']}\nTITULAR: {n['titular']}\nENLACE: {n['enlace']}\n\n{txt}\n", encoding="utf-8")
                 for c in cands:
@@ -242,6 +273,24 @@ class JornadaFutbol:
         (self.dia / "candidatos.json").write_text(json.dumps(cands, ensure_ascii=False, indent=1), encoding="utf-8")
         self.parte(f"artículos: {ok}/{len(todas)} con texto completo")
         return ok > 0
+
+    def misma_historia(self, hechos):
+        """29-nov-2026 (el usuario: «veo todas las noticias muy parecidas en el mismo vídeo continuamente»): el Madrid-Alavés
+        salía como tres temas (resultado, Mourinho, VAR) y copaba los Shorts. Los candidatos que comparten protagonistas
+        o palabras clave con un Short ya hecho o publicado se marcan «misma_historia» y bajan al fondo."""
+        textos = [json.dumps(self.json(self.dia / "shorts" / f"short_{k}.json") or {}, ensure_ascii=False) for k in hechos]
+        textos += self.publicados()
+        vacias = {"real", "madrid", "barca", "barcelona", "partido", "liga", "laliga", "futbol", "contra", "sobre", "tras",
+                  "despues", "entre", "jornada", "equipo", "shorts", "desde", "porque", "cuando"}
+        def claves(s):
+            return {w for w in re.findall(r"\w{5,}", _n(s))} - vacias
+        hechas = [claves(x) for x in textos]
+        cands = self.json(self.dia / "candidatos.json") or []
+        for c in cands:
+            k = claves(c["tema"] + " " + " ".join(x["titular"] for x in c["noticias"]))
+            c["misma_historia"] = any(len(k & h) >= 3 for h in hechas)
+        cands.sort(key=lambda c: (c.get("misma_historia", False), -c["puntos"]))
+        (self.dia / "candidatos.json").write_text(json.dumps(cands, ensure_ascii=False, indent=1), encoding="utf-8")
 
     def publicados(self, dias=7):
         """29-nov-2026 (prueba: el 2º Short repetía los audios del VAR ya publicados): títulos de los Shorts de Grada 47
@@ -278,9 +327,15 @@ class JornadaFutbol:
                 continue
             ya = [(self.json(self.dia / "shorts" / f"short_{k}.json") or {}).get("titulo", "") for k in hechos]
             ya += self.publicados()
+            self.misma_historia(hechos)
+            if hechos:
+                self.articulos()
             self.opus(f"Lee dia/{self.f}/material.md, candidatos.json, redes.md y los artículos. Elige la polémica nº {n} "
-                      f"del día" + (f" (que NO repita una historia ya contada en estos Shorts de Grada 47, salvo que haya "
-                                    f"un hecho NUEVO de peso: {'; '.join(ya)})" if ya else "") +
+                      f"del día" + (f" (otra HISTORIA, no otro ángulo del mismo partido o del mismo caso: los candidatos con "
+                                    f"«misma_historia» ya están contados en: {'; '.join(ya)}; salvo un hecho NUEVO de peso)"
+                                    if ya else "") +
+                      (" Si el Short ya hecho es del Madrid y hay una polémica del Barça con citas literales (o al revés), "
+                       "elige esa: uno de cada club." if hechos else "") +
                       f" y escribe dia/{self.f}/shorts/short_{n}.json y fondo_short_{n}.json. Las citas, letra a letra "
                       "como en los artículos o en redes.md. Si no hay otra polémica con citas literales comprobadas, no "
                       "escribas nada.", f"guion del Short {n}")
