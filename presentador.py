@@ -1327,7 +1327,8 @@ def short(fecha, n):
     # 28-nov-2026 (canal neutral: Laporta salía en la sala de prensa del Madrid): «fondos_quien» = {persona: fondo}; cada
     # cita sale en el fondo de su persona y el presentador en el fondo general (con fundido al cambiar)
     fq = {k: IMG / "Fondos" / v for k, v in (S.get("fondos_quien") or {}).items() if (IMG / "Fondos" / v).exists()}
-    fondos_tr = [fq.get(g.get("quien"), fondo) if g["tipo"] == "Q" else fondo for g in tr]
+    # 29-nov-2026: la cita de quien no tiene figura (la lee el presentador) también va en el fondo de su persona
+    fondos_tr = [fq.get(g.get("quien"), fondo) if g["tipo"] == "Q" else fq.get(g.get("sin_imagen"), fondo) for g in tr]
     for k_, g in enumerate(tr):                        # el puente entre dos citas de la misma persona (sigue en pantalla)
         if k_ and g.get("puente"):                     # se queda en su fondo: no vuelve al general debajo de ella
             fondos_tr[k_] = fondos_tr[k_ - 1]
