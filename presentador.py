@@ -36,10 +36,12 @@ ROJO, AMARILLO = (200, 16, 46), (255, 205, 0)
 MIN_PAL_CITA = 5          # citas más cortas («vivienda», «que es el PP») se quedan en la narración
 PAUSA = {"P>Q": 0.55, "Q>puente": 0.25, "puente>Q": 0.3, "Q>Q": 0.4, "Q>P": 0.6, "seccion": 0.5}
 TRANS = 0.4               # duración de entradas y salidas
-# 28-nov-2026 (PRUEBA, el usuario: «centrarnos en el aspecto visual, de forma provisional y para pruebas sin tocar nada de
-# lo estandarizado»): EH_PRUEBA_VISUAL=1 activa subtítulos por frases con franja, cambio de pose y plano del presentador en
-# los tramos largos y la etiqueta de categoría fuera de la zona de iconos de YouTube. Apagado, todo queda como estaba.
-PRUEBA_VISUAL = os.environ.get("EH_PRUEBA_VISUAL") == "1"
+# 28-nov-2026: ESTÁNDAR VISUAL (el usuario, tras las pruebas 1-3c: «aplica estas mejoras para que los vídeos a partir de
+# ahora sigan estos cambios y tengan esta calidad»): subtítulos por frases sobre franja, cita larga por partes, relevos con
+# corte seco a la vez que el fondo, cambio de pose y plano del presentador en los tramos de más de 5 s, poses extra por cita
+# (IA/poses), acercamiento lento y continuo del fondo, palabras del remate en grande («golpes»), efectos de sonido suaves
+# y etiqueta fuera de la zona de iconos. EH_VISUAL_CLASICO=1 vuelve al montaje anterior (solo para comparar).
+VISUAL = os.environ.get("EH_VISUAL_CLASICO") != "1"
 
 
 # ---------------------------------------------------------------- catálogo de imágenes
@@ -92,7 +94,7 @@ def catalogo():
     pols = {}
     for p in sorted((IMG / PERSONAJES).rglob("*.png")):   # también subcarpetas (p. ej., «Nuevas»)
         if "poses" in p.relative_to(IMG / PERSONAJES).parts or "_originales" in p.parts:
-            continue                                   # 28-nov-2026: poses extra (solo PRUEBA_VISUAL) y originales con fondo
+            continue                                   # 28-nov-2026: poses extra (solo VISUAL) y originales con fondo
         im = Image.open(p)
         if not _alfa(im):
             continue                                   # sin fondo transparente (p. ej., fotos de grupo): no vale
@@ -592,7 +594,7 @@ def tarjeta(g, t, activo, lado, nombre, cargo, medio, ancho, tam, max_h=None, co
     que apunte al personaje que habla (antes iba siempre a la izquierda y el globo de la derecha señalaba al otro)."""
     txt = pantalla(g["di"])
     pal_txt, off, paginas = txt.split(), 0, None
-    if PRUEBA_VISUAL and len(pal_txt) > 12:           # PRUEBA: la cita larga, por partes (corte en comas, 7+ palabras);
+    if VISUAL and len(pal_txt) > 12:           # 28-nov: la cita larga, por partes (corte en comas, 7+ palabras);
         paginas, ini = [], 0                          # literal y entera, solo cambia cómo se lee
         for i, w in enumerate(pal_txt):
             if (w[-1] in ",;:" and i - ini + 1 >= 7 and len(pal_txt) - i - 1 >= 4) or i == len(pal_txt) - 1:
@@ -661,7 +663,7 @@ def pantalla(txt):
 
 
 def _subtitulo_frases(g, t, ancho, tam):
-    """PRUEBA_VISUAL: se ve la frase en la que va la voz (corte en la puntuación, 7 palabras como mucho, 2 líneas),
+    """VISUAL: se ve la frase en la que va la voz (corte en la puntuación, 7 palabras como mucho, 2 líneas),
     sobre una franja oscura redondeada; la palabra que suena, en amarillo."""
     f = fuente("Inter-Black.ttf", tam)
     pal = pantalla(g["di"]).split()
@@ -705,7 +707,7 @@ def _subtitulo_frases(g, t, ancho, tam):
 
 
 def subtitulo(g, t, ancho, tam, max_lineas=3):
-    if PRUEBA_VISUAL:
+    if VISUAL:
         return _subtitulo_frases(g, t, ancho, tam)
     f = fuente("Inter-Black.ttf", tam)
     lineas = envuelve(pantalla(g["di"]), f, ancho)
@@ -756,10 +758,10 @@ class Escena:
             if g["tipo"] == "Q" and g["quien"] not in self.figs:
                 r = figura_de(g["quien"], pols, uso)
                 self.figs[g["quien"]] = recorte(r, alto) if r else None
-        # PRUEBA_VISUAL: poses extra de un personaje (<catálogo>/IA/poses/NombreApellido_poseN.png, la cabeza original
+        # VISUAL: poses extra de un personaje (<catálogo>/IA/poses/NombreApellido_poseN.png, la cabeza original
         # pegada sobre el cuerpo nuevo): cada cita suya cambia de pose con un corte limpio
         self.figs_mas = {}
-        if PRUEBA_VISUAL:
+        if VISUAL:
             for q, f0 in list(self.figs.items()):
                 r = figura_de(q, pols, {}) if f0 is not None else None
                 if r:
@@ -826,12 +828,12 @@ class Escena:
         if pres_ini is not None:
             V.append(("P", "izq", pres_ini, self.total + 5, pose))
         self.V = V
-        # PRUEBA_VISUAL: relevo sin hueco. Quien sale termina de irse justo cuando empieza a entrar el siguiente (nunca
+        # VISUAL: relevo sin hueco. Quien sale termina de irse justo cuando empieza a entrar el siguiente (nunca
         # dos a la vez): el presentador aguanta hasta que entra el personaje, y vuelve en cuanto el personaje se ha ido
-        # PRUEBA_VISUAL 3c (28-nov): el relevo es un CORTE SECO en la pausa (como un cambio de cámara), sin fundido ni
+        # VISUAL 3c (28-nov): el relevo es un CORTE SECO en la pausa (como un cambio de cámara), sin fundido ni
         # desliz: el fundido dejaba 0,4 s el escenario medio vacío. self.duro guarda qué bordes de ventana son corte
         self.duro = set()
-        if PRUEBA_VISUAL:
+        if VISUAL:
             V.sort(key=lambda w: w[2])
             for j in range(1, len(V)):
                 w2 = V[j]
@@ -852,10 +854,10 @@ class Escena:
                 V[j] = (w2[0], w2[1], c, w2[3], w2[4])
                 self.duro |= {(k, "out"), (j, "in")}
             self.V = V
-        # PRUEBA_VISUAL: en un tramo del presentador de más de 5 s, corte limpio de pose y plano al acabar una frase
+        # VISUAL: en un tramo del presentador de más de 5 s, corte limpio de pose y plano al acabar una frase
         # (2,5 s como mínimo antes, 1,4 s después); sin zoom ni fundido, nunca dos figuras a la vez
         self.cortes_p = []
-        if PRUEBA_VISUAL:
+        if VISUAL:
             for g in tr:
                 if g["tipo"] != "P" or g.get("cierre") or g.get("puente") or g["t1"] - g["t0"] <= 5:
                     continue
@@ -865,7 +867,7 @@ class Escena:
                     c = max(a + 0.25, pal[j + 1][1] - 0.2)  # en la pausa del punto (Whisper alarga el final)
                     if w[-1:] in ".:?!" and c - ult >= 2.5 and g["t1"] - c >= 1.4:
                         self.cortes_p.append(c); ult = c
-            print("PRUEBA_VISUAL cortes del presentador:", [round(c, 1) for c in self.cortes_p])
+            print("VISUAL cortes del presentador:", [round(c, 1) for c in self.cortes_p])
         self.grupos = grupos
 
     def _fig(self, clave, pose):
@@ -919,7 +921,7 @@ class Escena:
         W, H = self.W, self.H
         i = self.fondo_en(t)
         f = self.fondo_tr[i]
-        j0 = i                                        # PRUEBA: el acercamiento empieza donde empieza este fondo
+        j0 = i                                        # 28-nov: el acercamiento empieza donde empieza este fondo
         while j0 > 0 and self.fondo_tr[j0 - 1] == f:
             j0 -= 1
         self._t_fondo = 0.0 if j0 == 0 else self.tr[j0]["t0"] - 0.3
@@ -989,7 +991,7 @@ class Escena:
                              for k, gr in self.grupos.items())
                 # 23-nov-2026: puente entre dos citas FUERA de un cruce (la misma persona sigue): el globo anterior aún
                 # está donde iría el subtítulo; ese tramo corto va sin subtítulo (la voz lo dice igual)
-                if g.get("puente") and not dentro:
+                if g.get("puente") and not dentro and not VISUAL:   # VISUAL: el globo ya se fue; el puente, con subtítulo
                     pass
                 elif not (dentro and t > g["t1"] - 0.3):  # se va antes: el globo derecho entra 0,25 s antes de la cita
                     fr.alpha_composite(s, ((W - s.width) // 2, int(H * 0.30) if dentro else int(H * 0.39) - s.height))
@@ -1009,7 +1011,7 @@ class Escena:
         im = self.fondos[f]
         W, H = self.W, self.H
         z = 1.0                    # 23-nov-2026 (el usuario): fondo ESTÁTICO, sin zoom (el lento acercamiento saltaba cada 20 s)
-        if PRUEBA_VISUAL:          # PRUEBA (28-nov): acercamiento continuo y lento (0,5 %/s, tope 5 %) que solo vuelve a
+        if VISUAL:          # 28-nov: acercamiento continuo y lento (0,5 %/s, tope 5 %) que solo vuelve a
             # empezar cuando cambia el fondo (ahí hay corte); con coordenadas no enteras, para que no tiemble ni parpadee
             z = 1.0 + min(0.05, 0.005 * max(0.0, t - getattr(self, "_t_fondo", 0.0)))
             k = min(im.width / W, im.height / H) / z
@@ -1034,7 +1036,7 @@ class Escena:
                 # vertical, el globo derecho está donde va el subtítulo del puente; si hay un puente antes de su siguiente
                 # cita, el globo se ha ido ANTES de que empiece el puente
                 pu = next((x for x in self.tr if x.get("puente") and g["t1"] <= x["t0"] < sig["t0"]), None)
-                if pu is not None and self.vertical and g["lado"] == "der":
+                if pu is not None and self.vertical and (g["lado"] == "der" or VISUAL):
                     fin_g = min(fin_g, pu["t0"] - 0.32)
             otro = next((x for x in self.tr if x["tipo"] == "Q" and x["t0"] > g["t0"] and x["grupo"] != g["grupo"]), None)
             if otro is not None:                      # 21-nov: el globo de otra cita no entra hasta que este se ha ido
@@ -1214,7 +1216,7 @@ def _cifras(lista, tr):
 
 
 def _golpe_img(texto):
-    """PRUEBA: rótulo de una palabra del remate, en el hueco entre el subtítulo y la cabeza (como las cifras)."""
+    """28-nov: rótulo de una palabra del remate, en el hueco entre el subtítulo y la cabeza (como las cifras)."""
     f = fuente("Inter-Black.ttf", 100)
     w = int(f.getlength(texto)) + 80
     c = Image.new("RGBA", (w, 120), (0, 0, 0, 0))
@@ -1334,7 +1336,7 @@ def short(fecha, n):
         (dia / "shorts" / f"short_{n}.json").write_text(json.dumps(S, ensure_ascii=False, indent=1), encoding="utf-8")
     cab = SH._cabecera(fecha, S.get("categoria", ""))
     kick = SH._kicker((S.get("kicker") or quien).upper())
-    if PRUEBA_VISUAL:                                  # la etiqueta y la fecha bajan a la fila del kicker, a la derecha:
+    if VISUAL:                                  # la etiqueta y la fecha bajan a la fila del kicker, a la derecha:
         eti = cab.crop((1080 - 420, 40, 1080, 145))    # arriba a la derecha las tapan los iconos de YouTube
         limpia = cab.copy()
         ImageDraw.Draw(limpia).rectangle([1080 - 420, 30, 1080, 150], fill=(0, 0, 0, 0))
@@ -1344,9 +1346,9 @@ def short(fecha, n):
     t_fin = next((g["t0"] for g in tr if g.get("cierre")), total)
     cortes = [g["t0"] - 0.3 for g in tr[1:] if g["tipo"] == "Q" or tr[tr.index(g) - 1]["tipo"] == "Q"]
     golpes, efectos = [], ()
-    if PRUEBA_VISUAL:
+    if VISUAL:
         golpes = _golpes(S.get("golpes") or [], tr)
-        # PRUEBA (28-nov, el usuario: «puedes añadir efectos de sonido»): barrido suave al entrar cada figura, burbuja al
+        # 28-nov (el usuario: «puedes añadir efectos de sonido»): barrido suave al entrar cada figura, burbuja al
         # salir cada globo, golpe grave con cada palabra del remate
         ef = [(w[2] + (0.05 if (i, "in") in esc.duro else 0.1), "entrada") for i, w in enumerate(esc.V) if w[2] > 0.3]
         ef += [(max(0.0, g["t0"] - 0.25), "pop") for g in tr if g["tipo"] == "Q"]
@@ -1357,7 +1359,7 @@ def short(fecha, n):
     f_fuente = fuente("Inter-SemiBold.ttf", 26)
 
     def encabezado(fr, t):
-        for g0, g1, im in golpes:                       # PRUEBA: la palabra del remate, grande, entra con un pequeño rebote
+        for g0, g1, im in golpes:                       # 28-nov: la palabra del remate, grande, entra con un pequeño rebote
             if g0 <= t <= g1:
                 a_ = min(1.0, (t - g0) / 0.12, (g1 - t) / 0.2)
                 sc = 1.0 + 0.18 * (1 - ease(min(1.0, (t - g0) / 0.22)))
@@ -1366,7 +1368,7 @@ def short(fecha, n):
                     im2.putalpha(im2.getchannel("A").point(lambda v, a_=a_: int(v * a_)))
                 fr.alpha_composite(im2, ((1080 - im2.width) // 2, int(1920 * 0.39) + 8 + (im.height - im2.height) // 2))
         if t >= t_fin:
-            capa = Image.new("RGBA", fr.size, (8, 12, 24, int((150 if PRUEBA_VISUAL else 200) * ease((t - t_fin) / 0.3))))
+            capa = Image.new("RGBA", fr.size, (8, 12, 24, int((150 if VISUAL else 200) * ease((t - t_fin) / 0.3))))
             fr.alpha_composite(capa)
             SH._cierre(fr, t - t_fin, preg or "¿Qué opinas?")
         fr.alpha_composite(cab, (0, 0))

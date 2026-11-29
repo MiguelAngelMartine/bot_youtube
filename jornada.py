@@ -654,7 +654,7 @@ class Jornada:
             extra = (" Es un Short de LAS MEJORES FRASES de una sola persona (campo \"frases\"): salen TODAS sus frases "
                      "literales «», en ese orden, cada una con su contexto breve, sin declarar ganador ni valorar quién "
                      "estuvo mejor (NORMAS.md §3).") if mf else ""
-            self.claude("redactor", extra.strip() + f" Reescribe SOLO los campos \"voz\", \"ambiente\" y \"quien_citas\" de {j.name} (un Short vertical de "
+            self.claude("redactor", extra.strip() + f" Reescribe SOLO los campos \"voz\", \"ambiente\", \"quien_citas\" y \"golpes\" de {j.name} (un Short vertical de "
                         "25-40 s). Tono Vikingo ácido y desenfadado con coletillas y frases hechas (lee tu agente y "
                         "NORMAS.md (§4)). Usa SOLO el tema de ESTE Short (su gancho, cita, contexto y réplica); "
                         "PROHIBIDO colar material de otros Shorts o bloques (bleed). Escribe para el formato PRESENTADOR "
@@ -677,7 +677,12 @@ class Jornada:
                         "las citas «» ni los demás campos. En \"quien_citas\" (28-nov-2026: sin él, el político no sale en "
                         "pantalla y la cita la lee el presentador) pon {\"cita tal cual va entre «» en voz\": \"Nombre "
                         "Apellido de quien la dijo\"} para CADA cita «» de voz, comprobando en el material quién la "
-                        "dijo; si no consta quién, esa cita fuera.",
+                        "dijo; si no consta quién, esa cita fuera. En \"golpes\" (28-nov-2026, estándar visual: salen en grande "
+                        "en pantalla con un golpe de bombo) pon las 1-2 palabras clave del REMATE, en el orden en que se "
+                        "dicen, así: [{\"cuando\": \"reclutas\", \"texto\": \"RECLUTAS\"}, {\"cuando\": \"primos\", "
+                        "\"texto\": \"PRIMOS\"}] («cuando» = la palabra tal cual se dice en voz, sin puntuación; «texto» = "
+                        "1-2 palabras en mayúsculas, sin insultos ni valoraciones); si el remate no tiene una palabra que "
+                        "lo resuma, [].",
                         j.relative_to(RAIZ), modelo="opus", motivo="el guion de los Shorts siempre lo escribe Opus")
         import shorts_guion as SG                          # 19-nov (usuario: «estás repitiendo partes»): control medible
         for j in jsons:
