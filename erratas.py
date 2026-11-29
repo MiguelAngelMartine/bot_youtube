@@ -39,6 +39,14 @@ def _se_sostiene(c, dia, dia_prev):
     hoy; 2) si lo que dijimos es una cita «…» y aparece en las fuentes del episodio anterior junto al nombre (o el cargo) al
     que se la atribuimos, se descarta."""
     import re
+    try:                                                 # 29-nov-2026 (fallo real: «corrigió» «Estér» por «Ester», y
+        import voz                                       # «Estér» es la grafía para la voz, NORMAS 22-nov): una grafía
+        for k, v in voz.ESCRIBE.items():                 # escrita para Tristán no es una errata
+            if v in c.get("dijimos", "") and k in c.get("ahora_sabemos", ""):
+                print(f"  descartada (es la grafía para la voz «{v}», no una errata): {c.get('dijimos', '')[:70]}")
+                return False
+    except Exception:
+        pass
     hoy = " ".join(_n(f.read_text(encoding="utf-8")) for f in (dia / "articulos").glob("*.txt"))
     try:                                                 # también los titulares y resúmenes que vio Gemini
         hoy += " " + " ".join(_n(f"{n.get('titular', '')} {n.get('resumen') or ''}")
