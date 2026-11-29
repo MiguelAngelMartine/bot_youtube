@@ -285,7 +285,8 @@ class JornadaFutbol:
         todas = [{**n, "hora": horas.get(n["enlace"])} for c in vivos for n in c["noticias"] if not n.get("texto")][:60]
         if not todas:
             return True
-        base = len(list((self.dia / "articulos").glob("*.txt")))
+        # 29-nov-2026: después del número más alto (con huecos, contar ficheros sobrescribía artículos ya bajados)
+        base = max((int(f.stem) for f in (self.dia / "articulos").glob("*.txt") if f.stem.isdigit()), default=-1) + 1
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(8) as ex:
             res = list(ex.map(A.baja, todas))
