@@ -78,7 +78,8 @@ def autorizar():
     flujo = InstalledAppFlow.from_client_secrets_file(str(SECRETO), PERMISOS)
     c = flujo.run_local_server(host="localhost", port=PUERTO, open_browser=False, bind_addr="127.0.0.1",
                                authorization_prompt_message="ENLACE: {url}",
-                               success_message="Autorizado. Ya puedes cerrar esta pestana.")
+                               success_message="Autorizado. Ya puedes cerrar esta pestana.",
+                               prompt="select_account consent")   # 29-nov: que siempre deje elegir el canal de marca
     TOKEN.write_text(c.to_json(), encoding="utf-8")
     TOKEN.chmod(0o600)
     print(f"Autorizacion guardada en {TOKEN.name}")
