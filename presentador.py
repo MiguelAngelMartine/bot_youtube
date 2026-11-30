@@ -140,6 +140,34 @@ def figura_de(nombre, pols, uso):
     return None
 
 
+def _fondos_nuevos(idx, nuevos, fondos):
+    """30-nov-2026: genera (OpenAI -> Gemini -> FLUX) los fondos que pidió el realizador para las noticias con -1, los
+    guarda en <catálogo>/Fondos/ con su nombre descriptivo (biblioteca, para reutilizarlos) y los añade a `fondos`. Lo
+    que no se pueda generar se queda en -1 (lo resuelve la elección por palabras clave)."""
+    import imagen_fondo
+    hechos = 0
+    for k, x in enumerate(idx):
+        pide = nuevos.get(str(k)) or nuevos.get(k) or {}
+        if x != -1 or not pide.get("descripcion") or hechos >= 2:
+            continue
+        nombre = re.sub(r"[^\w\sáéíóúñüÁÉÍÓÚÑÜ,.'-]", "", str(pide.get("nombre") or "Fondo nuevo")).strip()[:80]
+        destino = IMG / "Fondos" / (nombre.removesuffix(".png") + ".png")
+        if destino in fondos:
+            idx[k] = fondos.index(destino)
+            continue
+        try:
+            motor = imagen_fondo.fondo_catalogo(pide["descripcion"], destino)
+        except Exception as e:
+            motor = None
+            print(f"fondo nuevo «{destino.name}»: {type(e).__name__}")
+        if motor:
+            fondos.append(destino)
+            idx[k] = len(fondos) - 1
+            hechos += 1
+            print(f"fondo nuevo «{destino.name}» ({motor}), guardado en {destino.parent}")
+    return idx
+
+
 def elige_fondos(textos, fondos, cache=None):
     """El fondo que mejor corresponde a cada noticia (Gemini mira los nombres; si no responde, por palabras clave).
     Evita repetir el mismo fondo en noticias seguidas."""
@@ -152,25 +180,41 @@ def elige_fondos(textos, fondos, cache=None):
             pass
     nombres = [f.stem for f in fondos]
     idx = None
+    futbol = PERSONAJES == "Personajes"
     try:
         import gem
-        r = gem.pide("Eres realizador de un informativo de política española. Para cada NOTICIA elige el FONDO (por su "
-                     "número) que mejor corresponde al lugar o institución de la que habla (Gobierno/Moncloa, Congreso, "
-                     "Senado, Parlamento Europeo, rueda de prensa, sede de un partido...). No repitas el mismo fondo en dos "
-                     "noticias seguidas si hay otro que encaje.\nFONDOS:\n" +
+        # 30-nov-2026 (el usuario: «cuando necesites un personaje o fondo puedes utilizar OpenAI para generarlo; todo lo
+        # que se genere se guarda en nuestra biblioteca; igual para ambos canales»): si NINGÚN fondo muestra el lugar de
+        # la noticia, -1 y la descripción de uno nuevo, que se genera y se queda en el catálogo para reutilizarlo
+        r = gem.pide(("Eres realizador de un canal de fútbol español. Para cada NOTICIA elige el FONDO (por su número) "
+                      "que mejor corresponde al lugar de la que habla (estadio, sala de prensa, ciudad deportiva, sede de "
+                      "un club o de LaLiga, juzgado...). " if futbol else
+                      "Eres realizador de un informativo de política española. Para cada NOTICIA elige el FONDO (por su "
+                      "número) que mejor corresponde al lugar o institución de la que habla (Gobierno/Moncloa, Congreso, "
+                      "Senado, Parlamento Europeo, rueda de prensa, sede de un partido...). ") +
+                     "No repitas el mismo fondo en dos noticias seguidas si hay otro que encaje. Si NINGÚN fondo muestra "
+                     "el lugar o la institución de una noticia (p. ej., el Senado, un parlamento autonómico, la sede de un "
+                     "partido, un estadio concreto), pon -1 y descríbelo en «nuevos» (como mucho 2): «nombre», en español "
+                     "y descriptivo como los de la lista, y «descripcion», en inglés, del edificio o el lugar REAL tal como "
+                     "es por fuera (dónde está, estilo, materiales, elementos que lo distinguen y que NO tiene: p. ej., el "
+                     "Senado no tiene los leones del Congreso), sin personas ni texto.\nFONDOS:\n" +
                      "\n".join(f"{i}. {n}" for i, n in enumerate(nombres)) + "\n\nNOTICIAS:\n" +
                      "\n".join(f"{i}. {t[:500]}" for i, t in enumerate(textos)) +
-                     '\n\nResponde SOLO JSON: {"fondos": [numero_de_fondo_por_cada_noticia]}', como_json=True)
+                     '\n\nResponde SOLO JSON: {"fondos": [numero_de_fondo_por_cada_noticia], "nuevos": {"numero_de_noticia":'
+                     ' {"nombre": "...", "descripcion": "..."}}}', como_json=True)
         idx = [int(x) for x in (r or {}).get("fondos", [])]
-        if len(idx) != len(textos) or any(not 0 <= x < len(fondos) for x in idx):
+        if len(idx) != len(textos) or any(not -1 <= x < len(fondos) for x in idx):
             idx = None
+        else:
+            idx = _fondos_nuevos(idx, (r or {}).get("nuevos") or {}, fondos)
     except Exception:
         idx = None
-    if idx is None:
+    if idx is None or -1 in idx:
         claves = {"moncloa": "moncloa gobierno presidente ministro consejo", "congreso": "congreso diputados sesion pleno",
                   "hemiciclo": "pleno hemiciclo votacion diputados debate", "europeo": "europa bruselas europeo ue",
                   "podio": "rueda prensa comparecencia anuncia", "senado": "senado senadores"}
-        idx, prev = [], -1
+        pal, prev = [], -1
+        nombres = [f.stem for f in fondos]             # con los recién generados
         for t in textos:
             nt = _n(t)
             pts = []
@@ -179,7 +223,8 @@ def elige_fondos(textos, fondos, cache=None):
                 p = sum(nt.count(w) for k, ws in claves.items() if k in nn for w in ws.split())
                 pts.append((p - (5 if i == prev else 0), -i))
             prev = max(range(len(fondos)), key=lambda i: pts[i])
-            idx.append(prev)
+            pal.append(prev)
+        idx = pal if idx is None else [p if x == -1 else x for x, p in zip(idx, pal)]   # lo que no se pudo generar
     out = [fondos[i] for i in idx]
     if cache:
         cache.write_text(json.dumps([f.name for f in out], ensure_ascii=False), encoding="utf-8")

@@ -297,3 +297,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 30-nov-2026: el tono del canal es ironía y sarcasmo, no «guasa» (palabra retirada de NORMAS, agentes y prompts).
 - 30-nov-2026: noticias sin personajes → escenas de dato «cifra» y «documento» en el sitio del presentador (aprobado tras la prueba del calendario de investidura: «esto es lo que quiero»).
 - 30-nov-2026: Fútbolgate (@futbolgate_ES) entra en las fuentes de Grada 47 (lista de X y lectura diaria); su web no tiene noticias diarias.
+- 30-nov-2026: OpenAI vuelve a tener crédito; personajes y fondos que falten se generan con OpenAI y se guardan en la biblioteca, igual en los dos canales (fondos de política: nuevo en `elige_fondos`, con control visual de Gemini).

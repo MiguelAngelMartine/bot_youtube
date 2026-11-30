@@ -41,7 +41,8 @@
   `prevuelo_voz.py` + `voz_calidad.py` (control de calidad de voz y guion, local y gratis). LLM: `gem.py` (Gemini, dos claves) → freellmpool (`~/.local/bin/freellmpool`) → Claude.
 - **Voz:** `voz.py` (Azure Tristán HD, caché en `cache/voz`, Whisper para tiempos). Clave con `clave_azure.py`.
 - **Montaje (formato «presentador», SIEMPRE desde el 20-nov-2026):** `presentador.py <fecha> largo|N` con SOLO las imágenes
-  de `Imagenes/` (`Fondos`, `Presentador`, `Políticos`; las amplía el usuario; `presentador.py catalogo` las lista) y
+  de `Imagenes/` (`Fondos`, `Presentador`, `Políticos`; las amplía el usuario; `presentador.py catalogo` las lista; el
+  fondo o el personaje que falte se genera con OpenAI y se guarda ahí, en los dos canales: `imagen_fondo.fondo_catalogo`, `figura_ia`) y
   `musica.py`. Descartado hasta nueva orden: `render_ambiente.py`, `ia_vinetas.py`, `motion_comic.py`,
   `biblioteca_ambiente.py`, `fotos.py`, `biblioteca_fotos.py` (siguen en el repo, sin usarse). Miniatura: `miniatura_auto.py`, `imagen_fondo.py`, `miniatura.py`, `director_arte.py`.
 - **Grada 47 (canal de fútbol, independiente):** cron → `jornada_futbol.sh --si-hora 16` (16:30 Madrid, tras la jornada de

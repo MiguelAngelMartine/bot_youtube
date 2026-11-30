@@ -131,3 +131,56 @@ def genera(descripcion, destino):
     except Exception:
         pass
     return None
+
+
+ESTILO_CATALOGO = ("Photorealistic wide establishing shot for a TV news background, 16:9, everything in sharp focus (no "
+                   "blur, no bokeh), natural daylight or soft evening light, clean composition with empty space in the "
+                   "centre. No people, no text, no letters, no logos, no club crests, no brand names. Scene: ")
+
+
+def _es_el_sitio(destino, nombre):
+    """Gemini mira el fondo generado: ¿es el lugar que dice su nombre? (30-nov-2026, prueba: «Senado de España» salió con
+    la fachada del Congreso y sus leones). True si sí o si Gemini no responde; False si es otro lugar."""
+    try:
+        import gem
+        from PIL import Image
+        r = gem.pide([gem.imagen(Image.open(destino)),
+                      f"Esta imagen generada va a ser el fondo «{Path(destino).stem}» ({nombre}) de un informativo. ¿Se "
+                      "reconoce como ESE lugar, o se parece claramente a OTRO lugar famoso (p. ej., el Congreso de los "
+                      "Diputados con sus leones cuando debía ser el Senado)? Un edificio genérico verosímil vale. "
+                      'Responde JSON {"vale": true|false, "motivo": "..."}'], como_json=True)
+        if isinstance(r, dict) and r.get("vale") is False:
+            print(f"  (fondo descartado: {str(r.get('motivo', ''))[:120]})")
+            return False
+    except Exception:
+        pass
+    return True
+
+
+def fondo_catalogo(descripcion, destino):
+    """30-nov-2026 (el usuario: «cuando necesites un personaje o fondo puedes utilizar OpenAI para generarlo; todo lo que
+    se genere se guarda en nuestra biblioteca para reutilizar; igual para ambos canales»). Fondo NUEVO para el catálogo
+    (Imagenes/Fondos o futbol/imagenes/Fondos): OpenAI -> Gemini -> FLUX, nítido (NORMAS: sin fondos borrosos) y recortado
+    a 1672x941 como los demás. Devuelve el motor o None."""
+    from PIL import Image
+    destino = Path(destino)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    prompt = ESTILO_CATALOGO + descripcion
+    motor = None
+    for nombre, fn in (("openai", _openai), ("gemini", _gemini), ("flux", _flux)):
+        try:
+            if fn(prompt, destino):
+                motor = nombre
+                break
+        except Exception:
+            pass
+    if not motor:
+        return None
+    im = Image.open(destino).convert("RGB")
+    im = im.resize((1672, max(941, int(im.height * 1672 / im.width))))
+    top = (im.height - 941) // 2
+    im.crop((0, top, 1672, top + 941)).save(destino)
+    if not _es_el_sitio(destino, descripcion[:300]):
+        destino.unlink(missing_ok=True)
+        return None
+    return motor

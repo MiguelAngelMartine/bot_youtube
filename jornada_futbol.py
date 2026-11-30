@@ -432,17 +432,10 @@ class JornadaFutbol:
         if not nuevos:
             return
         import imagen_fondo
-        from PIL import Image
-        base = ("Photorealistic, 16:9, cinematic news background. No text, no logos, no club crests, no brand names, no "
-                "recognizable faces. ")
         for nombre, desc in list(nuevos.items())[:3]:
             d = CATALOGO / "Fondos" / (nombre if nombre.endswith(".png") else nombre + ".png")
             try:
-                if imagen_fondo.genera(base + desc, d):   # OpenAI -> Gemini -> FLUX (29-nov: OpenAI se quedó sin crédito)
-                    im = Image.open(d).convert("RGB")
-                    im = im.resize((1672, int(im.height * 1672 / im.width)))
-                    top = max(0, (im.height - 941) // 2)
-                    im.crop((0, top, 1672, top + 941)).save(d)
+                if imagen_fondo.fondo_catalogo(desc, d):   # OpenAI -> Gemini -> FLUX, guardado en el catálogo
                     self.parte(f"short_{n}: fondo nuevo «{d.name}» generado y guardado en el catálogo")
                 else:
                     self.parte(f"short_{n}: no se pudo generar el fondo «{d.name}»")
