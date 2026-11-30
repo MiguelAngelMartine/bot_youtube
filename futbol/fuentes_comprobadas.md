@@ -112,6 +112,7 @@ _2026-11-27 18:18_
 | ✅ | Relevo | @relevo | «Relevo» · verificada=True · 255,021 seguidores |  |
 | ✅ | Estadio Deportivo | @Estadio_ED | «Estadio Deportivo» · verificada=True · 122,398 seguidores |  |
 | ✅ | Defensa Central | @defcentral | «DefensaCentral» · verificada=True · 136,065 seguidores |  |
+| ✅ | Fútbolgate | @futbolgate_ES | «Fútbolgate.com» · verificada=True · 60,167 seguidores | añadida el 30-nov-2026 a petición del usuario; su web no tiene RSS ni mapa de noticias |
 | ✅ | El Chiringuito | @elchiringuitotv | «El Chiringuito TV» · verificada=True · 3,477,159 seguidores |  |
 | ✅ | esRadio | @esradio | «esRadio» · verificada=True · 280,874 seguidores |  |
 | ✅ | Radio MARCA | @radiomarca | «Radio MARCA» · verificada=False · 146,410 seguidores |  |

@@ -66,6 +66,7 @@ INSTITUCIONAL = ["tebas", "laliga", "deuda", "palanca", "obras", "spotify camp n
 HORAS_PARTIDO = HORAS_INSTITUCIONAL = 30           # 29-nov (el usuario): «tienen que ser noticias recientes o del mismo día»
 # cuentas de X que se leen cada día (de la lista cerrada y comprobada de futbol/fuentes.py)
 X_DIA = {**F.X["Instituciones"], "Real Madrid": "realmadrid", "FC Barcelona": "FCBarcelona_es",
+         "Fútbolgate": F.X["Medios"]["Fútbolgate"],     # 30-nov-2026 (el usuario): medio y cuenta de fuente
          **F.X["Presidentes y entrenadores"],
          **{n: h for n, h in F.X["Futbolistas"].items() if n in {
              "Kylian Mbappé", "Vinícius Júnior", "Jude Bellingham", "Thibaut Courtois", "Fede Valverde", "Rodrygo",

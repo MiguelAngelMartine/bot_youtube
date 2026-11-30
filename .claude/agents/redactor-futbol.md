@@ -18,6 +18,9 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
   2. Que lo cubran **a la vez** la prensa de Madrid (Marca, AS, Defensa Central) y la de Barcelona (Sport, Mundo
      Deportivo): la columna `medios` de `candidatos.json` lo dice.
   3. Que hablen los protagonistas en X (`redes.md`: cuentas oficiales comprobadas).
+     **Fútbolgate** (@futbolgate_ES, fuente desde el 30-nov-2026; NORMAS.md, Grada 47): vale para lo que AFIRMA, atribuido
+     («según Fútbolgate») o contrastado con otro medio; los documentos que publica, citados letra a letra (escena
+     «documento»). Lo que solo insinúa (un «🤔», imágenes juntas sin texto) no es un hecho y no se cuenta.
   4. Que siga vivo (audios del VAR, recursos, sanciones) mejor que un rumor de una tarde.
 - **Si no hay polémica de partido** (árbitros, VAR, declaraciones tras el partido) con citas, o ya está contada, la
   polémica **institucional** también vale (29-nov-2026, el usuario): algo negativo o controvertido de **Tebas y LaLiga**,

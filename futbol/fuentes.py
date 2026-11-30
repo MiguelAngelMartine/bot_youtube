@@ -76,6 +76,7 @@ X = {
     },
     "Medios": {
         "Marca": "marca", "AS": "diarioas", "Sport": "sport", "Mundo Deportivo": "mundodeportivo", "Relevo": "relevo", "Estadio Deportivo": "Estadio_ED", "Defensa Central": "defcentral",
+        "Fútbolgate": "futbolgate_ES",   # 30-nov-2026 (el usuario): medio de investigación (caso Negreira); su web no tiene noticias diarias (sin RSS ni mapa de noticias), publica en X. Comprobada: verificada, 60.167 seguidores, desde 2012
         "El Chiringuito": "elchiringuitotv", "esRadio": "esradio", "Radio MARCA": "radiomarca",
         "El Larguero (SER)": "ellarguero", "Carrusel Deportivo (SER)": "carrusel", "Tiempo de Juego (COPE)": "tjcope",
         "El Partidazo de COPE": "partidazocope", "DAZN España": "DAZN_ES",
