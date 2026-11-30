@@ -797,6 +797,9 @@ class Escena:
                 sv = Image.new("RGBA", (W, hv), (6, 10, 22, 255)); sv.putalpha(gv)
                 vi.alpha_composite(sv, (0, 0))
         self.vi = vi
+        # 30-nov-2026 (escenas de dato, prueba): ventanas en las que el presentador se aparta (sale una cifra o un
+        # documento en su sitio) y ventanas sin subtítulo (el documento ya muestra lo que se lee)
+        self.ocultos, self.sin_sub = [], []
         self._ventanas()
 
     def _ventanas(self):
@@ -944,6 +947,8 @@ class Escena:
             a = min(a_in, a_out)
             if a <= 0.01:
                 continue
+            if clave == "P" and any(o0 <= t <= o1 for o0, o1 in self.ocultos):   # corte seco: la cifra ocupa su sitio
+                continue
             plano = 1.0
             if clave == "P" and self.cortes_p:
                 kc = sum(1 for c in self.cortes_p if t_in < c <= t)
@@ -982,7 +987,7 @@ class Escena:
             fr.alpha_composite(f2, (x, y))
         self._bocadillos(fr, t)
         g = next((g for g in self.tr if g["tipo"] == "P" and g["t0"] - 0.1 <= t <= g["t1"] + 0.25), None)
-        if g and not g.get("cierre"):
+        if g and not g.get("cierre") and not any(o0 <= t <= o1 for o0, o1 in self.sin_sub):
             if self.vertical:
                 s = subtitulo(g, t, W - 120, 62)
                 # 22-nov: el puente DENTRO de un cruce va en el hueco del globo derecho (que aún no ha entrado): arriba
@@ -1251,6 +1256,165 @@ def _golpes(lista, tr):
     return out
 
 
+# ---------------------------------------------------------------- Escenas de dato (30-nov-2026, prueba)
+# El usuario: «tenemos que encontrar una forma para que el canal mantenga su estilo cuando damos una noticia sin personajes
+# ni cruces de declaraciones». La cifra o el documento hacen de personaje: el presentador se aparta (corte seco) y entra la
+# tarjeta; la voz sigue narrando. En el JSON del Short:
+#   "escenas_dato": [{"tipo": "cifra", "desde": "de diciembre", "hasta": "por elegir", "cifra": "23", "unidad": "DIC",
+#                "rotulo": "Se constituyen las Cortes", "detalle": "a las 10:00", "fuente": "Real Decreto · BOE"},
+#               {"tipo": "documento", "desde": "deja escrito", "lee": "si transcurrido", "hasta": "nuevas elecciones",
+#                "titulo": "Constitución Española", "articulo": "Artículo 99.5", "texto": "…literal…",
+#                "fuente": "Texto literal · BOE"}]
+SERIF = Path("/usr/share/fonts/truetype/dejavu")
+
+
+def _serif(tam, negrita=False):
+    try:
+        return ImageFont.truetype(str(SERIF / ("DejaVuSerif-Bold.ttf" if negrita else "DejaVuSerif.ttf")), tam)
+    except OSError:
+        return fuente("Inter-Bold.ttf" if negrita else "Inter-Regular.ttf", tam)
+
+
+def _palabras_p(tr):
+    """Todas las palabras dichas por el presentador, en orden: [(palabra normalizada, t_ini, t_fin)]."""
+    out = []
+    for g in tr:
+        if g["tipo"] == "P" and not g.get("cierre"):
+            out += [(re.sub(r"[^\w]", "", _n(w)), a, b) for w, a, b in g.get("pal", [])]
+    return out
+
+
+def _busca(pal, frase, desde=0):
+    clave = [re.sub(r"[^\w]", "", w) for w in _n(frase).split()]
+    for k in range(desde, len(pal) - len(clave) + 1):
+        if [x for x, _, _ in pal[k:k + len(clave)]] == clave:
+            return k, k + len(clave) - 1
+    return None
+
+
+def _panel_cifra(c):
+    """Panel sin el número (el número se dibuja en cada fotograma, contando)."""
+    W_, H_ = 940, 720
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 40, fill=(10, 14, 28, 238), outline=AMARILLO + (255,), width=5)
+    rot = (c.get("rotulo") or "").upper()
+    tam = 54
+    f = fuente("Inter-Black.ttf", tam)
+    while f.getlength(rot) > W_ - 140 and tam > 30:
+        tam -= 2
+        f = fuente("Inter-Black.ttf", tam)
+    w = int(f.getlength(rot)) + 60
+    d.rounded_rectangle(((W_ - w) // 2, 44, (W_ + w) // 2, 44 + tam + 34), 18, fill=ROJO + (255,))
+    d.text((W_ / 2, 44 + (tam + 34) / 2), rot, font=f, fill=(255, 255, 255, 255), anchor="mm")
+    if c.get("detalle"):
+        d.text((W_ / 2, 560), c["detalle"], font=fuente("Inter-Bold.ttf", 64), fill=(255, 255, 255, 255), anchor="mm")
+    if c.get("fuente"):
+        d.text((W_ / 2, H_ - 52), f"Fuente: {c['fuente']}", font=fuente("Inter-SemiBold.ttf", 34),
+               fill=(175, 182, 200, 255), anchor="mm")
+    return im
+
+
+def _numero_cifra(c, frac):
+    """El número (cuenta desde 0 si es entero) y su unidad, centrados."""
+    txt = str(c.get("cifra", ""))
+    if txt.isdigit() and frac < 1:
+        txt = str(round(int(txt) * ease(frac)))
+    fn, fu = fuente("Inter-Black.ttf", 330), fuente("Inter-Black.ttf", 130)
+    unidad = c.get("unidad", "")
+    wn, wu = fn.getlength(str(c.get("cifra", ""))), (fu.getlength(unidad) + 30 if unidad else 0)
+    im = Image.new("RGBA", (int(wn + wu) + 20, 360), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.text((wn, 300), txt, font=fn, fill=AMARILLO + (255,), anchor="rs")
+    if unidad:
+        d.text((wn + 30, 300), unidad, font=fu, fill=(255, 255, 255, 255), anchor="ls")
+    return im
+
+
+def _hoja_documento(c):
+    """Hoja de papel con el texto literal; devuelve (imagen base, [(x0, y0, x1, y1) de cada palabra])."""
+    W_ = 920
+    ft, fa, fb, ff = _serif(40, True), _serif(36, True), _serif(44), fuente("Inter-SemiBold.ttf", 28)
+    palabras = (c.get("texto") or "").split()
+    x0, ancho, alto_l = 60, W_ - 120, 64
+    cajas, x, y = [], x0, 210
+    esp = fb.getlength(" ")
+    for w in palabras:
+        lw = fb.getlength(w)
+        if x + lw > x0 + ancho and x > x0:
+            x, y = x0, y + alto_l
+        cajas.append((x, y, x + lw, y + 50))
+        x += lw + esp
+    H_ = y + alto_l + 110
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 14, fill=(248, 244, 232, 255))
+    d.rectangle((0, 0, W_, 16), fill=ROJO + (255,))
+    d.text((W_ / 2, 78), (c.get("titulo") or "").upper(), font=ft, fill=(30, 30, 40, 255), anchor="mm")
+    d.text((W_ / 2, 134), c.get("articulo", ""), font=fa, fill=ROJO + (255,), anchor="mm")
+    d.line((x0, 178, W_ - x0, 178), fill=(150, 140, 120, 255), width=2)
+    if c.get("fuente"):
+        d.text((W_ / 2, H_ - 50), c["fuente"], font=ff, fill=(120, 112, 95, 255), anchor="mm")
+    return im, cajas, palabras, fb
+
+
+def _escenas(lista, tr):
+    """Prepara las escenas de dato: [{tipo, t0, t1, ...}] con sus imágenes y, en el documento, los tiempos de cada
+    palabra leída (para el subrayado)."""
+    pal = _palabras_p(tr)
+    out = []
+    for c in lista:
+        a = _busca(pal, c.get("desde", ""))
+        if a is None:
+            print(f"AVISO escena {c.get('tipo')}: no encuentro «{c.get('desde')}» en la voz; no sale")
+            continue
+        b = _busca(pal, c.get("hasta", ""), a[0]) if c.get("hasta") else None
+        t0 = pal[a[0]][1] - 0.35
+        t1 = (pal[b[1]][2] if b else pal[a[1]][2] + 2.5) + 0.35
+        e = dict(c, t0=max(0.0, t0), t1=t1)
+        if c.get("tipo") == "cifra":
+            e["panel"] = _panel_cifra(c)
+        elif c.get("tipo") == "documento":
+            e["hoja"], e["cajas"], e["palabras"], e["fb"] = _hoja_documento(c)
+            l0 = _busca(pal, c["lee"], a[0]) if c.get("lee") else a
+            k0 = l0[0] if l0 else a[0]
+            k1 = b[1] if b else k0 + len(e["palabras"]) - 1
+            e["tiempos"] = [p[1] for p in pal[k0:k1 + 1]]
+        out.append(e)
+    out.sort(key=lambda e: e["t0"])
+    for k in range(1, len(out)):                      # nunca dos a la vez
+        if out[k]["t0"] < out[k - 1]["t1"]:
+            out[k - 1]["t1"] = out[k]["t0"] - 0.05
+    return out
+
+
+def _dibuja_escena(fr, e, t, W, H):
+    y0 = int(H * 0.43) + 10
+    dt = t - e["t0"]
+    sc = 1.0 + 0.06 * (1 - ease(min(1.0, dt / 0.18)))   # entra con un leve rebote (corte seco, sin fundido)
+    if e["tipo"] == "cifra":
+        pan = e["panel"].copy()
+        num = _numero_cifra(e, min(1.0, dt / 0.55))
+        pan.alpha_composite(num, ((pan.width - num.width) // 2 + 10, 150))
+    else:
+        pan = e["hoja"].copy()
+        d = ImageDraw.Draw(pan, "RGBA")
+        n = sum(1 for x in e["tiempos"] if x <= t)
+        for k, (x0, y0_, x1, y1) in enumerate(e["cajas"]):
+            if k < n:
+                d.rounded_rectangle((x0 - 6, y0_ + 2, x1 + 6, y1 + 6), 6, fill=(255, 214, 0, 170))
+        for k, (w, (x0, y0_, x1, y1)) in enumerate(zip(e["palabras"], e["cajas"])):
+            d.text((x0, y0_), w, font=e["fb"], fill=(25, 25, 35, 255))
+        pan = pan.rotate(1.2, resample=Image.BICUBIC, expand=True)
+    if sc != 1.0:
+        pan = pan.resize((int(pan.width * sc), int(pan.height * sc)), Image.LANCZOS)
+    sombra = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+    sombra.putalpha(pan.getchannel("A").point(lambda v: int(v * 0.45)))
+    x = (W - pan.width) // 2
+    fr.alpha_composite(sombra, (x + 12, y0 + 14))
+    fr.alpha_composite(pan, (x, y0))
+
+
 def short(fecha, n):
     import musica
     import short as SH
@@ -1337,6 +1501,9 @@ def short(fecha, n):
         if k_ and g.get("puente"):                     # se queda en su fondo: no vuelve al general debajo de ella
             fondos_tr[k_] = fondos_tr[k_ - 1]
     esc = Escena(tr, total, env, 1080, 1920, fondos_tr, cargos, medios, vertical=True)
+    escenas = _escenas(S.get("escenas_dato") or [], tr)     # 30-nov-2026: la cifra o el documento en el sitio del presentador
+    esc.ocultos = [(e["t0"], e["t1"]) for e in escenas]
+    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] == "documento"]
     dibujados = sorted(q for q, f in esc.figs.items() if f is not None)
     if dibujados:                                      # personas reales ilustradas: subir.py lo declara (contenido sintético)
         S["sintetico"], S["personajes"] = True, dibujados
@@ -1366,12 +1533,17 @@ def short(fecha, n):
         ef = [(w[2] + (0.05 if (i, "in") in esc.duro else 0.1), "entrada") for i, w in enumerate(esc.V) if w[2] > 0.3]
         ef += [(max(0.0, g["t0"] - 0.25), "pop") for g in tr if g["tipo"] == "Q"]
         ef += [(g0, "golpe") for g0, _, _ in golpes]
+        ef += [(e["t0"] + (0.55 if e["tipo"] == "cifra" else 0.0), "golpe" if e["tipo"] == "cifra" else "entrada")
+               for e in escenas]
         efectos = sorted(ef)
     # 22-nov-2026 (el usuario): los personajes y el presentador entran y salen SIN efectos de sonido
     musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.2, [], efectos=efectos, con_sintonia=False)
     f_fuente = fuente("Inter-SemiBold.ttf", 26)
 
     def encabezado(fr, t):
+        for e in escenas:                               # 30-nov: escena de dato (cifra o documento)
+            if e["t0"] <= t <= e["t1"]:
+                _dibuja_escena(fr, e, t, 1080, 1920)
         for g0, g1, im in golpes:                       # 28-nov: la palabra del remate, grande, entra con un pequeño rebote
             if g0 <= t <= g1:
                 a_ = min(1.0, (t - g0) / 0.12, (g1 - t) / 0.2)
