@@ -457,9 +457,25 @@ class JornadaFutbol:
                     fechas.append(None)
         return bool(fechas) and all(f is not None and f < lim for f in fechas)
 
+    @staticmethod
+    def ropa(cargo):
+        """30-nov-2026 (el usuario: «los futbolistas vestidos de futbolista con su equipación real; sin escudo, pero con sus
+        colores reales»): la ropa de la figura según su cargo («Delantero del Deportivo», «Portero del Alavés», «Árbitro»)."""
+        import figura_ia
+        c = cargo or ""
+        if re.search(r"\b(árbitro|arbitro|colegiado|VAR)\b", c, re.I):
+            return ("a plain referee kit (black shirt, shorts and socks, referee whistle) without logos or federation crests; "
+                    "football boots")
+        m = re.search(r"\b(?:del|de la|de los|de)\s+(.+)$", c)
+        if m and re.search(r"\b(delantero|defensa|central|lateral|centrocampista|mediocentro|medio|extremo|portero|"
+                           r"guardameta|futbolista|jugador|capitán|capitan|mediapunta|pivote|interior)\b", c, re.I):
+            return figura_ia.ropa_futbol(m.group(1).strip(" ."), bool(re.search(r"portero|guardameta", c, re.I)))
+        return None
+
     def figuras(self, n):
         S = self.json(self.dia / "shorts" / f"short_{n}.json") or {}
-        nombres = sorted({*S.get("quien_citas", {}).values()})
+        # 30-nov-2026: también los que solo se nombran («menciones»: salen en pantalla cuando el presentador habla de ellos)
+        nombres = sorted({*S.get("quien_citas", {}).values(), *(S.get("menciones") or [])})
         hay = {_n(p.stem) for p in (CATALOGO / "Personajes").rglob("*.png")}
         for q in nombres:
             if len(q.split()) < 2:                     # un club o LaLiga: sin figura (lo lee el presentador)
@@ -470,7 +486,8 @@ class JornadaFutbol:
             try:
                 import figura_ia
                 os.environ.pop("EH_SIN_FIGURA_IA", None)
-                r = figura_ia.crea(q, CATALOGO / "Personajes", self.f, contexto=(S.get("cargos") or {}).get(q, "fútbol"))
+                cargo = (S.get("cargos") or {}).get(q, "")
+                r = figura_ia.crea(q, CATALOGO / "Personajes", self.f, contexto=cargo or "fútbol", ropa=self.ropa(cargo))
                 self.parte(f"short_{n}: figura de {q}: {'hecha con IA' if r else 'no se pudo (su cita la lee el presentador)'}")
             except Exception as ex:
                 self.parte(f"short_{n}: figura de {q} sin hacer ({type(ex).__name__})")

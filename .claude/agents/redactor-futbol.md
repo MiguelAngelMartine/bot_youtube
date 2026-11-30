@@ -74,6 +74,7 @@ Mira `dia/2026-11-29-futbol/shorts/short_3.json` como modelo. Campos:
   `fondo_short_N.json`: la jornada lo genera y lo guarda en el catálogo. Ej.: «Balcón de vecinos frente al estadio con
   sonómetro.png», «Asamblea de socios compromisarios del club.png».
 - `nombres_cortos` {nombre completo: como se le conoce} cuando no es su último apellido («Figueroa», «Soto Grado»).
+- `protagonista` (30-nov-2026, TikTok): «Nombre Apellido» de quien sale en el PRIMER fotograma con el kicker en grande (el que más tirón tenga: el jugador estrella del lío, no un medio). `menciones`: [«Nombre Apellido»] de los que se NOMBRAN sin hablar (jugadores, entrenadores, árbitros): salen en pantalla mientras el presentador habla de ellos; pon su cargo en `cargos` con el club («Delantero del Deportivo», «Portero del Alavés», «Árbitro»): de ahí sale su equipación real (colores reales, sin escudo) si hay que generar su figura. En la voz, nómbralos con el nombre que se reconoce («Lamine», «Aubameyang», «Flick»), con mayúscula.
 - `golpes`: 1-2 palabras clave del remate (no del cierre) [{"cuando": palabra tal cual en voz, "texto": "MAYÚSCULAS"}].
 - `personajes` (las personas con cita), `sintetico`: true.
 Y `dia/<fecha>-futbol/shorts/fondo_short_N.json` = ["<fondo del presentador, neutral: un estadio>"].

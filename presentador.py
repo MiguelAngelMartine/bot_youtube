@@ -1601,7 +1601,157 @@ def escenas_validas(lista, fecha, avisa=True):
     return buenas
 
 
+# 30-nov-2026 (el usuario: «los Shorts también los subo a TikTok: el primer fotograma tiene que tener impacto; y cuando
+# habla de los jugadores, aunque no hablen ellos, que salga su imagen, como cuando habla de Aubameyang o Lamine»).
+NOMBRES_COMUNES = {"jose", "juan", "carlos", "antonio", "pedro", "luis", "javier", "francisco", "manuel", "jesus", "david",
+                   "daniel", "alejandro", "miguel", "angel", "pablo", "maria", "ana", "isabel", "alberto", "jorge", "sergio",
+                   "fernando", "rafael", "joan", "josep", "jordi", "marc", "kylian", "fran", "toni", "alfredo", "cesar",
+                   "jota", "ivan", "victor", "raul", "oscar", "adrian", "diego", "andres", "ignacio", "santiago"}
+APELLIDOS_COMUNES = APELLIDOS_AMBIGUOS | {"hernandez", "sanchez", "gomez", "diaz", "ruiz", "alvarez", "jimenez", "moreno",
+                                          "romero", "torres", "navarro", "dominguez", "vazquez", "ramos", "gil", "serrano",
+                                          "blanco", "suarez", "molina", "castro", "ortiz", "rubio", "marin", "sanz", "iglesias"}
+MENCION_MIN, MENCION_MAX, MENCION_REPITE = 1.5, 3.2, 6.0
+
+
+def _indice_menciones():
+    """[(claves, ruta, nombre)]: cómo se nombra en la voz a cada persona con figura. Nombre y apellido siempre; el apellido
+    solo si no es común; el nombre de pila solo si es raro («Lamine», «Fermín», «Yeremay»)."""
+    _, _, pols = catalogo()
+    out, vistos = [], set()
+    for rutas in pols.values():
+        for r in rutas:
+            toks = _NOMBRE.get(r) or _nombre_archivo(Path(r))
+            if not toks or r in vistos or "_grupo" in Path(str(r)).stem or "Instituciones" in Path(str(r)).parts:
+                continue
+            vistos.add(r)
+            nombre = re.sub(r"(?<=[a-záéíóúñü])(?=[A-ZÁÉÍÓÚÑ])", " ", re.sub(r"-\d+$", "", Path(r).stem.split("_")[0]))
+            claves = [tuple(toks)] if len(toks) >= 2 else []
+            if toks[-1] not in APELLIDOS_COMUNES and len(toks[-1]) >= 4:
+                claves.append((toks[-1],))
+            if len(toks) >= 2 and toks[0] not in NOMBRES_COMUNES and len(toks[0]) >= 4:
+                claves.append((toks[0],))
+            if len(toks) >= 3:
+                claves.append(tuple(toks[-2:]))
+            out.append((claves, r, nombre))
+    return out
+
+
+def _rotulo_nombre(nombre):
+    f = fuente("Inter-Black.ttf", 54)
+    txt = nombre.upper()
+    w = int(f.getlength(txt)) + 64
+    im = Image.new("RGBA", (w, 96), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, 95), 20, fill=ROJO + (245,))
+    d.text((w / 2, 48), txt, font=f, fill=(255, 255, 255, 255), anchor="mm")
+    return im
+
+
+def menciones(tr, escenas, alto, escala):
+    """Escenas «mencion»: al nombrar a alguien con figura, sale él en el sitio del presentador (con su nombre abajo) hasta
+    que acaba la frase. Solo en la narración del presentador; nunca encima de otra escena ni de la cita de esa persona;
+    la misma persona, como mucho cada 6 s."""
+    indice = _indice_menciones()
+    ocupado = [(e["t0"], e["t1"]) for e in escenas]
+    ultima, out = {}, []
+    for k, g in enumerate(tr):
+        if g["tipo"] != "P" or g.get("cierre") or g.get("sin_imagen") or not g.get("pal"):
+            continue
+        pal = g["pal"]
+        nw = [re.sub(r"[^\w]", "", _n(w)) for w, _, _ in pal]
+        i = 0
+        while i < len(pal):
+            hit = None                                 # la coincidencia más larga («Soto Grado» no es «Fran Soto»)
+            if pal[i][0][:1].isupper():                # un nombre propio va en mayúscula («grado» no es Soto Grado)
+                for claves, ruta, nombre in indice:
+                    for c in claves:
+                        if tuple(nw[i:i + len(c)]) == c and (hit is None or len(c) > hit[2]):
+                            hit = (ruta, nombre, len(c))
+            if not hit:
+                i += 1
+                continue
+            ruta, nombre, largo = hit
+            t0 = pal[i][1] - 0.1
+            fin = next((b for (w, a, b) in pal[i:] if re.search(r"[.!?:;]$", w)), pal[-1][2])
+            t1 = max(min(fin + 0.15, t0 + MENCION_MAX), min(t0 + MENCION_MIN, g["t1"] + 0.1))
+            vecina = any(x.get("quien") == nombre or _n(x.get("quien", "")).endswith(nw[i + largo - 1])
+                         for x in tr[max(0, k - 1):k + 2] if x["tipo"] == "Q")
+            # junto a un recorte o una cifra (el nombre justo antes o después de la cita): ocupa el hueco que quede,
+            # con corte seco; si queda menos de 0,9 s, no sale
+            for a, b in sorted(ocupado):
+                if a - 0.05 <= t0 <= b + 0.05:
+                    t0 = b + 0.05
+                if t0 < a < t1:
+                    t1 = a - 0.05
+            libre = t1 - t0 >= 0.9 and all(t1 <= a or t0 >= b for a, b in ocupado)
+            if libre and not vecina and t0 - ultima.get(nombre, -99) >= MENCION_REPITE:
+                fig = recorte(Image.open(ruta), alto)
+                if escala != 1.0:
+                    fig = fig.resize((int(fig.width * escala), int(fig.height * escala)), Image.LANCZOS)
+                out.append({"tipo": "mencion", "t0": max(0.0, t0), "t1": t1, "fig": fig, "nombre": nombre,
+                            "rotulo": _rotulo_nombre(nombre)})
+                ocupado.append((t0, t1))
+                ultima[nombre] = t0
+            i += largo
+    return out
+
+
+def gancho(tr, escenas, alto, escala, protagonista, texto, dur=1.4):
+    """Primer fotograma con impacto (TikTok usa el primero de portada): el protagonista en grande con el titular en letras
+    de golpe, los primeros 1,4 s. Lo que empezaba antes se corre hasta después."""
+    if tr and tr[0]["tipo"] == "Q":                   # ya empieza con alguien diciendo su cita (con su figura y su globo):
+        return escenas                                # ese es el gancho; otro encima serían dos figuras y el globo tapado
+    ruta = None
+    if protagonista:
+        _, _, pols = catalogo()
+        ruta = figura_de(protagonista, pols, {})
+    if not ruta:
+        for e in escenas:
+            if e["tipo"] == "mencion":
+                ruta, protagonista = None, e["nombre"]
+                fig = e["fig"]
+                break
+        else:
+            return escenas
+    else:
+        fig = recorte(Image.open(ruta), alto)
+        if escala != 1.0:
+            fig = fig.resize((int(fig.width * escala), int(fig.height * escala)), Image.LANCZOS)
+    g = {"tipo": "gancho", "t0": 0.0, "t1": dur, "fig": fig, "titular": _golpe_img(texto.upper()),
+         "rotulo": _rotulo_nombre(protagonista)}
+    out = []
+    for e in escenas:
+        if e["t1"] <= dur + 0.3:
+            continue
+        if e["t0"] < dur:
+            e = dict(e, t0=dur)
+        out.append(e)
+    return [g] + out
+
+
+def _dibuja_figura_escena(fr, e, t, W, H):
+    dt = t - e["t0"]
+    fig = e["fig"]
+    sc = 1.0 + (0.08 if e["tipo"] == "gancho" else 0.04) * (1 - ease(min(1.0, dt / 0.2)))
+    if sc != 1.0:
+        fig = fig.resize((int(fig.width * sc), int(fig.height * sc)), Image.LANCZOS)
+    cx = int(W * 0.5)
+    y = max(H - fig.height + 6, int(H * 0.46))
+    sombra = fig.getchannel("A").filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.45))
+    capa = Image.new("RGBA", fig.size, (0, 0, 0, 0))
+    capa.putalpha(sombra)
+    fr.alpha_composite(capa, (cx - fig.width // 2 + 14, y + 10))
+    fr.alpha_composite(fig, (cx - fig.width // 2, y))
+    r = e["rotulo"]
+    fr.alpha_composite(r, ((W - r.width) // 2, int(H * 0.84)))
+    if e["tipo"] == "gancho":
+        tit = e["titular"]
+        fr.alpha_composite(tit, ((W - tit.width) // 2, int(H * 0.36)))
+
+
 def _dibuja_escena(fr, e, t, W, H):
+    if e["tipo"] in ("mencion", "gancho"):
+        return _dibuja_figura_escena(fr, e, t, W, H)
     vertical = H > W
     y0 = int(H * 0.43) + 10 if vertical else 120
     dt = t - e["t0"]
@@ -1729,9 +1879,14 @@ def short(fecha, n):
     esc = Escena(tr, total, env, 1080, 1920, fondos_tr, cargos, medios, vertical=True)
     escenas = _escenas(escenas_validas(S.get("escenas_dato"), fecha), tr)     # 30-nov-2026: la cifra o el documento en el sitio del presentador
     escenas = _junta_escenas(escenas + periodicos(tr))      # 30-nov-2026: la cita de un medio, en su recorte de periódico
+    # 30-nov-2026 (TikTok): quien se nombra sale en pantalla, y el primer segundo y medio, el protagonista con el titular
+    escenas = _junta_escenas(escenas + menciones(tr, escenas, esc.alto, esc._escala_video()))
+    escenas = gancho(tr, escenas, esc.alto, esc._escala_video(), S.get("protagonista") or quien,
+                     S.get("kicker") or S.get("titulo", ""))
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas]
-    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico")]
-    dibujados = sorted(q for q, f in esc.figs.items() if f is not None)
+    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "gancho")]
+    dibujados = sorted({q for q, f in esc.figs.items() if f is not None} |
+                       {e.get("nombre") or "" for e in escenas if e["tipo"] == "mencion"} - {""})
     if dibujados:                                      # personas reales ilustradas: subir.py lo declara (contenido sintético)
         S["sintetico"], S["personajes"] = True, dibujados
         (dia / "shorts" / f"short_{n}.json").write_text(json.dumps(S, ensure_ascii=False, indent=1), encoding="utf-8")

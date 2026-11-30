@@ -46,6 +46,15 @@ PROMPT = ("The first {nf} image(s) are photos of the same real person, {nombre}.
 ROPA = "the kind of clothes this person usually wears in public, as in the photos, without logos"
 
 
+def ropa_futbol(equipo, portero=False):
+    """30-nov-2026 (el usuario: «los futbolistas, vestidos de futbolista con su equipación real; aunque no lleve escudo, sí
+    sus colores reales»): la equipación de su club, con sus colores y su diseño reales, sin escudo, marca ni patrocinador."""
+    prenda = ("the goalkeeper kit of {e} (goalkeeper shirt, shorts, socks and goalkeeper gloves)" if portero else
+              "the current home football kit of {e} (shirt, shorts and socks)")
+    return (prenda.format(e=equipo) + " with exactly the real colours and design of that kit, but WITHOUT club crest, "
+            "sponsor, brand logos or numbers; football boots")
+
+
 def _n(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
 
@@ -92,7 +101,9 @@ def busca_fotos(nombre, n=2, contexto=""):
     qs = [nombre, f"{nombre} {contexto}".strip(), f"{' '.join(partes[1:])} {contexto}".strip(), f"{nombre} foto"]
     for q in dict.fromkeys(q for q in qs if q):
         try:
-            r = requests.get("https://www.bing.com/images/search", params={"q": q}, headers=UA, timeout=25)
+            # 30-nov-2026: sin «form»/«first», Bing a veces devuelve una página con 1-2 imágenes (Konaté, Sivera)
+            r = requests.get("https://www.bing.com/images/search", params={"q": q, "form": "HDRSC2", "first": "1"},
+                             headers=UA, timeout=25)
         except requests.RequestException:
             continue
         t = html.unescape(r.text)
@@ -165,7 +176,7 @@ def _registro():
         return {}
 
 
-def crea(nombre, cat=None, fecha=None, contexto=""):
+def crea(nombre, cat=None, fecha=None, contexto="", ropa=None):
     """Crea, recorta, guarda y avisa. Devuelve la ruta de la figura o None (y por qué, en el registro)."""
     if os.environ.get("EH_SIN_FIGURA_IA") == "1":
         return None
@@ -188,7 +199,7 @@ def crea(nombre, cat=None, fecha=None, contexto=""):
         entrada["fotos"] = [u for u, _ in fotos]
         if not fotos:
             raise RuntimeError("no encuentro fotos con su cara clara")
-        im = genera(nombre, [f for _, f in fotos], _estilo(cat))[0]
+        im = genera(nombre, [f for _, f in fotos], _estilo(cat), ropa=ropa or ROPA)[0]
         (cat / "IA" / "_originales").mkdir(parents=True, exist_ok=True)
         im.save(cat / "IA" / "_originales" / f"{base}.png")
         from rembg import new_session, remove
