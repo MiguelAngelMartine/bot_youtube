@@ -75,7 +75,7 @@ Mira `dia/2026-11-29-futbol/shorts/short_3.json` como modelo. Campos:
   sonómetro.png», «Asamblea de socios compromisarios del club.png».
 - `nombres_cortos` {nombre completo: como se le conoce} cuando no es su último apellido («Figueroa», «Soto Grado»).
 - `protagonista` (30-nov-2026, TikTok): «Nombre Apellido» de quien sale en el PRIMER fotograma con el kicker en grande (el que más tirón tenga: el jugador estrella del lío, no un medio). `menciones`: [«Nombre Apellido»] de los que se NOMBRAN sin hablar (jugadores, entrenadores, árbitros): salen en pantalla mientras el presentador habla de ellos; pon su cargo en `cargos` con el club («Delantero del Deportivo», «Portero del Alavés», «Árbitro»): de ahí sale su equipación real (colores reales, sin escudo) si hay que generar su figura. En la voz, nómbralos con el nombre que se reconoce («Lamine», «Aubameyang», «Flick»), con mayúscula.
-- `golpes`: 1-2 palabras clave del remate (no del cierre) [{"cuando": palabra tal cual en voz, "texto": "MAYÚSCULAS"}].
+- `golpes`: 3-5 palabras clave REPARTIDAS por el vídeo, una cada ~10 s (la idea de cada tramo y la del remate; no del cierre) [{"cuando": palabra tal cual en voz, "texto": "MAYÚSCULAS"}]: son el incentivo visual (NORMAS §6). En una noticia de cifras, añade una escena de dato «barras» (2-3 cifras comparadas) o «cifra» en `escenas_dato` (NORMAS §6); sin frases con dos comas seguidas («Laporta, mientras, presume»): suenan a trompicones.
 - `personajes` (las personas con cita), `sintetico`: true.
 Y `dia/<fecha>-futbol/shorts/fondo_short_N.json` = ["<fondo del presentador, neutral: un estadio>"].
 

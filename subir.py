@@ -365,7 +365,7 @@ def subir_shorts(dia_txt, solo=None):
             print(f"(control de título sin hacer: {type(e).__name__})")
         if "#shorts" not in titulo.lower():
             titulo = f"{titulo} #Shorts"
-        cita = f"«{S['cita'].strip().rstrip('.')}», {S['quien']}"
+        cita = f"«{S['cita'].strip().rstrip('.')}», {(S.get('quien_citas') or {}).get(S['cita'], S['quien'])}"   # 30-nov: quien la dice
         if S.get("replica"):
             cita += f"\n«{S['replica']['cita'].strip().rstrip('.')}», responde {S['replica']['quien']}"
         partes = ([f"▶ Más información en el vídeo de hoy: {largo['url']}", ""] if largo.get("url") else []) + \

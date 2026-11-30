@@ -541,8 +541,9 @@ class JornadaFutbol:
 
     def revisa(self, n, mp4):
         from PIL import Image
-        dur = float(re.search(r"Duration: (\d+):(\d+):([\d.]+)", subprocess.run(
-            [FF, "-i", str(mp4)], capture_output=True, text=True).stderr).groups()[2])
+        h_, m_, s_ = re.search(r"Duration: (\d+):(\d+):([\d.]+)", subprocess.run(
+            [FF, "-i", str(mp4)], capture_output=True, text=True).stderr).groups()
+        dur = int(h_) * 3600 + int(m_) * 60 + float(s_)  # 30-nov-2026: antes solo los segundos (1:02 salía «2 s»)
         tmp = self.dia / "shorts" / f"hoja_{n}"
         tmp.mkdir(exist_ok=True)
         ims = []

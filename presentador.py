@@ -1380,6 +1380,59 @@ def _panel_cifra(c):
     return im
 
 
+def _panel_barras(c):
+    """30-nov-2026 (el usuario: «es muy denso y visualmente poco atractivo; hay que encontrar un incentivo visual»):
+    comparativa de 2-3 cifras en barras que crecen. Formato: {"tipo": "barras", "desde", "hasta", "rotulo",
+    "barras": [{"etiqueta": "Lo que presenta el club", "valor": -168}, …], "unidad": "MILLONES", "fuente"}.
+    Devuelve el fondo del panel; las barras se dibujan en cada fotograma (crecen)."""
+    W_, H_ = 940, 170 + 202 * max(2, len(c.get("barras") or [])) + 120
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 40, fill=(10, 14, 28, 238), outline=AMARILLO + (255,), width=5)
+    rot = (c.get("rotulo") or "").upper()
+    tam = 50
+    f = fuente("Inter-Black.ttf", tam)
+    while f.getlength(rot) > W_ - 140 and tam > 30:
+        tam -= 2
+        f = fuente("Inter-Black.ttf", tam)
+    w = int(f.getlength(rot)) + 60
+    d.rounded_rectangle(((W_ - w) // 2, 40, (W_ + w) // 2, 40 + tam + 30), 18, fill=ROJO + (255,))
+    d.text((W_ / 2, 40 + (tam + 30) / 2), rot, font=f, fill=(255, 255, 255, 255), anchor="mm")
+    if c.get("fuente"):
+        d.text((W_ / 2, H_ - 40), f"Fuente: {c['fuente']}", font=fuente("Inter-SemiBold.ttf", 30),
+               fill=(175, 182, 200, 255), anchor="mm")
+    return im
+
+
+def _barras_en(e, frac):
+    """Dibuja las barras sobre una copia del panel; frac (0-1) = cuánto han crecido."""
+    pan = e["panel"].copy()
+    d = ImageDraw.Draw(pan)
+    bs = e.get("barras") or []
+    if not bs:
+        return pan
+    W_ = pan.width
+    x0, x1 = 60, W_ - 60
+    alto_b, hueco = 92, 150
+    y = 170
+    tope = max(abs(float(b.get("valor", 0))) for b in bs) or 1
+    fe, fv = fuente("Inter-Bold.ttf", 36), fuente("Inter-Black.ttf", 64)
+    colores = [(120, 130, 150), ROJO, AMARILLO]
+    for k, b in enumerate(bs):
+        v = float(b.get("valor", 0))
+        d.text((x0, y), str(b.get("etiqueta", "")), font=fe, fill=(255, 255, 255, 255), anchor="ls")
+        largo = (x1 - x0 - 230) * abs(v) / tope * ease(min(1.0, frac * 1.15 - k * 0.12))
+        col = colores[min(k, len(colores) - 1)] if len(bs) > 1 else ROJO
+        d.rounded_rectangle((x0, y + 16, x0 + max(12, largo), y + 16 + alto_b), 14, fill=col + (255,))
+        val = v * ease(min(1.0, frac * 1.15 - k * 0.12))
+        txt = f"{val:,.0f}".replace(",", ".") if abs(v) >= 1 else f"{val:.2f}"
+        d.text((x0 + max(12, largo) + 18, y + 16 + alto_b / 2), txt, font=fv, fill=(255, 255, 255, 255), anchor="lm")
+        y += alto_b + hueco - 40
+    if e.get("unidad"):
+        d.text((x1, y + 6), e["unidad"].upper(), font=fuente("Inter-Black.ttf", 40), fill=AMARILLO + (255,), anchor="rs")
+    return pan
+
+
 def _numero_cifra(c, frac):
     """El número (cuenta desde 0 si es entero) y su unidad, centrados."""
     txt = str(c.get("cifra", ""))
@@ -1541,6 +1594,8 @@ def _escenas(lista, tr):
         e = dict(c, t0=max(0.0, t0), t1=t1)
         if c.get("tipo") == "cifra":
             e["panel"] = _panel_cifra(c)
+        elif c.get("tipo") == "barras":
+            e["panel"] = _panel_barras(c)
         elif c.get("tipo") == "documento":
             e["hoja"], e["cajas"], e["palabras"], e["fb"] = _hoja_documento(c)
             l0 = _busca(pal, c["lee"], a[0]) if c.get("lee") else a
@@ -1578,8 +1633,16 @@ def escenas_validas(lista, fecha, avisa=True):
                                                     for f in (dia / "dossier").glob("*.md")))
     buenas, fuera = [], []
     for c in lista or []:
-        if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento") or not c.get("desde"):
+        if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento", "barras") or not c.get("desde"):
             fuera.append(f"{c}: formato")
+            continue
+        if c["tipo"] == "barras":                     # cada valor, en las fuentes (sin signo ni separadores)
+            vals = [str(abs(b.get("valor", 0))).rstrip("0").rstrip(".").replace(".", ",") for b in c.get("barras") or []]
+            malos = [x for x in vals if f" {P._n(x)} " not in f" {base} " and f" {P._n(x.replace(',', '.'))} " not in f" {base} "]
+            if len(vals) < 2 or malos:
+                fuera.append(f"barras «{c.get('rotulo')}»: valores que no están en las fuentes ({', '.join(malos)})")
+                continue
+            buenas.append(c)
             continue
         if c["tipo"] == "cifra":
             nums = [P._n(c.get("cifra", ""))] + re.findall(r"\d+(?:[.,]\d+)?", c.get("detalle", ""))
@@ -1756,7 +1819,9 @@ def _dibuja_escena(fr, e, t, W, H):
     y0 = int(H * 0.43) + 10 if vertical else 120
     dt = t - e["t0"]
     sc = 1.0 + 0.06 * (1 - ease(min(1.0, dt / 0.18)))   # entra con un leve rebote (corte seco, sin fundido)
-    if e["tipo"] == "cifra":
+    if e["tipo"] == "barras":
+        pan = _barras_en(e, min(1.0, dt / 0.9))
+    elif e["tipo"] == "cifra":
         pan = e["panel"].copy()
         num = _numero_cifra(e, min(1.0, dt / 0.55))
         if "_k" not in e:                             # 30-nov-2026 (fallo real: «116 ESCAÑOS» se salía del panel): la
@@ -1915,6 +1980,8 @@ def short(fecha, n):
     golpes, efectos = [], ()
     if VISUAL:
         golpes = _golpes(S.get("golpes") or [], tr)
+        # 30-nov-2026: palabras clave repartidas por el vídeo, nunca encima de una escena (recorte, cifra, figura)
+        golpes = [g for g in golpes if not any(e["t0"] - 0.2 <= g[1] and g[0] <= e["t1"] + 0.2 for e in escenas)]
         # 28-nov (el usuario: «puedes añadir efectos de sonido»): barrido suave al entrar cada figura, burbuja al
         # salir cada globo, golpe grave con cada palabra del remate
         ef = [(w[2] + (0.05 if (i, "in") in esc.duro else 0.1), "entrada") for i, w in enumerate(esc.V) if w[2] > 0.3]
