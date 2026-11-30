@@ -25,7 +25,7 @@ import wave
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 RAIZ = Path(__file__).parent
 IMG = Path(os.environ.get("EH_IMAGENES") or (RAIZ / "Imagenes"))   # 27-nov-2026: otra carpeta (canal de fútbol)
@@ -116,8 +116,56 @@ def _nombre_archivo(p):
     return _n(re.sub(r"(?<=[a-záéíóúñü])(?=[A-ZÁÉÍÓÚÑ])", " ", base)).split()
 
 
+# 30-nov-2026 (el usuario elige la maqueta «6A · solo un filo de luz»): en un Short SIN caras, cada parte que habla (un
+# medio, un club, LaLiga, un comité…) es una silueta de perfil con un filo de luz de su color, cara a cara en cruce.
+_SILUETAS = {}
+COLORES_SILUETA = [(255, 140, 40), (200, 30, 60), (40, 130, 230), (70, 180, 100)]
+SILUETA_BASE = RAIZ / "futbol" / "imagenes" / "Personajes" / "Instituciones" / "PortavozPerfil.png"
+
+
+def silueta(k):
+    """Ruta de la silueta k (color k; las pares miran a la derecha, las impares a la izquierda), hecha una vez y guardada."""
+    from PIL import ImageChops
+    color = COLORES_SILUETA[k % len(COLORES_SILUETA)]
+    mira = "der"                                      # siempre mirando a la derecha; a la derecha del cruce se voltea
+    d = RAIZ / "cache" / "siluetas"
+    d.mkdir(parents=True, exist_ok=True)
+    ruta = d / f"perfil_{k % len(COLORES_SILUETA)}_{mira}.png"
+    if not ruta.exists():
+        base = Image.open(SILUETA_BASE).convert("RGBA")
+        if mira == "izq":
+            base = ImageOps.mirror(base)
+        pad = 12
+        im = Image.new("RGBA", (base.width + 2 * pad, base.height + 2 * pad), (0, 0, 0, 0))
+        im.alpha_composite(base, (pad, pad))
+        a = im.getchannel("A")
+        filo = ImageChops.subtract(a.filter(ImageFilter.MaxFilter(7)), a).filter(ImageFilter.GaussianBlur(1.5))
+        luz = Image.new("RGBA", im.size, color + (0,))
+        luz.putalpha(filo.point(lambda v: int(min(255, v * 0.95))))
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        out.alpha_composite(luz)
+        out.alpha_composite(im)
+        out.save(ruta)
+    return ruta
+
+
+def siluetas_para(tramos):
+    """Si en el Short no habla nadie con figura y hablan 2+ partes sin ella, cada una tendrá su silueta."""
+    _SILUETAS.clear()
+    _, _, pols = catalogo()
+    qs = list(dict.fromkeys(g["quien"] for g in tramos if g["tipo"] == "Q"))
+    con = [q for q in qs if figura_de(q, pols, {})]
+    sin = [q for q in qs if q not in con]
+    if not con and len(sin) >= 2:
+        for k, q in enumerate(sin):
+            _SILUETAS[_n(q)] = silueta(k)
+        print("SILUETAS (Short sin caras):", ", ".join(sin))
+
+
 def figura_de(nombre, pols, uso):
     """Imagen del político (por apellido, sin tildes); si hay varias, va rotando para dar variedad."""
+    if _SILUETAS.get(_n(nombre)):
+        return _SILUETAS[_n(nombre)]
     toks = _n(nombre).split()
     for clave, rutas in pols.items():
         if clave in toks:
@@ -800,6 +848,7 @@ class Escena:
         alto = int(H * (0.86 if vertical else 0.86))
         self.alto = alto
         self.figs = {}
+        self.siluetas = {g["quien"] for g in tramos if g["tipo"] == "Q" and _SILUETAS.get(_n(g["quien"]))}
         for g in tramos:
             if g["tipo"] == "Q" and g["quien"] not in self.figs:
                 r = figura_de(g["quien"], pols, uso)
@@ -948,6 +997,14 @@ class Escena:
             self._esc_v = max(0.6, e)
         return self._esc_v
 
+    def _volteada(self, fig):
+        if not hasattr(self, "_volt"):
+            self._volt = {}
+        k = id(fig)
+        if k not in self._volt:
+            self._volt[k] = ImageOps.mirror(fig)
+        return self._volt[k]
+
     def _cabeza(self, fig):
         """Columnas (x0, x1) que ocupa la cabeza: la parte opaca del 16 % de arriba de la figura."""
         k = id(fig)
@@ -1013,6 +1070,8 @@ class Escena:
             if clave != "P" and clave in self.figs_mas:   # la pose de la cita suya que va (o la última que dijo)
                 pose = max(0, sum(1 for g in self.tr if g["tipo"] == "Q" and g["quien"] == clave and g["t0"] - 0.45 <= t) - 1)
             fig = self._fig(clave, pose)
+            if lado == "der" and clave in getattr(self, "siluetas", ()):   # cara a cara: la de la derecha mira a la izquierda
+                fig = self._volteada(fig)
             en_cruce = clave != "P" and any(self.cruce.get(g["grupo"]) for g in self.tr
                                             if g["tipo"] == "Q" and g["quien"] == clave and g["t0"] - 0.4 <= t_out)
             hablando = any(g["t0"] <= t <= g["t1"] and ((g["tipo"] == "P" and clave == "P") or g.get("quien") == clave)
@@ -1023,7 +1082,8 @@ class Escena:
             # para el presentador y para cada personaje, solo o en un cruce
             s = self._escala_video() * plano
             if s != 1.0:
-                k_ = (clave, pose % len(self.poses) if clave == "P" else pose, s)
+                k_ = (clave, pose % len(self.poses) if clave == "P" else pose, s,
+                      lado if clave in getattr(self, "siluetas", ()) else "")
                 if k_ not in self.sombras:
                     self.sombras[k_] = fig.resize((int(fig.width * s), int(fig.height * s)), Image.LANCZOS)
                 f2 = self.sombras[k_]
@@ -1937,6 +1997,7 @@ def short(fecha, n):
             cargos.setdefault(g["quien"], _cargo_de(g["quien"], cargos) or "")
     if cierre:
         tr.append({"tipo": "P", "di": cierre, "cierre": True})
+    siluetas_para(tr)                                  # 30-nov-2026: Short sin caras -> siluetas de perfil (6A)
     faltan = sin_imagen(tr)
     # 28-nov-2026: aviso si una cita del guion se queda sin dueño (la lee el presentador y no sale el político)
     dichas = {_n(g.get("cita")) for g in tr if g.get("cita")}   # 30-nov: también las que lee el presentador (sin figura)
