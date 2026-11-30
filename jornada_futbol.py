@@ -432,8 +432,15 @@ class JornadaFutbol:
                 base = PQ._fuentes(self.f)
                 fallos = [f"cita que no está literal en el material: «{c}»" for c in re.findall(r"«([^»]+)»", voz)
                           if PQ._n(c) not in base]
+                # 30-nov-2026 (formato conversación): una cita de antes vale como CONTEXTO de la noticia del día si el
+                # guion la marca en «citas_de_contexto» y la voz dice cuándo se dijo («en septiembre», «ya en verano»…)
+                contexto = {PQ._n(c) for c in S.get("citas_de_contexto") or []}
+                fechada = re.search(r"\b(en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|"
+                                    r"diciembre|verano|invierno|primavera|oto[ñn]o|su libro|su d[ií]a|20\d\d)|ya (dijo|respondi[oó]|"
+                                    r"contest[oó]|lo dej[oó])|hace (meses|semanas|un año))", voz, re.I)
                 fallos += [f"cita de una noticia antigua (más de 30 h; solo noticias del mismo día): «{c}»"
-                           for c in re.findall(r"«([^»]+)»", voz) if self.antigua(c)]
+                           for c in re.findall(r"«([^»]+)»", voz) if self.antigua(c)
+                           and not (PQ._n(c) in contexto and fechada)]
                 fallos += [f"cita sin quien_citas: «{c}»" for c in re.findall(r"«([^»]+)»", voz)
                            if c not in S["quien_citas"]]
                 fallos += [f"repetición o palabra vetada: {r}" for r in SG.repeticiones(voz) + SG.vetadas(voz)]

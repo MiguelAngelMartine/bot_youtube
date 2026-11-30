@@ -150,13 +150,13 @@ def silueta(k):
 
 
 def siluetas_para(tramos):
-    """Si en el Short no habla nadie con figura y hablan 2+ partes sin ella, cada una tendrá su silueta."""
+    """Si en el Short hablan 2+ partes sin figura, cada una tendrá su silueta (aunque hable también alguien con cara)."""
     _SILUETAS.clear()
     _, _, pols = catalogo()
     qs = list(dict.fromkeys(g["quien"] for g in tramos if g["tipo"] == "Q"))
     con = [q for q in qs if figura_de(q, pols, {})]
     sin = [q for q in qs if q not in con]
-    if not con and len(sin) >= 2:
+    if len(sin) >= 2:                                  # 30-nov-2026: también si habla además alguien con cara (Laporta)
         for k, q in enumerate(sin):
             _SILUETAS[_n(q)] = silueta(k)
         print("SILUETAS (Short sin caras):", ", ".join(sin))
