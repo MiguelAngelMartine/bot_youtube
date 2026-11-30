@@ -459,9 +459,11 @@ y no se usa hasta nueva orden del usuario.**
     lo lee la voz; «(…)» si se corta. Mientras está la hoja no hay subtítulo (ya se lee en ella).
   - **«periódico»** (30-nov-2026, el usuario: «para las imágenes de los vídeos de deporte que no tienes, las de AS, Sport,
     Marca… un trozo de papel imitando un periódico con su texto y su cita»): cuando quien dice la cita es un MEDIO (AS,
-    Sport, Marca, El País…, `presentador.es_medio`), en el sitio del presentador sale un recorte de periódico con la
-    cabecera del medio y la cita literal, subrayada palabra a palabra mientras suena, igual que el documento. Sin fecha (la
-    cita puede ser de la edición de ayer). Lo pone el montaje solo, en los dos canales: el guionista solo atribuye la cita al
+    Sport, Marca, El País…, `presentador.es_medio`), en el sitio del presentador sale un recorte de periódico: cabecera en
+    banda oscura con el NOMBRE del medio en letra (nunca su logo real: marca registrada; pendiente del abogado), filete rojo,
+    etiqueta amarilla «LO PUBLICA», comilla roja de adorno y la cita literal en grande (más grande cuanto más corta), que se
+    marca con rotulador amarillo palabra a palabra mientras suena (30-nov-2026, el usuario: «que las citas sean atractivas
+    visualmente»). Sin fecha (la cita puede ser de la edición de ayer). Lo pone el montaje solo, en los dos canales: el guionista solo atribuye la cita al
     medio en «quien_citas» (y no se avisa de «falta imagen» de un medio).
   - Formato: `{"tipo": "cifra", "desde": "se constituyen", "hasta": "de la mañana", "cifra": "23", "unidad": "DIC",
     "rotulo": "Se constituyen las Cortes", "detalle": "a las 10:00", "fuente": "Real Decreto 806/2026 · BOE"}` y
@@ -477,6 +479,7 @@ y no se usa hasta nueva orden del usuario.**
 - **Nunca dos globos superpuestos ni un globo encima de un personaje:** el globo de una cita se va antes de que entre el
   de la siguiente; la misma persona escrita de dos formas («Feijóo» / «Alberto Núñez Feijóo») es una sola figura (antes
   salía dos veces, una a cada lado, con los globos encima).
+- **El remate se va antes del cierre** (30-nov-2026, fallo real: «CULPABLES» seguía al entrar la pantalla final): el golpe del remate desaparece 0,35 s antes de que empiece «¿…? Te leo en comentarios».
 - **Nadie se sale del encuadre** (30-nov-2026, el usuario: «en el vídeo largo el tamaño del presentador en algunos planos se sale porque es muy grande, el control de calidad debería de solucionar estas cosas antes de dar por terminado el vídeo»). En el largo, el plano cercano del presentador (×1,25) crece hacia abajo: la cabeza se queda a la altura del plano normal, nunca por encima del borde ni del rótulo. Una cabeza cortada o pisando la cabecera es **CORREGIR** en el control de calidad (agente y Gemini), nunca un aviso menor: se arregla antes de dar el vídeo por terminado.
 - **Nada se solapa, NUNCA (usuario, 22-nov-2026, «importantísimo»):** ni personajes entre ellos (tampoco el presentador
   con el personaje que entra), ni globos, ni subtítulos con globos. En cada cambio de escena (presentador ↔ personajes,

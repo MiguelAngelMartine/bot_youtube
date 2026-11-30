@@ -1304,6 +1304,10 @@ def _golpes(lista, tr):
     for k in range(1, len(out)):
         if out[k][0] < out[k - 1][1] + 0.05:
             out[k - 1] = (out[k - 1][0], out[k][0] - 0.05, out[k - 1][2])
+    # 30-nov-2026 (fallo real: «CULPABLES» seguía en pantalla al entrar la pantalla final): se va antes del cierre
+    cierre = next((g["t0"] for g in tr if g.get("cierre") and g.get("t0") is not None), None)
+    if cierre is not None:
+        out = [(a, min(b, cierre - 0.35), im) for a, b, im in out if a < cierre - 0.6]
     return out
 
 
@@ -1443,36 +1447,49 @@ def es_medio(quien):
 
 
 def _hoja_periodico(medio, texto):
-    """30-nov-2026 (el usuario: «un trozo de papel imitando un periódico con su texto y su cita»): recorte de periódico
-    con la cabecera del medio y la cita literal, como la hoja del documento (mismas cajas para el subrayado)."""
-    W_ = 920
-    fc = _serif(92, True)
-    tc = 92
-    while fc.getlength(medio) > W_ - 120 and tc > 50:
-        tc -= 4
-        fc = _serif(tc, True)
-    fb = _serif(46, True)
+    """30-nov-2026 (el usuario: «un trozo de papel imitando un periódico con su texto y su cita»; y luego: «que las citas
+    sean atractivas visualmente»): recorte de periódico con cabecera en banda oscura (el NOMBRE del medio en letra, nunca
+    su logo), etiqueta «LO PUBLICA», comilla grande de adorno y la cita en grande, subrayada con rotulador mientras suena.
+    Mismas cajas que el documento para el subrayado."""
+    W_ = 960
     palabras = texto.split()
-    x0, ancho, alto_l = 64, W_ - 128, 66
-    cajas, x, y = [], x0, 200
+    n = len(palabras)
+    tam = 70 if n <= 6 else 62 if n <= 12 else 54 if n <= 20 else 48
+    fb = _serif(tam, True)
+    x0, ancho = 150, W_ - 200
+    alto_l = int(tam * 1.42)
+    cajas, x, y = [], x0, 250
     esp = fb.getlength(" ")
     for w in palabras:
         lw = fb.getlength(w)
         if x + lw > x0 + ancho and x > x0:
             x, y = x0, y + alto_l
-        cajas.append((x, y, x + lw, y + 52))
+        cajas.append((x, y, x + lw, y + int(tam * 1.12)))
         x += lw + esp
-    H_ = y + alto_l + 70
+    H_ = y + alto_l + 60
     im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    papel = np.full((H_, W_, 3), (244, 240, 228), dtype=np.int16)
+    rng = np.random.default_rng(7)
+    papel += rng.integers(-7, 8, size=(H_, W_, 1), dtype=np.int16)          # grano de papel
+    papel += (np.linspace(0, -14, H_)[:, None, None]).astype(np.int16)       # algo más oscuro abajo
+    im.paste(Image.fromarray(np.clip(papel, 0, 255).astype(np.uint8), "RGB"), (0, 0))
     d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, W_ - 1, H_ - 1), fill=(242, 238, 226, 255))
-    for k in range(0, W_, 7):                          # borde de recorte (dentado arriba y abajo)
-        d.polygon([(k, 0), (k + 3.5, 6), (k + 7, 0)], fill=(0, 0, 0, 0))
-        d.polygon([(k, H_), (k + 3.5, H_ - 6), (k + 7, H_)], fill=(0, 0, 0, 0))
-    d.text((W_ / 2, 96), medio, font=fc, fill=(18, 18, 22, 255), anchor="mm")
-    d.line((x0, 160, W_ - x0, 160), fill=(30, 30, 34, 255), width=4)
-    d.line((x0, 168, W_ - x0, 168), fill=(30, 30, 34, 255), width=1)
-    return im, cajas, palabras, fb                    # sin fecha: la cita puede ser de la edición de ayer
+    d.rectangle((0, 0, W_, 150), fill=(22, 22, 28, 255))                    # cabecera
+    fc, tc = _serif(96, True), 96
+    while fc.getlength(medio) > W_ - 300 and tc > 52:
+        tc -= 4
+        fc = _serif(tc, True)
+    d.text((W_ / 2, 78), medio, font=fc, fill=(255, 255, 255, 255), anchor="mm")
+    d.rectangle((0, 150, W_, 162), fill=ROJO + (255,))
+    fe = fuente("Inter-Black.ttf", 30)
+    eti = "LO PUBLICA"
+    we = int(fe.getlength(eti)) + 36
+    d.rounded_rectangle((26, 176, 26 + we, 222), 8, fill=AMARILLO + (255,))
+    d.text((26 + we / 2, 199), eti, font=fe, fill=(20, 20, 24, 255), anchor="mm")
+    d.text((26, 222), "“", font=_serif(190, True), fill=ROJO + (235,), anchor="la")   # comilla de adorno, a la izquierda
+    for k in range(0, W_, 8):                          # borde de recorte, dentado abajo
+        d.polygon([(k, H_), (k + 4, H_ - 7), (k + 8, H_)], fill=(0, 0, 0, 0))
+    return im, cajas, palabras, fb
 
 
 def periodicos(tr):
@@ -1600,9 +1617,15 @@ def _dibuja_escena(fr, e, t, W, H):
     else:
         pan = e["hoja"].copy()
         d = ImageDraw.Draw(pan, "RGBA")
+        marcador = (255, 236, 40, 245) if e["tipo"] == "periodico" else (255, 214, 0, 170)
         for k, (x0, y0_, x1, y1) in enumerate(e["cajas"]):
             if k < len(e["tiempos"]) and e["tiempos"][k] <= t:
-                d.rounded_rectangle((x0 - 6, y0_ + 2, x1 + 6, y1 + 6), 6, fill=(255, 214, 0, 170))
+                if e["tipo"] == "periodico":          # rotulador: franja baja y algo torcida, como a mano
+                    alto_ = y1 - y0_
+                    d.polygon([(x0 - 8, y0_ + alto_ * 0.42), (x1 + 8, y0_ + alto_ * 0.36),
+                               (x1 + 8, y1 + 6), (x0 - 8, y1 + 10)], fill=marcador)
+                else:
+                    d.rounded_rectangle((x0 - 6, y0_ + 2, x1 + 6, y1 + 6), 6, fill=marcador)
         for k, (w, (x0, y0_, x1, y1)) in enumerate(zip(e["palabras"], e["cajas"])):
             d.text((x0, y0_), w, font=e["fb"], fill=(25, 25, 35, 255))
         pan = pan.rotate(1.2, resample=Image.BICUBIC, expand=True)
