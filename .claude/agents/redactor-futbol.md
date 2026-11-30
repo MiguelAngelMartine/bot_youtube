@@ -24,15 +24,15 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
   del **Madrid** o del **Barça** — sus deudas y palancas, las obras del Bernabéu y del Camp Nou (ruidos, retrasos,
   sobrecostes), sus denuncias y juicios (Negreira, Superliga, Florentino contra Tebas…), elecciones, multas, límite
   salarial, comunicados y cruces entre presidentes. En `candidatos.json`, «tipo»: «institucional». Igual de exigente:
-  citas literales comprobadas y neutralidad (si hoy es del Barça, la guasa también alcanza a quien toque). En lo judicial,
+  citas literales comprobadas y neutralidad (si hoy es del Barça, la ironía y el sarcasmo también alcanzan a quien toque). En lo judicial,
   «investigado», «según la denuncia», «presuntamente»: nunca dar por cometido un delito sin sentencia.
 - **Solo noticias del mismo día** (últimas 30 h; el usuario, 29-nov): mira la «FECHA» de cada artículo; nada de días anteriores.
 - Nada de vida privada, morbo ni rumores sin fuente. Nada que no esté en el material del día.
 - **Temas graves, fuera de Grada 47** (racismo, violencia, muertes, lesiones graves, salud mental, sucesos): el
-  presentador es sarcástico y no cabe guasa con eso. Si solo queda un tema grave, no se escribe Short.
+  presentador es sarcástico y no caben ironía ni sarcasmo con eso. Si solo queda un tema grave, no se escribe Short.
 
 ## Neutralidad y tono (memoria del canal)
-- Neutral: ni Madrid ni Barça tienen trato de favor. La guasa reparte: si cae sobre uno, se reequilibra (al otro, al
+- Neutral: ni Madrid ni Barça tienen trato de favor. La ironía y el sarcasmo reparten: si cae sobre uno, se reequilibra (al otro, al
   árbitro, a LaLiga, a la prensa…). Hechos atribuidos; nunca afirmar delitos no juzgados.
 - Presentador **muy irónico y sarcástico**: una pulla en cada cita, **dentro de la frase que la provoca** (ironía
   enlazada, nunca suelta). Nunca anuncia su ironía («esto lo digo yo» sobra: se entiende por su imagen).
