@@ -1379,7 +1379,20 @@ def _escenas(lista, tr):
             l0 = _busca(pal, c["lee"], a[0]) if c.get("lee") else a
             k0 = l0[0] if l0 else a[0]
             k1 = b[1] if b else k0 + len(e["palabras"]) - 1
-            e["tiempos"] = [p[1] for p in pal[k0:k1 + 1]]
+            # cada palabra de la hoja con la que suena (Whisper puede escribir «exdirector» por «ex Director»): se busca
+            # unas pocas palabras más allá; si no aparece, va un poco después de la anterior
+            dichas, tiempos, j = pal[k0:k1 + 1], [], 0
+            for w in e["palabras"]:
+                wn = re.sub(r"[^\w]", "", _n(w))
+                hit = next((x for x in range(j, min(j + 4, len(dichas))) if wn and dichas[x][0] == wn), None)
+                if hit is not None:
+                    tiempos.append(dichas[hit][1])
+                    j = hit + 1
+                elif not wn:                              # «(…)»: no se lee, no se subraya
+                    tiempos.append(float("inf"))
+                else:
+                    tiempos.append((tiempos[-1] if tiempos and tiempos[-1] != float("inf") else dichas[0][1]) + 0.2)
+            e["tiempos"] = tiempos
         out.append(e)
     out.sort(key=lambda e: e["t0"])
     for k in range(1, len(out)):                      # nunca dos a la vez
@@ -1433,9 +1446,8 @@ def _dibuja_escena(fr, e, t, W, H):
     else:
         pan = e["hoja"].copy()
         d = ImageDraw.Draw(pan, "RGBA")
-        n = sum(1 for x in e["tiempos"] if x <= t)
         for k, (x0, y0_, x1, y1) in enumerate(e["cajas"]):
-            if k < n:
+            if k < len(e["tiempos"]) and e["tiempos"][k] <= t:
                 d.rounded_rectangle((x0 - 6, y0_ + 2, x1 + 6, y1 + 6), 6, fill=(255, 214, 0, 170))
         for k, (w, (x0, y0_, x1, y1)) in enumerate(zip(e["palabras"], e["cajas"])):
             d.text((x0, y0_), w, font=e["fb"], fill=(25, 25, 35, 255))
