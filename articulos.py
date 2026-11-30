@@ -34,7 +34,7 @@ def baja(noticia):
             return None, f"HTTP {r.status_code}"
         TUITS.update((u_, i_, noticia["medio"]) for u_, i_ in
                      re.findall(r"https?://(?:twitter|x)\.com/([A-Za-z0-9_]+)/status(?:es)?/(\d+)", r.text))   # tuits incrustados (5-nov)
-        txt = trafilatura.extract(r.text, include_comments=False, include_tables=False, favor_precision=True)
+        txt = trafilatura.extract(r.content, include_comments=False, include_tables=False, favor_precision=True)
         if not txt or len(txt) < 300:
             return None, "sin texto extraible"
         return txt, "ok"
