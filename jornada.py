@@ -531,7 +531,8 @@ class Jornada:
             return True
         partes = [{"text": "Eres el control de calidad visual de un informativo de YouTube. Mira estas hojas de contacto (un "
                    "fotograma por escena) y busca SOLO problemas graves: texto cortado o que se sale, piezas que se tapan, "
-                   "escenas vacías o negras, letras inventadas en las ilustraciones, una foto que claramente no corresponde al "
+                   "escenas vacías o negras, un personaje o el presentador con la cabeza cortada por el borde de arriba o pisando el "
+                   "rótulo superior (o cortado por un lateral más allá del brazo), letras inventadas en las ilustraciones, una foto que claramente no corresponde al "
                    "nombre que la acompaña (p. ej., una multitud o un objeto en un retrato), subtítulos ilegibles. Responde JSON: "
                    "{\"veredicto\": \"APTO\"|\"CORREGIR\", \"problemas\": [\"hoja N: ...\"]}"}]
         for h in hojas:

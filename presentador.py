@@ -1022,6 +1022,11 @@ class Escena:
             x, y = cx - f2.width // 2, H - f2.height + 6
             if self.vertical:                             # la cabeza nunca sube más que el 46 % de la pantalla (globos)
                 y = max(y, int(H * 0.46))
+            else:
+                # 30-nov-2026 (el usuario: «en el vídeo largo el tamaño del presentador en algunos planos se sale porque es
+                # muy grande»): el plano cercano (×1,25) subía la cabeza por encima del borde y del rótulo. Ahora crece
+                # hacia ABAJO: la cabeza se queda a la altura del plano normal y lo que sobra se corta por abajo
+                y = max(y, H - self.alto + 6)
             sh = self._sombra(clave, pose, fig)
             if sh.size != f2.size:
                 sh = sh.resize(f2.size)
