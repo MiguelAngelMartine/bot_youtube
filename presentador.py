@@ -1388,8 +1388,42 @@ def _escenas(lista, tr):
     return out
 
 
+def escenas_validas(lista, fecha, avisa=True):
+    """Veracidad de las escenas de dato (NORMAS §2 y §6): la cifra tiene que estar en el material del día (artículos,
+    redes.md, noticias.json, dossieres) y el documento, LITERAL. Lo que no se comprueba no sale (y se avisa). Como mucho
+    3 escenas por pieza."""
+    import prechequeo as P
+    dia = RAIZ / "dia" / fecha
+    base = P._fuentes(fecha) + " " + P._n(" ".join(f.read_text(encoding="utf-8", errors="ignore")
+                                                    for f in (dia / "dossier").glob("*.md")))
+    buenas, fuera = [], []
+    for c in lista or []:
+        if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento") or not c.get("desde"):
+            fuera.append(f"{c}: formato")
+            continue
+        if c["tipo"] == "cifra":
+            nums = [P._n(c.get("cifra", ""))] + re.findall(r"\d+(?:[.,]\d+)?", c.get("detalle", ""))
+            malos = [x for x in nums if x and f" {P._n(x)} " not in f" {base} "]
+            if not P._n(c.get("cifra", "")) or malos:
+                fuera.append(f"cifra «{c.get('cifra')} {c.get('unidad', '')}»: no está en las fuentes ({', '.join(malos)})")
+                continue
+        else:
+            txt = re.sub(r"\(?(…|\.\.\.)\)?", " ", c.get("texto", ""))
+            if len(P._n(txt).split()) < 5 or P._n(txt) not in base:
+                fuera.append(f"documento «{txt[:60]}…»: no está literal en las fuentes")
+                continue
+        buenas.append(c)
+    if len(buenas) > 3:
+        fuera += [f"escena de más: {c.get('tipo')} «{c.get('desde')}»" for c in buenas[3:]]
+        buenas = buenas[:3]
+    if fuera and avisa:
+        print("AVISO escenas de dato quitadas:", "; ".join(fuera))
+    return buenas
+
+
 def _dibuja_escena(fr, e, t, W, H):
-    y0 = int(H * 0.43) + 10
+    vertical = H > W
+    y0 = int(H * 0.43) + 10 if vertical else 120
     dt = t - e["t0"]
     sc = 1.0 + 0.06 * (1 - ease(min(1.0, dt / 0.18)))   # entra con un leve rebote (corte seco, sin fundido)
     if e["tipo"] == "cifra":
@@ -1406,6 +1440,8 @@ def _dibuja_escena(fr, e, t, W, H):
         for k, (w, (x0, y0_, x1, y1)) in enumerate(zip(e["palabras"], e["cajas"])):
             d.text((x0, y0_), w, font=e["fb"], fill=(25, 25, 35, 255))
         pan = pan.rotate(1.2, resample=Image.BICUBIC, expand=True)
+    if not vertical:                                  # largo: la tarjeta, centrada y sin pisar el subtítulo de abajo
+        sc *= min(1.0, (700 if e["tipo"] == "cifra" else 820) / pan.height)
     if sc != 1.0:
         pan = pan.resize((int(pan.width * sc), int(pan.height * sc)), Image.LANCZOS)
     sombra = Image.new("RGBA", pan.size, (0, 0, 0, 0))
@@ -1501,7 +1537,7 @@ def short(fecha, n):
         if k_ and g.get("puente"):                     # se queda en su fondo: no vuelve al general debajo de ella
             fondos_tr[k_] = fondos_tr[k_ - 1]
     esc = Escena(tr, total, env, 1080, 1920, fondos_tr, cargos, medios, vertical=True)
-    escenas = _escenas(S.get("escenas_dato") or [], tr)     # 30-nov-2026: la cifra o el documento en el sitio del presentador
+    escenas = _escenas(escenas_validas(S.get("escenas_dato"), fecha), tr)     # 30-nov-2026: la cifra o el documento en el sitio del presentador
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas]
     esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] == "documento"]
     dibujados = sorted(q for q, f in esc.figs.items() if f is not None)
@@ -1657,18 +1693,40 @@ def largo(fecha):
     textos = [s.get("titulo", "") + ". " + " ".join(p.get("di", "") for p in s["pasos"]) for s in secs]
     f_sec = elige_fondos(textos, fondos, dia / "fondos_elegidos.json")
     esc = Escena(tr, total, env, 1920, 1080, [f_sec[k] for k in sec_de], cargos, {}, vertical=False)
+    # 30-nov-2026: escenas de dato de cada pieza (la cifra o el documento en el sitio del presentador). Vienen en la
+    # sección de episodio.json o, si el editor de cierre no las copió, en el bloque del redactor con el mismo título.
+    bloques = {}
+    for f in sorted((dia / "bloques").glob("*.json")):
+        try:
+            b = json.loads(f.read_text(encoding="utf-8"))
+            bloques[_n(b.get("titulo", ""))] = b.get("escenas_dato") or []
+        except (ValueError, OSError):
+            pass
+    escenas = []
+    for k, s_ in enumerate(secs):
+        lista = s_.get("escenas_dato") or bloques.get(_n(s_.get("titulo", ""))) or []
+        if lista:
+            escenas += _escenas(escenas_validas(lista, fecha), [g for g, kk in zip(tr, sec_de) if kk == k])
+    escenas.sort(key=lambda e: e["t0"])
+    esc.ocultos = [(e["t0"], e["t1"]) for e in escenas]
+    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] == "documento"]
     (dia / "personajes_presentador.json").write_text(json.dumps(sorted(q for q, f in esc.figs.items() if f is not None),
                                                                 ensure_ascii=False), encoding="utf-8")
     t_sec = {}
     for g, k in zip(tr, sec_de):
         t_sec.setdefault(k, g["t0"])
     cortes = [t_sec[k] for k in sorted(t_sec)[1:]] + [g["t0"] - 0.3 for g in tr if g["tipo"] == "Q"]
-    musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.0, [], efectos=(),   # sin efectos al entrar/salir
+    musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.0, [],   # sin efectos al entrar/salir; sí con la cifra
+                  efectos=sorted((e["t0"] + (0.55 if e["tipo"] == "cifra" else 0.0),
+                                  "golpe" if e["tipo"] == "cifra" else "entrada") for e in escenas),
                   con_sintonia=True)
     fl, ft = fuente("Inter-Black.ttf", 34), fuente("Inter-Black.ttf", 30)
     lw = int(fl.getlength("EL HOYFORMATIVO"))
 
     def encabezado(fr, t):
+        for e in escenas:                               # 30-nov: escena de dato (cifra o documento)
+            if e["t0"] <= t <= e["t1"]:
+                _dibuja_escena(fr, e, t, 1920, 1080)
         d = ImageDraw.Draw(fr)
         d.rounded_rectangle((1920 - lw - 76, 36, 1920 - 40, 96), 14, fill=ROJO + (235,))
         d.text((1920 - lw - 58, 44), "EL HOYFORMATIVO", font=fl, fill="white")

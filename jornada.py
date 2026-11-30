@@ -654,7 +654,7 @@ class Jornada:
             extra = (" Es un Short de LAS MEJORES FRASES de una sola persona (campo \"frases\"): salen TODAS sus frases "
                      "literales «», en ese orden, cada una con su contexto breve, sin declarar ganador ni valorar quién "
                      "estuvo mejor (NORMAS.md §3).") if mf else ""
-            self.claude("redactor", extra.strip() + f" Reescribe SOLO los campos \"voz\", \"ambiente\", \"quien_citas\" y \"golpes\" de {j.name} (un Short vertical de "
+            self.claude("redactor", extra.strip() + f" Reescribe SOLO los campos \"voz\", \"ambiente\", \"quien_citas\", \"golpes\" y \"escenas_dato\" de {j.name} (un Short vertical de "
                         "25-40 s). Tono Vikingo ácido y desenfadado con coletillas y frases hechas (lee tu agente y "
                         "NORMAS.md (§4)). Usa SOLO el tema de ESTE Short (su gancho, cita, contexto y réplica); "
                         "PROHIBIDO colar material de otros Shorts o bloques (bleed). Escribe para el formato PRESENTADOR "
@@ -682,7 +682,18 @@ class Jornada:
                         "dicen, así: [{\"cuando\": \"reclutas\", \"texto\": \"RECLUTAS\"}, {\"cuando\": \"primos\", "
                         "\"texto\": \"PRIMOS\"}] («cuando» = la palabra tal cual se dice en voz, sin puntuación; «texto» = "
                         "1-2 palabras en mayúsculas, sin insultos ni valoraciones); si el remate no tiene una palabra que "
-                        "lo resuma, [].",
+                        "lo resuma, []. En \"escenas_dato\" (30-nov-2026, NORMAS.md §4 «Noticias sin personajes» y §6 "
+                        "«Escenas de dato»: la cifra o el documento ocupan el sitio del presentador): si el Short (o un tramo "
+                        "suyo) no tiene citas, pon 1-3 escenas con la cifra más llamativa del material (tal cual está en las "
+                        "fuentes) o la frase LITERAL de un documento oficial (ley, BOE, sentencia, comunicado) que la voz lee "
+                        "letra a letra; entre dos escenas, siempre una frase irónica del presentador. Formato: "
+                        "[{\"tipo\": \"cifra\", \"desde\": \"se constituyen\", \"hasta\": \"de la mañana\", \"cifra\": "
+                        "\"23\", \"unidad\": \"DIC\", \"rotulo\": \"Se constituyen las Cortes\", \"detalle\": \"a las "
+                        "10:00\", \"fuente\": \"BOE\"}, {\"tipo\": \"documento\", \"desde\": \"lo deja escrito\", \"lee\": "
+                        "\"si transcurrido\", \"hasta\": \"nuevas elecciones\", \"titulo\": \"Constitución Española\", "
+                        "\"articulo\": \"Artículo 99.5\", \"texto\": \"texto literal (…)\", \"fuente\": \"Texto literal · "
+                        "BOE\"}] («desde», «hasta» y «lee» = palabras tal cual se dicen en voz, sin puntuación). Si el Short "
+                        "va de citas y no hace falta, [].",
                         j.relative_to(RAIZ), modelo="opus", motivo="el guion de los Shorts siempre lo escribe Opus")
         import shorts_guion as SG                          # 19-nov (usuario: «estás repitiendo partes»): control medible
         for j in jsons:

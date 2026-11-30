@@ -35,7 +35,7 @@ lo de dentro de las citas y los nombres propios, como aviso en el informe.
 En los fotogramas donde la voz está narrando, **al pie** tiene que verse el **subtítulo** (texto del guion en BLANCO con las palabras clave en AMARILLO). Marca **CORREGIR** si en algún tramo narrado **no hay subtítulo**, si no está en blanco y amarillo, si tapa algo importante o si no corresponde a lo que se oye.
 
 ## 3. SIEMPRE un personaje en la escena, y es QUIEN DICE la cita (muy importante)
-**Cada escena tiene que llevar el recorte real de una persona** (quien dice la cita, o la persona a la que se refiere el texto). Marca **CORREGIR** si **alguna escena sale sin personaje** (escenario vacío: queda vacío, no se permite). Y cuando hay una cita «...», la **foto tiene que ser la persona que dice ESA cita** en ese momento. Marca **CORREGIR** si:
+**Cada escena tiene que llevar el recorte real de una persona** (quien dice la cita, o la persona a la que se refiere el texto). Marca **CORREGIR** si **alguna escena sale sin personaje** (escenario vacío: queda vacío, no se permite). **Excepción (30-nov-2026, NORMAS.md §6 «Escenas de dato»):** mientras se ve una tarjeta de **cifra** o de **documento**, el presentador no está a propósito; es correcto si la tarjeta entra cuando la voz dice su dato, no pisa el subtítulo y, en el documento, el subrayado va con la voz. Y cuando hay una cita «...», la **foto tiene que ser la persona que dice ESA cita** en ese momento. Marca **CORREGIR** si:
 - la foto muestra a **otra persona** (p. ej. el destinatario en vez de quien habla);
 - **la misma foto** aparece para citas de **personas distintas** a lo largo del vídeo (fallo típico en «La campaña en frases»);
 - sale una Polaroid de alguien que **no** dice ninguna cita ahí.

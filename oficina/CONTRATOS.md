@@ -48,8 +48,13 @@ Ordenado de más a menos medios. Solo política española y sus consecuencias (n
 **`bloques/NN.json`** (Redactor, NN = 01, 02...; los breves van juntos en el último). Es una sección con el formato de `episodio.json`:
 ```json
 {"titulo": "...", "tono": "normal", "fuentes": ["..."],
- "pasos": [{"di": "texto que lee la voz", "ve": {"tipo": "...", "...": "..."}}]}
+ "pasos": [{"di": "texto que lee la voz", "ve": {"tipo": "...", "...": "..."}}],
+ "escenas_dato": [{"tipo": "cifra", "desde": "...", "hasta": "...", "cifra": "23", "unidad": "DIC", "rotulo": "...",
+                   "detalle": "...", "fuente": "..."},
+                  {"tipo": "documento", "desde": "...", "lee": "...", "hasta": "...", "titulo": "...", "articulo": "...",
+                   "texto": "literal (…)", "fuente": "..."}]}
 ```
+`escenas_dato` (opcional, 30-nov-2026; también en `shorts/short_N.json`): ver NORMAS.md §6 «Escenas de dato».
 
 ## Fase 4
 **`revision/verificacion.md`**, **`revision/neutralidad.md`** y **`revision/cumplimiento.md`**: una sección por bloque con el veredicto `APTO` o `CORREGIR`. Cada problema va con la frase exacta y el cambio propuesto.

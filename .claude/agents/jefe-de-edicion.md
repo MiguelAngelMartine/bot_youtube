@@ -49,6 +49,7 @@ Decide la escaleta y escríbela en `dia/<fecha>/escaleta.json` (formato en `ofic
 - Una historia que sigue (por ejemplo, el día 4 de un accidente) solo entra si hay **novedades**, y el enfoque es la novedad, no repetir lo de ayer.
 - Si `correcciones.md` trae algo, marca `"correccion": true`.
 - Suma de segundos de los bloques: 100-112 (con la despedida, 2:00 como mucho; formato «2 minutos» desde el 23-nov-2026). 4 bloques y sin breves aparte; el PRIMERO, el cruce más duro del día.
+- **Noticias sin personajes (30-nov-2026, NORMAS.md §4):** una noticia sin citas ni cruces solo entra si tiene un documento literal (ley, BOE, sentencia, comunicado), una cifra con chispa o un «antes y ahora» comprobable; ponlo en el `enfoque` («escenas de dato: la cifra 23 DIC y el artículo 99.5»). Sin nada de eso, fuera o en una frase dentro de otra pieza.
 - Los temas con un solo medio o sin hechos contrastados pueden ir como breve atribuido o quedarse fuera.
 - **Variedad:** si un tema domina (como una tragedia), divídelo en bloques con ángulos distintos (investigación, responsabilidad política...) en vez de un bloque enorme.
 
