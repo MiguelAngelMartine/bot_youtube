@@ -948,6 +948,17 @@ class Escena:
             self._esc_v = max(0.6, e)
         return self._esc_v
 
+    def _cabeza(self, fig):
+        """Columnas (x0, x1) que ocupa la cabeza: la parte opaca del 16 % de arriba de la figura."""
+        k = id(fig)
+        if not hasattr(self, "_cab"):
+            self._cab = {}
+        if k not in self._cab:
+            a = np.asarray(fig.getchannel("A"))[: max(1, int(fig.height * 0.16))] > 40
+            cols = np.nonzero(a.any(axis=0))[0]
+            self._cab[k] = (int(cols[0]), int(cols[-1])) if len(cols) else (0, fig.width)
+        return self._cab[k]
+
     def _pos(self, clave, lado, g_cruce):
         W, H = self.W, self.H
         if self.vertical:
@@ -1023,6 +1034,15 @@ class Escena:
             x, y = cx - f2.width // 2, H - f2.height + 6
             if self.vertical:                             # la cabeza nunca sube más que el 46 % de la pantalla (globos)
                 y = max(y, int(H * 0.46))
+                # 30-nov-2026 (el usuario: «el de la izquierda no se ve completo»): en un cruce se dejaba salir hasta un
+                # 32 % de la figura por el borde y, con una pose abierta, lo que salía era media cara. La CABEZA queda
+                # siempre entera y dentro (lo que se corta, en todo caso, es el brazo de fuera)
+                if clave != "P" and en_cruce:
+                    hx0, hx1 = self._cabeza(f2)
+                    if x + hx0 < 24:
+                        x = 24 - hx0
+                    elif x + hx1 > W - 24:
+                        x = W - 24 - hx1
             else:
                 # 30-nov-2026 (el usuario: «en el vídeo largo el tamaño del presentador en algunos planos se sale porque es
                 # muy grande»): el plano cercano (×1,25) subía la cabeza por encima del borde y del rótulo. Ahora crece

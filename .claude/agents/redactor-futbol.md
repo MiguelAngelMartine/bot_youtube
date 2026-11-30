@@ -35,6 +35,7 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
   presentador es sarcástico y no caben ironía ni sarcasmo con eso. Si solo queda un tema grave, no se escribe Short.
 
 ## Neutralidad y tono (memoria del canal)
+- **EL FORMATO: una conversación (NORMAS §6, 30-nov-2026, el usuario: «esto es lo que busco»):** junta a 2-4 personas dando su versión del mismo hecho, en cruces de dos (`quien_citas` con varias personas), como si conversaran; tú haces de moderador irónico entre una versión y otra. Busca sus palabras también en los vídeos transcritos de articulos/ («vídeo transcrito con Whisper»): lo que se oye ahí vale como cita literal.
 - **El modelo que engancha (NORMAS §6, 30-nov-2026, el Short de los audios del VAR):** elige antes lo que se cuenta «desde dentro» (audios del VAR, cámara del árbitro, conversaciones captadas, imágenes inéditas) que una rueda de prensa o un titular; cuéntalo como una ESCENA con desenlace; abre con una PERSONA diciendo su frase más fuerte (nunca con un medio); que hablen personas con cara (medios, solo de fuente secundaria); cada persona en su sitio (`fondos_quien`); sin cifras si no hacen falta; y cierra con una pregunta de DOS BANDOS («¿Mejor cámara o mejor actor?»).
 - Neutral: ni Madrid ni Barça tienen trato de favor. La ironía y el sarcasmo reparten: si cae sobre uno, se reequilibra (al otro, al
   árbitro, a LaLiga, a la prensa…). Hechos atribuidos; nunca afirmar delitos no juzgados.

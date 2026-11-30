@@ -311,7 +311,35 @@ class JornadaFutbol:
                 ok += 1
         (self.dia / "candidatos.json").write_text(json.dumps(cands, ensure_ascii=False, indent=1), encoding="utf-8")
         self.parte(f"artículos: {ok}/{len(todas)} con texto completo")
+        self.videos(A.TUITS)
         return ok > 0
+
+    def videos(self, tuits, maximo=2, intentos=4):
+        """30-nov-2026 (el usuario: «muchos de estos diálogos salen de vídeos y hay que transcribirlos»): los tuits con
+        vídeo que incrustan los artículos de los candidatos, si son de una cuenta de la lista cerrada (futbol/fuentes.py),
+        se bajan y se transcriben con Whisper (videos.py) a articulos/: lo que se oye vale como cita literal."""
+        reg_f = self.dia / "videos.json"
+        hechos = self.json(reg_f) or {}
+        cuentas = {h.lower(): n for g in F.X.values() for n, h in g.items()}
+        pend = [(c, i, m) for c, i, m in sorted(tuits) if c.lower() in cuentas and f"{c}/{i}" not in hechos][:intentos]
+        if not pend:
+            return
+        import videos as V
+        n = 0
+        for c, i, m in pend:
+            if n >= maximo:
+                break
+            url = f"https://x.com/{c}/status/{i}"
+            try:
+                r = V.transcribe(url, self.dia, medio=f"{cuentas[c.lower()]} (@{c})")
+            except Exception as ex:
+                r = None
+                self.parte(f"vídeo {url}: sin transcribir ({type(ex).__name__})")
+            hechos[f"{c}/{i}"] = str(r) if r else ""
+            if r:
+                n += 1
+                self.parte(f"vídeo de @{c} (incrustado en {m}) transcrito: {Path(r).name}")
+        reg_f.write_text(json.dumps(hechos, ensure_ascii=False, indent=1), encoding="utf-8")
 
     def misma_historia(self, hechos):
         """29-nov-2026 (el usuario: «veo todas las noticias muy parecidas en el mismo vídeo continuamente»): el Madrid-Alavés
