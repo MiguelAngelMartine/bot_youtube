@@ -63,7 +63,7 @@ Mira `dia/2026-11-29-futbol/shorts/short_3.json` como modelo. Campos:
   `kicker` (2-4 palabras en mayúsculas), `cita` (= el gancho literal), `destaca` (1 palabra de la cita), `fuente` y
   `enlace` (del gancho), `contexto` (hechos y fuentes), `pregunta`, `voz`, `titulo` (≤ 90 caracteres + « #Shorts», con la
   frase y quién la dice por su nombre conocido), `hashtags`, `etiquetas`, `fuentes` (enlaces).
-- `quien_citas` {cita tal cual va en «» de voz: «Nombre Apellido»}: TODAS las citas de voz.
+- `quien_citas` {cita tal cual va en «» de voz: «Nombre Apellido»}: TODAS las citas de voz, con quien las DICE de verdad (si es un titular o una frase de un medio, el medio; nunca la persona de la que se habla). Manda sobre `quien`: el 30-nov-2026 el titular de El Triangle «Laporta esconde…» salió en un globo de Laporta porque `quien` era Laporta.
 - `fuentes_citas` {cita: medio} (el globo dice «según <medio>»; nombre corto: «Sport», «Mundo Deportivo», «X»).
 - `fondos_quien` {persona: fondo}: SOLO ficheros de `futbol/imagenes/Fondos/` (lista en `material.md`), el de su papel
   (jugador del Madrid → vestuario o Bernabéu; árbitro de VAR → sala VAR; entrenador → sala de prensa de su club…).

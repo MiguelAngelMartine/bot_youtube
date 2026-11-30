@@ -1812,6 +1812,8 @@ def short(fecha, n):
     rep = S.get("replica") or {}
     def quien_de(c):
         nc = _n(c)
+        if nc in quien_cita:                                  # 30-nov-2026: «quien_citas» manda siempre (ver arriba)
+            return quien_cita[nc]
         if rep and _n(rep.get("cita")) == nc:
             return rep.get("quien")
         if nc in citas_medio or _n(S.get("cita")) == nc:      # sus frases (Shorts de «mejores frases») y su cita
@@ -1827,8 +1829,11 @@ def short(fecha, n):
                 return duenos.pop()
         return None
     quien_cita = {_n(c): q for c, q in (S.get("quien_citas") or {}).items()}
-    conocidas_citas = [(_n(S.get("cita")), quien)] + [(c, quien) for c in citas_medio] + \
-        ([(_n(rep.get("cita")), rep.get("quien"))] if rep.get("cita") else []) + list(quien_cita.items()) + \
+    # 30-nov-2026 (fallo real: el titular de El Triangle «Laporta esconde más de 100 millones…» salió en un globo de
+    # LAPORTA, porque «cita» se daba por dicha por «quien», el protagonista): manda SIEMPRE «quien_citas», y va primero
+    conocidas_citas = list(quien_cita.items()) + \
+        [(_n(S.get("cita")), quien_cita.get(_n(S.get("cita")), quien))] + [(c, quien) for c in citas_medio] + \
+        ([(_n(rep.get("cita")), rep.get("quien"))] if rep.get("cita") else []) + \
         [(_n(g.get("cita")), g.get("quien")) for g in (S.get("segmentos") or []) if isinstance(g, dict) and g.get("cita")]
     conocidas_citas = [(c, q) for c, q in conocidas_citas if c and q]
     tr = tramos_de(cuerpo, quien, conocidas, quien_de=quien_de)

@@ -349,7 +349,9 @@ def subir_shorts(dia_txt, solo=None):
         titulo = S["titulo"].strip()
         try:                                             # 23-nov-2026: la frase del título, con el nombre de quien la dijo
             import titulos as TT
-            cs = [(S.get("cita", ""), S.get("quien", ""))] + [((S.get("replica") or {}).get("cita", ""),
+            # 30-nov-2026 (fallo real: «…»: Laporta, El Triangle… con el titular de El Triangle): manda «quien_citas»
+            qc = S.get("quien_citas") or {}
+            cs = [(S.get("cita", ""), qc.get(S.get("cita", ""), S.get("quien", "")))] + [((S.get("replica") or {}).get("cita", ""),
                                                                (S.get("replica") or {}).get("quien", ""))]
             cs += list((S.get("quien_citas") or {}).items()) + [(f.get("cita", ""), S.get("quien", ""))
                                                                 for f in S.get("frases") or []]
