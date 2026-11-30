@@ -1442,7 +1442,12 @@ def _dibuja_escena(fr, e, t, W, H):
     if e["tipo"] == "cifra":
         pan = e["panel"].copy()
         num = _numero_cifra(e, min(1.0, dt / 0.55))
-        pan.alpha_composite(num, ((pan.width - num.width) // 2 + 10, 150))
+        if "_k" not in e:                             # 30-nov-2026 (fallo real: «116 ESCAÑOS» se salía del panel): la
+            fin = _numero_cifra(e, 1.0)               # escala se fija con el número final y vale para toda la cuenta
+            e["_k"] = min(1.0, (pan.width - 80) / fin.width)
+        if e["_k"] < 1.0:
+            num = num.resize((max(1, int(num.width * e["_k"])), max(1, int(num.height * e["_k"]))), Image.LANCZOS)
+        pan.alpha_composite(num, ((pan.width - num.width) // 2 + 10, 150 + (360 - num.height) // 2))
     else:
         pan = e["hoja"].copy()
         d = ImageDraw.Draw(pan, "RGBA")
