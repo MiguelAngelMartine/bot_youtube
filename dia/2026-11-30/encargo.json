@@ -1,0 +1,29 @@
+{
+ "monografico": {
+  "tema": "las reacciones y comentarios de los políticos al resultado de las elecciones generales del 29-N",
+  "claves": ["resultado", "escrutinio", "escaños", "elecciones", "29-N", "noche electoral", "valoración", "reacciones"],
+  "instrucciones": "Decisión del director (30-nov-2026): el vídeo largo trata SOLO de las reacciones y comentarios de los principales políticos al resultado de las generales del 29-N (discursos de la noche electoral y declaraciones de hoy), cada uno con su cita LITERAL contrastada. Las cifras de escaños y votos, solo las del escrutinio oficial y tal como las dan los medios. Equilibrio: cada líder con tiempo parecido y la guasa repartida a todos por igual; sin declarar ganadores morales ni pedir nada. Uno de los bloques puede ser Podemos e Irene Montero (ver short_tema). Nada de otros temas del día."
+ },
+ "short_tema": {
+  "tema": "Podemos se queda sin escaños propios e Irene Montero deja la política",
+  "instrucciones": "El PRIMER Short trata solo de esto: el resultado de Podemos en el 29-N (con sus siglas no obtiene ningún escaño; en torno al 0,3 % de los votos y Montero cerca del 1 % en Madrid, cifras del escrutinio tal como las dan los medios) y el anuncio de Irene Montero de que deja su escaño en el Parlamento Europeo y la política institucional, con su frase LITERAL (p. ej. el «mandato de las urnas»). OJO, VERACIDAD: según Público y ElNacional, dos candidatas de Podemos entran en el Congreso dentro de listas de coalición; si el material lo confirma hay que decirlo («sin escaños con sus siglas»), nunca afirmar que Podemos no tendrá ningún diputado. OJO: es Irene Montero (Podemos), NO María Jesús Montero (PSOE). Si hay reacciones de Ione Belarra o de otros partidos, se pueden sumar. Tono irónico pero respetuoso, sin burla personal. Máximo 45 s.",
+  "busca_x": true
+ },
+ "busca_x": {
+  "cuentas": {
+   "Podemos": "PODEMOS",
+   "Irene Montero": "IreneMontero",
+   "Ione Belarra": "ionebelarra"
+  },
+  "busqueda": ["Irene Montero", "Podemos"],
+  "horas": 36
+ },
+ "claves": ["Podemos", "Irene Montero"],
+ "num_shorts": 2,
+ "fuentes_director": [
+  "https://www.publico.es/politica/irene-montero-queda-fuera-congreso-podemos-logra-dos-escanos-iba-coalicion.html",
+  "https://www.elnacional.cat/es/politica/irene-montero-anuncia-deja-politica-despues-fiasco-podemos_1733060_102.html",
+  "https://www.democrata.es/politica/ampliacion-irene-montero-deja-su-escano-europeo-y-abandona-la-politica-institucional-tras-el-batacazo-electoral-de-podemos/"
+ ],
+ "nota": "Encargo del usuario del 30-nov-2026 (07:27): «Los videos de política de hoy tienen que centrarse en las reacciones de los políticos después del resultado de las elecciones. Un shorts específico a Podemos y que no obtiene representantes e Irene montero deja la política»."
+}
