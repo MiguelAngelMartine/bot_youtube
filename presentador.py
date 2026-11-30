@@ -419,6 +419,7 @@ def sin_imagen(tr):
 
 
 def avisa_sin_imagen(fecha, pieza, faltan):
+    faltan = [q for q in faltan if not es_medio(q)]     # 30-nov-2026: un medio sale en su recorte de periódico
     if not faltan:
         return
     txt = (f"{pieza}: falta la imagen de {', '.join(faltan)} en Imagenes/Políticos. Su cita la ha leído el presentador "
@@ -1358,7 +1359,17 @@ def _panel_cifra(c):
     d.rounded_rectangle(((W_ - w) // 2, 44, (W_ + w) // 2, 44 + tam + 34), 18, fill=ROJO + (255,))
     d.text((W_ / 2, 44 + (tam + 34) / 2), rot, font=f, fill=(255, 255, 255, 255), anchor="mm")
     if c.get("detalle"):
-        d.text((W_ / 2, 560), c["detalle"], font=fuente("Inter-Bold.ttf", 64), fill=(255, 255, 255, 255), anchor="mm")
+        # 30-nov-2026 (fallo real: «Vinícius: 61 %, según Defensa Central» se cortaba por los dos lados): encoge hasta
+        # caber y, si ni así, va en dos líneas
+        tam_d, txt_d = 64, c["detalle"]
+        fd = fuente("Inter-Bold.ttf", tam_d)
+        while fd.getlength(txt_d) > W_ - 80 and tam_d > 46:
+            tam_d -= 2
+            fd = fuente("Inter-Bold.ttf", tam_d)
+        lineas_d = [txt_d] if fd.getlength(txt_d) <= W_ - 80 else envuelve(txt_d, fd, W_ - 80)[:2]
+        for k_, l_ in enumerate(lineas_d):
+            d.text((W_ / 2, 560 + (k_ - (len(lineas_d) - 1) / 2) * tam_d * 1.15), l_, font=fd,
+                   fill=(255, 255, 255, 255), anchor="mm")
     if c.get("fuente"):
         d.text((W_ / 2, H_ - 52), f"Fuente: {c['fuente']}", font=fuente("Inter-SemiBold.ttf", 34),
                fill=(175, 182, 200, 255), anchor="mm")
@@ -1406,6 +1417,94 @@ def _hoja_documento(c):
     if c.get("fuente"):
         d.text((W_ / 2, H_ - 50), c["fuente"], font=ff, fill=(120, 112, 95, 255), anchor="mm")
     return im, cajas, palabras, fb
+
+
+_MEDIOS = None
+
+
+def es_medio(quien):
+    """30-nov-2026: ¿quien dice la cita es un medio (AS, Sport, Marca, El País…)? Los de los dos canales."""
+    global _MEDIOS
+    if _MEDIOS is None:
+        noms = {"Marca", "AS", "Diario AS", "Sport", "Mundo Deportivo", "Relevo", "Defensa Central", "El Desmarque",
+                "Estadio Deportivo", "Culemanía", "Libertad Digital", "esRadio", "Cadena SER", "la SER", "SER", "COPE",
+                "Onda Cero", "RTVE", "TVE", "El País", "El Mundo", "ABC", "elDiario.es", "La Vanguardia", "Europa Press",
+                "20minutos", "El Confidencial", "La Razón", "Público", "EFE", "El Español", "OKDiario", "El Periódico",
+                "Fútbolgate", "The Athletic", "L'Équipe", "Gazzetta dello Sport", "Mediaset", "Telemadrid"}
+        try:
+            import importlib.util
+            sp = importlib.util.spec_from_file_location("fuentes_futbol", RAIZ / "futbol" / "fuentes.py")
+            ff = importlib.util.module_from_spec(sp); sp.loader.exec_module(ff)
+            noms |= {re.split(r" · | \(", k)[0].strip() for k in list(ff.MEDIOS) + list(ff.X.get("Medios", {}))}
+        except Exception:
+            pass
+        _MEDIOS = {_n(x) for x in noms if x}
+    return _n(quien or "") in _MEDIOS
+
+
+def _hoja_periodico(medio, texto):
+    """30-nov-2026 (el usuario: «un trozo de papel imitando un periódico con su texto y su cita»): recorte de periódico
+    con la cabecera del medio y la cita literal, como la hoja del documento (mismas cajas para el subrayado)."""
+    W_ = 920
+    fc = _serif(92, True)
+    tc = 92
+    while fc.getlength(medio) > W_ - 120 and tc > 50:
+        tc -= 4
+        fc = _serif(tc, True)
+    fb = _serif(46, True)
+    palabras = texto.split()
+    x0, ancho, alto_l = 64, W_ - 128, 66
+    cajas, x, y = [], x0, 200
+    esp = fb.getlength(" ")
+    for w in palabras:
+        lw = fb.getlength(w)
+        if x + lw > x0 + ancho and x > x0:
+            x, y = x0, y + alto_l
+        cajas.append((x, y, x + lw, y + 52))
+        x += lw + esp
+    H_ = y + alto_l + 70
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W_ - 1, H_ - 1), fill=(242, 238, 226, 255))
+    for k in range(0, W_, 7):                          # borde de recorte (dentado arriba y abajo)
+        d.polygon([(k, 0), (k + 3.5, 6), (k + 7, 0)], fill=(0, 0, 0, 0))
+        d.polygon([(k, H_), (k + 3.5, H_ - 6), (k + 7, H_)], fill=(0, 0, 0, 0))
+    d.text((W_ / 2, 96), medio, font=fc, fill=(18, 18, 22, 255), anchor="mm")
+    d.line((x0, 160, W_ - x0, 160), fill=(30, 30, 34, 255), width=4)
+    d.line((x0, 168, W_ - x0, 168), fill=(30, 30, 34, 255), width=1)
+    return im, cajas, palabras, fb                    # sin fecha: la cita puede ser de la edición de ayer
+
+
+def periodicos(tr):
+    """30-nov-2026: escenas «periodico» para las citas de un MEDIO (sin figura: la lee el presentador). El recorte ocupa
+    el sitio del presentador y la cita se subraya palabra a palabra mientras suena, como el documento."""
+    out = []
+    for g in tr:
+        if g["tipo"] != "P" or not g.get("sin_imagen") or not es_medio(g["sin_imagen"]) or not g.get("pal"):
+            continue
+        texto = (g.get("cita") or re.sub(r"^«|»$", "", g["di"].strip())).strip()
+        texto = f"«{texto.strip('«»')}»"
+        e = {"tipo": "periodico", "medio": g["sin_imagen"], "t0": max(0.0, g["t0"] - 0.35), "t1": g["t1"] + 0.35}
+        e["hoja"], e["cajas"], e["palabras"], e["fb"] = _hoja_periodico(g["sin_imagen"], texto)
+        dichas, tiempos, j = [(re.sub(r"[^\w]", "", _n(w)), a) for w, a, _ in g["pal"]], [], 0
+        for w in e["palabras"]:
+            wn = re.sub(r"[^\w]", "", _n(w))
+            hit = next((x for x in range(j, min(j + 4, len(dichas))) if wn and dichas[x][0] == wn), None)
+            if hit is not None:
+                tiempos.append(dichas[hit][1]); j = hit + 1
+            else:
+                tiempos.append((tiempos[-1] if tiempos else g["t0"]) + 0.2)
+        e["tiempos"] = tiempos
+        out.append(e)
+    return out
+
+
+def _junta_escenas(escenas):
+    escenas.sort(key=lambda e: e["t0"])
+    for k in range(1, len(escenas)):                  # nunca dos a la vez
+        if escenas[k]["t0"] < escenas[k - 1]["t1"]:
+            escenas[k - 1]["t1"] = escenas[k]["t0"] - 0.05
+    return escenas
 
 
 def _escenas(lista, tr):
@@ -1576,7 +1675,7 @@ def short(fecha, n):
         tr.append({"tipo": "P", "di": cierre, "cierre": True})
     faltan = sin_imagen(tr)
     # 28-nov-2026: aviso si una cita del guion se queda sin dueño (la lee el presentador y no sale el político)
-    dichas = {_n(g.get("cita")) for g in tr if g["tipo"] == "Q"}
+    dichas = {_n(g.get("cita")) for g in tr if g.get("cita")}   # 30-nov: también las que lee el presentador (sin figura)
     sueltas = [c for c in re.findall(r"«([^»]+)»", cuerpo) if len(c.split()) >= MIN_PAL_CITA and _n(c) not in dichas]
     if sueltas:
         txt = (f"Short {n}: no sé quién dice {len(sueltas)} cita(s) y las lee el presentador sin el político: "
@@ -1605,8 +1704,9 @@ def short(fecha, n):
             fondos_tr[k_] = fondos_tr[k_ - 1]
     esc = Escena(tr, total, env, 1080, 1920, fondos_tr, cargos, medios, vertical=True)
     escenas = _escenas(escenas_validas(S.get("escenas_dato"), fecha), tr)     # 30-nov-2026: la cifra o el documento en el sitio del presentador
+    escenas = _junta_escenas(escenas + periodicos(tr))      # 30-nov-2026: la cita de un medio, en su recorte de periódico
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas]
-    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] == "documento"]
+    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico")]
     dibujados = sorted(q for q, f in esc.figs.items() if f is not None)
     if dibujados:                                      # personas reales ilustradas: subir.py lo declara (contenido sintético)
         S["sintetico"], S["personajes"] = True, dibujados
@@ -1774,9 +1874,9 @@ def largo(fecha):
         lista = s_.get("escenas_dato") or bloques.get(_n(s_.get("titulo", ""))) or []
         if lista:
             escenas += _escenas(escenas_validas(lista, fecha), [g for g, kk in zip(tr, sec_de) if kk == k])
-    escenas.sort(key=lambda e: e["t0"])
+    escenas = _junta_escenas(escenas + periodicos(tr))      # 30-nov-2026: la cita de un medio, en su recorte de periódico
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas]
-    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] == "documento"]
+    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico")]
     (dia / "personajes_presentador.json").write_text(json.dumps(sorted(q for q, f in esc.figs.items() if f is not None),
                                                                 ensure_ascii=False), encoding="utf-8")
     t_sec = {}

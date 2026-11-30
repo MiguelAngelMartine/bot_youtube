@@ -543,9 +543,10 @@ class JornadaFutbol:
             for k, im in enumerate(ims):
                 H.paste(im, ((k % 6) * w, (k // 6) * h))
             H.save(hoja, quality=85)
-        lufs = re.search(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(
+        # 30-nov-2026: el ÚLTIMO valor (el resumen); el primero es el del arranque (-70) y daba por mudo un Short que sonaba
+        lufs = re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(
             [FF, "-hide_banner", "-i", str(mp4), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr)
-        lufs = float(lufs.group(1)) if lufs else None
+        lufs = float(lufs[-1]) if lufs else None
         nota = f"{dur:.0f} s, {lufs} LUFS"
         if lufs is None or not -17 <= lufs <= -12:
             return False, nota + " (sonido fuera de rango)"

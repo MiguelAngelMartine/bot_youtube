@@ -71,6 +71,8 @@ def suma(dst, x, t0, gan=1.0, pan=0.0):
     i = int(t0 * SR)
     if i >= len(dst):
         return
+    if i < 0:                                  # 30-nov-2026: un efecto que empezaría antes del segundo 0 (una escena que
+        x, i = x[-i:], 0                       # entra al principio) se recorta; antes, la mezcla fallaba
     x = x[: len(dst) - i]
     dst[i:i + len(x), 0] += x * gan * (1 - pan) ** 0.5
     dst[i:i + len(x), 1] += x * gan * (1 + pan) ** 0.5

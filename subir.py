@@ -183,6 +183,23 @@ def hueco(tipo, despues=None):
     return None, ""
 
 
+def _heredada(iso):
+    """30-nov-2026: la hora del Short que se sustituye, si aún no ha llegado (con margen para procesar el vídeo)."""
+    from datetime import datetime, timedelta, timezone
+    from zoneinfo import ZoneInfo
+    if not iso:
+        return None, ""
+    try:
+        t = datetime.strptime(iso[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None, ""
+    if t < datetime.now(timezone.utc) + timedelta(minutes=40):
+        return None, ""
+    m = t.astimezone(ZoneInfo("Europe/Madrid"))
+    dias = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ"), f"{dias[m.weekday()]} {m:%d} a las {m:%H:%M}"
+
+
 def subir(dia_txt):
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
@@ -311,7 +328,7 @@ def subir_shorts(dia_txt, solo=None):
     if not shorts:
         raise SystemExit("no hay Shorts renderizados")
     yt = build("youtube", "v3", credentials=credenciales())
-    quedan, a_borrar = [], []
+    quedan, a_borrar, heredadas = [], [], {}
     for v in previos:
         if solo and v["short"] != f"short_{solo}":
             quedan.append(v)
@@ -323,6 +340,8 @@ def subir_shorts(dia_txt, solo=None):
             continue
         if r:                                            # 21-nov-2026: se borra DESPUÉS de subir el nuevo (si YouTube
             a_borrar.append(v["id"])                     # corta la subida por el límite diario, el anterior sigue ahí)
+            if r[0]["status"].get("publishAt"):          # 30-nov-2026: el que lo sustituye hereda su hora (antes buscaba
+                heredadas[v["short"]] = r[0]["status"]["publishAt"]   # otra franja y se iba al día siguiente)
     largo = json.loads((dia / "youtube.json").read_text(encoding="utf-8")) if (dia / "youtube.json").exists() else {}
     hechos = list(quedan)
     for f in shorts:
@@ -395,7 +414,9 @@ def subir_shorts(dia_txt, solo=None):
                   "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "embeddable": True}}
         if S.get("sintetico"):                          # persona real dibujada por IA: se declara (no afecta a ingresos)
             cuerpo["status"]["containsSyntheticMedia"] = True
-        cuando, cuando_txt = hueco("short", despues=largo.get("publica_iso"))
+        cuando, cuando_txt = _heredada(heredadas.get(f.stem))
+        if not cuando:
+            cuando, cuando_txt = hueco("short", despues=largo.get("publica_iso"))
         if cuando:
             cuerpo["status"]["publishAt"] = cuando
         vid = _sube(yt, f.with_suffix(".mp4"), cuerpo)
