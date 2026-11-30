@@ -168,6 +168,7 @@ ESCRIBE = {
     "Chiringuito": "Chirin-guito",   # 28-nov-2026: decía «Chidinguito»/«Chilinguito»; el usuario elige la prueba C, SIEMPRE así
     "Bellingham": "Bélingam",   # 29-nov-2026: sonaba raro; el usuario elige la prueba B
     "Raphinha": "Rafiña",       # 29-nov-2026: Whisper oía «Rafina»; como se dice en la radio y la tele españolas
+    "AS": "As",                 # 30-nov-2026: el diario AS se leía raro; el usuario elige la prueba A
 }
 # Versión del procesado de la voz: entra en la clave de la caché. Se sube SOLO cuando cambia cómo se genera la voz (no al
 # añadir palabras al diccionario: esas entran en la clave de los trozos que las llevan).
