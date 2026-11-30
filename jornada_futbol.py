@@ -63,6 +63,8 @@ INSTITUCIONAL = ["tebas", "laliga", "deuda", "palanca", "obras", "spotify camp n
                  "limite salarial", "inscrip", "elecciones", "asamblea", "compromisarios", "socios", "multa", "hacienda",
                  "cuentas", "presupuesto", "patrocin", "nike", "limak", "goldman", "uefa", "rfef", "rubiales", "louzan",
                  "censura", "dimision", "comunicado oficial", "cta", "medina cantalejo", "investigad", "imputad"]
+DENTRO = (r"\b(audio|audios|camara|camaras|imagenes ineditas|ineditas|conversacion|microfono|se le escucha|se escucha|"
+          r"captad|cazad|pillad|vestuario|desde dentro|grabacion|grabo|grabado)")
 HORAS_PARTIDO = HORAS_INSTITUCIONAL = 30           # 29-nov (el usuario): «tienen que ser noticias recientes o del mismo día»
 # cuentas de X que se leen cada día (de la lista cerrada y comprobada de futbol/fuentes.py)
 X_DIA = {**F.X["Instituciones"], "Real Madrid": "realmadrid", "FC Barcelona": "FCBarcelona_es",
@@ -260,6 +262,10 @@ class JornadaFutbol:
             citas = sum(1 for x in ns if x["comillas"])
             puntos = (min(len(medios), 12) + (5 if ambos else 0) + min(pol, 5) * 4 + min(citas, 4) * 2)
             puntos += min(inst, 4) * 3                  # lo controvertido de los clubes y de Tebas también es polémica
+            # 30-nov-2026 (NORMAS «el modelo del Short del VAR»): lo contado desde dentro (audios, cámaras, conversaciones
+            # captadas, imágenes inéditas) es lo que más engancha: puntúa como dos polémicas más
+            if any(re.search(DENTRO, _n(x["titular"])) for x in ns):
+                puntos += 10
             if pol == 0 and inst == 0:
                 puntos *= 0.5
             puntos *= 2.0 if clubes else 0.6           # NORMAS (29-nov): Madrid y Barça primero; otro club, solo si es grande
