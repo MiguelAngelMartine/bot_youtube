@@ -86,5 +86,147 @@
   "fotos": [
    "Wikipedia (Wikimedia Commons)"
   ]
+ },
+ "José Ignacio García": {
+  "fecha": "2026-11-30",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://cadenaser.com/resizer/v2/KJIDKZ3EMNO7HJCDJQOMB42PC4.jpg?auth=96b59a399451aef2991b43e592ad9842fc7ba857800cea370643ec6f6d639b1f&quality=70&width=990&height=742&smart=true",
+   "https://www.elmira.es/media/elmira/images/2026/11/30/2026113010064214637.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/JoséIgnacioGarcía.png"
+ },
+ "Arnaldo Otegi": {
+  "fecha": "2026-11-30",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://okdiario.com/img/2017/10/16/arnaldo-otegi.jpg",
+   "https://s10.s3c.es/imag/_v0/6000x3275/2/d/c/EuropaPress_6555454_secretario_general_eh_bildu_arnaldo_otegi_ofrenda_floral_recuerdo_victimas.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/ArnaldoOtegi.png"
+ },
+ "Jesús Gallego": {
+  "fecha": "2026-11-30",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "El Nacional": {
+  "fecha": "2026-11-30",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Pierre-Emerick Aubameyang": {
+  "fecha": "2026-11-30",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/37/1_Pierre-Emerick_Aubameyang_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/3/37/1_Pierre-Emerick_Aubameyang_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/PierreEmerickAubameyang.png"
+ },
+ "Yeremay Hernández": {
+  "fecha": "2026-11-30",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/6d/Yeremay.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Yeremay_Hern%C3%A1ndez_%28cropped%29.jpg/1920px-Yeremay_Hern%C3%A1ndez_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/YeremayHernández.png"
+ },
+ "Fermín López": {
+  "fecha": "2026-11-30",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/5/5c/Ferm%C3%ADn_L%C3%B3pez_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/FermínLópez.png"
+ },
+ "Ibrahima Konaté": {
+  "fecha": "2026-11-30",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "El Triangle": {
+  "fecha": "2026-11-30",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "El club": {
+  "fecha": "2026-11-30",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "El entrevistador": {
+  "fecha": "2026-12-01",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Gerard López": {
+  "fecha": "2026-12-01",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/5/5a/Gerard_L%C3%B3pez_Seg%C3%BA.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/5/5a/Gerard_L%C3%B3pez_Seg%C3%BA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/GerardLópez.png",
+  "revisada": "2026-12-01: el usuario confirma que se parece"
+ },
+ "Donald Trump": {
+  "fecha": "2026-12-01",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://static.moncloa.com/wp-content/uploads/2026/06/TRUMP.webp",
+   "https://d6isf1yxni2j5.cloudfront.net/Trump_0ce5da0f1f.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/DonaldTrump.png"
+ },
+ "Ramón Espinar": {
+  "fecha": "2026-12-01",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://objetos-xlk.estaticos-marca.com/uploads/2025/06/07/6843ffde0087e.jpeg",
+   "https://img2.huffingtonpost.es/files/og_thumbnail/uploads/2025/06/08/ramon-espinar-en-una-imagen-de-archivo-en-la-roca.jpeg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/RamónEspinar.png"
+ },
+ "Javier Milei": {
+  "fecha": "2026-12-01",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/b/b9/Javier_Milei_en_el_Salón_Blanco_2_(cropped)_(2).jpg",
+   "https://eshoje.com.br/wp-content/uploads/2023/12/Javier-Milei-e1702227433784.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/JavierMilei.png"
+ },
+ "Emmanuel Macron": {
+  "fecha": "2026-12-01",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/c/c3/Emmanuel_Macron_(cropped).jpg",
+   "https://images.rtl.fr/~c/2000v2000/rtl/www/1543036-emmanuel-macron-le-21-septembre-2022.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/EmmanuelMacron.png"
  }
 }
