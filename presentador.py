@@ -149,21 +149,34 @@ def silueta(k):
     return ruta
 
 
-def siluetas_para(tramos):
-    """Si en el Short hablan 2+ partes sin figura, cada una tendrá su silueta (aunque hable también alguien con cara)."""
+_ROLES = {}
+
+
+def siluetas_para(tramos, S=None):
+    """1-dic-2026 (el usuario elige los personajes de ROL: cara en sombra y el nombre en la camiseta, «la misma estructura
+    que para todos los personajes»): si en el Short hablan 2+ partes sin figura (aunque hable también alguien con cara), o
+    el guion pone a alguien en «camisetas» {quien: texto}, cada una es un personaje de rol de pie, con su nombre (o su
+    papel: «ENTREVISTADOR») estampado en la camiseta. Las siluetas de perfil (30-nov) quedan sin usar."""
+    import camisetas
     _SILUETAS.clear()
+    _ROLES.clear()
+    S = S or {}
     _, _, pols = catalogo()
     qs = list(dict.fromkeys(g["quien"] for g in tramos if g["tipo"] == "Q"))
     con = [q for q in qs if figura_de(q, pols, {})]
+    camis = {_n(k): v for k, v in (S.get("camisetas") or {}).items()}
     sin = [q for q in qs if q not in con]
-    if len(sin) >= 2:                                  # 30-nov-2026: también si habla además alguien con cara (Laporta)
-        for k, q in enumerate(sin):
-            _SILUETAS[_n(q)] = silueta(k)
-        print("SILUETAS (Short sin caras):", ", ".join(sin))
+    elegidos = sin if len(sin) >= 2 else [q for q in sin if _n(q) in camis]
+    for k, q in enumerate(elegidos):
+        _ROLES[_n(q)] = camisetas.rol(camis.get(_n(q)) or q, k)
+    if elegidos:
+        print("ROLES con camiseta:", ", ".join(f"{q} ({camis.get(_n(q)) or q})" for q in elegidos))
 
 
 def figura_de(nombre, pols, uso):
     """Imagen del político (por apellido, sin tildes); si hay varias, va rotando para dar variedad."""
+    if _ROLES.get(_n(nombre)):
+        return _ROLES[_n(nombre)]
     if _SILUETAS.get(_n(nombre)):
         return _SILUETAS[_n(nombre)]
     toks = _n(nombre).split()
@@ -1997,7 +2010,7 @@ def short(fecha, n):
             cargos.setdefault(g["quien"], _cargo_de(g["quien"], cargos) or "")
     if cierre:
         tr.append({"tipo": "P", "di": cierre, "cierre": True})
-    siluetas_para(tr)                                  # 30-nov-2026: Short sin caras -> siluetas de perfil (6A)
+    siluetas_para(tr, S)                               # 1-dic-2026: partes sin cara -> personajes de rol con camiseta
     faltan = sin_imagen(tr)
     # 28-nov-2026: aviso si una cita del guion se queda sin dueño (la lee el presentador y no sale el político)
     dichas = {_n(g.get("cita")) for g in tr if g.get("cita")}   # 30-nov: también las que lee el presentador (sin figura)
