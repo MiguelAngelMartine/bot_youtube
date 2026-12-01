@@ -506,6 +506,10 @@ def _ordena_lados(tr):
             g["lado"], g["grupo"] = "der", prev["grupo"]
         elif sigue and prev["quien"] == g["quien"]:
             g["lado"], g["grupo"] = prev["lado"], prev["grupo"]
+        elif sigue and any(x.get("grupo") == prev["grupo"] and x.get("quien") == g["quien"] for x in tr[:i] if x["tipo"] == "Q"):
+            # 1-dic-2026 (formato conversación): contesta el que YA está en el cruce (Pedrerol responde a Uri Sabat): la
+            # escena sigue con los dos en pantalla, cada uno en su lado
+            g["lado"], g["grupo"] = next(x["lado"] for x in tr[:i] if x.get("grupo") == prev["grupo"] and x.get("quien") == g["quien"]), prev["grupo"]
         else:
             grupo += 1
             g["lado"], g["grupo"] = "izq", grupo
@@ -862,6 +866,7 @@ class Escena:
         self.alto = alto
         self.figs = {}
         self.siluetas = {g["quien"] for g in tramos if g["tipo"] == "Q" and _SILUETAS.get(_n(g["quien"]))}
+        self.roles = {g["quien"] for g in tramos if g["tipo"] == "Q" and _ROLES.get(_n(g["quien"]))}
         for g in tramos:
             if g["tipo"] == "Q" and g["quien"] not in self.figs:
                 r = figura_de(g["quien"], pols, uso)
@@ -1110,7 +1115,10 @@ class Escena:
                 # 30-nov-2026 (el usuario: «el de la izquierda no se ve completo»): en un cruce se dejaba salir hasta un
                 # 32 % de la figura por el borde y, con una pose abierta, lo que salía era media cara. La CABEZA queda
                 # siempre entera y dentro (lo que se corta, en todo caso, es el brazo de fuera)
-                if clave != "P" and en_cruce:
+                if clave != "P" and clave in getattr(self, "roles", ()):
+                    # 1-dic: un personaje de rol, con la CAMISETA dentro (el 80 % central); el brazo de fuera puede cortarse
+                    x = min(max(x, int(-0.18 * f2.width)), W - int(0.82 * f2.width))
+                elif clave != "P" and en_cruce:
                     hx0, hx1 = self._cabeza(f2)
                     if x + hx0 < 24:
                         x = 24 - hx0
@@ -1142,6 +1150,10 @@ class Escena:
                 # está donde iría el subtítulo; ese tramo corto va sin subtítulo (la voz lo dice igual)
                 if g.get("puente") and not dentro and not VISUAL:   # VISUAL: el globo ya se fue; el puente, con subtítulo
                     pass
+                elif dentro and any(self.cruce.get(k) and any(x["lado"] == "der" and x["t0"] < g["t0"] for x in gr)
+                                    and min(x["t0"] for x in gr) < g["t0"] < max(x["t0"] for x in gr)
+                                    for k, gr in self.grupos.items()):
+                    pass                                  # 1-dic: los dos globos ya están (conversación): sin subtítulo encima
                 elif not (dentro and t > g["t1"] - 0.3):  # se va antes: el globo derecho entra 0,25 s antes de la cita
                     fr.alpha_composite(s, ((W - s.width) // 2, int(H * 0.30) if dentro else int(H * 0.39) - s.height))
             else:
