@@ -437,7 +437,8 @@ class JornadaFutbol:
                 contexto = {PQ._n(c) for c in S.get("citas_de_contexto") or []}
                 fechada = re.search(r"\b(en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|"
                                     r"diciembre|verano|invierno|primavera|oto[ñn]o|su libro|su d[ií]a|20\d\d)|ya (dijo|respondi[oó]|"
-                                    r"contest[oó]|lo dej[oó])|hace (meses|semanas|un año))", voz, re.I)
+                                    r"contest[oó]|lo dej[oó])|hace (meses|semanas|un año|unos d[ií]as|d[ií]as)|la semana pasada|el mes pasado|"
+                                    r"el (lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo) pasado)", voz, re.I)
                 fallos += [f"cita de una noticia antigua (más de 30 h; solo noticias del mismo día): «{c}»"
                            for c in re.findall(r"«([^»]+)»", voz) if self.antigua(c)
                            and not (PQ._n(c) in contexto and fechada)]
@@ -625,9 +626,16 @@ class JornadaFutbol:
 
     # ------------------------------------------------------------ 7. subida
     def subida(self, listos):
-        if (self.dia / "shorts" / "youtube.json").exists():
-            return
-        if self.py("subir.py", self.f, "shorts", log="publicacion.log", timeout=3600) != 0:
+        # 1-dic-2026: si ya hay Shorts subidos a mano ese día (youtube.json), se suben solo los que faltan, de uno en uno
+        ya = {x.get("short") for x in (self.json(self.dia / "shorts" / "youtube.json") or [])}
+        if ya:
+            faltan = [n for n in listos if f"short_{n}" not in ya]
+            if not faltan:
+                return
+            fallo = any(self.py("subir.py", self.f, "shorts", n, log="publicacion.log", timeout=3600) != 0 for n in faltan)
+        else:
+            fallo = self.py("subir.py", self.f, "shorts", log="publicacion.log", timeout=3600) != 0
+        if fallo:
             self.parte("NO SE PUDIERON SUBIR LOS SHORTS A GRADA 47 (mira publicacion.log)")
             self.aviso("⚽ Grada 47: los Shorts de hoy están montados pero no se han podido subir (mira publicacion.log).")
             return

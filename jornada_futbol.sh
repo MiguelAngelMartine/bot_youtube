@@ -17,7 +17,9 @@ mkdir -p "$DIA"
 LOG="$DIA/jornada.log"
 exec 8>"$RAIZ/.jornada_futbol.lock"
 if ! flock -n 8; then echo "[$(date +%FT%T)] ya hay una jornada de fútbol en marcha" >> "$LOG"; exit 0; fi
-if [ -f "$DIA/shorts/youtube.json" ]; then echo "[$(date +%FT%T)] $FECHA ya está subido; no se repite" >> "$LOG"; exit 0; fi
+# 1-dic-2026: solo se salta si ya están subidos TODOS los Shorts del día (uno subido a mano no para la jornada)
+SUBIDOS=$("$RAIZ/.venv/bin/python" -c "import json,sys; print(len(json.load(open(sys.argv[1]))))" "$DIA/shorts/youtube.json" 2>/dev/null || echo 0)
+if [ "$SUBIDOS" -ge "$NUM" ]; then echo "[$(date +%FT%T)] $FECHA ya tiene sus $SUBIDOS Shorts subidos; no se repite" >> "$LOG"; exit 0; fi
 # hasta 2 h esperando a que acabe la jornada de política
 exec 9>"$RAIZ/.jornada.lock"
 flock -w 7200 9 || echo "[$(date +%FT%T)] la jornada de política sigue; se empieza igualmente" >> "$LOG"
