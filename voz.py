@@ -169,6 +169,7 @@ ESCRIBE = {
     "Bellingham": "Bélingam",   # 29-nov-2026: sonaba raro; el usuario elige la prueba B
     "Raphinha": "Rafiña",       # 29-nov-2026: Whisper oía «Rafina»; como se dice en la radio y la tele españolas
     "AS": "As",                 # 30-nov-2026: el diario AS se leía raro; el usuario elige la prueba A
+    "Bellerín": "Beyerín",      # 1-dic-2026: Whisper oía «Bererín»; el usuario elige la prueba A, también en la pregunta final
 }
 # Versión del procesado de la voz: entra en la clave de la caché. Se sube SOLO cuando cambia cómo se genera la voz (no al
 # añadir palabras al diccionario: esas entran en la clave de los trozos que las llevan).
@@ -227,14 +228,15 @@ def comillas_en_frase(texto):
     return _EN_FRASE.sub(r" \1", texto)
 
 
-# 1-dic-2026 (el usuario: «cuando añades comas la voz lo lee como una pausa y queda como cortado; aunque el texto tenga
-# comas, que lea todo de seguido sin parar en la coma»): a la voz no le llegan las comas (el guion y los subtítulos las
-# conservan). Se quedan las de los números («8,4») y la de después de cerrar una cita («»,»), que lleva su pausa medida.
+# 1-dic-2026 (el usuario: «cuando añades comas la voz lo lee como una pausa y queda como cortado»): se probó a no pasarle
+# las comas a la voz, pero en la prueba A/B del guion de Pedrerol el usuario eligió la A, CON pausa en las comas. Queda
+# desactivado (SIN_COMAS = False); las comas se ponen con cuidado en el guion (NORMAS §4).
+SIN_COMAS = False
 _COMA = re.compile(r"(?<![\d»]),|(?<=\d),(?!\d)")
 
 
 def sin_comas(texto):
-    return _COMA.sub("", texto)
+    return _COMA.sub("", texto) if SIN_COMAS else texto
 
 
 def clave_de(pasos, tono_seccion, modo, cola):

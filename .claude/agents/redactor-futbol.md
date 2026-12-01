@@ -54,7 +54,7 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
 - **Conversación cara a cara** (NORMAS «Conversación cara a cara», 1-dic-2026): cuando dos personas se cruzan citas, escribe el intercambio SEGUIDO: cita, puente de ≤ 12 palabras que nombra a quien contesta («Y Carvajal le contesta:»), su cita (y la réplica igual). Así salen los dos en pantalla y el globo de quien replica se actualiza. El contexto largo, antes o después del intercambio, nunca en medio.
 - **Misma partitura que el canal de política** (1-dic-2026, el usuario): ritmo, entonación, guion y lectura con las normas de §4 igual que `redactor.md`: frases de 12-20 palabras, una idea por frase, punto y nexo, sin ráfagas cortas ni frases kilométricas. Solo cambia el tono.
 - **Relato fluido, nunca telegrama** («Esto lo hemos corregido ya muchas veces»): la partitura de NORMAS §4 — punto y
-  nexo para enlazar, nada de comas tras incisos (la coma no hace pausa en la voz: 1-dic-2026), dos puntos para abrir cita, ≤ 15 palabras entre pausas, nada de frases de
+  nexo para enlazar, nada de comas tras incisos (la coma hace pausa corta: solo donde se respira), dos puntos para abrir cita, ≤ 15 palabras entre pausas, nada de frases de
   enlace de 3-4 palabras sueltas («Y lo resolvió a su manera:» suena acelerado: intégralas en la frase anterior).
 - En las citas: sin coma ante un vocativo final («que tengo César»), punto ante «Pero» si empieza otra idea. Las citas
   van **letra a letra** como en la fuente (puedes recortar un trozo literal, nunca cambiar palabras).
