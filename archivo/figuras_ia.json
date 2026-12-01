@@ -228,5 +228,34 @@
   ],
   "estado": "hecha",
   "figura": "Imagenes/Políticos/IA/EmmanuelMacron.png"
+ },
+ "Dani Carvajal": {
+  "fecha": "2026-12-01",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://media.gettyimages.com/id/2167060122/photo/real-madrid-cf-portraits-uefa-champions-league-2024-25.jpg?s=1024x1024&w=gi&k=20&c=Fqf81CM_lX5DTyUETdNG0WMinwVaRLWIwuvp3iyZDrM=",
+   "https://www.hindustantimes.com/ht-img/img/2024/06/02/1600x900/FBL-EUR-C1-DORTMUND-REAL-MADRID-656_1717323857177_1717323926706.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/DaniCarvajal.png"
+ },
+ "Héctor Bellerín": {
+  "fecha": "2026-12-01",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://media.revistagq.com/photos/62b453799f085562e679c4cf/1:1/w_1600%2Cc_limit/hector%2520bellerin%2520gafas%2520de%2520sol%2520meller.jpg",
+   "https://talksport.com/wp-content/uploads/sites/5/2021/08/crop-928026-1.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/HéctorBellerín.png"
+ },
+ "Uri Sabat": {
+  "fecha": "2026-12-01",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "fotogramas del vídeo de LFDE difundido por Fútbolgate"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/UriSabat.png"
  }
 }
