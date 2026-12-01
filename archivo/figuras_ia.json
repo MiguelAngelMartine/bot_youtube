@@ -257,5 +257,14 @@
   ],
   "estado": "hecha",
   "figura": "futbol/imagenes/Personajes/IA/UriSabat.png"
+ },
+ "Eduardo Iturralde González": {
+  "fecha": "2026-12-01",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "miniaturas de YouTube de El Larguero (cTzR-xGLhjs, ikcbcPOe1Q0)"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/EduardoIturraldeGonzález.png"
  }
 }

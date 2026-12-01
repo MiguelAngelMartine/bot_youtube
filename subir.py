@@ -142,6 +142,22 @@ def personas_dibujadas(dia):
 FRANJAS = {"short": ["20:00", "22:00"], "largo": ["14:00"]}
 TRAS_LARGO_MIN = 60
 PROGRAMAR = "--sin-programar" not in sys.argv
+# 1-dic-2026 (el usuario: «sube programado para mañana a las 12h»): hora pedida a mano, «--hora=AAAA-MM-DDTHH:MM» (Madrid)
+HORA = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--hora=")), None)
+ARGS = [a for a in sys.argv if not a.startswith("--hora=")]
+
+
+def hora_pedida(tipo):
+    """La hora de «--hora=» en UTC y en texto, y la anota en la programación para que nadie más use esa franja."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    t = datetime.strptime(HORA, "%Y-%m-%dT%H:%M").replace(tzinfo=ZoneInfo("Europe/Madrid"))
+    reg = RAIZ / "archivo" / ("programacion_futbol.json" if CANAL else "programacion.json")
+    usados = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {}
+    usados[f"{tipo} {t:%Y-%m-%d %H:%M}"] = True
+    reg.write_text(json.dumps(usados, ensure_ascii=False, indent=1), encoding="utf-8")
+    dias = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+    return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), f"{dias[t.weekday()]} {t:%d} a las {t:%H:%M}"
 
 
 def hueco(tipo, despues=None):
@@ -416,7 +432,7 @@ def subir_shorts(dia_txt, solo=None):
                   "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "embeddable": True}}
         if S.get("sintetico"):                          # persona real dibujada por IA: se declara (no afecta a ingresos)
             cuerpo["status"]["containsSyntheticMedia"] = True
-        cuando, cuando_txt = _heredada(heredadas.get(f.stem))
+        cuando, cuando_txt = hora_pedida("short") if HORA else _heredada(heredadas.get(f.stem))
         if not cuando:
             cuando, cuando_txt = hueco("short", despues=largo.get("publica_iso"))
         if cuando:
@@ -459,7 +475,7 @@ def subir_shorts(dia_txt, solo=None):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["autorizar"]:
         autorizar()
-    elif sys.argv[2:3] == ["shorts"]:
-        subir_shorts(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 else None)
+    elif ARGS[2:3] == ["shorts"]:
+        subir_shorts(ARGS[1], ARGS[3] if len(ARGS) > 3 else None)
     else:
         subir(sys.argv[1])
