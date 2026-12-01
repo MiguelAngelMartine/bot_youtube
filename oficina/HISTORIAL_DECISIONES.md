@@ -306,3 +306,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 30-nov-2026: el formato que busca el usuario es la conversación: 2-4 personas con su versión del mismo hecho, en cruces; la jornada transcribe con Whisper los vídeos de cuentas comprobadas incrustados en las noticias (videos.py). En los cruces, la cabeza siempre entera.
 - 30-nov-2026: para las noticias sin personajes, el usuario elige entre 14 maquetas la «6A · perfiles enfrentados con solo un filo de luz»: siluetas anónimas de perfil, cara a cara, con el color de cada parte.
 - 1-dic-2026: la voz deja de pausar en las comas (el usuario: «queda como cortado»); voz.sin_comas. La pausa, con punto o dos puntos.
+- 1-dic-2026: sin preguntas en mitad del guion y ninguna cita sin su contexto (Short de Pedrerol: el corrector de voz metió «¿Puede acabar el Barça en Segunda?» y la cita del juez quedó suelta); el corrector de voz ya no puede hacerlo.

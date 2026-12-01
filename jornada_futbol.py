@@ -558,7 +558,10 @@ class JornadaFutbol:
             self.opus(f"Control de VOZ de dia/{self.f}/shorts/short_{n}.json (Whisper): no suena fluido en: {lista}. Arregla "
                       "cada punto en «voz» según la partitura de NORMAS §4 (otra palabra, punto y nexo, integrar la frase de "
                       "enlace corta en la anterior, partir la frase). Las citas «» no se tocan. Si cambias una palabra que "
-                      "sale en «golpes», actualízalo.", f"control de voz del Short {n}")
+                      "sale en «golpes», actualízalo. 1-dic-2026 (el usuario: la pregunta no la lee bien; la cita del "
+                      "juez queda aislada): NUNCA conviertas una frase en pregunta (Tristán entona mal las preguntas en "
+                      "mitad del guion; la única pregunta es la del cierre) y NUNCA quites ni recortes la frase que "
+                      "presenta y explica una cita: cada cita necesita su contexto y su conexión con la historia.", f"control de voz del Short {n}")
             S2 = self.json(sal) or {}
             if sorted(PQ._n(c) for c in re.findall(r"«([^»]+)»", S2.get("voz", ""))) != \
                     sorted(PQ._n(c) for c in re.findall(r"«([^»]+)»", antes)):
