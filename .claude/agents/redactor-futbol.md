@@ -51,7 +51,7 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
 - Abre con el **gancho literal** (la frase más fuerte), sin presentación. Cierra con la pregunta corta nombrando al
   protagonista + «Te leo en comentarios.» y NADA MÁS. El remate, justo antes, enlaza con el gancho (bucle).
 - **Relato fluido, nunca telegrama** («Esto lo hemos corregido ya muchas veces»): la partitura de NORMAS §4 — punto y
-  nexo para enlazar, nada de comas tras incisos, dos puntos para abrir cita, ≤ 15 palabras entre pausas, nada de frases de
+  nexo para enlazar, nada de comas tras incisos (la coma no hace pausa en la voz: 1-dic-2026), dos puntos para abrir cita, ≤ 15 palabras entre pausas, nada de frases de
   enlace de 3-4 palabras sueltas («Y lo resolvió a su manera:» suena acelerado: intégralas en la frase anterior).
 - En las citas: sin coma ante un vocativo final («que tengo César»), punto ante «Pero» si empieza otra idea. Las citas
   van **letra a letra** como en la fuente (puedes recortar un trozo literal, nunca cambiar palabras).

@@ -227,6 +227,16 @@ def comillas_en_frase(texto):
     return _EN_FRASE.sub(r" \1", texto)
 
 
+# 1-dic-2026 (el usuario: «cuando añades comas la voz lo lee como una pausa y queda como cortado; aunque el texto tenga
+# comas, que lea todo de seguido sin parar en la coma»): a la voz no le llegan las comas (el guion y los subtítulos las
+# conservan). Se quedan las de los números («8,4») y la de después de cerrar una cita («»,»), que lleva su pausa medida.
+_COMA = re.compile(r"(?<![\d»]),|(?<=\d),(?!\d)")
+
+
+def sin_comas(texto):
+    return _COMA.sub("", texto)
+
+
 def clave_de(pasos, tono_seccion, modo, cola):
     """Clave de la caché de voz: texto, config, VERSION_VOZ y los ajustes que afectan a ESTE texto (diccionario, pausas
     de las citas). Así un ajuste nuevo solo vuelve a grabar los trozos a los que afecta."""
@@ -239,6 +249,8 @@ def clave_de(pasos, tono_seccion, modo, cola):
         extra.append("lectura entera")
     if comillas_en_frase(texto) != texto:
         extra.append("comillas en frase")
+    if sin_comas(texto) != texto:
+        extra.append("sin comas")
     return hashlib.sha1(json.dumps([[p["di"], p.get("entona")] for p in pasos] + [tono_seccion, modo, cola, VERSION_VOZ,
                         motor(), dicc_de(texto)] + cfg + extra, ensure_ascii=False).encode()).hexdigest()[:20]
 
@@ -247,7 +259,7 @@ def _azure_mp3(texto, mp3, vel=None, temp=None):
     from xml.sax.saxutils import escape
     clave, region = _credenciales_azure()
     ssml = (f"<speak version='1.0' xml:lang='es-ES' xmlns='http://www.w3.org/2001/10/synthesis'>"
-            f"<voice name='{AZURE_VOZ}' parameters='temperature={temp or AZURE_TEMP}'><prosody rate='{vel or AZURE_VEL}'>{pausas_citas(_siglas_ssml(escape(comillas_en_frase(texto))))}</prosody></voice></speak>")
+            f"<voice name='{AZURE_VOZ}' parameters='temperature={temp or AZURE_TEMP}'><prosody rate='{vel or AZURE_VEL}'>{pausas_citas(_siglas_ssml(escape(sin_comas(comillas_en_frase(texto)))))}</prosody></voice></speak>")
     for intento in range(4):
         try:
             r = requests.post(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml.encode("utf-8"),
