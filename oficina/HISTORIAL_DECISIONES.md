@@ -309,3 +309,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 1-dic-2026: sin preguntas en mitad del guion y ninguna cita sin su contexto (Short de Pedrerol: el corrector de voz metió «¿Puede acabar el Barça en Segunda?» y la cita del juez quedó suelta); el corrector de voz ya no puede hacerlo.
 - 1-dic-2026: conversación cara a cara en los dos canales (los dos en pantalla, el globo de quien replica se actualiza; intercambio seguido con puentes ≤ 12 palabras) y Grada 47 con la misma partitura de voz que política.
 - 1-dic-2026: prueba A/B de comas en la voz: el usuario elige CON pausa (se desactiva voz.sin_comas). «Bellerín» → «Beyerín» (prueba A).
+- 1-dic-2026: el presentador de Grada 47, siempre en un sitio de fútbol; con futbolistas, a pie de campo (presentador.son_futbolistas).

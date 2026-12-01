@@ -229,6 +229,19 @@ def _fondos_nuevos(idx, nuevos, fondos):
     return idx
 
 
+CAMPO = "A pie de campo con el césped verde.png"
+_FUTBOLISTA = re.compile(r"\b(jugador|jugadora|futbolista|lateral|delantero|delantera|portero|portera|defensa|central|"
+                         r"centrocampista|mediocentro|extremo|capit[aá]n|interior|pivote)\b", re.I)
+
+
+def son_futbolistas(S):
+    """Los protagonistas del Short (los que tienen cita) son futbolistas, según su cargo en `cargos`."""
+    cargos = S.get("cargos") or {}
+    quienes = set((S.get("quien_citas") or {}).values()) or {S.get("quien", "")}
+    cs = [cargos.get(q, "") for q in quienes if q]
+    return bool(cs) and sum(bool(_FUTBOLISTA.search(c)) for c in cs) * 2 >= len(cs)
+
+
 def elige_fondos(textos, fondos, cache=None):
     """El fondo que mejor corresponde a cada noticia (Gemini mira los nombres; si no responde, por palabras clave).
     Evita repetir el mismo fondo en noticias seguidas."""
@@ -249,7 +262,10 @@ def elige_fondos(textos, fondos, cache=None):
         # la noticia, -1 y la descripción de uno nuevo, que se genera y se queda en el catálogo para reutilizarlo
         r = gem.pide(("Eres realizador de un canal de fútbol español. Para cada NOTICIA elige el FONDO (por su número) "
                       "que mejor corresponde al lugar de la que habla (estadio, sala de prensa, ciudad deportiva, sede de "
-                      "un club o de LaLiga, juzgado...). " if futbol else
+                      "un club o de LaLiga, juzgado...). Es el fondo del PRESENTADOR: SIEMPRE un sitio de fútbol "
+                      "relacionado con lo que se cuenta, nunca un lugar político ni ajeno al fútbol aunque la noticia "
+                      "toque la política; si los protagonistas son futbolistas, «A pie de campo con el césped verde». "
+                      if futbol else
                       "Eres realizador de un informativo de política española. Para cada NOTICIA elige el FONDO (por su "
                       "número) que mejor corresponde al lugar o institución de la que habla (Gobierno/Moncloa, Congreso, "
                       "Senado, Parlamento Europeo, rueda de prensa, sede de un partido...). ") +
@@ -2042,8 +2058,17 @@ def short(fecha, n):
     cifras = _cifras(S.get("cifras") or [], tr)
     fondos, _, _ = catalogo()
     # 27-nov-2026: el fondo elegido se guarda junto al Short (lo usa portada_short.py para la portada)
-    fondo = elige_fondos([f"{S.get('titulo', '')}. {S.get('contexto', '')}"], fondos,
-                         dia / "shorts" / f"fondo_short_{n}.json")[0]
+    # 1-dic-2026 (el usuario: «los fondos del presentador de fútbol siempre quedan mejor con sitios relacionados con el
+    # fútbol y lo que se está contando; si los protagonistas son futbolistas, lo que mejor queda es a pie de campo»)
+    campo = IMG / "Fondos" / CAMPO
+    if S.get("fondo_presentador") and (IMG / "Fondos" / S["fondo_presentador"]).exists():
+        fondo = IMG / "Fondos" / S["fondo_presentador"]
+    elif PERSONAJES == "Personajes" and campo.exists() and son_futbolistas(S):
+        fondo = campo
+        (dia / "shorts" / f"fondo_short_{n}.json").write_text(json.dumps([CAMPO], ensure_ascii=False), encoding="utf-8")
+    else:
+        fondo = elige_fondos([f"{S.get('titulo', '')}. {S.get('contexto', '')}"], fondos,
+                             dia / "shorts" / f"fondo_short_{n}.json")[0]
     # 28-nov-2026 (canal neutral: Laporta salía en la sala de prensa del Madrid): «fondos_quien» = {persona: fondo}; cada
     # cita sale en el fondo de su persona y el presentador en el fondo general (con fundido al cambiar)
     fq = {k: IMG / "Fondos" / v for k, v in (S.get("fondos_quien") or {}).items() if (IMG / "Fondos" / v).exists()}
@@ -2222,8 +2247,10 @@ def largo(fecha):
     bloques = {}
     for f in sorted((dia / "bloques").glob("*.json")):
         try:
-            b = json.loads(f.read_text(encoding="utf-8"))
-            bloques[_n(b.get("titulo", ""))] = b.get("escenas_dato") or []
+            b_ = json.loads(f.read_text(encoding="utf-8"))
+            for b in (b_ if isinstance(b_, list) else [b_]):      # los breves son una lista de bloques
+                if isinstance(b, dict):
+                    bloques[_n(b.get("titulo", ""))] = b.get("escenas_dato") or []
         except (ValueError, OSError):
             pass
     escenas = []
