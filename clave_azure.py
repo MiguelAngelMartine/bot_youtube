@@ -1,5 +1,5 @@
 """Guarda en .env la clave del recurso de voz de Azure (hoyformativo-voz) sin tener que copiarla a mano.
-Uso (lo ejecuta el usuario en el servidor): .venv/bin/python clave_azure.py
+Uso (lo ejecuta el usuario en el servidor): .venv/bin/python clave_azure.py [ID de directorio de Azure]
 Muestra un código corto; se escribe en https://microsoft.com/devicelogin desde cualquier PC con la cuenta de Azure,
 y el script recoge la clave y la región, las guarda en .env y prueba que funcionan. Nunca muestra la clave."""
 import sys
@@ -13,7 +13,9 @@ RECURSO = "hoyformativo-voz"
 M = "https://management.azure.com"
 
 app = msal.PublicClientApplication("04b07795-8ddb-461a-bbee-02f9e1bfe7b2",
-                                   authority="https://login.microsoftonline.com/organizations")
+                                   # 2-dic-2026: Microsoft ya no acepta «organizations» sin directorio (AADSTS50059):
+                                   # se pasa el ID de directorio (tenant) de Azure: clave_azure.py <ID de directorio>
+                                   authority="https://login.microsoftonline.com/" + (sys.argv[1] if len(sys.argv) > 1 else "organizations"))
 flujo = app.initiate_device_flow(scopes=[f"{M}/.default"])
 print(f"\n  1. En el PC donde tienes Azure abre: {flujo['verification_uri']}")
 print(f"  2. Escribe este código: {flujo['user_code']}")
