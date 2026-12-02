@@ -170,6 +170,7 @@ ESCRIBE = {
     "Raphinha": "Rafiña",       # 29-nov-2026: Whisper oía «Rafina»; como se dice en la radio y la tele españolas
     "AS": "As",                 # 30-nov-2026: el diario AS se leía raro; el usuario elige la prueba A
     "Bellerín": "Beyerín",      # 1-dic-2026: Whisper oía «Bererín»; el usuario elige la prueba A, también en la pregunta final
+    "CEOE": "Ceoe",             # 2-dic-2026: como sigla no se entendía; el usuario elige la prueba B
 }
 # Versión del procesado de la voz: entra en la clave de la caché. Se sube SOLO cuando cambia cómo se genera la voz (no al
 # añadir palabras al diccionario: esas entran en la clave de los trozos que las llevan).
