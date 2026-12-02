@@ -236,7 +236,7 @@ def subir(dia_txt):
                           "categoryId": "17" if CANAL else "25",     # 2-dic-2026: largo de Grada 47, Deportes
                           "defaultLanguage": "es", "defaultAudioLanguage": "es"},
               "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "embeddable": True}}
-    cuando, cuando_txt = hueco("largo")
+    cuando, cuando_txt = hora_pedida("largo") if HORA else hueco("largo")   # 2-dic-2026: también el largo, a una hora pedida
     if cuando:                                          # privado con publicación automática (se puede cambiar en Studio)
         cuerpo["status"]["publishAt"] = cuando
     # 28-nov-2026: la marca va en la propia subida. Antes se ponía después con videos.update(status) sin publishAt, y

@@ -171,7 +171,19 @@ ESCRIBE = {
     "AS": "As",                 # 30-nov-2026: el diario AS se leía raro; el usuario elige la prueba A
     "Bellerín": "Beyerín",      # 1-dic-2026: Whisper oía «Bererín»; el usuario elige la prueba A, también en la pregunta final
     "CEOE": "Ceoe",             # 2-dic-2026: como sigla no se entendía; el usuario elige la prueba B
+    "Vamos primeros, Flick": "Vamos primeros. Flick",   # 2-dic-2026: leía «Vamos, primeros,»; el usuario elige la prueba C
 }
+# 2-dic-2026 (el usuario: «los números con decimales no los lee bien»; elige la prueba C): «3,38» se le dice a la voz
+# «tres con treinta y ocho» (en pantalla sigue «3,38»). Con cero delante, cifra a cifra: «2,05» → «dos con cero cinco».
+DECIMAL = r"(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d+),(\d{1,2})(?![\d,])"
+
+
+def decimal_en_letra(m):
+    from num2words import num2words
+    ent = int(m.group(1).replace(".", ""))
+    dec = m.group(2)
+    dec_txt = " ".join(num2words(int(c), lang="es") for c in dec) if dec.startswith("0") else num2words(int(dec), lang="es")
+    return f"{num2words(ent, lang='es')} con {dec_txt}"
 # Versión del procesado de la voz: entra en la clave de la caché. Se sube SOLO cuando cambia cómo se genera la voz (no al
 # añadir palabras al diccionario: esas entran en la clave de los trozos que las llevan).
 VERSION_VOZ = "2026-11-21"
@@ -191,13 +203,16 @@ def _pronuncia_ssml(texto):
 
 def dicc_de(texto):
     """Entradas del diccionario de pronunciación que afectan a este texto (para la clave de la caché)."""
+    import re
     t = texto.lower()
-    return sorted([k, v] for d in (PRONUNCIA, ESCRIBE) for k, v in d.items() if k.lower() in t)
+    extra = [["decimales", "con"]] if re.search(DECIMAL, texto) else []      # 2-dic-2026: cambia el audio -> caché nueva
+    return sorted([k, v] for d in (PRONUNCIA, ESCRIBE) for k, v in d.items() if k.lower() in t) + extra
 
 
 def _siglas_ssml(texto_escapado):
     import re
-    out = _pronuncia_ssml(texto_escapado)
+    out = re.sub(DECIMAL, lambda m: f"<sub alias='{decimal_en_letra(m)}'>{m.group(0)}</sub>", texto_escapado)
+    out = _pronuncia_ssml(out)
     for sigla in sorted(SIGLAS, key=len, reverse=True):
         out = re.sub(r"(?<![\wÁÉÍÓÚÑáéíóúñ])" + re.escape(sigla) + r"(?![\wÁÉÍÓÚÑáéíóúñ])",
                      f"<sub alias='{SIGLAS[sigla]}'>{sigla}</sub>", out)
