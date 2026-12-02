@@ -14,6 +14,7 @@ Uso: python miniatura.py AAAA-MM-DD --titular "«Me espera un calvario»" --dest
      python miniatura.py --canal"""
 from __future__ import annotations
 
+import os
 import argparse
 import math
 from datetime import date
@@ -485,7 +486,8 @@ def miniatura(dia_txt, titular, destaca="", etiqueta_txt="", persona="", foto_fo
             e = e.rotate(inclina, resample=Image.BICUBIC, expand=True)
         ex = (W - e.width) // 2 if vs else (W - e.width - 80 if der else 80)
         im.alpha_composite(e, (ex, max(190, y - e.height + 30)))
-    im.alpha_composite(G2.logo(110), (60, 50))
+    if os.environ.get("EH_SIN_MARCA") != "1":       # 2-dic-2026: en Grada 47 nunca el logo EH
+        im.alpha_composite(G2.logo(110), (60, 50))
     if insignia_txt and not sobrio:
         insignia(im, insignia_txt.upper())
     if not sobrio:
@@ -789,7 +791,8 @@ def miniatura_pro(dia_txt, titular, destaca="", etiqueta_txt="", persona="", fot
             y = max(y, 190 + k.height)
             im.alpha_composite(k, (90, y - k.height - 4))
         im.alpha_composite(tc, (80, y))
-    im.alpha_composite(G2.logo(110), (60, 50))
+    if os.environ.get("EH_SIN_MARCA") != "1":       # 2-dic-2026: en Grada 47 nunca el logo EH
+        im.alpha_composite(G2.logo(110), (60, 50))
     if insignia_txt:
         insignia(im, insignia_txt.upper())
     im = grano(im)
@@ -894,7 +897,8 @@ def miniatura_titular(dia_txt, titular, destaca="", fondo="", salida="miniatura.
         sub = _subrayado_brocha(tw, ROJO, grosor=max(24, int(t * 0.15)), semilla=k)
         im.alpha_composite(sub, (x - 40, bb[3] - int(sub.height * 0.5)))
         y = bb[3] + sep
-    im.alpha_composite(G2.logo(100), (55, 45))
+    if os.environ.get("EH_SIN_MARCA") != "1":       # 2-dic-2026: en Grada 47 nunca el logo EH
+        im.alpha_composite(G2.logo(100), (55, 45))
     im = grano(im)
     out = dia / salida
     im.convert("RGB").resize((1280, 720), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2)).save(out)
