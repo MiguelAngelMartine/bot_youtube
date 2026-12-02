@@ -115,7 +115,7 @@ los dos clubes, sin preguntas en medio, la partitura de NORMAS §4. Neutral: si 
    "pasos": [{"di": "texto que lee el presentador con las citas entre «»",
               "ve": {"tipo": "citas", "items": [{"nombre": "José Mourinho", "cargo": "Entrenador del Real Madrid",
                      "cita": "la cita tal cual va en el di", "medio": "según Marca", "cuando": "primera palabra de la cita"}]}}]},
-  {"titulo": "Despedida", "tono": "normal", "pasos": [{"di": "Pregunta de dos bandos sobre la polémica más fuerte. Te leo en comentarios. Y si no quieres perderte la polémica de mañana, suscríbete a Grada 47.", "ve": {"tipo": "despedida"}}]}
+  {"titulo": "Despedida", "tono": "normal", "fondo_presentador": "A pie de campo con el césped verde.png", "pasos": [{"di": "Pregunta de dos bandos sobre la polémica más fuerte. Te leo en comentarios. Y si no quieres perderte la polémica de mañana, suscríbete a Grada 47.", "ve": {"tipo": "despedida"}}]}
  ]}
 ```
 - La sección «sumario» NO se lee (sirve para la miniatura): el vídeo empieza en la pieza 01, que **abre con su gancho

@@ -523,6 +523,9 @@ class JornadaFutbol:
         for q in nombres:
             if len(q.split()) < 2:                     # un club o LaLiga: sin figura (lo lee el presentador)
                 continue
+            import presentador as PR
+            if PR.es_medio(q):                         # 2-dic-2026: un medio sale en su recorte de periódico, sin figura
+                continue
             claves = {_n(x) for x in q.split() if len(x) > 3} | {_n((S.get("nombres_cortos") or {}).get(q, ""))}
             if any(k and any(k.replace(" ", "") in h for h in hay) for k in claves):
                 continue

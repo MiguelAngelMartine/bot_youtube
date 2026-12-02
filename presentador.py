@@ -1552,7 +1552,9 @@ def _barras_en(e, frac):
         col = colores[min(k, len(colores) - 1)] if len(bs) > 1 else ROJO
         d.rounded_rectangle((x0, y + 16, x0 + max(12, largo), y + 16 + alto_b), 14, fill=col + (255,))
         val = v * ease(min(1.0, frac * 1.15 - k * 0.12))
-        txt = f"{val:,.0f}".replace(",", ".") if abs(v) >= 1 else f"{val:.2f}"
+        # 2-dic-2026 (fallo real: 3,38 / 4,89 / 6,21 salían «3», «5», «6»): los decimales del dato, a la española
+        dec = min(2, len(str(abs(v)).split(".")[1].rstrip("0"))) if "." in str(abs(v)) else 0
+        txt = (f"{val:,.{dec}f}".replace(",", "X").replace(".", ",").replace("X", ".")) if abs(v) >= 1 else f"{val:.2f}".replace(".", ",")
         d.text((x0 + max(12, largo) + 18, y + 16 + alto_b / 2), txt, font=fv, fill=(255, 255, 255, 255), anchor="lm")
         y += alto_b + hueco - 40
     if e.get("unidad"):
@@ -2280,7 +2282,8 @@ def largo(fecha):
             escenas += _escenas(escenas_validas(lista, fecha), [g for g, kk in zip(tr, sec_de) if kk == k])
     escenas = _junta_escenas(escenas + periodicos(tr))      # 30-nov-2026: la cita de un medio, en su recorte de periódico
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas]
-    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico")]
+    # 2-dic-2026: en el largo el panel de barras tapaba los subtítulos (nada se solapa, NUNCA): mientras está, sin ellos
+    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "barras")]
     (dia / "personajes_presentador.json").write_text(json.dumps(sorted(q for q, f in esc.figs.items() if f is not None),
                                                                 ensure_ascii=False), encoding="utf-8")
     t_sec = {}
