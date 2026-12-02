@@ -271,6 +271,11 @@ def _azure_mp3(texto, mp3, vel=None, temp=None):
                                                     "X-Microsoft-OutputFormat": "audio-48khz-192kbitrate-mono-mp3"})
             if r.ok and len(r.content) > 1000:
                 Path(mp3).write_bytes(r.content)
+                try:                                     # 2-dic-2026: lo que se gasta de voz (uso_voz.py)
+                    import uso_voz
+                    uso_voz.registra(AZURE_VOZ, len(texto))
+                except Exception:
+                    pass
                 return
             error = f"{r.status_code} {r.text[:120]}"
         except requests.RequestException as e:

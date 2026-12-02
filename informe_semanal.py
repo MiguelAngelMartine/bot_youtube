@@ -34,6 +34,11 @@ def main(dias=7):
     mejores = sorted(tabla, key=lambda l: -int((l.split("|")[4].strip() or "0")))[:5]
     txt = (f"📊 Informe semanal ({dias} días)\n\n{conclusiones}\n\nMás vistos:\n" +
            "\n".join("· " + " · ".join(c.strip() for c in l.split("|")[1:6]) for l in mejores))
+    try:                                                # 2-dic-2026: el gasto de voz de Azure (uso_voz.py)
+        import uso_voz
+        txt += "\n\n" + uso_voz.texto_resumen()
+    except Exception as e:
+        print(f"(uso de voz sin hacer: {type(e).__name__})")
     tok, chat = notifica.credenciales()
     notifica.envia(f"https://api.telegram.org/bot{tok}", "sendMessage", data={"chat_id": chat, "text": txt[:4000]}, timeout=60)
     print(txt)
