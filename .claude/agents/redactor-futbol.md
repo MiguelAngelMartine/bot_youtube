@@ -118,6 +118,7 @@ los dos clubes, sin preguntas en medio, la partitura de NORMAS §4. Neutral: si 
   {"titulo": "Despedida", "tono": "normal", "fondo_presentador": "A pie de campo con el césped verde.png", "pasos": [{"di": "Pregunta de dos bandos sobre la polémica más fuerte. Te leo en comentarios. Y si no quieres perderte la polémica de mañana, suscríbete a Grada 47.", "ve": {"tipo": "despedida"}}]}
  ]}
 ```
+- **El primer item del sumario hace la miniatura** (2-dic-2026, fallo real: la frase de La Galerna salió junto a Laporta, como si fuera suya): su «titular» es una cita CORTA (≤ 8 palabras, trozo literal) dicha por la «persona» de ese item, que tiene figura. Nunca la frase de un medio con la cara de una persona.
 - La sección «sumario» NO se lee (sirve para la miniatura): el vídeo empieza en la pieza 01, que **abre con su gancho
   literal** (una persona con su frase más fuerte). Cada pieza nueva arranca con un puente que la enlaza con la anterior
   («Y del VAR del Bernabéu saltamos al Camp Nou, donde…»): nunca un salto en seco.
