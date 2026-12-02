@@ -2247,7 +2247,20 @@ def largo(fecha):
     fondos, _, _ = catalogo()
     textos = [s.get("titulo", "") + ". " + " ".join(p.get("di", "") for p in s["pasos"]) for s in secs]
     f_sec = elige_fondos(textos, fondos, dia / "fondos_elegidos.json")
-    esc = Escena(tr, total, env, 1920, 1080, [f_sec[k] for k in sec_de], cargos, {}, vertical=False)
+    # 2-dic-2026 (largo de Grada 47): como en los Shorts, el presentador puede ir en un fondo pedido por la sección
+    # («fondo_presentador») y cada persona con cita en el de SU papel («fondos_quien»: sala del VAR, sala de prensa…)
+    for k, s_ in enumerate(secs):
+        if s_.get("fondo_presentador") and (IMG / "Fondos" / s_["fondo_presentador"]).exists():
+            f_sec[k] = IMG / "Fondos" / s_["fondo_presentador"]
+    f_tr = []
+    for g, k in zip(tr, sec_de):
+        fq = {_n(q): f for q, f in (secs[k].get("fondos_quien") or {}).items()}.get(_n(g.get("quien", ""))) \
+            if g["tipo"] == "Q" else None
+        f_tr.append(IMG / "Fondos" / fq if fq and (IMG / "Fondos" / fq).exists() else f_sec[k])
+    for k_, g in enumerate(tr):                        # el puente de un cruce («Y Mourinho le contesta:»): los dos siguen
+        if k_ and g.get("puente"):                     # en pantalla, así que el fondo no vuelve al del presentador
+            f_tr[k_] = f_tr[k_ - 1]
+    esc = Escena(tr, total, env, 1920, 1080, f_tr, cargos, {}, vertical=False)
     # 30-nov-2026: escenas de dato de cada pieza (la cifra o el documento en el sitio del presentador). Vienen en la
     # sección de episodio.json o, si el editor de cierre no las copió, en el bloque del redactor con el mismo título.
     bloques = {}
@@ -2278,7 +2291,8 @@ def largo(fecha):
                                   "golpe" if e["tipo"] == "cifra" else "entrada") for e in escenas),
                   con_sintonia=True)
     fl, ft = fuente("Inter-Black.ttf", 34), fuente("Inter-Black.ttf", 30)
-    lw = int(fl.getlength("EL HOYFORMATIVO"))
+    marca = "GRADA 47" if PERSONAJES == "Personajes" else "EL HOYFORMATIVO"   # 2-dic-2026: largo de Grada 47
+    lw = int(fl.getlength(marca))
 
     def encabezado(fr, t):
         for e in escenas:                               # 30-nov: escena de dato (cifra o documento)
@@ -2286,7 +2300,7 @@ def largo(fecha):
                 _dibuja_escena(fr, e, t, 1920, 1080)
         d = ImageDraw.Draw(fr)
         d.rounded_rectangle((1920 - lw - 76, 36, 1920 - 40, 96), 14, fill=ROJO + (235,))
-        d.text((1920 - lw - 58, 44), "EL HOYFORMATIVO", font=fl, fill="white")
+        d.text((1920 - lw - 58, 44), marca, font=fl, fill="white")
         k = max([s for s, t0 in t_sec.items() if t0 - 0.3 <= t] or [0])
         tit = (secs[k].get("titulo") or "").upper()[:48]
         if tit:

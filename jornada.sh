@@ -26,6 +26,9 @@ LOG="$DIA/jornada.log"
 
 case "$ACCION" in
 lanza)
+    # 2-dic-2026: la jornada de Grada 47 va antes (7:30, para su largo de las 14:00) y comparte el candado: si aún sigue,
+    # se la espera hasta 90 min en vez de saltarse el día.
+    for _ in $(seq 90); do pgrep -f "jornada_futbol.sh" >/dev/null || break; sleep 60; done
     # Un solo lanzamiento a la vez.
     exec 9>"$RAIZ/.jornada.lock"
     if ! flock -n 9; then echo "[$(date +%FT%T)] Ya hay una jornada en marcha" >> "$LOG"; exit 0; fi

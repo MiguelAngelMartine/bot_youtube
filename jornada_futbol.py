@@ -514,8 +514,9 @@ class JornadaFutbol:
             return figura_ia.ropa_futbol(m.group(1).strip(" ."), bool(re.search(r"portero|guardameta", c, re.I)))
         return None
 
-    def figuras(self, n):
-        S = self.json(self.dia / "shorts" / f"short_{n}.json") or {}
+    def figuras(self, n, S=None, pieza=None):
+        S = S if S is not None else (self.json(self.dia / "shorts" / f"short_{n}.json") or {})
+        pieza = pieza or f"short_{n}"
         # 30-nov-2026: también los que solo se nombran («menciones»: salen en pantalla cuando el presentador habla de ellos)
         nombres = sorted({*S.get("quien_citas", {}).values(), *(S.get("menciones") or [])})
         hay = {_n(p.stem) for p in (CATALOGO / "Personajes").rglob("*.png")}
@@ -530,9 +531,9 @@ class JornadaFutbol:
                 os.environ.pop("EH_SIN_FIGURA_IA", None)
                 cargo = (S.get("cargos") or {}).get(q, "")
                 r = figura_ia.crea(q, CATALOGO / "Personajes", self.f, contexto=cargo or "fútbol", ropa=self.ropa(cargo))
-                self.parte(f"short_{n}: figura de {q}: {'hecha con IA' if r else 'no se pudo (su cita la lee el presentador)'}")
+                self.parte(f"{pieza}: figura de {q}: {'hecha con IA' if r else 'no se pudo (su cita la lee el presentador)'}")
             except Exception as ex:
-                self.parte(f"short_{n}: figura de {q} sin hacer ({type(ex).__name__})")
+                self.parte(f"{pieza}: figura de {q} sin hacer ({type(ex).__name__})")
 
     def voz(self, n):
         import prechequeo as PQ
@@ -584,13 +585,13 @@ class JornadaFutbol:
                 listos.append(n)
         return listos
 
-    def revisa(self, n, mp4):
+    def revisa(self, n, mp4, que="un Short vertical de fútbol"):
         from PIL import Image
         h_, m_, s_ = re.search(r"Duration: (\d+):(\d+):([\d.]+)", subprocess.run(
             [FF, "-i", str(mp4)], capture_output=True, text=True).stderr).groups()
         dur = int(h_) * 3600 + int(m_) * 60 + float(s_)  # 30-nov-2026: antes solo los segundos (1:02 salía «2 s»)
         tmp = self.dia / "shorts" / f"hoja_{n}"
-        tmp.mkdir(exist_ok=True)
+        tmp.mkdir(parents=True, exist_ok=True)
         ims = []
         for k in range(12):
             t = 0.5 + k * (dur - 1) / 11
@@ -616,7 +617,7 @@ class JornadaFutbol:
         try:                                           # revisión visual con Gemini (gratis); si no responde, no bloquea
             import gem
             r = gem.pide([gem.imagen(Image.open(hoja)),
-                          "Hoja de 12 fotogramas de un Short vertical de fútbol (presentador ficticio y figuras ilustradas "
+                          f"Hoja de 12 fotogramas de {que} (presentador ficticio y figuras ilustradas "
                           "con globos de cita). ¿Hay algo roto: textos que se salen o se cortan, globos o figuras que se "
                           "pisan, una figura cortada por el borde, una imagen en blanco o negro, la marca «El Hoyformativo»? "
                           "Responde JSON {\"veredicto\": \"APTO\"|\"CORREGIR\", \"motivo\": \"...\"}."], como_json=True)
@@ -655,18 +656,144 @@ class JornadaFutbol:
         except (SystemExit, Exception) as e:
             print(f"(Telegram: {e})")
 
+    # ------------------------------------------------------------ el vídeo largo (2-dic-2026)
+    # El usuario: «a partir de ahora cambio de estrategia, hacemos 1 Short y un vídeo largo por día y por canal»; elige el
+    # resumen de las 3-4 polémicas del día de Madrid y Barça, cada una en formato conversación, unos 2 minutos.
+    def citas_largo(self, E):
+        """[(cita, quien)] de cada «di» del largo, con quien la dice según los items de su paso."""
+        out = []
+        for s in E.get("secciones") or []:
+            for p in s.get("pasos") or []:
+                ve = p.get("ve") or {}
+                fichas = [it for it in (ve.get("items") or []) if isinstance(it, dict)]
+                if isinstance(ve.get("persona"), dict):
+                    fichas.append(ve["persona"])
+                for c in re.findall(r"«([^»]+)»", p.get("di", "")):
+                    q = next((it.get("nombre") for it in fichas if it.get("cita") and
+                              (_n(c) in _n(it["cita"]) or _n(it["cita"]) in _n(c))), None)
+                    out.append((c, q))
+        return out
+
+    def guion_largo(self):
+        sal = self.dia / "episodio.json"
+        for intento in range(2):
+            if not sal.exists():
+                hecho = self.json(self.dia / "shorts" / "short_1.json") or {}
+                self.opus(f"Lee dia/{self.f}/material.md, candidatos.json, redes.md y los artículos, y la sección «El vídeo "
+                          f"largo» de tu fichero. Escribe dia/{self.f}/episodio.json: el resumen de las 3-4 polémicas del "
+                          f"día de Madrid y Barça, cada una en formato conversación, unos 2 minutos"
+                          + (f" (el Short de hoy cuenta «{hecho.get('titulo', '')}»: puede ser una de ellas)" if hecho else "")
+                          + ". Las citas, letra a letra como en los artículos o en redes.md. Si no hay al menos 2 polémicas "
+                          "con citas literales comprobadas, no escribas nada.", "guion del vídeo largo")
+            E = self.json(sal)
+            if not isinstance(E, dict) or not E.get("secciones"):
+                if sal.exists():
+                    sal.rename(sal.with_name("descartado_episodio.json"))
+                return False
+            import prechequeo as PQ
+            import shorts_guion as SG
+            base = PQ._fuentes(self.f)
+            contexto = {PQ._n(c) for c in E.get("citas_de_contexto") or []}
+            texto = " ".join(p.get("di", "") for s in E["secciones"] for p in s.get("pasos") or [])
+            fallos = []
+            for c, q in self.citas_largo(E):
+                if PQ._n(c) not in base:
+                    fallos.append(f"cita que no está literal en el material: «{c}»")
+                elif self.antigua(c) and PQ._n(c) not in contexto:
+                    fallos.append(f"cita de una noticia antigua sin marcar en citas_de_contexto ni fechar: «{c}»")
+                if not q:
+                    fallos.append(f"cita sin item en «ve» de su paso (nombre y cita): «{c}»")
+            fallos += [f"repetición o palabra vetada: {r}" for r in SG.repeticiones(texto) + SG.vetadas(texto)]
+            for s in E["secciones"]:
+                fallos += [f"fondo que no existe: {f}" for f in [*(s.get("fondos_quien") or {}).values(),
+                                                                  *([s["fondo_presentador"]] if s.get("fondo_presentador") else [])]
+                           if not (CATALOGO / "Fondos" / f).exists()]
+            fallos += ["menciona El Hoyformativo"] if "hoyformativo" in _n(json.dumps(E, ensure_ascii=False)) else []
+            palabras = len(texto.split())
+            if not fallos:
+                self.parte(f"largo: guion listo ({palabras} palabras, {len(E['secciones']) - 2} polémicas)")
+                return True
+            self.parte(f"largo: {'; '.join(fallos)[:300]}")
+            if intento == 0:
+                self.opus(f"Corrige dia/{self.f}/episodio.json: {'; '.join(fallos)}. Las citas tienen que estar LETRA A "
+                          "LETRA en articulos/ o redes.md (si no se puede, quita esa cita y reescribe el puente).",
+                          "corrección del vídeo largo")
+        sal.rename(sal.with_name("descartado_episodio.json"))
+        self.parte("largo: DESCARTADO (no pasa los controles)")
+        return False
+
+    def montaje_largo(self):
+        E = self.json(self.dia / "episodio.json") or {}
+        fichas = [it for s in E.get("secciones") or [] for p in s.get("pasos") or []
+                  for it in ((p.get("ve") or {}).get("items") or []) if isinstance(it, dict) and it.get("nombre")]
+        self.figuras(0, S={"quien_citas": {it.get("cita", ""): it["nombre"] for it in fichas},
+                           "cargos": {it["nombre"]: it.get("cargo", "") for it in fichas}}, pieza="largo")
+        mp4 = self.dia / "episodio.mp4"
+        if self.py("presentador.py", self.f, "largo", log="render.log", env=ENV_MONTAJE, timeout=5400) != 0 or not mp4.exists():
+            self.parte("largo: FALLO al montar (mira render.log)")
+            return False
+        ok, nota = self.revisa("largo", mp4, que="un vídeo horizontal de fútbol")
+        self.parte(f"largo: montado; revisión: {nota}")
+        if not ok:
+            mp4.rename(mp4.with_name("revisar_episodio.mp4"))
+        return ok
+
+    def publicacion_largo(self):
+        """publicacion.md (lo lee subir.py): título, descripción con capítulos y fuentes, hashtags y etiquetas."""
+        E = self.json(self.dia / "episodio.json") or {}
+        caps = self.json(self.dia / "capitulos.json") or []
+        lineas = [E.get("descripcion", "").strip(), ""]
+        if caps:
+            caps[0]["t"] = 0
+            lineas += [f"{int(c['t']) // 60}:{int(c['t']) % 60:02d} {c['titulo']}" for c in caps] + [""]
+        for s in E.get("secciones") or []:
+            if s.get("contexto"):
+                lineas += [f"{s.get('titulo', '')}: {s['contexto'].strip()}", ""]
+        fuentes = list(dict.fromkeys(f for s in E.get("secciones") or [] for f in s.get("fuentes") or []))
+        lineas += ["¿Qué opinas? Te leo en comentarios.", "",
+                   "Frases literales y comprobadas en su fuente. Contenido revisado por el equipo editorial de Grada 47 "
+                   "antes de publicarse.", ""]
+        if fuentes:
+            lineas += ["Fuentes: " + ", ".join(fuentes), ""]
+        lineas += ["El fondo, el presentador (un personaje ficticio) y las ilustraciones de los protagonistas están "
+                   "generados con IA; las frases que se les atribuyen son citas literales publicadas por los medios."]
+        hs = list(dict.fromkeys([*(E.get("hashtags") or []), "#Fútbol", "#LaLiga", "#Grada47"]))[:15]
+        etiquetas = list(dict.fromkeys([*(E.get("etiquetas") or []), "fútbol", "LaLiga", "Grada 47"]))
+        md = [f"# Publicación · {E.get('fecha', self.fecha)}", "", "## Título", "```", E.get("titulo_video", "")[:100], "```",
+              "", "## Descripción", "```", "\n".join(lineas).strip(), "```", "", "## Hashtags", "```", " ".join(hs), "```",
+              "", "## Etiquetas", "```", ", ".join(etiquetas), "```", ""]
+        (self.dia / "publicacion.md").write_text("\n".join(md), encoding="utf-8")
+
+    def subida_largo(self):
+        if (self.dia / "youtube.json").exists():
+            return True
+        self.publicacion_largo()
+        if not (self.dia / "miniatura.png").exists():
+            self.py("miniatura_auto.py", self.f, log="miniatura.log", env=ENV_MONTAJE, timeout=1800)
+        if self.py("subir.py", self.f, log="publicacion.log", timeout=3600) != 0:
+            self.parte("NO SE PUDO SUBIR EL LARGO A GRADA 47 (mira publicacion.log)")
+            self.aviso("⚽ Grada 47: el vídeo largo de hoy está montado pero no se ha podido subir (mira publicacion.log).")
+            return False
+        self.parte("largo subido a Grada 47, privado y programado")
+        return True
+
     # ------------------------------------------------------------
     def corre(self):
-        self.parte(f"jornada de Grada 47 en marcha ({self.num} Shorts)")
+        self.parte(f"jornada de Grada 47 en marcha ({self.num} Short(s) y el largo)")
         for fase in (self.recogida, self.candidatos, self.articulos):
             if not fase():
                 self.parte(f"FALLO en {fase.__name__}")
                 self.aviso(f"⚽ Grada 47: la jornada de hoy se paró en «{fase.__name__}».")
                 return 1
         hechos = self.guiones()
-        if not hechos:
-            self.aviso("⚽ Grada 47: hoy no hay ninguna polémica con citas literales comprobadas; no sale Short.")
+        hay_largo = self.guion_largo()                   # 2-dic-2026: 1 Short y 1 largo al día
+        if not hechos and not hay_largo:
+            self.aviso("⚽ Grada 47: hoy no hay ninguna polémica con citas literales comprobadas; no sale Short ni largo.")
             return 0
+        if hay_largo and self.montaje_largo():
+            self.subida_largo()                          # primero el largo (14:00); el Short, después (20:00)
+        elif hay_largo:
+            self.aviso("⚽ Grada 47: el vídeo largo de hoy no pasó la revisión y no se sube (revisar_episodio.mp4).")
         listos = self.montaje(hechos)
         for n in set(hechos) - set(listos):          # lo que no pasa la revisión no se sube
             mp4 = self.dia / "shorts" / f"short_{n}.mp4"

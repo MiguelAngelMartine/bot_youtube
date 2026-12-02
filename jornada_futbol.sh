@@ -1,7 +1,8 @@
 #!/bin/bash
 # Jornada diaria de Grada 47 (canal de fútbol). Cron en UTC; con --si-hora HH solo actúa si en Madrid son las HH.
 #   jornada_futbol.sh [--si-hora HH] [AAAA-MM-DD] [num_shorts]
-# Espera a que termine la jornada de política (mismo candado): dos Whisper a la vez agotan la memoria del servidor.
+# 2-dic-2026: va a las 7:30 (Madrid), ANTES que la de política, para que su largo salga a las 14:00. Comparte candado con
+# la de política: dos Whisper a la vez agotan la memoria del servidor (jornada.sh la espera si aún sigue).
 set -u
 RAIZ="$(cd "$(dirname "$0")" && pwd)"
 cd "$RAIZ" || exit 1
@@ -19,7 +20,8 @@ exec 8>"$RAIZ/.jornada_futbol.lock"
 if ! flock -n 8; then echo "[$(date +%FT%T)] ya hay una jornada de fútbol en marcha" >> "$LOG"; exit 0; fi
 # 1-dic-2026: solo se salta si ya están subidos TODOS los Shorts del día (uno subido a mano no para la jornada)
 SUBIDOS=$("$RAIZ/.venv/bin/python" -c "import json,sys; print(len(json.load(open(sys.argv[1]))))" "$DIA/shorts/youtube.json" 2>/dev/null || echo 0)
-if [ "$SUBIDOS" -ge "$NUM" ]; then echo "[$(date +%FT%T)] $FECHA ya tiene sus $SUBIDOS Shorts subidos; no se repite" >> "$LOG"; exit 0; fi
+# 2-dic-2026: y el largo (dia/<fecha>-futbol/youtube.json)
+if [ "$SUBIDOS" -ge "$NUM" ] && [ -f "$DIA/youtube.json" ]; then echo "[$(date +%FT%T)] $FECHA ya tiene su largo y sus $SUBIDOS Shorts subidos; no se repite" >> "$LOG"; exit 0; fi
 # hasta 2 h esperando a que acabe la jornada de política
 exec 9>"$RAIZ/.jornada.lock"
 flock -w 7200 9 || echo "[$(date +%FT%T)] la jornada de política sigue; se empieza igualmente" >> "$LOG"

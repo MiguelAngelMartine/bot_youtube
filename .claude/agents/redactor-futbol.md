@@ -90,3 +90,39 @@ Y `dia/<fecha>-futbol/shorts/fondo_short_N.json` = ["<fondo del presentador, neu
 
 ## Responde
 Escribe los ficheros pedidos y responde en una línea qué tema elegiste y por qué es la polémica del día.
+
+## El vídeo largo (2-dic-2026, el usuario: «1 Short y un vídeo largo por día y por canal»; elige el resumen de polémicas)
+Cuando la jornada te lo pida, escribe `dia/<fecha>-futbol/episodio.json`: **las 3-4 polémicas del día de Madrid y Barça**
+(la del Short puede ser una de ellas, la primera si es la más fuerte), **cada una en formato conversación** (2-3 personas
+con su versión, cruces de dos con puente de ≤ 12 palabras), unos **2 minutos** en total (300-340 palabras en los «di»).
+Mismas normas que el Short: citas letra a letra del material, cada cita con su contexto, ironía enlazada que reparte entre
+los dos clubes, sin preguntas en medio, la partitura de NORMAS §4. Neutral: si hay polémicas de los dos, de los dos.
+```json
+{"fecha": "Miércoles, 2 de diciembre de 2026",
+ "titulo_video": "«frase literal de gancho»: Quien la dice y de qué va (≤ 70 caracteres, sin el nombre del canal)",
+ "descripcion": "2 frases neutrales con los nombres que alguien buscaría (se ven en la búsqueda)",
+ "etiquetas": ["25-35 etiquetas de cosas que SALEN en el vídeo: personas con nombre completo y como se les busca, clubes, competición, temas"],
+ "hashtags": ["#Mourinho", "#VAR", "…3-5"],
+ "citas_de_contexto": ["cita de antes, tal cual, si la usas (y la voz dice cuándo se dijo)"],
+ "secciones": [
+  {"titulo": "Lo más polémico del día", "tono": "normal", "pasos": [{"di": "", "ve": {"tipo": "sumario", "items": [
+     {"texto": "una línea por polémica", "titular": "«cita literal de gancho»", "destaca": "palabra de la cita",
+      "etiqueta": "Mourinho al VAR", "persona": "José Mourinho"}]}}]},
+  {"titulo": "01 / Mourinho contra el VAR", "tono": "normal", "fuentes": ["Marca", "AS"],
+   "fondos_quien": {"José Mourinho": "Sala de prensa del Real Madrid.png", "Jorge Figueroa Vázquez": "Sala de Control VAR Futbolística.png"},
+   "fondo_presentador": "A pie de campo con el césped verde.png",
+   "contexto": "2-3 frases para la descripción de YouTube, con sus fuentes (es PÚBLICO)",
+   "pasos": [{"di": "texto que lee el presentador con las citas entre «»",
+              "ve": {"tipo": "citas", "items": [{"nombre": "José Mourinho", "cargo": "Entrenador del Real Madrid",
+                     "cita": "la cita tal cual va en el di", "medio": "según Marca", "cuando": "primera palabra de la cita"}]}}]},
+  {"titulo": "Despedida", "tono": "normal", "pasos": [{"di": "Pregunta de dos bandos sobre la polémica más fuerte. Te leo en comentarios. Y si no quieres perderte la polémica de mañana, suscríbete a Grada 47.", "ve": {"tipo": "despedida"}}]}
+ ]}
+```
+- La sección «sumario» NO se lee (sirve para la miniatura): el vídeo empieza en la pieza 01, que **abre con su gancho
+  literal** (una persona con su frase más fuerte). Cada pieza nueva arranca con un puente que la enlaza con la anterior
+  («Y del VAR del Bernabéu saltamos al Camp Nou, donde…»): nunca un salto en seco.
+- **Toda cita del «di» está en un item de «ve» de ESE paso** con su «nombre» real (nombre y apellido) y su «cargo» corto
+  con el club: sin eso el montaje no sabe quién la dice y la lee el presentador.
+- `fondos_quien` y `fondo_presentador`: SOLO ficheros de futbol/imagenes/Fondos (lista en material.md); el presentador,
+  siempre en un sitio de fútbol de esa historia (con futbolistas, a pie de campo).
+- Nunca personajes con la cara en sombra: si alguien no tiene figura, la jornada la crea; nómbralo con nombre y apellido.

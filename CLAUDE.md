@@ -45,10 +45,10 @@
   fondo o el personaje que falte se genera con OpenAI y se guarda ahí, en los dos canales: `imagen_fondo.fondo_catalogo`, `figura_ia`) y
   `musica.py`. Descartado hasta nueva orden: `render_ambiente.py`, `ia_vinetas.py`, `motion_comic.py`,
   `biblioteca_ambiente.py`, `fotos.py`, `biblioteca_fotos.py` (siguen en el repo, sin usarse). Miniatura: `miniatura_auto.py`, `imagen_fondo.py`, `miniatura.py`, `director_arte.py`.
-- **Grada 47 (canal de fútbol, independiente):** cron → `jornada_futbol.sh --si-hora 16` (16:30 Madrid, tras la jornada de
-  política) → `jornada_futbol.py` (recogida de `futbol/fuentes.py` y X, candidatos con puntuación, guion con
-  `.claude/agents/redactor-futbol.md`, controles, Whisper, montaje con `futbol/imagenes`, subida con `subir.py
-  <fecha>-futbol shorts` a Grada 47). Todo en `dia/<fecha>-futbol/`.
+- **Grada 47 (canal de fútbol, independiente):** cron → `jornada_futbol.sh --si-hora 07` (7:30 Madrid, antes de la jornada de
+  política) → `jornada_futbol.py` (recogida de `futbol/fuentes.py` y X, candidatos con puntuación, guion del Short y del
+  largo con `.claude/agents/redactor-futbol.md`, controles, montaje con `futbol/imagenes`, subida con `subir.py
+  <fecha>-futbol` (largo, 14:00) y `subir.py <fecha>-futbol shorts` (20:00) a Grada 47). 1 Short y 1 largo al día por canal. Todo en `dia/<fecha>-futbol/`.
 - **Publicación:** `subir.py <fecha> [shorts]` (privado; `autorizar` si caduca el token), `descripcion.py`,
   `plataforma.py`, `apto_anuncios.py`, `comenta.py` (cron horario), `notifica.py`, `analitica.py`, `informe_semanal.py`.
 - **Pendientes conocidos:** consulta con un abogado de propiedad intelectual antes de monetizar; avatar y banner EH a mano;

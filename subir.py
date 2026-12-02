@@ -232,7 +232,8 @@ def subir(dia_txt):
         raise SystemExit("publicacion.md no tiene titulo o descripcion en el formato esperado")
     yt = build("youtube", "v3", credentials=credenciales())
     anterior = borra_anterior(yt, dia, solo_mirar=True)
-    cuerpo = {"snippet": {"title": titulo, "description": descripcion[:5000], "tags": etiquetas, "categoryId": "25",
+    cuerpo = {"snippet": {"title": titulo, "description": descripcion[:5000], "tags": etiquetas,
+                          "categoryId": "17" if CANAL else "25",     # 2-dic-2026: largo de Grada 47, Deportes
                           "defaultLanguage": "es", "defaultAudioLanguage": "es"},
               "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "embeddable": True}}
     cuando, cuando_txt = hueco("largo")
@@ -279,6 +280,8 @@ def subir(dia_txt):
         except Exception as e:
             avisos.append(f"subtitulos no puestos ({type(e).__name__})")
     try:                                                # 23-nov-2026: listas de reproducción
+        if CANAL:                                       # las listas guardadas son del canal de política
+            raise RuntimeError("listas solo en el canal de política")
         import listas
         G_ = json.loads((dia / "episodio.json").read_text(encoding="utf-8"))
         pers = [it.get("persona") for s_ in G_["secciones"] for p_ in s_.get("pasos", [])
@@ -288,7 +291,8 @@ def subir(dia_txt):
         avisos.append(f"listas sin actualizar ({type(e).__name__})")
     info = {"id": vid, "url": f"https://youtu.be/{vid}", "studio": f"https://studio.youtube.com/video/{vid}/edit",
             "estado": f"programado: {cuando_txt}" if cuando else "privado", "titulo": titulo, "avisos": avisos,
-            "sustituye_a": anterior, "publica": cuando_txt, "publica_iso": cuando}
+            "sustituye_a": anterior, "publica": cuando_txt, "publica_iso": cuando,
+            "canal": "Grada 47" if CANAL else "El Hoyformativo"}
     (dia / "youtube.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     try:                                                # 8-nov: lo publicado no se repite en 7 días
         import variedad
