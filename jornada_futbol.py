@@ -16,7 +16,7 @@ Todo en dia/<fecha>-futbol/ y, al final, a Grada 47 (subir.py lo sube a ese cana
                   de fotogramas) + sonoridad
   7. subida     — subir.py <fecha>-futbol shorts: privados y PROGRAMADOS en sus franjas de Grada 47; aviso y vídeo por
                   Telegram
-Uso: python jornada_futbol.py [AAAA-MM-DD] [num_shorts]   (por defecto hoy y 2). Lanzador del cron: jornada_futbol.sh"""
+Uso: python jornada_futbol.py [AAAA-MM-DD] [num_shorts]   (por defecto hoy y 1: 2-dic-2026, 1 Short y 1 largo al día). Lanzador del cron: jornada_futbol.sh"""
 from __future__ import annotations
 
 import json
@@ -106,7 +106,7 @@ def html_unescape(s):
 
 
 class JornadaFutbol:
-    def __init__(self, fecha, num=2):
+    def __init__(self, fecha, num=1):
         self.fecha = fecha
         self.f = f"{fecha}-futbol"
         self.dia = RAIZ / "dia" / self.f
@@ -685,5 +685,5 @@ class JornadaFutbol:
 if __name__ == "__main__":
     a = sys.argv[1:]
     fecha = a[0] if a and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a[0]) else time.strftime("%Y-%m-%d")
-    num = int(a[1]) if len(a) > 1 else (int(a[0]) if a and a[0].isdigit() else 2)
+    num = int(a[1]) if len(a) > 1 else (int(a[0]) if a and a[0].isdigit() else 1)
     sys.exit(JornadaFutbol(fecha, num).corre())

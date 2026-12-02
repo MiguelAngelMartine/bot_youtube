@@ -139,7 +139,7 @@ def personas_dibujadas(dia):
 # 27-nov-2026 (el usuario: «primero se sube el vídeo largo y después los Shorts»; «programa a las 20 y a las 22 para todos
 # los días»): el largo a las 14:00 y los Shorts a las 20:00 y a las 22:00, siempre al menos 1 h después del largo para que
 # su enlace ya funcione. Un tercer Short pasa a la primera franja libre (el día siguiente). Hora de Madrid.
-FRANJAS = {"short": ["20:00", "22:00"], "largo": ["14:00"]}
+FRANJAS = {"short": ["20:00", "22:00"], "largo": ["14:00"]}   # 2-dic-2026: 1 Short al día (20:00); 22:00 queda de reserva
 TRAS_LARGO_MIN = 60
 PROGRAMAR = "--sin-programar" not in sys.argv
 # 1-dic-2026 (el usuario: «sube programado para mañana a las 12h»): hora pedida a mano, «--hora=AAAA-MM-DDTHH:MM» (Madrid)

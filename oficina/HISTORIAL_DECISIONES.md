@@ -310,3 +310,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 1-dic-2026: conversación cara a cara en los dos canales (los dos en pantalla, el globo de quien replica se actualiza; intercambio seguido con puentes ≤ 12 palabras) y Grada 47 con la misma partitura de voz que política.
 - 1-dic-2026: prueba A/B de comas en la voz: el usuario elige CON pausa (se desactiva voz.sin_comas). «Bellerín» → «Beyerín» (prueba A).
 - 1-dic-2026: el presentador de Grada 47, siempre en un sitio de fútbol; con futbolistas, a pie de campo (presentador.son_futbolistas).
+- 2-dic-2026: nueva estrategia, 1 Short y 1 vídeo largo al día por canal (antes 2 Shorts; Grada 47 solo hacía Shorts). Nunca personajes con la cara en sombra: se crea la figura y, si no se puede, la cita la lee el presentador (fallo real: Short de Garamendi con rol aunque su figura se creó). El Short 2 de política del 2-dic (Garamendi) se desprograma y queda privado a petición del usuario.

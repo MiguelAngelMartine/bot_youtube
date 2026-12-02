@@ -628,9 +628,9 @@ class Jornada:
             if not hechos_ or (carpeta / "revision.json").exists() or not subidos <= hechos_:
                 return True
         try:
-            num = int(_json.loads(enc.read_text(encoding="utf-8")).get("num_shorts", 2)) if enc.exists() else 2
+            num = int(_json.loads(enc.read_text(encoding="utf-8")).get("num_shorts", 1)) if enc.exists() else 1   # 2-dic-2026: 1 Short y 1 largo al día
         except (ValueError, TypeError, OSError):
-            num = 2
+            num = 1
         # 1) SELECCIÓN de frases + borrador: shorts_guion.py (Gemini; la selección sí puede ser de Gemini).
         for intento in range(2):
             r = subprocess.run([PY, "-u", "shorts_guion.py", self.f, str(num)], cwd=RAIZ)

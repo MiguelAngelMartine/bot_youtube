@@ -157,9 +157,15 @@ def siluetas_para(tramos, S=None):
     que para todos los personajes»): si en el Short hablan 2+ partes sin figura (aunque hable también alguien con cara), o
     el guion pone a alguien en «camisetas» {quien: texto}, cada una es un personaje de rol de pie, con su nombre (o su
     papel: «ENTREVISTADOR») estampado en la camiseta. Las siluetas de perfil (30-nov) quedan sin usar."""
-    import camisetas
     _SILUETAS.clear()
     _ROLES.clear()
+    # 2-dic-2026 (el usuario: «no se monta ningún vídeo con un personaje con cara con sombra; si no tenemos el personaje
+    # se crea y se hace el vídeo con él; si no se puede crear, su frase la dice el presentador»). Fallo real: Garamendi y
+    # Quero salieron de rol porque el rol se ponía ANTES de intentar su figura con IA. Ya no hay roles ni siluetas:
+    # sin_imagen() crea la figura que falta y, si no puede, la cita pasa al presentador.
+    if os.environ.get("EH_ROLES") != "1":
+        return
+    import camisetas
     S = S or {}
     _, _, pols = catalogo()
     qs = list(dict.fromkeys(g["quien"] for g in tramos if g["tipo"] == "Q"))
