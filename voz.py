@@ -175,7 +175,7 @@ ESCRIBE = {
 }
 # 2-dic-2026 (el usuario: «los números con decimales no los lee bien»; elige la prueba C): «3,38» se le dice a la voz
 # «tres con treinta y ocho» (en pantalla sigue «3,38»). Con cero delante, cifra a cifra: «2,05» → «dos con cero cinco».
-DECIMAL = r"(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d+),(\d{1,2})(?![\d,])"
+DECIMAL = r"(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d+),(\d{1,2})(?![\d,])(?=\s+([A-Za-zÁÉÍÓÚÑáéíóúñü]+))?"
 
 
 def decimal_en_letra(m):
@@ -183,6 +183,11 @@ def decimal_en_letra(m):
     ent = int(m.group(1).replace(".", ""))
     dec = m.group(2)
     dec_txt = " ".join(num2words(int(c), lang="es") for c in dec) if dec.startswith("0") else num2words(int(dec), lang="es")
+    # 2-dic-2026 (el usuario elige la prueba C: «seis con veintiuna faltas»; con «veintiuno faltas» la voz dudaba): el
+    # «uno» final concuerda con la palabra que sigue: femenina → «una»; otra palabra → «ún» («ocho con veintiún millones»)
+    sig = (m.group(3) or "").lower() if m.lastindex and m.lastindex >= 3 else ""
+    if dec_txt.endswith("uno") and sig:
+        dec_txt = dec_txt[:-3] + ("una" if sig.endswith(("a", "as")) else ("ún" if dec_txt.endswith("veintiuno") else "un"))
     return f"{num2words(ent, lang='es')} con {dec_txt}"
 # Versión del procesado de la voz: entra en la clave de la caché. Se sube SOLO cuando cambia cómo se genera la voz (no al
 # añadir palabras al diccionario: esas entran en la clave de los trozos que las llevan).
