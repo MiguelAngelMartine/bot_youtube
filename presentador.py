@@ -1615,7 +1615,8 @@ def es_medio(quien):
                 "Onda Cero", "RTVE", "TVE", "El País", "El Mundo", "ABC", "elDiario.es", "La Vanguardia", "Europa Press",
                 "20minutos", "El Confidencial", "La Razón", "Público", "EFE", "El Español", "OKDiario", "El Periódico",
                 "Fútbolgate", "The Athletic", "L'Équipe", "Gazzetta dello Sport", "Mediaset", "Telemadrid",
-                "El Nacional", "El Triangle", "DAZN", "Movistar Plus+", "Sports Illustrated", "El Folio", "Jugones", "Radio MARCA"}
+                "El Nacional", "El Triangle", "DAZN", "Movistar Plus+", "Sports Illustrated", "El Folio", "Jugones", "Radio MARCA",
+                "La Galerna", "Crónica Global"}   # 2-dic-2026
         try:
             import importlib.util
             sp = importlib.util.spec_from_file_location("fuentes_futbol", RAIZ / "futbol" / "fuentes.py")
