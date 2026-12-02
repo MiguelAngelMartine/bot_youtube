@@ -22,3 +22,4 @@ phonemizer
 espeakng-loader  # espeak-ng sin apt (cómo debería sonar el guion)
 librosa          # tono (pyin) para la entonación
 yt-dlp
+num2words
