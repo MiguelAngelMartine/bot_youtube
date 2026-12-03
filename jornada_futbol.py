@@ -582,6 +582,9 @@ class JornadaFutbol:
             if self.py("presentador.py", self.f, n, log="shorts.log", env=ENV_MONTAJE, timeout=2400) != 0 or not mp4.exists():
                 self.parte(f"short_{n}: FALLO al montar (mira shorts.log)")
                 continue
+            # 3-dic-2026 (el usuario, para TikTok): el primer segundo, la portada de calidad, tipo miniatura
+            if self.py("portada_short.py", self.f, n, log="shorts.log", env=ENV_MONTAJE, timeout=600) != 0:
+                self.parte(f"short_{n}: AVISO, sin portada al principio (mira shorts.log)")
             ok, nota = self.revisa(n, mp4)
             self.parte(f"short_{n}: montado; revisión: {nota}")
             if ok:

@@ -40,6 +40,8 @@ def _fondo(S, carpeta, n):
 
 def _personas(S):
     """Quién sale: el protagonista y, si lo hay, quien le replica (o la segunda persona con cita)."""
+    if S.get("portada_quien"):                           # 3-dic-2026: el guion puede fijar quién sale en la portada
+        return [q for q in S["portada_quien"] if q][:2]
     out = [S.get("quien", "")]
     rep = (S.get("replica") or {}).get("quien")
     if rep:
@@ -81,7 +83,7 @@ def portada(fecha, n):
     # oscurece arriba (texto) y abajo (rótulo) para que se lea sobre cualquier fondo
     g = Image.linear_gradient("L").resize((W, H))
     capa = Image.new("RGBA", (W, H), (6, 10, 22, 255))
-    capa.putalpha(g.point(lambda v: int(70 + 0.35 * v)))
+    capa.putalpha(g.point(lambda v: int(110 + 0.35 * v)))   # 3-dic-2026: más oscuro, que mande la cara
     lienzo.alpha_composite(capa)
     arriba = Image.new("RGBA", (W, 760), (6, 10, 22, 255))
     arriba.putalpha(Image.linear_gradient("L").rotate(180).resize((W, 760)).point(lambda v: int(v * 0.75)))
@@ -99,8 +101,10 @@ def portada(fecha, n):
             figs = [f.resize((int(f.width * esc), int(f.height * esc)), Image.LANCZOS) for f in figs]
             pos = [(W // 4 - figs[0].width // 2 - 20, H - figs[0].height),
                    (3 * W // 4 - figs[1].width // 2 + 20, H - figs[1].height)]
-        else:
-            pos = [((W - figs[0].width) // 2, H - figs[0].height)]
+        else:                                         # 3-dic-2026 (portada «de miniatura»): plano medio, cara grande
+            k_ = 1.45
+            figs = [figs[0].resize((int(figs[0].width * k_), int(figs[0].height * k_)), Image.LANCZOS)]
+            pos = [((W - figs[0].width) // 2, H - int(figs[0].height * 0.62))]
         for f, (x, y) in zip(figs, pos):
             capa_f = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # capa entera: admite figuras que salen por el borde
             capa_f.paste(P.sombra(f), (x + 14, y + 10))
@@ -132,7 +136,7 @@ def portada(fecha, n):
             break
     y = _texto(d, lineas, f, y0, S.get("destaca") or "")
     # rótulo de quién lo dice, bajo la frase
-    quien = (S.get("quien") or "").upper()
+    quien = ((S.get("nombres_cortos") or {}).get(S.get("quien", "")) or S.get("quien") or "").upper()
     if S.get("replica"):
         quien = f"{quien.split()[-1]} VS {S['replica']['quien'].upper().split()[-1]}"
     fr = P.fuente("Inter-Black.ttf", 46)
@@ -162,6 +166,26 @@ def al_primer_fotograma(mp4, png):
     marca.write_text(png.name, encoding="utf-8")
 
 
+def al_principio(mp4, png, seg=1.2):
+    """3-dic-2026 (el usuario, para TikTok: «los primeros fotogramas, más tipo portada o miniatura, pero hecha con calidad»):
+    la portada ocupa el primer segundo largo del vídeo, con un leve acercamiento; el audio sigue tal cual (la voz ya
+    arranca con el gancho) y la duración no cambia."""
+    import imageio_ffmpeg
+    FF = imageio_ffmpeg.get_ffmpeg_exe()
+    mp4 = Path(mp4)
+    tmp = mp4.with_name(mp4.stem + "_conportada.mp4")
+    n_ = int(seg * 30)
+    subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(mp4), "-loop", "1", "-t", f"{seg}", "-i", str(png),
+                    "-filter_complex",
+                    f"[1:v]scale=1188:2112,zoompan=z='1.10-0.10*on/{n_}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+                    f":d=1:s=1080x1920:fps=30,format=yuv420p,setpts=PTS-STARTPTS[p];"
+                    f"[0:v][p]overlay=0:0:eof_action=pass:enable='lt(t,{seg})'[v]",
+                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
+                    "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True)
+    tmp.replace(mp4)
+    mp4.with_name(mp4.stem + "_portada.ok").write_text(png.name, encoding="utf-8")
+
+
 def hecha(mp4):
     """True si el vídeo ya lleva la portada en el fotograma 0 (y no se ha vuelto a renderizar desde entonces)."""
     m = Path(mp4).with_name(Path(mp4).stem + "_portada.ok")
@@ -179,8 +203,8 @@ def main(fecha, ns=None):
             continue
         png = portada(fecha, n)
         if not hecha(mp4):
-            al_primer_fotograma(mp4, png)
-        print(f"short_{n}: portada -> {png.name} (y en el fotograma 1 del vídeo)")
+            al_principio(mp4, png)
+        print(f"short_{n}: portada -> {png.name} (en el primer segundo del vídeo)")
 
 
 if __name__ == "__main__":

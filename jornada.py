@@ -772,6 +772,9 @@ class Jornada:
             # en sus franjas (aviso por Telegram con enlaces y horas). Sustituye al OK previo del 21-nov-2026.
             # 27-nov-2026 (el usuario): se suben DESPUÉS del largo (en publicacion), con su enlace y en franjas posteriores
             # 29-nov-2026 (el usuario: «a los shorts no le pongas miniatura, no funciona»): sin portada ni miniatura
+            # 3-dic-2026 (el usuario, para TikTok): el PRIMER SEGUNDO del vídeo es una portada de calidad, tipo miniatura
+            for k in hechos:
+                self.py("portada_short.py", self.f, k, log="shorts.log", timeout=600)
             self.parte(f"{len(hechos)} Shorts listos; se suben después del vídeo largo")
         else:
             self.parte("hoy sin Shorts (fallo al renderizar)")
