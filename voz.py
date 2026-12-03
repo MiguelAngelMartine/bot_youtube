@@ -162,10 +162,14 @@ PRONUNCIA = {
 }   # 22-nov-2026: «mitin» fuera: con SAPI sonaba «mitón»; sin entrada la dice bien
 # Palabras que basta con escribirle a la voz de otra forma (con tilde, por ejemplo) para que las diga bien. El texto en
 # pantalla no cambia. 21-nov-2026: «enterarais» salía «enteraráis» y con SAPI tampoco; con tilde, el usuario la aprueba.
+# 3-dic-2026 (el usuario: «Chiringuito no lo dice bien» con «Chirin-guito»; elige la prueba D): transcripción fonética
+# IPA, SIEMPRE así. Sustituye a «Chirin-guito» del 28-nov.
+FONETICA = {
+    "Chiringuito": "tʃiɾiŋˈɡito",
+}
 ESCRIBE = {
     "enterarais": "enterárais",
     "Ester": "Estér",          # 22-nov-2026: Ester Muñoz; el usuario elige la prueba B
-    "Chiringuito": "Chirin-guito",   # 28-nov-2026: decía «Chidinguito»/«Chilinguito»; el usuario elige la prueba C, SIEMPRE así
     "Bellingham": "Bélingam",   # 29-nov-2026: sonaba raro; el usuario elige la prueba B
     "Raphinha": "Rafiña",       # 29-nov-2026: Whisper oía «Rafina»; como se dice en la radio y la tele españolas
     "AS": "As",                 # 30-nov-2026: el diario AS se leía raro; el usuario elige la prueba A
@@ -184,7 +188,7 @@ EXTRANJERAS_OK = RAIZ / "archivo" / "extranjeras_ok.json"
 def extranjeras(texto):
     """Palabras que la voz podría leer en inglés y no están ya escritas a la española en ESCRIBE/PRONUNCIA."""
     import re
-    vistas = {k.lower() for d in (ESCRIBE, PRONUNCIA) for k in d}
+    vistas = {k.lower() for d in (ESCRIBE, PRONUNCIA, FONETICA) for k in d}
     try:
         vistas |= {w.lower() for w in json.loads(EXTRANJERAS_OK.read_text(encoding="utf-8"))}
     except Exception:
@@ -232,6 +236,10 @@ def _pronuncia_ssml(texto):
         texto = re.sub(r"(?<![\wÁÉÍÓÚÑáéíóúñ<'=])(" + re.escape(pal) + r")(?![\wÁÉÍÓÚÑáéíóúñ])",
                        lambda m: f"<phoneme alphabet='sapi' ph='{PRONUNCIA[pal]}'>{m.group(1)}</phoneme>", texto,
                        flags=re.I)
+    for pal in sorted(FONETICA, key=len, reverse=True):
+        texto = re.sub(r"(?<![\wÁÉÍÓÚÑáéíóúñ<'=])(" + re.escape(pal) + r")(?![\wÁÉÍÓÚÑáéíóúñ])",
+                       lambda m: f"<phoneme alphabet='ipa' ph='{FONETICA[pal]}'>{m.group(1)}</phoneme>", texto,
+                       flags=re.I)
     for pal in sorted(ESCRIBE, key=len, reverse=True):
         texto = re.sub(r"(?<![\wÁÉÍÓÚÑáéíóúñ<'=])(" + re.escape(pal) + r")(?![\wÁÉÍÓÚÑáéíóúñ])",
                        lambda m: f"<sub alias='{ESCRIBE[pal]}'>{m.group(1)}</sub>", texto, flags=re.I)
@@ -243,7 +251,7 @@ def dicc_de(texto):
     import re
     t = texto.lower()
     extra = [["decimales", "con"]] if re.search(DECIMAL, texto) else []      # 2-dic-2026: cambia el audio -> caché nueva
-    return sorted([k, v] for d in (PRONUNCIA, ESCRIBE) for k, v in d.items() if k.lower() in t) + extra
+    return sorted([k, v] for d in (PRONUNCIA, FONETICA, ESCRIBE) for k, v in d.items() if k.lower() in t) + extra
 
 
 def _siglas_ssml(texto_escapado):
