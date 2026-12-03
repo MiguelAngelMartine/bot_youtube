@@ -27,7 +27,10 @@ BLANCO = (255, 255, 255)
 def _fondo(S, carpeta, n):
     fondos, _, _ = P.catalogo()
     cache = carpeta / f"fondo_short_{n}.json"
-    if S.get("fondo") and (P.IMG / "Fondos" / S["fondo"]).exists():
+    prota = S.get("protagonista") or S.get("quien", "")    # 3-dic-2026: el sitio del protagonista (su fondo de cita)
+    if (S.get("fondos_quien") or {}).get(prota) and (P.IMG / "Fondos" / S["fondos_quien"][prota]).exists():
+        ruta = P.IMG / "Fondos" / S["fondos_quien"][prota]
+    elif S.get("fondo") and (P.IMG / "Fondos" / S["fondo"]).exists():
         ruta = P.IMG / "Fondos" / S["fondo"]
     else:
         ruta = P.elige_fondos([f"{S.get('titulo', '')}. {S.get('contexto', '')}"], fondos, cache)[0]
@@ -42,6 +45,9 @@ def _personas(S):
     """Quién sale: el protagonista y, si lo hay, quien le replica (o la segunda persona con cita)."""
     if S.get("portada_quien"):                           # 3-dic-2026: el guion puede fijar quién sale en la portada
         return [q for q in S["portada_quien"] if q][:2]
+    # 3-dic-2026 (el usuario, con la portada de Simeone: «los primeros fotogramas de este estilo, con el personaje y la
+    # frase gancho de turno»): por defecto, SOLO el protagonista, en plano medio con la cara grande
+    return [q for q in [S.get("protagonista") or S.get("quien", "")] if q]
     out = [S.get("quien", "")]
     rep = (S.get("replica") or {}).get("quien")
     if rep:
@@ -56,6 +62,12 @@ def _personas(S):
 
 def _frase(S):
     t = (S.get("portada") or S.get("gancho") or S.get("cita") or "").strip().strip("«»\"").rstrip(".")
+    if not S.get("portada") and len(t.split()) > 9:      # 3-dic-2026: el trozo de la cita con la palabra destacada
+        trozos = [x.strip(" .…,;:") for x in re.split(r"(?<=[.…;:!?])\s+|,\s+", t) if x.strip(" .…,;:")]
+        dn = P._n(S.get("destaca") or "")
+        buenos = [x for x in trozos if len(x.split()) <= 9 and dn and dn in P._n(x)]
+        if buenos:
+            t = buenos[0]
     palabras = t.split()
     if len(palabras) > 9:                                 # la portada se lee de un vistazo: como mucho 9 palabras
         t = " ".join(palabras[-9:]) if S.get("portada") else " ".join(palabras[:9]) + "…"

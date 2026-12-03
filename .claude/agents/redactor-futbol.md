@@ -69,7 +69,9 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
 ## El fichero (dia/<fecha>-futbol/shorts/short_N.json) — mismos campos que los Shorts ya hechos
 Mira `dia/2026-11-29-futbol/shorts/short_3.json` como modelo. Campos:
 - `quien` (protagonista), `cargo`, `cargos` {persona: cargo corto}, `partido` (club), `categoria` («POLÉMICA»…),
-  `kicker` (2-4 palabras en mayúsculas), `cita` (= el gancho literal), `destaca` (1 palabra de la cita), `fuente` y
+  `kicker` (2-4 palabras en mayúsculas), `cita` (= el gancho literal), `destaca` (1 palabra de la cita), `portada`
+  (3-7 palabras LITERALES de una cita del protagonista, las de más gancho: es la frase enorme del primer segundo del
+  vídeo, la portada tipo miniatura para TikTok, 3-dic-2026; `destaca` debe ser una palabra de ella), `fuente` y
   `enlace` (del gancho), `contexto` (hechos y fuentes), `pregunta`, `voz`, `titulo` (≤ 90 caracteres + « #Shorts», con la
   frase y quién la dice por su nombre conocido), `hashtags`, `etiquetas`, `fuentes` (enlaces).
 - `quien_citas` {cita tal cual va en «» de voz: «Nombre Apellido»}: TODAS las citas de voz, con quien las DICE de verdad (si es un titular o una frase de un medio, el medio; nunca la persona de la que se habla). Manda sobre `quien`: el 30-nov-2026 el titular de El Triangle «Laporta esconde…» salió en un globo de Laporta porque `quien` era Laporta.

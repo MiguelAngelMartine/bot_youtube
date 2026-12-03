@@ -592,7 +592,7 @@ y no se usa hasta nueva orden del usuario.**
   «los primeros fotogramas más tipo portada o miniatura, pero hecha con calidad»; sustituye a «sin portada» del 29-nov).
   `portada_short.py` la dibuja (persona en plano medio con la cara grande, su frase LITERAL enorme con la palabra clave en
   amarillo, rótulo con el nombre corto, marca del canal) y la pone los primeros 1,2 s con un leve acercamiento; la voz
-  arranca a la vez con el gancho. El guion puede fijarla con `portada` (la frase) y `portada_quien`. En YouTube sigue
+  arranca a la vez con el gancho. Modelo: la portada de Simeone del 3-dic («Buscábamos que no se lesionara nadie»): SOLO el protagonista, en plano medio con la cara grande, en el fondo de su cita, con su frase gancho literal y su nombre corto. El guion la fija con `portada` (3-7 palabras literales) y `destaca`; `portada_quien` solo si hace falta otra persona. En YouTube sigue
   SIN miniatura aparte (29-nov: «a los shorts no le pongas miniatura, no funciona»). Lo ya subido no se rehace.
 
 ## 7. Monetización (todo lo que se sube tiene que serlo)
