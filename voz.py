@@ -172,7 +172,39 @@ ESCRIBE = {
     "Bellerín": "Beyerín",      # 1-dic-2026: Whisper oía «Bererín»; el usuario elige la prueba A, también en la pregunta final
     "CEOE": "Ceoe",             # 2-dic-2026: como sigla no se entendía; el usuario elige la prueba B
     "Vamos primeros, Flick": "Vamos primeros. Flick",   # 2-dic-2026: leía «Vamos, primeros,»; el usuario elige la prueba C
+    "Page": "Paje",             # 3-dic-2026: García-Page sonaba «Peig» (inglés); el usuario elige la prueba D («García-Paje»)
 }
+# 3-dic-2026 (el usuario: «la voz tiene que leer todo en español de España»): Tristán HD es multilingüe y lee en inglés lo
+# que le parece inglés; forzar <lang es-ES> no basta (prueba B descartada). Cada palabra se arregla en ESCRIBE a la
+# española, y antes de grabar se avisa por Telegram de las que pueden sonar a inglés (una vez por palabra).
+EXTRANJERA = r"\b\w*(?:age\b|sh|th|w|ck|ght|ph|[bcdfgklmnprstvz]y\b)\w*\b"
+EXTRANJERAS_OK = RAIZ / "archivo" / "extranjeras_ok.json"
+
+
+def extranjeras(texto):
+    """Palabras que la voz podría leer en inglés y no están ya escritas a la española en ESCRIBE/PRONUNCIA."""
+    import re
+    vistas = {k.lower() for d in (ESCRIBE, PRONUNCIA) for k in d}
+    try:
+        vistas |= {w.lower() for w in json.loads(EXTRANJERAS_OK.read_text(encoding="utf-8"))}
+    except Exception:
+        pass
+    pal = {m.group(0) for m in re.finditer(EXTRANJERA, texto, flags=re.I) if not m.group(0).isupper()}
+    return sorted(w for w in pal if w.lower() not in vistas and not any(w.lower() in k for k in vistas))
+
+
+def _avisa_extranjeras(texto):
+    try:
+        nuevas = extranjeras(texto)
+        if not nuevas:
+            return
+        ok = json.loads(EXTRANJERAS_OK.read_text(encoding="utf-8")) if EXTRANJERAS_OK.exists() else []
+        EXTRANJERAS_OK.write_text(json.dumps(sorted(set(ok) | set(nuevas)), ensure_ascii=False, indent=1), encoding="utf-8")
+        import notifica
+        notifica.aviso(time.strftime("%Y-%m-%d"), "🔤 La voz va a leer palabras que pueden sonar a inglés: "
+                       + ", ".join(f"«{w}»" for w in nuevas) + ". Si alguna la oyes mal, dime cómo se dice y la fijo.")
+    except (SystemExit, Exception) as e:
+        print(f"(aviso de palabras extranjeras: {type(e).__name__})")
 # 2-dic-2026 (el usuario: «los números con decimales no los lee bien»; elige la prueba C): «3,38» se le dice a la voz
 # «tres con treinta y ocho» (en pantalla sigue «3,38»). Con cero delante, cifra a cifra: «2,05» → «dos con cero cinco».
 DECIMAL = r"(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d+),(\d{1,2})(?![\d,])(?=\s+([A-Za-zÁÉÍÓÚÑáéíóúñü]+))?"
@@ -281,6 +313,7 @@ def clave_de(pasos, tono_seccion, modo, cola):
 def _azure_mp3(texto, mp3, vel=None, temp=None):
     from xml.sax.saxutils import escape
     clave, region = _credenciales_azure()
+    _avisa_extranjeras(texto)                            # 3-dic-2026: lo que puede sonar a inglés, aviso por Telegram
     ssml = (f"<speak version='1.0' xml:lang='es-ES' xmlns='http://www.w3.org/2001/10/synthesis'>"
             f"<voice name='{AZURE_VOZ}' parameters='temperature={temp or AZURE_TEMP}'><prosody rate='{vel or AZURE_VEL}'>{pausas_citas(_siglas_ssml(escape(sin_comas(comillas_en_frase(texto)))))}</prosody></voice></speak>")
     for intento in range(4):
