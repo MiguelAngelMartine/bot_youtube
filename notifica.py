@@ -63,6 +63,26 @@ def manda_video(api, chat, v, texto):
               f"{texto}: ocupa {v.stat().st_size / 2**20:.0f} MB, demasiado para Telegram. Está en {v}"})
 
 
+def manda_largo(dia, info):
+    """3-dic-2026, el usuario: «pásame también los largos por Telegram siempre». Tras subir el largo (los dos canales)
+    manda el vídeo; si pasa de 50 MB, una copia comprimida (720p, crf 28) que solo sirve para verlo en el móvil."""
+    import subprocess
+    tok, chat = credenciales()
+    v = dia / "episodio.mp4"
+    if v.stat().st_size >= MAX_TG:
+        c = dia / "episodio_tg.mp4"
+        if not c.exists() or c.stat().st_mtime < v.stat().st_mtime:
+            ff = RAIZ / ".venv/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2"
+            subprocess.run([str(ff) if ff.exists() else "ffmpeg", "-y", "-loglevel", "error", "-i", str(v),
+                            "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast",
+                            "-c:a", "aac", "-b:a", "96k", str(c)], check=True, timeout=1800)
+        v = c
+    icono = "⚽" if info.get("canal") == "Grada 47" else "🗳️"
+    manda_video(f"https://api.telegram.org/bot{tok}", chat, v,
+                f"{icono} {info.get('canal', 'El Hoyformativo')} · vídeo largo · {info.get('titulo', '')}\n"
+                f"Sale {info.get('publica') or 'cuando lo publiques'}: {info.get('url', '')}. Si no te gusta, dímelo antes de esa hora.")
+
+
 def main(dia_txt, error=None, video=None, texto_video=None):
     tok, chat = credenciales()
     api = f"https://api.telegram.org/bot{tok}"

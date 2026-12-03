@@ -303,7 +303,8 @@ def subir(dia_txt):
     try:                                                   # norma: con cada video subido, aviso por Telegram
         import notifica
         notifica.aviso_subida(info)
-        print("aviso por Telegram enviado")
+        notifica.manda_largo(dia, info)               # 3-dic-2026: el largo también por Telegram, siempre
+        print("aviso y vídeo por Telegram enviados")
     except (SystemExit, Exception) as e:
         print(f"AVISO: no se pudo avisar por Telegram ({e})")
 
