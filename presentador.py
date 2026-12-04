@@ -2069,8 +2069,13 @@ def short(fecha, n):
     # 27-nov-2026: el fondo elegido se guarda junto al Short (lo usa portada_short.py para la portada)
     # 1-dic-2026 (el usuario: «los fondos del presentador de fútbol siempre quedan mejor con sitios relacionados con el
     # fútbol y lo que se está contando; si los protagonistas son futbolistas, lo que mejor queda es a pie de campo»)
+    # 4-dic-2026 (el usuario: «en el canal de G47 el presentador siempre tiene que estar a pie de campo»): en Grada 47,
+    # SIEMPRE a pie de campo, aunque el guion pida otro fondo; las citas siguen en el fondo de su persona (fondos_quien)
     campo = IMG / "Fondos" / CAMPO
-    if S.get("fondo_presentador") and (IMG / "Fondos" / S["fondo_presentador"]).exists():
+    if PERSONAJES == "Personajes" and campo.exists():
+        fondo = campo
+        (dia / "shorts" / f"fondo_short_{n}.json").write_text(json.dumps([CAMPO], ensure_ascii=False), encoding="utf-8")
+    elif S.get("fondo_presentador") and (IMG / "Fondos" / S["fondo_presentador"]).exists():
         fondo = IMG / "Fondos" / S["fondo_presentador"]
     elif PERSONAJES == "Personajes" and campo.exists() and son_futbolistas(S):
         fondo = campo
@@ -2253,7 +2258,9 @@ def largo(fecha):
     # 2-dic-2026 (largo de Grada 47): como en los Shorts, el presentador puede ir en un fondo pedido por la sección
     # («fondo_presentador») y cada persona con cita en el de SU papel («fondos_quien»: sala del VAR, sala de prensa…)
     for k, s_ in enumerate(secs):
-        if s_.get("fondo_presentador") and (IMG / "Fondos" / s_["fondo_presentador"]).exists():
+        if PERSONAJES == "Personajes" and (IMG / "Fondos" / CAMPO).exists():   # 4-dic-2026: G47, siempre a pie de campo
+            f_sec[k] = IMG / "Fondos" / CAMPO
+        elif s_.get("fondo_presentador") and (IMG / "Fondos" / s_["fondo_presentador"]).exists():
             f_sec[k] = IMG / "Fondos" / s_["fondo_presentador"]
     f_tr = []
     for g, k in zip(tr, sec_de):

@@ -53,7 +53,7 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
 - **Ninguna cita aislada ni preguntas en medio** (NORMAS §4, 1-dic-2026): cada cita, con la frase que dice a qué viene y qué compara si es un ejemplo; las preguntas de una entrevista se cuentan en enunciativa («Sabat le pregunta si…»). La única pregunta, la del cierre.
 - **Conversación cara a cara** (NORMAS «Conversación cara a cara», 1-dic-2026): cuando dos personas se cruzan citas, escribe el intercambio SEGUIDO: cita, puente de ≤ 12 palabras que nombra a quien contesta («Y Carvajal le contesta:»), su cita (y la réplica igual). Así salen los dos en pantalla y el globo de quien replica se actualiza. El contexto largo, antes o después del intercambio, nunca en medio.
 - **Misma partitura que el canal de política** (1-dic-2026, el usuario): ritmo, entonación, guion y lectura con las normas de §4 igual que `redactor.md`: frases de 12-20 palabras, una idea por frase, punto y nexo, sin ráfagas cortas ni frases kilométricas. Solo cambia el tono.
-- **Fondo del presentador** (NORMAS, 1-dic-2026): siempre un sitio de fútbol relacionado con la historia; con futbolistas de protagonistas, a pie de campo (sale solo si pones bien sus `cargos`). `fondo_presentador` (opcional): el nombre de un fondo de futbol/imagenes/Fondos si la historia pasa en un sitio concreto.
+- **Fondo del presentador** (NORMAS, 4-dic-2026): SIEMPRE a pie de campo («A pie de campo con el césped verde.png»), en el Short y en el largo; no pongas otro `fondo_presentador` (el montaje lo ignora). El sitio de la historia va en `fondos_quien` de cada persona con cita.
 - **Relato fluido, nunca telegrama** («Esto lo hemos corregido ya muchas veces»): la partitura de NORMAS §4 — punto y
   nexo para enlazar, nada de comas tras incisos (la coma hace pausa corta: solo donde se respira), dos puntos para abrir cita, ≤ 15 palabras entre pausas, nada de frases de
   enlace de 3-4 palabras sueltas («Y lo resolvió a su manera:» suena acelerado: intégralas en la frase anterior).
@@ -127,5 +127,5 @@ los dos clubes, sin preguntas en medio, la partitura de NORMAS §4. Neutral: si 
 - **Toda cita del «di» está en un item de «ve» de ESE paso** con su «nombre» real (nombre y apellido) y su «cargo» corto
   con el club: sin eso el montaje no sabe quién la dice y la lee el presentador.
 - `fondos_quien` y `fondo_presentador`: SOLO ficheros de futbol/imagenes/Fondos (lista en material.md); el presentador,
-  siempre en un sitio de fútbol de esa historia (con futbolistas, a pie de campo).
+  siempre a pie de campo (NORMAS, 4-dic-2026).
 - Nunca personajes con la cara en sombra: si alguien no tiene figura, la jornada la crea; nómbralo con nombre y apellido.
