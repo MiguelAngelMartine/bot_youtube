@@ -167,6 +167,7 @@ PRONUNCIA = {
 # IPA, SIEMPRE así. Sustituye a «Chirin-guito» del 28-nov.
 FONETICA = {
     "Chiringuito": "tʃiɾiŋˈɡito",
+    "PSG": "pe ˈese ˈxe",      # 4-dic-2026: tal cual y como «pe ese ge» sonaba raro; el usuario elige la prueba C
 }
 ESCRIBE = {
     "enterarais": "enterárais",
