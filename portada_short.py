@@ -178,9 +178,10 @@ def al_primer_fotograma(mp4, png):
     marca.write_text(png.name, encoding="utf-8")
 
 
-def al_principio(mp4, png, seg=1.2):
+def al_principio(mp4, png, seg=1.4):
     """3-dic-2026 (el usuario, para TikTok: «los primeros fotogramas, más tipo portada o miniatura, pero hecha con calidad»):
-    la portada ocupa el primer segundo largo del vídeo, con un leve acercamiento; el audio sigue tal cual (la voz ya
+    la portada ocupa el primer segundo largo del vídeo (4-dic-2026: 1,4 s, lo mismo que el «gancho» de presentador.py que
+    tapa; con 1,2 s asomaban 0,2 s del gancho, un destello raro), con un leve acercamiento; el audio sigue tal cual (la voz ya
     arranca con el gancho) y la duración no cambia."""
     import imageio_ffmpeg
     import tempfile

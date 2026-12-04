@@ -57,7 +57,7 @@ para hacer un Short de alrededor de 1 minuto con cada una. Reglas:
 - "categoria": el formato, uno de «POLÉMICA» (cruce de declaraciones entre políticos), «RÉPLICA» (respuesta corta y directa
   en redes a otro político), «ÚLTIMA HORA» (un hecho noticioso de hoy: decisión, anuncio, dato) o «ANÁLISIS» (explica
   datos o antecedentes). Que sea verdad: «ÚLTIMA HORA» solo si el hecho es de hoy.
-- "pregunta": la pregunta final, de sí o no, ≤ 6 palabras, que NOMBRA por su apellido a quien dijo la frase y pregunta
+- "pregunta" (4-dic-2026: NO se lee, va en la descripción; el Short termina en el remate): de sí o no, ≤ 6 palabras, que NOMBRA por su apellido a quien dijo la frase y pregunta
   por la frase, sin tomar partido: «¿Tiene razón Ayuso?», «¿Se pasó Rufián?», «¿Exagera Abascal?», «¿Acierta Colau?».
   Nunca preguntas sobre el futuro ni dirigidas al espectador («¿Subirán los impuestos?», «¿Te pagarían un programa?»).
 - "escenas": 6 descripciones EN INGLÉS de lo que se ve, para seis viñetas de cómic animadas DISTINTAS que cuenten la

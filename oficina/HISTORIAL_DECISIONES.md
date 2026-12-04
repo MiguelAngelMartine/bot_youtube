@@ -316,3 +316,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 2-dic-2026: tras la prueba A/B (HD contra normal), el usuario elige seguir con Tristán HD (de pago por uso). No volver a proponer la voz normal para ahorrar.
 - 3-dic-2026: «Chiringuito» pasa a transcripción fonética IPA (prueba D); «Chirin-guito» tampoco sonaba bien. «Page» → «Paje» (prueba D). El primer segundo de los Shorts, portada de calidad tipo miniatura (para TikTok). Los largos, siempre por Telegram.
 - 4-dic-2026: el presentador de Grada 47, SIEMPRE a pie de campo (el usuario: «esto es importante y ya lo habíamos fijado»; la norma del 1-dic solo lo pedía con futbolistas y el Short de Tebas salió ante la sede).
+- 4-dic-2026: Shorts sin pregunta final en la voz; terminan en el remate que enlaza con la portada (bucle). Lo propone el usuario («así el final del vídeo puede enlazar con el principio») y Claude lo apoya; la pregunta pasa a la descripción.

@@ -392,7 +392,8 @@ def subir_shorts(dia_txt, solo=None):
         partes = ([f"▶ Más información en el vídeo de hoy: {largo['url']}", ""] if largo.get("url") else []) + \
                  [cita, "", S["contexto"].strip(), ""] + \
                  ([] if CANAL else ["Más información en el vídeo de hoy" + (f": {largo['url']}" if largo.get("url") else ".")]) + [
-                  "¿Qué opinas? Te leo en comentarios.",
+                  (f"{S['pregunta'].strip()} Te leo en comentarios." if (S.get("pregunta") or "").strip()   # 4-dic-2026: la
+                   else "¿Qué opinas? Te leo en comentarios."),                         # pregunta ya no se lee: va aquí
                   "",
                   f"Frases literales y comprobadas en su fuente. Contenido revisado por el equipo editorial de {NOMBRE_CANAL} antes de publicarse.",
                   "", f"Fuente: {S.get('fuente', '')}" + (f" {S['enlace']}" if S.get("enlace") else "")]

@@ -2000,6 +2000,9 @@ def short(fecha, n):
     preg = (S.get("pregunta") or "").strip()
     k_fin = texto.find(preg) if preg and preg in texto else texto.find("Te leo en comentarios")
     cuerpo, cierre = (texto[:k_fin].strip(), texto[k_fin:].strip()) if k_fin > 0 else (texto, "")
+    # 4-dic-2026 (el usuario: «queda mejor sin la pregunta final, así el final del vídeo puede enlazar con el principio»):
+    # el Short termina en el remate, que enlaza con la portada (bucle). La pregunta va en la descripción, no en la voz.
+    cierre = ""
     cargos, conocidas = _cargos()
     quien = S.get("quien", "")
     medios = {quien: S.get("fuente", "")}

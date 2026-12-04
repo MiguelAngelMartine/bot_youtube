@@ -48,8 +48,9 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
   ahorra trabajo a los tertulianos.»; «Con esa finura de notario llamó Figueroa a Soto Grado desde el VAR».
 
 ## Guion (campo "voz")
-- Abre con el **gancho literal** (la frase más fuerte), sin presentación. Cierra con la pregunta corta nombrando al
-  protagonista + «Te leo en comentarios.» y NADA MÁS. El remate, justo antes, enlaza con el gancho (bucle).
+- Abre con el **gancho literal** (la frase más fuerte), sin presentación. Cierra con el REMATE, que
+  enlaza con la portada y el gancho para que el Short se repita en bucle (NORMAS, 4-dic-2026): SIN pregunta ni «Te leo en
+  comentarios» en la `voz`. La pregunta corta nombrando al protagonista va en el campo `pregunta` (sale en la descripción).
 - **Ninguna cita aislada ni preguntas en medio** (NORMAS §4, 1-dic-2026): cada cita, con la frase que dice a qué viene y qué compara si es un ejemplo; las preguntas de una entrevista se cuentan en enunciativa («Sabat le pregunta si…»). La única pregunta, la del cierre.
 - **Conversación cara a cara** (NORMAS «Conversación cara a cara», 1-dic-2026): cuando dos personas se cruzan citas, escribe el intercambio SEGUIDO: cita, puente de ≤ 12 palabras que nombra a quien contesta («Y Carvajal le contesta:»), su cita (y la réplica igual). Así salen los dos en pantalla y el globo de quien replica se actualiza. El contexto largo, antes o después del intercambio, nunca en medio.
 - **Misma partitura que el canal de política** (1-dic-2026, el usuario): ritmo, entonación, guion y lectura con las normas de §4 igual que `redactor.md`: frases de 12-20 palabras, una idea por frase, punto y nexo, sin ráfagas cortas ni frases kilométricas. Solo cambia el tono.
