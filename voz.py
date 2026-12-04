@@ -178,6 +178,7 @@ ESCRIBE = {
     "CEOE": "Ceoe",             # 2-dic-2026: como sigla no se entendía; el usuario elige la prueba B
     "Vamos primeros, Flick": "Vamos primeros. Flick",   # 2-dic-2026: leía «Vamos, primeros,»; el usuario elige la prueba C
     "Page": "Paje",             # 3-dic-2026: García-Page sonaba «Peig» (inglés); el usuario elige la prueba D («García-Paje»)
+    "PSG": "pe ese ge",         # 4-dic-2026: el usuario oyó «una pausa rara» al decir PSG; a la española, letra a letra
 }
 # 3-dic-2026 (el usuario: «la voz tiene que leer todo en español de España»): Tristán HD es multilingüe y lee en inglés lo
 # que le parece inglés; forzar <lang es-ES> no basta (prueba B descartada). Cada palabra se arregla en ESCRIBE a la

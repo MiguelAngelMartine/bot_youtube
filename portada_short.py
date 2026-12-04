@@ -166,34 +166,29 @@ def portada(fecha, n):
 def al_primer_fotograma(mp4, png):
     """Sustituye el fotograma 0 del vídeo por la portada (el audio se copia tal cual; la duración no cambia)."""
     import imageio_ffmpeg
-    FF = imageio_ffmpeg.get_ffmpeg_exe()
-    mp4 = Path(mp4)
-    tmp = mp4.with_name(mp4.stem + "_conportada.mp4")
-    subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(mp4), "-i", str(png), "-filter_complex",
-                    "[1:v]scale=1080:1920,format=yuv420p[p];[0:v][p]overlay=0:0:enable='eq(n,0)'[v]",
-                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
-                    "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True)
-    tmp.replace(mp4)
-    marca = mp4.with_name(mp4.stem + "_portada.ok")
-    marca.write_text(png.name, encoding="utf-8")
-
-
-def al_principio(mp4, png, seg=1.2):
-    """3-dic-2026 (el usuario, para TikTok: «los primeros fotogramas, más tipo portada o miniatura, pero hecha con calidad»):
-    la portada ocupa el primer segundo largo del vídeo, con un leve acercamiento; el audio sigue tal cual (la voz ya
-    arranca con el gancho) y la duración no cambia."""
-    import imageio_ffmpeg
+    import tempfile
     FF = imageio_ffmpeg.get_ffmpeg_exe()
     mp4 = Path(mp4)
     tmp = mp4.with_name(mp4.stem + "_conportada.mp4")
     n_ = int(seg * 30)
-    subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(mp4), "-loop", "1", "-t", f"{seg}", "-i", str(png),
-                    "-filter_complex",
-                    f"[1:v]scale=1188:2112,zoompan=z='1.10-0.10*on/{n_}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-                    f":d=1:s=1080x1920:fps=30,format=yuv420p,setpts=PTS-STARTPTS[p];"
-                    f"[0:v][p]overlay=0:0:eof_action=pass:enable='lt(t,{seg})'[v]",
-                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
-                    "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True)
+    # 4-dic-2026 (el usuario: «el inicio tiene las imágenes poco fluidas»): zoompan de ffmpeg recorta en píxeles enteros y
+    # el acercamiento iba a saltos. Ahora cada fotograma se recorta con coordenadas decimales (PIL, box) y con una curva
+    # suave (sale despacio al final), así el movimiento es continuo.
+    src = Image.open(png).convert("RGB")
+    W, H = src.size
+    with tempfile.TemporaryDirectory() as d:
+        for i in range(n_):
+            u = i / max(n_ - 1, 1)
+            z = 1.0 + 0.06 * (1 - (1 - u) ** 2)              # de 1,00 a 1,06, frenando al final
+            w, h = W / z, H / z
+            x0, y0 = (W - w) / 2, (H - h) / 2
+            src.resize((1080, 1920), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h)).save(f"{d}/{i:03d}.png")
+        subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(mp4), "-framerate", "30", "-i", f"{d}/%03d.png",
+                        "-filter_complex",
+                        "[1:v]format=yuv420p,setpts=PTS-STARTPTS[p];"
+                        f"[0:v][p]overlay=0:0:eof_action=pass:enable='lt(t,{seg})'[v]",
+                        "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
+                        "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True)
     tmp.replace(mp4)
     mp4.with_name(mp4.stem + "_portada.ok").write_text(png.name, encoding="utf-8")
 
