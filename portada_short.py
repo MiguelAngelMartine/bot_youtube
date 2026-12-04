@@ -188,7 +188,8 @@ def al_principio(mp4, png, seg=1.4):
     FF = imageio_ffmpeg.get_ffmpeg_exe()
     mp4 = Path(mp4)
     tmp = mp4.with_name(mp4.stem + "_conportada.mp4")
-    n_ = int(seg * 30)
+    n_ = int(round(seg * 30)) + 2                      # 4-dic-2026: +2 fotogramas, que el del segundo 1,40 también
+    seg += 2 / 30                                       # es del gancho (asomaba un fotograma con el nombre completo)
     # 4-dic-2026 (el usuario: «el inicio tiene las imágenes poco fluidas»): zoompan de ffmpeg recorta en píxeles enteros y
     # el acercamiento iba a saltos. Ahora cada fotograma se recorta con coordenadas decimales (PIL, box) y con una curva
     # suave (frena al final), así el movimiento es continuo.
