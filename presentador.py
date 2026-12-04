@@ -1230,6 +1230,7 @@ class Escena:
             activo = g["t0"] - 0.3 <= t <= g["t1"] + 0.3
             cruce = self.cruce.get(g["grupo"]) and all(self.figs.get(x["quien"]) is not None for x in self.grupos[g["grupo"]])
             nombre, cargo, medio = g["quien"], self.cargos.get(g["quien"], ""), g.get("medio") or self.medios.get(g["quien"], "")
+            nombre = getattr(self, "rotulos", {}).get(nombre, nombre)   # 4-dic-2026: Deco, no «Anderson Luís de Souza»
             sin_fig = self.figs.get(g["quien"]) is None
             if self.vertical:
                 if cruce:
@@ -2092,6 +2093,9 @@ def short(fecha, n):
         if k_ and g.get("puente"):                     # se queda en su fondo: no vuelve al general debajo de ella
             fondos_tr[k_] = fondos_tr[k_ - 1]
     esc = Escena(tr, total, env, 1080, 1920, fondos_tr, cargos, medios, vertical=True)
+    # 4-dic-2026 (Deco salió como «ANDERSON LUÍS DE SOUZA»): quien es conocido por un apodo que no está en su nombre
+    # completo («nombres_cortos»: Deco) sale con el apodo en el rótulo de la cita; los apellidos (Simeone) no cambian nada
+    esc.rotulos = {q: c for q, c in (S.get("nombres_cortos") or {}).items() if c and _n(c) not in _n(q)}
     escenas = _escenas(escenas_validas(S.get("escenas_dato"), fecha), tr)     # 30-nov-2026: la cifra o el documento en el sitio del presentador
     escenas = _junta_escenas(escenas + periodicos(tr))      # 30-nov-2026: la cita de un medio, en su recorte de periódico
     # 30-nov-2026 (TikTok): quien se nombra sale en pantalla, y el primer segundo y medio, el protagonista con el titular
