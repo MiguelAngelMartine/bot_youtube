@@ -1576,6 +1576,74 @@ def _barras_en(e, frac):
     return pan
 
 
+def _panel_lista(c):
+    """5-dic-2026 (el usuario: pullas sobre todo lo que vende Laporta): lista que se rellena al nombrar cada cosa
+    ("cuando") y, al salir, se le estampa un sello («VENDIDO», «EN VENTA»). Formato: {"tipo": "lista", "desde", "hasta",
+    "rotulo", "items": [{"texto": "TELE · 25 AÑOS", "cuando": "un trozo de la tele", "sello": "VENDIDO"}, …], "fuente"}.
+    Devuelve el fondo del panel; los renglones y sellos se dibujan en cada fotograma."""
+    n = max(2, len(c.get("items") or []))
+    W_, H_ = 940, 150 + 108 * n + 70
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 40, fill=(10, 14, 28, 238), outline=AMARILLO + (255,), width=5)
+    rot = (c.get("rotulo") or "").upper()
+    tam = 46
+    f = fuente("Inter-Black.ttf", tam)
+    while f.getlength(rot) > W_ - 120 and tam > 28:
+        tam -= 2
+        f = fuente("Inter-Black.ttf", tam)
+    w = int(f.getlength(rot)) + 60
+    d.rounded_rectangle(((W_ - w) // 2, 36, (W_ + w) // 2, 36 + tam + 30), 18, fill=ROJO + (255,))
+    d.text((W_ / 2, 36 + (tam + 30) / 2), rot, font=f, fill=(255, 255, 255, 255), anchor="mm")
+    if c.get("fuente"):
+        ff, tf, tam_f = fuente("Inter-SemiBold.ttf", 26), f"Fuente: {c['fuente']}", 26
+        while ff.getlength(tf) > W_ - 60 and tam_f > 18:
+            tam_f -= 1
+            ff = fuente("Inter-SemiBold.ttf", tam_f)
+        d.text((W_ / 2, H_ - 34), tf, font=ff, fill=(175, 182, 200, 255), anchor="mm")
+    return im
+
+
+def _sello(txt, color):
+    """Sello de goma («VENDIDO»): letras gruesas con marco, algo girado."""
+    f = fuente("Inter-Black.ttf", 40)
+    w, h = int(f.getlength(txt)) + 36, 64
+    im = Image.new("RGBA", (w + 20, h + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((10, 10, w + 10, h + 10), 12, outline=color + (255,), width=7)
+    d.text((10 + w / 2, 10 + h / 2), txt, font=f, fill=color + (255,), anchor="mm")
+    return im.rotate(8, resample=Image.BICUBIC, expand=True)
+
+
+def _lista_en(e, t):
+    pan = e["panel"].copy()
+    d = ImageDraw.Draw(pan)
+    W_ = pan.width
+    fi = fuente("Inter-Black.ttf", 50)
+    for k, it in enumerate(e.get("items") or []):
+        tc = e["tiempos"][k]
+        if t < tc:
+            continue
+        y = 150 + 108 * k
+        a_ = min(1.0, (t - tc) / 0.15)
+        txt_i, fi_, tam_i = str(it.get("texto", "")).upper(), fi, 50
+        while fi_.getlength(txt_i) > W_ - 60 - 330 and tam_i > 30:   # el texto nunca pisa el sello
+            tam_i -= 2
+            fi_ = fuente("Inter-Black.ttf", tam_i)
+        d.text((60, y + 54), txt_i, font=fi_, fill=(255, 255, 255, int(255 * a_)), anchor="lm")
+        st = (it.get("sello") or "").upper()
+        if st and t >= tc + 0.35:
+            fr_ = min(1.0, (t - tc - 0.35) / 0.18)
+            col = ROJO if st == "VENDIDO" else (255, 140, 0)
+            se = e.setdefault("_sellos", {}).get(st) or e["_sellos"].setdefault(st, _sello(st, col))
+            sc = 1.7 - 0.7 * ease(fr_)                 # cae como un golpe de sello
+            im2 = se.resize((max(1, int(se.width * sc)), max(1, int(se.height * sc))), Image.LANCZOS)
+            if fr_ < 1:
+                im2.putalpha(im2.getchannel("A").point(lambda v, f_=fr_: int(v * f_)))
+            pan.alpha_composite(im2, (W_ - 40 - im2.width + int((sc - 1) * se.width / 2), int(y + 54 - im2.height / 2)))
+    return pan
+
+
 def _panel_columnas(c):
     """5-dic-2026 (el usuario: «una tabla gráfica dinámica con columnas subiendo conforme se van diciendo sus datos»):
     columnas verticales de menos a más, cada una sale cuando la voz nombra a su equipo ("cuando") y crece hasta su
@@ -1830,10 +1898,10 @@ def _escenas(lista, tr):
             e["panel"] = _panel_cifra(c)
         elif c.get("tipo") == "barras":
             e["panel"] = _panel_barras(c)
-        elif c.get("tipo") == "columnas":
-            e["panel"] = _panel_columnas(c)
+        elif c.get("tipo") in ("columnas", "lista"):
+            e["panel"] = _panel_columnas(c) if c["tipo"] == "columnas" else _panel_lista(c)
             tiempos, j = [], a[0]
-            for col in c.get("columnas") or []:
+            for col in (c.get("columnas") or c.get("items") or []):
                 h = _busca(pal, col.get("cuando", ""), j) if col.get("cuando") else None
                 if h is None:
                     print(f"AVISO columnas: no encuentro «{col.get('cuando')}»; la columna sale tras la anterior")
@@ -1879,8 +1947,16 @@ def escenas_validas(lista, fecha, avisa=True):
                                                     for f in (dia / "dossier").glob("*.md")))
     buenas, fuera = [], []
     for c in lista or []:
-        if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento", "barras", "columnas") or not c.get("desde"):
+        if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento", "barras", "columnas", "lista") or not c.get("desde"):
             fuera.append(f"{c}: formato")
+            continue
+        if c["tipo"] == "lista":                      # las cifras de cada renglón, en las fuentes
+            nums = [x for it in c.get("items") or [] for x in re.findall(r"\d+(?:[.,]\d+)?", str(it.get("texto", "")))]
+            malos = [x for x in nums if f" {P._n(x)} " not in f" {base} "]
+            if len(c.get("items") or []) < 2 or malos:
+                fuera.append(f"lista «{c.get('rotulo')}»: cifras que no están en las fuentes ({', '.join(malos)})")
+                continue
+            buenas.append(c)
             continue
         if c["tipo"] in ("barras", "columnas"):       # cada valor, en las fuentes (sin signo ni separadores)
             # (el 0 se quedaba en «» al quitarle los ceros de la derecha: solo se quitan tras la coma decimal)
@@ -2073,6 +2149,9 @@ def _dibuja_escena(fr, e, t, W, H):
         pan = _barras_en(e, min(1.0, dt / 0.9))
     elif e["tipo"] == "columnas":
         pan = _columnas_en(e, t)
+        sc = 1.0
+    elif e["tipo"] == "lista":
+        pan = _lista_en(e, t)
         sc = 1.0
     elif e["tipo"] == "cifra":
         pan = e["panel"].copy()
