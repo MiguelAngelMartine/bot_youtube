@@ -74,14 +74,14 @@ def _frase(S):
     return t[:1].upper() + t[1:]
 
 
-def _texto(d, lineas, f, y, destaca):
+def _texto(d, lineas, f, y, destaca, trazo=7):
     dn = P._n(destaca or "")
     for ln in lineas:
         x = (W - f.getlength(ln)) / 2
         for w in ln.split(" "):
             amarillo = dn and P._n(w).strip(" .,;:¿?¡!«»") in dn.split()
             col = P.AMARILLO if amarillo else BLANCO
-            d.text((x, y), w, font=f, fill=col + (255,), stroke_width=7, stroke_fill=(0, 0, 0, 255))
+            d.text((x, y), w, font=f, fill=col + (255,), stroke_width=trazo, stroke_fill=(0, 0, 0, 255))
             x += f.getlength(w + " ")
         y += int(f.size * 1.12)
     return y
@@ -145,13 +145,21 @@ def portada(fecha, n):
         frase = "«" + frase + "»"
     limite = (top_cabeza if gente else int(H * 0.62)) - 40
     y0 = 150
-    for tam in (128, 116, 104, 94, 84, 76, 68):
-        f = P.fuente("Inter-Black.ttf", tam)
-        lineas = P.envuelve(frase, f, W - 110)
+    # 5-dic-2026 (el usuario, portada «Se vende»: «un se vende más grande y una fuente más impactante»):
+    # "portada_estilo": "cartel" -> frase corta en mayúsculas, letra Anton (condensada y gruesa) y mucho más grande
+    cartel = S.get("portada_estilo") == "cartel"
+    if cartel:
+        frase = frase.upper()
+    tamanos = (340, 310, 280, 250, 220, 190, 160, 130) if cartel else (128, 116, 104, 94, 84, 76, 68)
+    for tam in tamanos:
+        f = P.fuente("Anton-Regular.ttf" if cartel else "Inter-Black.ttf", tam)
+        lineas = P.envuelve(frase, f, W - (70 if cartel else 110))
         alto_txt = len(lineas) * int(tam * 1.12)
-        if len(lineas) <= 4 and y0 + alto_txt + 110 <= limite:
+        if len(lineas) <= (2 if cartel else 4) and y0 + alto_txt + 110 <= limite:
             break
-    y = _texto(d, lineas, f, y0, S.get("destaca") or "")
+    y = _texto(d, lineas, f, y0, S.get("destaca") or "", trazo=12 if cartel else 7)
+    if cartel:                                        # Anton baja más de su caja: el rótulo, algo más abajo
+        y += int(f.size * 0.22)
     # rótulo de quién lo dice, bajo la frase
     quien = ((S.get("nombres_cortos") or {}).get(S.get("quien", "")) or S.get("quien") or "").upper()
     if S.get("replica"):
