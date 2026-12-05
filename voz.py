@@ -183,6 +183,7 @@ ESCRIBE = {
     "Bellerín": "Beyerín",      # 1-dic-2026: Whisper oía «Bererín»; el usuario elige la prueba A, también en la pregunta final
     "CEOE": "Ceoe",             # 2-dic-2026: como sigla no se entendía; el usuario elige la prueba B
     "Vamos primeros, Flick": "Vamos primeros. Flick",   # 2-dic-2026: leía «Vamos, primeros,»; el usuario elige la prueba C
+    "Juventus": "Yuventus",     # 5-dic-2026: «la Juve» salía mal o bien según la toma; el usuario elige la prueba N
     "Page": "Paje",             # 3-dic-2026: García-Page sonaba «Peig» (inglés); el usuario elige la prueba D («García-Paje»)
 }
 # 3-dic-2026 (el usuario: «la voz tiene que leer todo en español de España»): Tristán HD es multilingüe y lee en inglés lo
