@@ -181,6 +181,9 @@ def siluetas_para(tramos, S=None):
 
 def figura_de(nombre, pols, uso):
     """Imagen del político (por apellido, sin tildes); si hay varias, va rotando para dar variedad."""
+    if _n(nombre) == _n(PRES_CRUCE):                    # 5-dic-2026: el presentador como parte de un cruce
+        poses = catalogo()[1]
+        return poses[0] if poses else None
     if _ROLES.get(_n(nombre)):
         return _ROLES[_n(nombre)]
     if _SILUETAS.get(_n(nombre)):
@@ -236,6 +239,10 @@ def _fondos_nuevos(idx, nuevos, fondos):
 
 
 CAMPO = "A pie de campo con el césped verde.png"
+# 5-dic-2026 (el usuario: «las promesas las cita Laporta y las realidades el presentador, como un cruce de declaraciones,
+# ambos en pantalla»): en «quien_citas», el nombre «Presentador» hace que esa frase la diga el presentador DENTRO del
+# cruce (a la derecha, con su globo y su rótulo), sin comillas en pantalla. Ver «fondos_tramos» en short().
+PRES_CRUCE = "Presentador"
 _FUTBOLISTA = re.compile(r"\b(jugador|jugadora|futbolista|lateral|delantero|delantera|portero|portera|defensa|central|"
                          r"centrocampista|mediocentro|extremo|capit[aá]n|interior|pivote)\b", re.I)
 
@@ -892,12 +899,15 @@ class Escena:
         for g in tramos:
             if g["tipo"] == "Q" and g["quien"] not in self.figs:
                 r = figura_de(g["quien"], pols, uso)
-                self.figs[g["quien"]] = recorte(r, alto) if r else None
+                self.figs[g["quien"]] = recorte(r, alto, 0.62 if _n(g["quien"]) == _n(PRES_CRUCE) else 0.66) if r else None
         # VISUAL: poses extra de un personaje (<catálogo>/IA/poses/NombreApellido_poseN.png, la cabeza original
         # pegada sobre el cuerpo nuevo): cada cita suya cambia de pose con un corte limpio
         self.figs_mas = {}
         if VISUAL:
             for q, f0 in list(self.figs.items()):
+                if _n(q) == _n(PRES_CRUCE):            # 5-dic-2026: en el cruce, el presentador cambia de pose
+                    self.figs_mas[q] = [recorte(p_, alto, 0.62) for p_ in poses[:4]]
+                    continue
                 r = figura_de(q, pols, {}) if f0 is not None else None
                 if r:
                     base = Path(r).stem.split("_")[0]
@@ -2049,6 +2059,27 @@ def short(fecha, n):
             if propio:
                 cargos[g["quien"]] = propio
             cargos.setdefault(g["quien"], _cargo_de(g["quien"], cargos) or "")
+    for g in tr:                                       # 5-dic-2026: lo que dice el presentador en el cruce, sin comillas
+        if g["tipo"] == "Q" and _n(g["quien"]) == _n(PRES_CRUCE):
+            g["di"] = g["di"].replace("«", "").replace("»", "")
+    # 5-dic-2026 (el usuario: «mientras compara el Camp Nou con el Bernabéu, mitad fondo Bernabéu y mitad luces»):
+    # «fondos_tramos» = [{"desde": frase, "fondo": ruta en Fondos/, "sin_presentador": bool}]: la narración se parte donde
+    # empieza esa frase y ese trozo va sobre su fondo (el presentador se aparta si se pide, para que se vea entero)
+    for ft in S.get("fondos_tramos") or []:
+        for i, g in enumerate(tr):
+            k_ = g["di"].find(ft["desde"]) if g["tipo"] == "P" else -1
+            if k_ < 0:
+                continue
+            nuevo = {"tipo": "P", "di": g["di"][k_:].strip(), "fondo": ft["fondo"],
+                     "sin_presentador": bool(ft.get("sin_presentador"))}
+            if k_ == 0:
+                g.update(nuevo)
+            else:
+                g["di"] = g["di"][:k_].strip()
+                tr.insert(i + 1, nuevo)
+            break
+        else:
+            print(f"AVISO: fondos_tramos: no encuentro «{ft['desde'][:50]}» en la narración")
     if cierre:
         tr.append({"tipo": "P", "di": cierre, "cierre": True})
     siluetas_para(tr, S)                               # 1-dic-2026: partes sin cara -> personajes de rol con camiseta
@@ -2095,6 +2126,8 @@ def short(fecha, n):
     for k_, g in enumerate(tr):                        # el puente entre dos citas de la misma persona (sigue en pantalla)
         if k_ and g.get("puente"):                     # se queda en su fondo: no vuelve al general debajo de ella
             fondos_tr[k_] = fondos_tr[k_ - 1]
+        if g.get("fondo") and (IMG / "Fondos" / g["fondo"]).exists():   # 5-dic-2026: «fondos_tramos»
+            fondos_tr[k_] = IMG / "Fondos" / g["fondo"]
     esc = Escena(tr, total, env, 1080, 1920, fondos_tr, cargos, medios, vertical=True)
     # 4-dic-2026 (Deco salió como «ANDERSON LUÍS DE SOUZA»): quien es conocido por un apodo que no está en su nombre
     # completo («nombres_cortos»: Deco) sale con el apodo en el rótulo de la cita; los apellidos (Simeone) no cambian nada
@@ -2105,10 +2138,11 @@ def short(fecha, n):
     escenas = _junta_escenas(escenas + menciones(tr, escenas, esc.alto, esc._escala_video()))
     escenas = gancho(tr, escenas, esc.alto, esc._escala_video(), S.get("protagonista") or quien,
                      S.get("kicker") or S.get("titulo", ""))
-    esc.ocultos = [(e["t0"], e["t1"]) for e in escenas]
+    esc.ocultos = [(e["t0"], e["t1"]) for e in escenas] + \
+        [(g["t0"], g["t1"]) for g in tr if g.get("sin_presentador")]   # 5-dic-2026: «fondos_tramos»
     esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "gancho")]
     dibujados = sorted({q for q, f in esc.figs.items() if f is not None} |
-                       {e.get("nombre") or "" for e in escenas if e["tipo"] == "mencion"} - {""})
+                       {e.get("nombre") or "" for e in escenas if e["tipo"] == "mencion"} - {"", PRES_CRUCE})
     if dibujados:                                      # personas reales ilustradas: subir.py lo declara (contenido sintético)
         S["sintetico"], S["personajes"] = True, dibujados
         (dia / "shorts" / f"short_{n}.json").write_text(json.dumps(S, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -137,7 +137,12 @@ def portada(fecha, n):
     d.text((W // 2 - fm.getlength(m1 + m2) / 2 + fm.getlength(m1), 70), m2, font=fm,
            fill=c2 + (255,), anchor="lm")
     # la frase, grande, en el hueco sobre las cabezas (si no cabe, se reduce la letra; nunca pisa una cara)
-    frase = "«" + _frase(S) + "»"
+    # 5-dic-2026 (portada «3.000 millones», que no dijo Laporta): comillas SOLO si la frase es literal, es decir, está
+    # dentro de una cita del guion (NORMAS: comillas solo si es literal)
+    citas = [P._n(c) for c in re.findall(r"«([^»]+)»", S.get("voz", ""))] + [P._n(c) for c in (S.get("quien_citas") or {})]
+    frase = _frase(S)
+    if any(P._n(frase) in c for c in citas):
+        frase = "«" + frase + "»"
     limite = (top_cabeza if gente else int(H * 0.62)) - 40
     y0 = 150
     for tam in (128, 116, 104, 94, 84, 76, 68):
