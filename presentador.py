@@ -1576,6 +1576,96 @@ def _barras_en(e, frac):
     return pan
 
 
+def _panel_columnas(c):
+    """5-dic-2026 (el usuario: «una tabla gráfica dinámica con columnas subiendo conforme se van diciendo sus datos»):
+    columnas verticales de menos a más, cada una sale cuando la voz nombra a su equipo ("cuando") y crece hasta su
+    valor; la que lleva "destaca" va en amarillo y, al llegar, sale el "remate" («MÁS DEL DOBLE»). Formato:
+    {"tipo": "columnas", "desde", "hasta", "rotulo", "columnas": [{"etiqueta": "City", "valor": -1, "cuando": "El City"},
+    …, {"etiqueta": "Barça", "valor": 7, "cuando": "el Barça", "destaca": true}], "remate": "MÁS DEL DOBLE", "fuente"}.
+    Devuelve el fondo del panel (título y fuente); las columnas se dibujan en cada fotograma."""
+    W_, H_ = 940, 900
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 40, fill=(10, 14, 28, 238), outline=AMARILLO + (255,), width=5)
+    rot = (c.get("rotulo") or "").upper()
+    tam = 46
+    f = fuente("Inter-Black.ttf", tam)
+    while f.getlength(rot) > W_ - 120 and tam > 28:
+        tam -= 2
+        f = fuente("Inter-Black.ttf", tam)
+    w = int(f.getlength(rot)) + 60
+    d.rounded_rectangle(((W_ - w) // 2, 36, (W_ + w) // 2, 36 + tam + 30), 18, fill=ROJO + (255,))
+    d.text((W_ / 2, 36 + (tam + 30) / 2), rot, font=f, fill=(255, 255, 255, 255), anchor="mm")
+    if c.get("fuente"):
+        ff, tf = fuente("Inter-SemiBold.ttf", 26), f"Fuente: {c['fuente']}"
+        tam_f = 26
+        while ff.getlength(tf) > W_ - 60 and tam_f > 18:
+            tam_f -= 1
+            ff = fuente("Inter-SemiBold.ttf", tam_f)
+        d.text((W_ / 2, H_ - 34), tf, font=ff, fill=(175, 182, 200, 255), anchor="mm")
+    return im
+
+
+def _columnas_en(e, t):
+    """Dibuja las columnas sobre una copia del panel en el instante t (cada una crece desde su «cuando»)."""
+    pan = e["panel"].copy()
+    d = ImageDraw.Draw(pan)
+    cs = e.get("columnas") or []
+    if not cs:
+        return pan
+    W_, H_ = pan.size
+    vals = [float(x.get("valor", 0)) for x in cs]
+    vmax, vmin = max(max(vals), 0.0) or 1.0, min(min(vals), 0.0)
+    top, bot = 300, H_ - 150                          # zona de dibujo (arriba queda sitio para el valor y el remate)
+    escala = (bot - top) / (vmax - vmin)
+    y_cero = top + vmax * escala
+    x0, x1 = 50, W_ - 50
+    hueco = (x1 - x0) / len(cs)
+    ancho = min(120, hueco * 0.66)
+    d.line((x0, y_cero, x1, y_cero), fill=(120, 128, 150, 255), width=3)
+    fe, fv = fuente("Inter-Bold.ttf", 30), fuente("Inter-Black.ttf", 48)
+    for k, (col, v) in enumerate(zip(cs, vals)):
+        tc = e["tiempos"][k]
+        if t < tc:
+            continue
+        fr_ = ease(min(1.0, (t - tc) / 0.5))
+        cx = x0 + hueco * (k + 0.5)
+        dest = bool(col.get("destaca"))
+        color = AMARILLO if dest else (128, 136, 156)
+        alto = v * escala * fr_
+        ya, yb = sorted((y_cero - alto, y_cero))
+        if abs(yb - ya) >= 2:
+            d.rounded_rectangle((cx - ancho / 2, ya, cx + ancho / 2, yb), 10, fill=color + (255,))
+        txt = ("+" if v > 0 else ("−" if v < 0 else "")) + f"{abs(v) * fr_:.0f}"
+        # el valor, siempre encima de la línea del cero (el negativo no pisa el nombre del equipo)
+        d.text((cx, (ya if v >= 0 else y_cero) - 12), txt, font=fv,
+               fill=(AMARILLO if dest else (255, 255, 255)) + (255,), anchor="ms")
+        et = str(col.get("etiqueta", ""))
+        fe_ = fe
+        tam_e = 30
+        while fe_.getlength(et) > hueco - 8 and tam_e > 20:
+            tam_e -= 1
+            fe_ = fuente("Inter-Bold.ttf", tam_e)
+        d.text((cx, bot + 70), et, font=fe_, fill=(AMARILLO if dest else (230, 232, 240)) + (255,), anchor="ms")
+    k_d = next((k for k, col in enumerate(cs) if col.get("destaca")), None)
+    if e.get("remate") and k_d is not None and t >= e["tiempos"][k_d] + 0.6:
+        a_ = min(1.0, (t - e["tiempos"][k_d] - 0.6) / 0.15)
+        fr_t = fuente("Inter-Black.ttf", 44)
+        txt = e["remate"].upper()
+        w = int(fr_t.getlength(txt)) + 50
+        cx = x0 + hueco * (k_d + 0.5)
+        xr = min(W_ - 30 - w, max(30, cx - w + ancho / 2))
+        yr = max(130, int(y_cero - vals[k_d] * escala - 140))   # encima del valor
+        capa = Image.new("RGBA", (w, 70), (0, 0, 0, 0))
+        dc = ImageDraw.Draw(capa)
+        dc.rounded_rectangle((0, 0, w - 1, 69), 16, fill=ROJO + (255,))
+        dc.text((w / 2, 35), txt, font=fr_t, fill=(255, 255, 255, 255), anchor="mm")
+        if a_ < 1:
+            capa.putalpha(capa.getchannel("A").point(lambda v_, a_=a_: int(v_ * a_)))
+        pan.alpha_composite(capa, (int(xr), int(yr)))
+    return pan
+
+
 def _numero_cifra(c, frac):
     """El número (cuenta desde 0 si es entero) y su unidad, centrados."""
     txt = str(c.get("cifra", ""))
@@ -1740,6 +1830,18 @@ def _escenas(lista, tr):
             e["panel"] = _panel_cifra(c)
         elif c.get("tipo") == "barras":
             e["panel"] = _panel_barras(c)
+        elif c.get("tipo") == "columnas":
+            e["panel"] = _panel_columnas(c)
+            tiempos, j = [], a[0]
+            for col in c.get("columnas") or []:
+                h = _busca(pal, col.get("cuando", ""), j) if col.get("cuando") else None
+                if h is None:
+                    print(f"AVISO columnas: no encuentro «{col.get('cuando')}»; la columna sale tras la anterior")
+                    tiempos.append((tiempos[-1] + 0.8) if tiempos else pal[a[0]][1])
+                else:
+                    tiempos.append(pal[h[0]][1])
+                    j = h[1] + 1
+            e["tiempos"] = tiempos
         elif c.get("tipo") == "documento":
             e["hoja"], e["cajas"], e["palabras"], e["fb"] = _hoja_documento(c)
             l0 = _busca(pal, c["lee"], a[0]) if c.get("lee") else a
@@ -1777,11 +1879,13 @@ def escenas_validas(lista, fecha, avisa=True):
                                                     for f in (dia / "dossier").glob("*.md")))
     buenas, fuera = [], []
     for c in lista or []:
-        if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento", "barras") or not c.get("desde"):
+        if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento", "barras", "columnas") or not c.get("desde"):
             fuera.append(f"{c}: formato")
             continue
-        if c["tipo"] == "barras":                     # cada valor, en las fuentes (sin signo ni separadores)
-            vals = [str(abs(b.get("valor", 0))).rstrip("0").rstrip(".").replace(".", ",") for b in c.get("barras") or []]
+        if c["tipo"] in ("barras", "columnas"):       # cada valor, en las fuentes (sin signo ni separadores)
+            # (el 0 se quedaba en «» al quitarle los ceros de la derecha: solo se quitan tras la coma decimal)
+            vals = [(f"{abs(b.get('valor', 0)):g}").replace(".", ",")
+                    for b in (c.get("barras") or c.get("columnas") or [])]
             malos = [x for x in vals if f" {P._n(x)} " not in f" {base} " and f" {P._n(x.replace(',', '.'))} " not in f" {base} "]
             if len(vals) < 2 or malos:
                 fuera.append(f"barras «{c.get('rotulo')}»: valores que no están en las fuentes ({', '.join(malos)})")
@@ -1967,6 +2071,9 @@ def _dibuja_escena(fr, e, t, W, H):
     sc = 1.0 + 0.06 * (1 - ease(min(1.0, dt / 0.18)))   # entra con un leve rebote (corte seco, sin fundido)
     if e["tipo"] == "barras":
         pan = _barras_en(e, min(1.0, dt / 0.9))
+    elif e["tipo"] == "columnas":
+        pan = _columnas_en(e, t)
+        sc = 1.0
     elif e["tipo"] == "cifra":
         pan = e["panel"].copy()
         num = _numero_cifra(e, min(1.0, dt / 0.55))
@@ -2172,7 +2279,20 @@ def short(fecha, n):
     if VISUAL:
         golpes = _golpes(S.get("golpes") or [], tr)
         # 30-nov-2026: palabras clave repartidas por el vídeo, nunca encima de una escena (recorte, cifra, figura)
-        golpes = [g for g in golpes if not any(e["t0"] - 0.2 <= g[1] and g[0] <= e["t1"] + 0.2 for e in escenas)]
+        # 5-dic-2026 (fallo real: «ESCANDALOSO» y «SIGUE FUNCIONANDO» desaparecían por rozar la gráfica): si el golpe
+        # empieza antes de la escena, se recorta hasta ella; si empieza justo al irse la escena, vale; solo se quita
+        # si cae encima
+        def _encaja(g):
+            a, b, im = g
+            for e in escenas:
+                if a >= e["t1"] or b <= e["t0"] - 0.05:
+                    continue
+                if a < e["t0"] - 0.7:
+                    b = e["t0"] - 0.05
+                else:
+                    return None
+            return (a, b, im)
+        golpes = [x for x in map(_encaja, golpes) if x]
         # 28-nov (el usuario: «puedes añadir efectos de sonido»): barrido suave al entrar cada figura, burbuja al
         # salir cada globo, golpe grave con cada palabra del remate
         ef = [(w[2] + (0.05 if (i, "in") in esc.duro else 0.1), "entrada") for i, w in enumerate(esc.V) if w[2] > 0.3]
@@ -2180,6 +2300,9 @@ def short(fecha, n):
         ef += [(g0, "golpe") for g0, _, _ in golpes]
         ef += [(e["t0"] + (0.55 if e["tipo"] == "cifra" else 0.0), "golpe" if e["tipo"] == "cifra" else "entrada")
                for e in escenas]
+        # 5-dic-2026: en la gráfica de columnas, golpe de bombo cuando llega la columna destacada
+        ef += [(e["tiempos"][k] + 0.45, "golpe") for e in escenas if e["tipo"] == "columnas"
+               for k, col in enumerate(e.get("columnas") or []) if col.get("destaca")]
         efectos = sorted(ef)
     # 22-nov-2026 (el usuario): los personajes y el presentador entran y salen SIN efectos de sonido
     musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.2, [], efectos=efectos, con_sintonia=False)
