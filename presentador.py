@@ -761,7 +761,10 @@ def tarjeta(g, t, activo, lado, nombre, cargo, medio, ancho, tam, max_h=None, co
     fn, fc = fuente("Inter-Black.ttf", int(tam * 0.68)), fuente("Inter-SemiBold.ttf", int(tam * 0.52))
     d.text((40, alto - pie + int(tam * 0.18)), nombre.upper(), font=fn, fill="white")
     sub = " · ".join(x for x in (cargo, f"según {medio}" if medio else "") if x)
-    d.text((40, alto - pie + int(tam * 0.98)), sub[:80], font=fc, fill=(255, 225, 225))
+    tc = int(tam * 0.52)
+    while tc > 18 and fc.getlength(sub) > c.width - 80:   # 5-dic: el rótulo se encoge para caber entero (antes se cortaba a 80)
+        tc -= 1; fc = fuente("Inter-SemiBold.ttf", tc)
+    d.text((40, alto - pie + int(tam * 0.98)), sub, font=fc, fill=(255, 225, 225))
     k = _palabra_actual(g, t)
     y, iw = 24, off
     for ln in lineas:
@@ -1160,7 +1163,7 @@ class Escena:
                 # 30-nov-2026 (el usuario: «en el vídeo largo el tamaño del presentador en algunos planos se sale porque es
                 # muy grande»): el plano cercano (×1,25) subía la cabeza por encima del borde y del rótulo. Ahora crece
                 # hacia ABAJO: la cabeza se queda a la altura del plano normal y lo que sobra se corta por abajo
-                y = max(y, H - self.alto + 6)
+                y = max(y, H - self.alto + 6, int(H * 0.08))   # 5-dic: pose alta (mano en la barbilla): cabeza lejos de la cabecera
             sh = self._sombra(clave, pose, fig)
             if sh.size != f2.size:
                 sh = sh.resize(f2.size)
@@ -1793,7 +1796,9 @@ def escenas_validas(lista, fecha, avisa=True):
                 continue
         else:
             txt = re.sub(r"\(?(…|\.\.\.)\)?", " ", c.get("texto", ""))
-            if len(P._n(txt).split()) < 5 or P._n(txt) not in base:
+            # 5-dic-2026 (el usuario: «hay más texto del que lee, quita el texto que no lee»): el documento puede ser solo
+            # lo que lee la voz (2+ palabras), si está literal en las fuentes
+            if len(P._n(txt).split()) < 2 or P._n(txt) not in base:
                 fuera.append(f"documento «{txt[:60]}…»: no está literal en las fuentes")
                 continue
         buenas.append(c)
