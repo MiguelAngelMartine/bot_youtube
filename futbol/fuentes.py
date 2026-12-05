@@ -2,8 +2,8 @@
 Deportivo, Culemanía... y las cuentas oficiales de los clubes, futbolistas, medios de comunicación, El Chiringuito, Pedrerol,
 Juanma Rodríguez, esRadio, Jota Jordi, José Álvarez y todos los integrantes del Chiringuito»).
 
-Catálogo SEPARADO del canal de política (no lo usa la jornada de El Hoyformativo). Tono del canal: neutral y ácido con todos
-(memoria «demo-deportes-tono»): por eso hay prensa de Madrid y de Barcelona, que se compensan.
+Catálogo SEPARADO del canal de política (no lo usa la jornada de El Hoyformativo). Tono del canal: ironía sobre lo más
+polémico, sin neutralidad (NORMAS, «Grada 47 no es neutral»); hay prensa de Madrid y de Barcelona para tener las dos versiones.
 
   MEDIOS: nombre -> RSS, o búsqueda de Google Noticias del último día si no hay RSS útil: «gnews:dominio[/ruta]» (por
   web) o «gnewsq:texto» (por palabras), o «sitemap:URL» (mapa de noticias de Google del medio). 29-nov-2026: Google
