@@ -169,6 +169,11 @@ FONETICA = {
     "Chiringuito": "tʃiɾiŋˈɡito",
     "PSG": "pe ˈese ˈxe",      # 4-dic-2026: tal cual y como «pe ese ge» sonaba raro; el usuario elige la prueba C
 }
+# 5-dic-2026 (el usuario: «City sigue leyéndolo mal»; elige la prueba H): nombres que se leen en su idioma, con
+# <lang>. En el guion se escribe el nombre entero («Manchester City»); «Mánchester City» también vale.
+IDIOMA = {
+    "Manchester City": ("en-GB", "Manchester City"),
+}
 ESCRIBE = {
     "enterarais": "enterárais",
     "Ester": "Estér",          # 22-nov-2026: Ester Muñoz; el usuario elige la prueba B
@@ -190,7 +195,7 @@ EXTRANJERAS_OK = RAIZ / "archivo" / "extranjeras_ok.json"
 def extranjeras(texto):
     """Palabras que la voz podría leer en inglés y no están ya escritas a la española en ESCRIBE/PRONUNCIA."""
     import re
-    vistas = {k.lower() for d in (ESCRIBE, PRONUNCIA, FONETICA) for k in d}
+    vistas = {k.lower() for d in (ESCRIBE, PRONUNCIA, FONETICA, IDIOMA) for k in d}
     try:
         vistas |= {w.lower() for w in json.loads(EXTRANJERAS_OK.read_text(encoding="utf-8"))}
     except Exception:
@@ -242,6 +247,10 @@ def _pronuncia_ssml(texto):
         texto = re.sub(r"(?<![\wÁÉÍÓÚÑáéíóúñ<'=])(" + re.escape(pal) + r")(?![\wÁÉÍÓÚÑáéíóúñ])",
                        lambda m: f"<phoneme alphabet='ipa' ph='{FONETICA[pal]}'>{m.group(1)}</phoneme>", texto,
                        flags=re.I)
+    for pal in sorted(IDIOMA, key=len, reverse=True):
+        patron = re.escape(pal).replace("a", "[aá]").replace("e", "[eé]").replace("i", "[ií]").replace("o", "[oó]")
+        texto = re.sub(r"(?<![\wÁÉÍÓÚÑáéíóúñ<'=>])(" + patron + r")(?![\wÁÉÍÓÚÑáéíóúñ])",
+                       lambda m: f"<lang xml:lang='{IDIOMA[pal][0]}'>{IDIOMA[pal][1]}</lang>", texto)
     for pal in sorted(ESCRIBE, key=len, reverse=True):
         texto = re.sub(r"(?<![\wÁÉÍÓÚÑáéíóúñ<'=])(" + re.escape(pal) + r")(?![\wÁÉÍÓÚÑáéíóúñ])",
                        lambda m: f"<sub alias='{ESCRIBE[pal]}'>{m.group(1)}</sub>", texto, flags=re.I)
@@ -253,7 +262,10 @@ def dicc_de(texto):
     import re
     t = texto.lower()
     extra = [["decimales", "con"]] if re.search(DECIMAL, texto) else []      # 2-dic-2026: cambia el audio -> caché nueva
-    return sorted([k, v] for d in (PRONUNCIA, FONETICA, ESCRIBE) for k, v in d.items() if k.lower() in t) + extra
+    import unicodedata
+    t_sin = "".join(ch for ch in unicodedata.normalize("NFD", t) if unicodedata.category(ch) != "Mn")
+    return sorted([k, str(v)] for d in (PRONUNCIA, FONETICA, ESCRIBE) for k, v in d.items() if k.lower() in t) + \
+        sorted([k, str(v)] for k, v in IDIOMA.items() if k.lower() in t_sin) + extra
 
 
 def _siglas_ssml(texto_escapado):
