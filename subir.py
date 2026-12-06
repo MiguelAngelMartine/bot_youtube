@@ -309,9 +309,37 @@ def subir(dia_txt):
         print(f"AVISO: no se pudo avisar por Telegram ({e})")
 
 
+def _espera_video_entero(ruta, espera_max=3000):
+    """6-dic-2026 (el usuario: «en los vídeos largos de ayer y hoy da error»): el 5 y el 6 de diciembre se subió
+    episodio.mp4 MIENTRAS el montador lo volvía a renderizar (presentador.py seguía en segundo plano), y YouTube recibió
+    un vídeo a medias. Antes de subir: se espera a que no haya ningún render de ese día en marcha y a que el fichero lleve
+    un rato sin cambiar, y se comprueba que el mp4 se abre entero (con su duración). Si no, no se sube."""
+    import subprocess
+    import time
+    ruta = Path(ruta)
+    dia = ruta.parent.parent if ruta.parent.name == "shorts" else ruta.parent
+    patron = rf"(presentador|portada_short|render_ambiente)\.py {re.escape(dia.name)}( |$)"
+    fin = time.time() + espera_max
+    while True:
+        ocupado = subprocess.run(["pgrep", "-f", patron], capture_output=True).returncode == 0
+        quieto = ruta.exists() and time.time() - ruta.stat().st_mtime > 90
+        if not ocupado and quieto:
+            break
+        if time.time() > fin:
+            raise SystemExit(f"{ruta.name}: sigue renderizándose o cambiando tras {espera_max // 60} min; no se sube")
+        print(f"{ruta.name}: render en marcha o fichero reciente; espero 60 s antes de subir", flush=True)
+        time.sleep(60)
+    from imageio_ffmpeg import get_ffmpeg_exe
+    r = subprocess.run([get_ffmpeg_exe(), "-v", "error", "-i", str(ruta), "-map", "0:v:0", "-c", "copy", "-f", "null",
+                        "-"], capture_output=True, text=True)
+    if r.returncode != 0 or "moov atom not found" in r.stderr or "Invalid data" in r.stderr:
+        raise SystemExit(f"{ruta.name} está incompleto o roto ({r.stderr.strip()[:200]}); no se sube")
+
+
 def _sube(yt, ruta, cuerpo):
     from googleapiclient.http import MediaFileUpload
-    pet = yt.videos().insert(part="snippet,status", body=cuerpo,
+    _espera_video_entero(ruta)
+    pet =yt.videos().insert(part="snippet,status", body=cuerpo,
                              media_body=MediaFileUpload(str(ruta), mimetype="video/mp4", chunksize=8 * 1024 * 1024,
                                                         resumable=True))
     resp = None
