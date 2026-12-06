@@ -2193,6 +2193,9 @@ def short(fecha, n):
     import short as SH
     dia = RAIZ / "dia" / fecha
     S = json.loads((dia / "shorts" / f"short_{n}.json").read_text(encoding="utf-8"))
+    if S.get("voz_temperatura"):                       # 6-dic-2026 (el usuario elige «Fluidez 3»: temperatura 1,0, voz
+        import voz
+        voz.AZURE_TEMP = str(S["voz_temperatura"])     # más regular): el guion puede fijar la temperatura de Tristán
     fx = _fuente_x(dia)
     tmp = dia / "shorts" / f"tmp_pres_{n}"
     tmp.mkdir(parents=True, exist_ok=True)
