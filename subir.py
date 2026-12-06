@@ -418,9 +418,12 @@ def subir_shorts(dia_txt, solo=None):
         if S.get("replica"):
             cita += f"\n«{S['replica']['cita'].strip().rstrip('.')}», responde {S['replica']['quien']}"
         partes = ([f"▶ Más información en el vídeo de hoy: {largo['url']}", ""] if largo.get("url") else []) + \
-                 [cita, "", S["contexto"].strip(), ""] + \
+                 ([cita, ""] if (S.get("cita") or "").strip() else []) + \
+                 [S["contexto"].strip(), ""] + \
+                 ([S["nota"].strip(), ""] if (S.get("nota") or "").strip() else []) + \
                  ([] if CANAL else ["Más información en el vídeo de hoy" + (f": {largo['url']}" if largo.get("url") else ".")]) + [
-                  (f"{S['pregunta'].strip()} Te leo en comentarios." if (S.get("pregunta") or "").strip()   # 4-dic-2026: la
+                  (re.sub(r"\s*Te leo en comentarios\.?\s*$", "", S['pregunta'].strip()) + " Te leo en comentarios."
+                   if (S.get("pregunta") or "").strip()   # 4-dic-2026: la
                    else "¿Qué opinas? Te leo en comentarios."),                         # pregunta ya no se lee: va aquí
                   "",
                   f"Frases literales y comprobadas en su fuente. Contenido revisado por el equipo editorial de {NOMBRE_CANAL} antes de publicarse.",
@@ -434,7 +437,7 @@ def subir_shorts(dia_txt, solo=None):
         if any("viñetas del tema" in c for c in cr):
             partes += ["Las viñetas son ilustraciones generadas con IA a partir de los hechos contados; las personas "
                        "dibujadas salen de fotos con licencia libre."]
-        if S.get("personajes"):                         # 21-nov-2026: formato presentador
+        if S.get("personajes") or S.get("portada_quien"):   # 21-nov-2026: formato presentador (6-dic: también si solo sale en la portada)
             partes += [f"El fondo, el presentador (un personaje ficticio) y las ilustraciones de los {'protagonistas' if CANAL else 'políticos'} están "
                        "generados con IA; las frases que se les atribuyen son citas literales publicadas por los medios."]
         try:                                            # 22-nov-2026: búsquedas REALES de YouTube que describen el Short
