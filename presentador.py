@@ -2310,6 +2310,9 @@ def short(fecha, n):
     if S.get("voz_temperatura"):                       # 6-dic-2026 (el usuario elige «Fluidez 3»: temperatura 1,0, voz
         import voz
         voz.AZURE_TEMP = str(S["voz_temperatura"])     # más regular): el guion puede fijar la temperatura de Tristán
+    if S.get("voz_sin_comas"):                         # 7-dic-2026 (el usuario: «quita las comas, después de cada coma hace
+        import voz                                     # una pausa y queda raro»): la voz no las lee; el subtítulo, sí
+        voz.SIN_COMAS = True
     fx = _fuente_x(dia)
     tmp = dia / "shorts" / f"tmp_pres_{n}"
     tmp.mkdir(parents=True, exist_ok=True)
