@@ -1782,6 +1782,19 @@ def _duelo_en(e, t):
             d = ImageDraw.Draw(pan)
         color = ROJO if dest else (95, 108, 140)
         d.rounded_rectangle((cx - ancho / 2, ya, cx + ancho / 2, bot), 18, fill=color + (255,))
+        otro = [x for j, x in enumerate(vals) if j != k]
+        if dest and e.get("exceso") and otro and ya < bot - otro[0] * escala:
+            # 7-dic-2026 (el usuario: «que se aprecie bien la anomalía», con columnas proporcionales): la parte que
+            # iguala a la otra columna, apagada; lo que sobra, en rojo vivo con su «+4,7» y una raya a la altura de la otra
+            yb_ = bot - otro[0] * escala
+            d.rounded_rectangle((cx - ancho / 2, yb_, cx + ancho / 2, bot), 18, fill=(85, 40, 52, 255))
+            for xx in range(int(centros[0] - ancho / 2), int(cx + ancho / 2), 34):
+                d.line((xx, yb_, xx + 18, yb_), fill=(255, 255, 255, 235), width=6)
+            if fr_ >= 0.95 and yb_ - ya > 70:
+                dif = v - otro[0]
+                ex = f"+{dif:.0f}" if abs(dif - round(dif)) < 1e-6 else f"+{dif:.1f}".replace(".", ",")
+                d.text((cx, (ya + yb_) / 2), ex, font=fuente("Inter-Black.ttf", min(76, int((yb_ - ya) * 0.6))),
+                       fill=(255, 255, 255, 255), anchor="mm")
         if dest:
             d.rounded_rectangle((cx - ancho / 2, ya, cx + ancho / 2, bot), 18, outline=AMARILLO + (255,), width=8)
         n = v * min(1.0, fr_)
@@ -1964,8 +1977,10 @@ def periodicos(tr):
 def _junta_escenas(escenas):
     escenas.sort(key=lambda e: e["t0"])
     for k in range(1, len(escenas)):                  # nunca dos a la vez
-        if escenas[k]["t0"] < escenas[k - 1]["t1"]:
-            escenas[k - 1]["t1"] = escenas[k]["t0"] - 0.05
+        # 7-dic-2026 (el usuario: «imágenes que no van con fluidez»): el hueco de 0,05 s entre dos escenas, o uno corto
+        # de menos de 0,6 s, dejaba ver al presentador un fotograma o dos (parpadeo); la escena dura hasta la siguiente
+        if escenas[k]["t0"] - escenas[k - 1]["t1"] < 0.6:
+            escenas[k - 1]["t1"] = escenas[k]["t0"]
     return escenas
 
 
@@ -2431,6 +2446,7 @@ def short(fecha, n):
     escenas = _junta_escenas(escenas + menciones(tr, escenas, esc.alto, esc._escala_video()))
     escenas = gancho(tr, escenas, esc.alto, esc._escala_video(), S.get("protagonista") or quien,
                      S.get("kicker") or S.get("titulo", ""))
+    print("ESCENAS:", " | ".join(f"{e['tipo']} {e['t0']:.2f}-{e['t1']:.2f}" for e in escenas))
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas] + \
         [(g["t0"], g["t1"]) for g in tr if g.get("sin_presentador")]   # 5-dic-2026: «fondos_tramos»
     esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "gancho")]
