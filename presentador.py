@@ -15,6 +15,7 @@ Uso: python presentador.py AAAA-MM-DD largo|N      (N = número de Short)
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
@@ -1644,14 +1645,14 @@ def _lista_en(e, t):
     return pan
 
 
-def _panel_columnas(c):
+def _panel_columnas(c, alto=900):
     """5-dic-2026 (el usuario: «una tabla gráfica dinámica con columnas subiendo conforme se van diciendo sus datos»):
     columnas verticales de menos a más, cada una sale cuando la voz nombra a su equipo ("cuando") y crece hasta su
     valor; la que lleva "destaca" va en amarillo y, al llegar, sale el "remate" («MÁS DEL DOBLE»). Formato:
     {"tipo": "columnas", "desde", "hasta", "rotulo", "columnas": [{"etiqueta": "City", "valor": -1, "cuando": "El City"},
     …, {"etiqueta": "Barça", "valor": 7, "cuando": "el Barça", "destaca": true}], "remate": "MÁS DEL DOBLE", "fuente"}.
     Devuelve el fondo del panel (título y fuente); las columnas se dibujan en cada fotograma."""
-    W_, H_ = 940, 900
+    W_, H_ = 940, alto
     im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 40, fill=(10, 14, 28, 238), outline=AMARILLO + (255,), width=5)
@@ -1731,6 +1732,94 @@ def _columnas_en(e, t):
         if a_ < 1:
             capa.putalpha(capa.getchannel("A").point(lambda v_, a_=a_: int(v_ * a_)))
         pan.alpha_composite(capa, (int(xr), int(yr)))
+    return pan
+
+
+def _panel_duelo(c):
+    """7-dic-2026 (el usuario: «gráficas muy escandalosas, que visualmente se vea la diferencia»): duelo de DOS
+    columnas gigantes; la segunda («destaca») sale disparada, rebota, el panel tiembla con un fogonazo y cae un sello
+    enorme con el «remate» («×4,5»). Formato: {"tipo": "duelo", "desde", "hasta", "rotulo", "lados": [{"etiqueta":
+    "AL BARÇA", "valor": 6, "cuando": "seis faltas"}, {"etiqueta": "AL MADRID", "valor": 27, "cuando": "veintisiete",
+    "destaca": true}], "remate": "×4,5", "fuente"}. Devuelve el fondo del panel; las columnas van en cada fotograma."""
+    c = dict(c, columnas=c.get("lados") or [])
+    return _panel_columnas(c, alto=1040)          # más alto que el resto: que la diferencia se vea de lejos
+
+
+def _back(x):
+    """Crece con rebote: se pasa un poco y vuelve (para la columna que «sale disparada»)."""
+    x = max(0.0, min(1.0, x))
+    s = 1.9
+    return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2
+
+
+def _duelo_en(e, t):
+    pan = e["panel"].copy()
+    d = ImageDraw.Draw(pan)
+    ls = e.get("lados") or []
+    if len(ls) < 2:
+        return pan
+    W_, H_ = pan.size
+    vals = [float(x.get("valor", 0)) for x in ls]
+    top, bot = 390, H_ - 175                          # arriba: sitio para el sello y el número de la gorda
+    escala = (bot - top) / (max(vals) or 1)
+    ancho = 300
+    centros = [W_ * 0.28, W_ * 0.72]
+    d.line((40, bot, W_ - 40, bot), fill=(120, 128, 150, 255), width=4)
+    fv, fe = fuente("Inter-Black.ttf", 120), fuente("Inter-Black.ttf", 50)
+    for k, (lado, v, cx) in enumerate(zip(ls, vals, centros)):
+        tc = e["tiempos"][k]
+        if t < tc:
+            continue
+        dest = bool(lado.get("destaca"))
+        fr_ = _back((t - tc) / 0.7) if dest else ease(min(1.0, (t - tc) / 0.5))
+        alto = max(6, v * escala * fr_)
+        ya = bot - alto
+        if dest:                                      # resplandor rojo detrás de la columna gorda
+            glow = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            ImageDraw.Draw(glow).rounded_rectangle((cx - ancho / 2 - 26, ya - 26, cx + ancho / 2 + 26, bot), 30,
+                                                   fill=(255, 40, 40, 150))
+            pan.alpha_composite(glow.filter(ImageFilter.GaussianBlur(24)))
+            d = ImageDraw.Draw(pan)
+        color = ROJO if dest else (95, 108, 140)
+        d.rounded_rectangle((cx - ancho / 2, ya, cx + ancho / 2, bot), 18, fill=color + (255,))
+        if dest:
+            d.rounded_rectangle((cx - ancho / 2, ya, cx + ancho / 2, bot), 18, outline=AMARILLO + (255,), width=8)
+        n = v * min(1.0, fr_)
+        dec = 1 if abs(v - round(v)) > 1e-6 else 0
+        txt = f"{n:.{dec}f}".replace(".", ",")
+        d.text((cx, ya - 16), txt, font=fv, fill=(AMARILLO if dest else (255, 255, 255)) + (255,),
+               anchor="ms")
+        et = str(lado.get("etiqueta", "")).upper()
+        fe_, tam = fe, 50
+        while fe_.getlength(et) > W_ / 2 - 30 and tam > 28:
+            tam -= 2
+            fe_ = fuente("Inter-Black.ttf", tam)
+        d.text((cx, bot + 70), et, font=fe_, fill=(AMARILLO if dest else (230, 232, 240)) + (255,), anchor="ms")
+    k_d = next((k for k, x in enumerate(ls) if x.get("destaca")), None)
+    if k_d is not None:
+        tl = e["tiempos"][k_d] + 0.55                 # cuando aterriza: fogonazo y sello
+        if tl <= t < tl + 0.3:
+            fl = Image.new("RGBA", pan.size, (255, 255, 255, int(170 * (1 - (t - tl) / 0.3))))
+            fl.putalpha(Image.composite(fl.getchannel("A"), Image.new("L", pan.size, 0), pan.getchannel("A")))
+            pan.alpha_composite(fl)
+        if e.get("remate") and t >= tl + 0.1:
+            fr_ = min(1.0, (t - tl - 0.1) / 0.18)
+            if "_sello_d" not in e:
+                f = fuente("Inter-Black.ttf", 120)
+                txt = e["remate"].upper()
+                w, h = int(f.getlength(txt)) + 70, 170
+                im = Image.new("RGBA", (w + 24, h + 24), (0, 0, 0, 0))
+                di = ImageDraw.Draw(im)
+                di.rounded_rectangle((12, 12, w + 12, h + 12), 22, fill=AMARILLO + (255,), outline=(20, 20, 20, 255),
+                                     width=8)
+                di.text((12 + w / 2, 12 + h / 2), txt, font=f, fill=(20, 20, 20, 255), anchor="mm")
+                e["_sello_d"] = im.rotate(-9, resample=Image.BICUBIC, expand=True)
+            se = e["_sello_d"]
+            sc = 2.0 - ease(fr_)
+            im2 = se.resize((max(1, int(se.width * sc)), max(1, int(se.height * sc))), Image.LANCZOS)
+            if fr_ < 1:
+                im2.putalpha(im2.getchannel("A").point(lambda v_, f_=fr_: int(v_ * f_)))
+            pan.alpha_composite(im2, (int(centros[0] - im2.width / 2), int(225 - im2.height / 2)))
     return pan
 
 
@@ -1898,10 +1987,10 @@ def _escenas(lista, tr):
             e["panel"] = _panel_cifra(c)
         elif c.get("tipo") == "barras":
             e["panel"] = _panel_barras(c)
-        elif c.get("tipo") in ("columnas", "lista"):
-            e["panel"] = _panel_columnas(c) if c["tipo"] == "columnas" else _panel_lista(c)
+        elif c.get("tipo") in ("columnas", "lista", "duelo"):
+            e["panel"] = {"columnas": _panel_columnas, "lista": _panel_lista, "duelo": _panel_duelo}[c["tipo"]](c)
             tiempos, j = [], a[0]
-            for col in (c.get("columnas") or c.get("items") or []):
+            for col in (c.get("columnas") or c.get("items") or c.get("lados") or []):
                 h = _busca(pal, col.get("cuando", ""), j) if col.get("cuando") else None
                 if h is None:
                     print(f"AVISO columnas: no encuentro «{col.get('cuando')}»; la columna sale tras la anterior")
@@ -1947,7 +2036,7 @@ def escenas_validas(lista, fecha, avisa=True):
                                                     for f in (dia / "dossier").glob("*.md")))
     buenas, fuera = [], []
     for c in lista or []:
-        if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento", "barras", "columnas", "lista") or not c.get("desde"):
+        if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento", "barras", "columnas", "lista", "duelo") or not c.get("desde"):
             fuera.append(f"{c}: formato")
             continue
         if c["tipo"] == "lista":                      # las cifras de cada renglón, en las fuentes
@@ -1958,10 +2047,10 @@ def escenas_validas(lista, fecha, avisa=True):
                 continue
             buenas.append(c)
             continue
-        if c["tipo"] in ("barras", "columnas"):       # cada valor, en las fuentes (sin signo ni separadores)
+        if c["tipo"] in ("barras", "columnas", "duelo"):   # cada valor, en las fuentes (sin signo ni separadores)
             # (el 0 se quedaba en «» al quitarle los ceros de la derecha: solo se quitan tras la coma decimal)
             vals = [(f"{abs(b.get('valor', 0)):g}").replace(".", ",")
-                    for b in (c.get("barras") or c.get("columnas") or [])]
+                    for b in (c.get("barras") or c.get("columnas") or c.get("lados") or [])]
             malos = [x for x in vals if f" {P._n(x)} " not in f" {base} " and f" {P._n(x.replace(',', '.'))} " not in f" {base} "]
             if len(vals) < 2 or malos:
                 fuera.append(f"barras «{c.get('rotulo')}»: valores que no están en las fuentes ({', '.join(malos)})")
@@ -2150,6 +2239,16 @@ def _dibuja_escena(fr, e, t, W, H):
     elif e["tipo"] == "columnas":
         pan = _columnas_en(e, t)
         sc = 1.0
+    elif e["tipo"] == "duelo":
+        pan = _duelo_en(e, t)
+        sc = 1.0
+        if vertical:
+            y0 = int(H * 0.40)                    # debajo del subtítulo, como el resto
+        k_d = next((k for k, x in enumerate(e.get("lados") or []) if x.get("destaca")), None)
+        if k_d is not None:                           # el panel tiembla al aterrizar la columna gorda
+            dl = t - e["tiempos"][k_d] - 0.55
+            if 0 <= dl < 0.45:
+                y0 += int(22 * math.sin(dl * 55) * (1 - dl / 0.45))
     elif e["tipo"] == "lista":
         pan = _lista_en(e, t)
         sc = 1.0
@@ -2383,8 +2482,8 @@ def short(fecha, n):
         ef += [(e["t0"] + (0.55 if e["tipo"] == "cifra" else 0.0), "golpe" if e["tipo"] == "cifra" else "entrada")
                for e in escenas]
         # 5-dic-2026: en la gráfica de columnas, golpe de bombo cuando llega la columna destacada
-        ef += [(e["tiempos"][k] + 0.45, "golpe") for e in escenas if e["tipo"] == "columnas"
-               for k, col in enumerate(e.get("columnas") or []) if col.get("destaca")]
+        ef += [(e["tiempos"][k] + 0.45, "golpe") for e in escenas if e["tipo"] in ("columnas", "duelo")
+               for k, col in enumerate(e.get("columnas") or e.get("lados") or []) if col.get("destaca")]
         efectos = sorted(ef)
     # 22-nov-2026 (el usuario): los personajes y el presentador entran y salen SIN efectos de sonido
     musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.2, [], efectos=efectos, con_sintonia=False)
