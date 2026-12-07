@@ -761,6 +761,7 @@ def tarjeta(g, t, activo, lado, nombre, cargo, medio, ancho, tam, max_h=None, co
     d.rectangle((0, alto - pie, c.width - 1, alto - pie + 24), fill=ROJO + (255,))
     fn, fc = fuente("Inter-Black.ttf", int(tam * 0.68)), fuente("Inter-SemiBold.ttf", int(tam * 0.52))
     d.text((40, alto - pie + int(tam * 0.18)), nombre.upper(), font=fn, fill="white")
+    medio = re.sub(r"^\s*según\s+", "", medio or "", flags=re.I)     # el guion del Short ya trae «según»: no repetirlo
     sub = " · ".join(x for x in (cargo, f"según {medio}" if medio else "") if x)
     tc = int(tam * 0.52)
     while tc > 18 and fc.getlength(sub) > c.width - 80:   # 5-dic: el rótulo se encoge para caber entero (antes se cortaba a 80)
