@@ -20,14 +20,38 @@
  "Alberto Nunez Feijoo": {
   "cargo": "Presidente del PP",
   "partido": "PP",
-  "fuente": "ABC, El Mundo (contexto 1-nov); tarjetas 3-nov (Europa Press, El Mundo, El Pais)",
-  "verificado": "2026-11-01"
+  "fuente": "Tarjeta 7-dic (El Mundo, El Pais); Europa Press 6-dic (dia/2026-12-07/articulos/032.txt)",
+  "verificado": "2026-12-07"
  },
  "Pedro Sanchez": {
-  "cargo": "Presidente del Gobierno",
+  "cargo": "Presidente del Gobierno en funciones; dimitio como secretario general del PSOE",
   "partido": "PSOE",
-  "fuente": "El Mundo, ABC (contexto 1-nov); tarjeta 3-nov (El Pais)",
-  "verificado": "2026-11-01"
+  "fuente": "Tarjeta 7-dic (elDiario.es, La Vanguardia); dia/2026-12-07/articulos/024.txt, 026.txt y 032.txt",
+  "verificado": "2026-12-07"
+ },
+ "Francina Armengol": {
+  "cargo": "Presidenta saliente del Congreso (hasta el 23-dic) y presidenta de la gestora del PSOE",
+  "partido": "PSOE",
+  "fuente": "Tarjeta 7-dic (elDiario.es); dia/2026-12-07/articulos/000.txt, 027.txt y 032.txt",
+  "verificado": "2026-12-07"
+ },
+ "Margarita Robles": {
+  "cargo": "Ministra de Defensa en funciones",
+  "partido": "PSOE",
+  "fuente": "Europa Press 6-dic (dia/2026-12-07/articulos/032.txt); episodio 7-dic (20minutos)",
+  "verificado": "2026-12-07"
+ },
+ "Sabrina Moh": {
+  "cargo": "Secretaria general del PSOE de Melilla y delegada del Gobierno en Melilla",
+  "partido": "PSOE",
+  "fuente": "Tarjeta 7-dic (El Mundo); dia/2026-12-07/articulos/049.txt",
+  "verificado": "2026-12-07"
+ },
+ "Ignacio de Hoces": {
+  "cargo": "Vicesecretario de Accion Politica de Vox",
+  "partido": "Vox",
+  "fuente": "Tarjeta 7-dic; articulos/000.txt, 002.txt, 009.txt y 010.txt. Discrepancia: 004.txt y 005.txt dicen que no tiene cargo relevante/oficial en el grupo",
+  "verificado": "2026-12-07"
  },
  "Veronica Martinez Barbero": {
   "cargo": "Coordinadora general de Movimiento Sumar y candidata del Frente Amplio",
@@ -42,10 +66,10 @@
   "verificado": "2026-11-01"
  },
  "Maribel Vaquero": {
-  "cargo": "Portavoz del PNV en el Congreso",
+  "cargo": "Diputada del PNV (portavoz en el Congreso en la legislatura anterior; cargo actual SIN VERIFICAR)",
   "partido": "PNV",
-  "fuente": "20minutos (contexto 1-nov); usada en la tarjeta 'Quien pide su salida' del 3-nov (La Vanguardia)",
-  "verificado": "2026-11-01"
+  "fuente": "Tarjeta 7-dic (EFE; la tarjeta solo pone PNV); dossier/frases.md 7-dic. Antes: 20minutos (contexto 1-nov)",
+  "verificado": "SIN VERIFICAR"
  },
  "Irene Montero": {
   "cargo": "Numero 1 de Podemos al Congreso y eurodiputada",
@@ -284,8 +308,8 @@
  "Isabel Diaz Ayuso": {
   "cargo": "Presidenta de la Comunidad de Madrid",
   "partido": "PP",
-  "fuente": "Tarjeta del episodio 6-nov (ABC); SIN VERIFICAR de forma independiente",
-  "verificado": "SIN VERIFICAR"
+  "fuente": "Tarjeta 7-dic (elDiario.es); dia/2026-12-07/articulos/002.txt y 032.txt",
+  "verificado": "2026-12-07"
  },
  "Javier Milei": {
   "cargo": "Presidente de Argentina",
@@ -378,10 +402,10 @@
   "verificado": "SIN VERIFICAR"
  },
  "Fernando Grande-Marlaska": {
-  "cargo": "Ministro (Interior, SIN VERIFICAR)",
+  "cargo": "Ministro del Interior en funciones",
   "partido": "Gobierno",
-  "fuente": "Voz 7-nov; SIN VERIFICAR",
-  "verificado": "SIN VERIFICAR"
+  "fuente": "Tarjeta 8-dic; elDiario.es, Europa Press (dia/2026-12-08/articulos/024.txt, 028.txt, 029.txt)",
+  "verificado": "2026-12-08"
  },
  "Luis Pastor": {
   "cargo": "Fiscal (Anticorrupcion, SIN VERIFICAR)",
@@ -540,10 +564,10 @@
   "verificado": "SIN VERIFICAR"
  },
  "Felix Bolaños": {
-  "cargo": "Ministro de la Presidencia",
+  "cargo": "Ministro de la Presidencia, Justicia y Relaciones con las Cortes en funciones",
   "partido": "PSOE",
-  "fuente": "Tarjetas 12-nov (El Mundo, Europa Press); SIN VERIFICAR de forma independiente",
-  "verificado": "SIN VERIFICAR"
+  "fuente": "Tarjeta 7-dic (El Mundo); Europa Press 6-dic (dia/2026-12-07/articulos/032.txt)",
+  "verificado": "2026-12-07"
  },
  "Santiago Abascal (12-nov)": {
   "cargo": "Lider de Vox (tarjeta: 'Lider')",
@@ -671,10 +695,70 @@
   "fuente": "EFE, 23-nov-2026",
   "verificado": "23-nov-2026"
  },
+ "Jorge Buxadé": {
+  "cargo": "Dirigente de Vox (cargo concreto SIN VERIFICAR; la tarjeta solo pone Vox)",
+  "partido": "Vox",
+  "fuente": "Tarjeta 8-dic; X @Jorgebuxade, 8-dic-2026",
+  "verificado": "2026-12-08"
+ },
+ "Jordi Sevilla": {
+  "cargo": "Exministro socialista",
+  "partido": "PSOE",
+  "fuente": "Tarjeta 8-dic; El Mundo, 7-dic-2026 (dia/2026-12-08/articulos/060.txt)",
+  "verificado": "2026-12-08"
+ },
+ "Juan Lobato": {
+  "cargo": "Ex secretario general del PSOE de Madrid",
+  "partido": "PSOE",
+  "fuente": "20minutos (dia/2026-12-08/articulos/061.txt)",
+  "verificado": "2026-12-08"
+ },
+ "Manuel Chaves": {
+  "cargo": "Expresidente de la Junta de Andalucia",
+  "partido": "PSOE",
+  "fuente": "El Pais, 8-dic-2026 (entrevista; resumen en dia/2026-12-08/noticias_lista.txt)",
+  "verificado": "2026-12-08"
+ },
  "José Bono": {
   "cargo": "Exministro de Defensa",
   "partido": "PSOE",
   "fuente": "Europa Press, 21-nov-2026 («ex ministro de Defensa»)",
   "verificado": "23-nov-2026"
+ },
+ "Jesús Manuel Villegas": {
+  "cargo": "Juez en activo",
+  "partido": "Institución",
+  "fuente": "Tarjeta 9-dic (El País, La Vanguardia, 8-dic-2026)",
+  "verificado": "2026-12-09"
+ },
+ "Ibón Domínguez": {
+  "cargo": "Portavoz de Jupol",
+  "partido": "Institución",
+  "fuente": "Tarjeta 9-dic (El País, 8-dic-2026)",
+  "verificado": "2026-12-09"
+ },
+ "Alberto Nadal": {
+  "cargo": "Vicesecretario de Economía",
+  "partido": "PP",
+  "fuente": "Tarjeta 9-dic (20minutos, 8-dic-2026)",
+  "verificado": "2026-12-09"
+ },
+ "Riduan Moh": {
+  "cargo": "Diputado electo por Melilla",
+  "partido": "PSOE",
+  "fuente": "Tarjeta 9-dic (20minutos, 8-dic-2026)",
+  "verificado": "2026-12-09"
+ },
+ "Ainhoa García": {
+  "cargo": "Portavoz de Familia de Vox",
+  "partido": "Vox",
+  "fuente": "Tarjeta 9-dic (20minutos, 8-dic-2026)",
+  "verificado": "2026-12-09"
+ },
+ "Isabel Díaz Ayuso": {
+  "cargo": "Presidenta de la Comunidad de Madrid",
+  "partido": "PP",
+  "fuente": "Tarjeta 9-dic (La Razón, 9-dic-2026)",
+  "verificado": "2026-12-09"
  }
 }
