@@ -32,8 +32,8 @@
  "Francina Armengol": {
   "cargo": "Presidenta saliente del Congreso (hasta el 23-dic) y presidenta de la gestora del PSOE",
   "partido": "PSOE",
-  "fuente": "Tarjeta 7-dic (elDiario.es); dia/2026-12-07/articulos/000.txt, 027.txt y 032.txt",
-  "verificado": "2026-12-07"
+  "fuente": "Tarjeta 10-dic (El Pais, La Vanguardia); dia/2026-12-10/articulos/006.txt y 043.txt",
+  "verificado": "2026-12-10"
  },
  "Margarita Robles": {
   "cargo": "Ministra de Defensa en funciones",
@@ -168,10 +168,10 @@
   "verificado": "SIN VERIFICAR"
  },
  "Elma Saiz": {
-  "cargo": "Ministra portavoz del Gobierno",
+  "cargo": "Portavoz del Gobierno en funciones",
   "partido": "PSOE",
-  "fuente": "Citada en la voz del episodio del 3-nov (elDiario.es); no estaba en el contexto. SIN VERIFICAR de forma independiente",
-  "verificado": "SIN VERIFICAR"
+  "fuente": "Tarjeta 10-dic (elDiario.es, Europa Press; la tarjeta pone 'Gobierno' como partido); dia/2026-12-10/articulos/033.txt y 036.txt",
+  "verificado": "2026-12-10"
  },
  "Aitor Esteban": {
   "cargo": "Presidente del PNV",
@@ -212,8 +212,8 @@
  "Ester Muñoz": {
   "cargo": "Portavoz del PP en el Congreso",
   "partido": "PP",
-  "fuente": "La Vanguardia (tarjeta 4-nov); SIN VERIFICAR de forma independiente",
-  "verificado": "SIN VERIFICAR"
+  "fuente": "Tarjeta 10-dic (La Vanguardia); dia/2026-12-10/articulos/031.txt y 036.txt",
+  "verificado": "2026-12-10"
  },
  "Jose Manuel Albares": {
   "cargo": "Ministro de Asuntos Exteriores",
@@ -498,10 +498,10 @@
   "verificado": "SIN VERIFICAR"
  },
  "Emilio Delgado": {
-  "cargo": "Cabeza de lista del Frente Amplio por Madrid",
-  "partido": "Frente Amplio",
-  "fuente": "Tarjeta 8-nov (Europa Press); SIN VERIFICAR de forma independiente",
-  "verificado": "SIN VERIFICAR"
+  "cargo": "Diputado de Más Madrid (El Mundo: 'diputado del Frente Amplio', dirigente de Más Madrid y número uno del Frente Amplio por Madrid)",
+  "partido": "Más Madrid",
+  "fuente": "Tarjeta 10-dic (El Mundo, 9-dic-2026); dia/2026-12-10/articulos/066.txt",
+  "verificado": "2026-12-10"
  },
  "Magnus Brunner": {
   "cargo": "Comisario europeo de Interior y Migracion",
@@ -758,7 +758,19 @@
  "Isabel Díaz Ayuso": {
   "cargo": "Presidenta de la Comunidad de Madrid",
   "partido": "PP",
-  "fuente": "Tarjeta 9-dic (La Razón, 9-dic-2026)",
-  "verificado": "2026-12-09"
+  "fuente": "Tarjeta 10-dic (El País, EFE)",
+  "verificado": "2026-12-10"
+ },
+ "José María Figaredo": {
+  "cargo": "Diputado de Vox",
+  "partido": "Vox",
+  "fuente": "Tarjeta 10-dic (La Vanguardia); dia/2026-12-10/articulos/006.txt",
+  "verificado": "2026-12-10"
+ },
+ "Óscar López": {
+  "cargo": "Secretario general del PSOE de Madrid y ministro para la Transformación Digital en funciones",
+  "partido": "PSOE",
+  "fuente": "Tarjeta 10-dic (El Mundo); dia/2026-12-10/articulos/043.txt y 048.txt",
+  "verificado": "2026-12-10"
  }
 }
