@@ -161,7 +161,9 @@ def portada(fecha, n):
     if cartel:                                        # Anton baja más de su caja: el rótulo, algo más abajo
         y += int(f.size * 0.22)
     # rótulo de quién lo dice, bajo la frase
-    quien = ((S.get("nombres_cortos") or {}).get(S.get("quien", "")) or S.get("quien") or "").upper()
+    # 11-dic-2026: sin cita (quien vacío) el rótulo salía rojo y vacío: va el nombre de quien sale en la portada
+    nom = S.get("quien") or next(iter(S.get("portada_quien") or []), "") or S.get("protagonista") or ""
+    quien = ((S.get("nombres_cortos") or {}).get(nom) or nom).upper()
     if S.get("replica"):
         quien = f"{quien.split()[-1]} VS {S['replica']['quien'].upper().split()[-1]}"
     fr = P.fuente("Inter-Black.ttf", 46)

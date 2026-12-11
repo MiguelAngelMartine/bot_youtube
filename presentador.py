@@ -1800,7 +1800,8 @@ def _duelo_en(e, t):
             d.rounded_rectangle((cx - ancho / 2, ya, cx + ancho / 2, bot), 18, outline=AMARILLO + (255,), width=8)
         n = v * min(1.0, fr_)
         dec = 1 if abs(v - round(v)) > 1e-6 else 0
-        txt = f"{n:.{dec}f}".replace(".", ",")
+        # 11-dic-2026: miles con punto, como en el guion («3.000», no «3000»)
+        txt = f"{n:,.{dec}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
         d.text((cx, ya - 16), txt, font=fv, fill=(AMARILLO if dest else (255, 255, 255)) + (255,),
                anchor="ms")
         et = str(lado.get("etiqueta", "")).upper()
