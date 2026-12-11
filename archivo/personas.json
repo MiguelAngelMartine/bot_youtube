@@ -26,8 +26,8 @@
  "Pedro Sanchez": {
   "cargo": "Presidente del Gobierno en funciones; dimitio como secretario general del PSOE",
   "partido": "PSOE",
-  "fuente": "Tarjeta 7-dic (elDiario.es, La Vanguardia); dia/2026-12-07/articulos/024.txt, 026.txt y 032.txt",
-  "verificado": "2026-12-07"
+  "fuente": "Tarjeta 11-dic (20minutos); dimisión: dia/2026-12-07/articulos/024.txt, 026.txt y 032.txt",
+  "verificado": "2026-12-11"
  },
  "Francina Armengol": {
   "cargo": "Presidenta saliente del Congreso (hasta el 23-dic) y presidenta de la gestora del PSOE",
@@ -600,9 +600,9 @@
   "verificado": "SIN VERIFICAR"
  },
  "Leire Diez": {
-  "cargo": "Autora de un libro; exmilitante socialista (SIN VERIFICAR)",
+  "cargo": "Autora de un libro; exmilitante socialista (SIN VERIFICAR); citada como investigada ante el juez Pedraz el 18 de enero",
   "partido": "n/a",
-  "fuente": "Breve 12-nov (elDiario.es)",
+  "fuente": "Breve 12-nov (elDiario.es); calendario del episodio 11-dic (El Mundo, elDiario.es, 20minutos)",
   "verificado": "SIN VERIFICAR"
  },
  "Toni Comin": {
@@ -758,8 +758,56 @@
  "Isabel Díaz Ayuso": {
   "cargo": "Presidenta de la Comunidad de Madrid",
   "partido": "PP",
-  "fuente": "Tarjeta 10-dic (El País, EFE)",
-  "verificado": "2026-12-10"
+  "fuente": "Tarjeta 11-dic (La Vanguardia, El País)",
+  "verificado": "2026-12-11"
+ },
+ "Juan Carlos Girauta": {
+  "cargo": "Eurodiputado de Vox",
+  "partido": "Vox",
+  "fuente": "Tarjeta 11-dic (El País, 10-dic-2026)",
+  "verificado": "2026-12-11"
+ },
+ "Nicolás González Casares": {
+  "cargo": "Eurodiputado",
+  "partido": "PSOE",
+  "fuente": "Tarjeta 11-dic (El Mundo, 10-dic-2026)",
+  "verificado": "2026-12-11"
+ },
+ "Siegfried Muresan": {
+  "cargo": "Eurodiputado del PPE",
+  "partido": "PPE",
+  "fuente": "Tarjeta 11-dic (elDiario.es, 10-dic-2026)",
+  "verificado": "2026-12-11"
+ },
+ "Iratxe García": {
+  "cargo": "Líder de los socialdemócratas en la Eurocámara",
+  "partido": "PSOE",
+  "fuente": "Tarjeta 11-dic (elDiario.es, 10-dic-2026)",
+  "verificado": "2026-12-11"
+ },
+ "Santiago Pedraz": {
+  "cargo": "Juez de la Audiencia Nacional",
+  "partido": "Institución",
+  "fuente": "Tarjeta 11-dic (20minutos, El Mundo)",
+  "verificado": "2026-12-11"
+ },
+ "Enrique Santiago": {
+  "cargo": "Secretario general del PCE y diputado de IU",
+  "partido": "PCE",
+  "fuente": "Tarjeta 11-dic (El Mundo, La Vanguardia); ABC, 10-dic-2026 (diputado de IU)",
+  "verificado": "2026-12-11"
+ },
+ "Santos Cerdán": {
+  "cargo": "Ex secretario de Organización del PSOE; citado como investigado el 20 de enero",
+  "partido": "PSOE (militancia actual SIN VERIFICAR)",
+  "fuente": "La Vanguardia, 10-dic-2026 (dia/2026-12-11/noticias_lista.txt); calendario del episodio 11-dic",
+  "verificado": "2026-12-11"
+ },
+ "Javier Pérez Dolset": {
+  "cargo": "Citado como investigado ante el juez Pedraz el 13 de enero (profesión SIN VERIFICAR)",
+  "partido": "n/a",
+  "fuente": "Calendario del episodio 11-dic (El Mundo, elDiario.es, 20minutos)",
+  "verificado": "2026-12-11"
  },
  "José María Figaredo": {
   "cargo": "Diputado de Vox",

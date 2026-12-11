@@ -261,9 +261,9 @@
     "id": "coalicion_pp_vox_2026",
     "titulo": "Negociacion del Gobierno de coalicion PP-Vox e investidura de Feijoo",
     "inicio": "SIN VERIFICAR",
-    "ultimo_dia": "2026-12-07",
+    "ultimo_dia": "2026-12-11",
     "estado": "Abierta",
-    "resumen": "7-dic (pieza 03): Ignacio de Hoces (Vox): 'Estamos trabajando todos los dias para echar a Pedro Sanchez lo antes posible'; Feijoo: 'Una coalicion bien acordada da estabilidad a la nacion' (El Pais); Maribel Vaquero (PNV): 'riesgo para el autogobierno' (EFE). Previsto: programa antes del 23-dic (constitucion de las Cortes ese dia) e investidura tras Reyes (El Mundo, 20minutos, Europa Press)."
+    "resumen": "11-dic (pieza 01; episodio montado, sin publicar al archivar): Ayuso carga contra Vox: 'nos van a demostrar si es tan facil hacer algo contra el sentido comun o contra la Constitucion' (La Vanguardia, El Pais, 10-dic); Girauta (Vox): 'Deslealtad es pactar una coalicion con los socialistas en el Parlamento Europeo hasta 2029 mientras negocias con Vox' (El Pais); comunicado identico de PP y Vox: 'El animo de entendimiento es total' y las conversaciones 'van en la linea correcta' (El Mundo, La Vanguardia, 20minutos). Anterior 7-dic (pieza 03): Ignacio de Hoces (Vox): 'Estamos trabajando todos los dias para echar a Pedro Sanchez lo antes posible'; Feijoo: 'Una coalicion bien acordada da estabilidad a la nacion' (El Pais); Maribel Vaquero (PNV): 'riesgo para el autogobierno' (EFE). Previsto: programa antes del 23-dic (constitucion de las Cortes ese dia) e investidura tras Reyes (El Mundo, 20minutos, Europa Press)."
   },
   {
     "id": "psoe_gestora_oposicion",
@@ -272,5 +272,29 @@
     "ultimo_dia": "2026-12-10",
     "estado": "Abierta",
     "resumen": "10-dic (pieza 03): Oscar Lopez pide relevar a Sanchez antes de las elecciones de mayo: 'Cuanto antes es cuanto antes' (El Mundo, 20minutos); Armengol replica que 'las cosas las debatamos internamente' (El Mundo, elDiario.es). Primera reunion de la gestora: mas de 3 horas; congreso extraordinario sin fecha. Anterior 9-dic (pieza 04):Carmen Calvo: 'El PSOE tiene que volver al centro, nos ha penalizado el gobierno de coalicion de izquierdas' (ABC, Europa Press); Armengol (presidenta de la gestora): 'Defender lo que hemos construido gobernando. Sin duda. Sin miedo. Con orgullo. Con fuerza' (El Mundo). Anterior 8-dic (pieza 03): Jordi Sevilla avisa de que el partido no puede girar solo en torno al lider (El Mundo); Juan Lobato pide relevo generacional y liderazgo colectivo y descarta la abstencion ante un gobierno de Feijoo por 'fraude electoral' (20minutos); Chaves carga contra Gonzalez (El Pais); Garcia-Page, 24,6 % de apoyo entre todos los espanoles (una sola encuesta, Sigma Dos). Correccion publicada: Robles recogera su acta, a diferencia de Marlaska o Cuerpo. Anterior 7-dic (pieza 04):Ayuso: 'Algunos tienen ganas de vengarse' (elDiario.es, 6-dic); Armengol se despide como presidenta del Congreso: 'No hay democracia que se sostenga mediante el rechazo y la exclusion'; Margarita Robles recogera su acta para 'hacer oposicion' a PP y Vox (20minutos). En las fuentes del dia (no locutado): Sanchez dimitio como secretario general del PSOE al dia siguiente de las elecciones y Armengol preside la gestora desde el 5-dic."
+  },
+  {
+    "id": "caso_cloacas_leire_diez",
+    "titulo": "Caso Leire Diez ('Cloacas'): informe de la UCO sobre Sanchez y juez Pedraz",
+    "inicio": "SIN VERIFICAR",
+    "ultimo_dia": "2026-12-11",
+    "estado": "Abierta",
+    "resumen": "Primer dia contado: 11-dic (episodio montado, sin publicar al archivar). Sanchez: 'No doy credito a que, durante mi ejercicio como presidente del Gobierno, haya sido sujeto a una investigacion policial sin ninguna garantia ni control' (20minutos). El juez Pedraz, en providencia: 'La ausencia de un requerimiento judicial especifico para la elaboracion de un determinado informe no determina por si sola su irregularidad' (20minutos, El Mundo); no pide investigar a Sanchez de momento. Citados como investigados en enero: Perez Dolset (13), Leire Diez (18) y Santos Cerdan (20) (El Mundo, elDiario.es, 20minutos)."
+  },
+  {
+    "id": "cumbre_presupuesto_ue_2026",
+    "titulo": "Cumbre del presupuesto de la UE aplazada a enero para que acuda Feijoo",
+    "inicio": "SIN VERIFICAR",
+    "ultimo_dia": "2026-12-11",
+    "estado": "Abierta",
+    "resumen": "Primer dia contado: 11-dic (pieza 02; episodio montado, sin publicar al archivar). Costa aplaza el debate del 17-18 de diciembre a la segunda quincena de enero; lo pidio Sanchez por carta porque un Gobierno en funciones no puede condicionar al siguiente (El Mundo, elDiario.es, Europa Press, 20minutos). Gonzalez Casares (PSOE) se burla del ingles de Feijoo: '45 dias para aprender...' (El Mundo). Cruce en la Eurocamara: Muresan (PPE) sobre Sanchez: 'Ha fracasado a la hora de cumplir este deber'; Iratxe Garcia: 'Antes de dar lecciones a los demas, deberias leer el punto 2 de las reivindicaciones de tu partido hermano' (elDiario.es)."
+  },
+  {
+    "id": "deportacion_enrique_santiago",
+    "titulo": "Argentina deporta a Enrique Santiago (PCE)",
+    "inicio": "2026-12-10",
+    "ultimo_dia": "2026-12-11",
+    "estado": "Abierta",
+    "resumen": "Primer dia contado: 11-dic (pieza 04; episodio montado, sin publicar al archivar). Deportado desde Ezeiza el jueves 10-dic cuando iba al XI Encuentro del Grupo de Puebla; Argentina alega 'sospecha fundada' de falso turista e IU replica que no hace falta visado (ABC, Europa Press, elDiario.es). Santiago: 'Este es el autoritarismo del senor Milei, del Gobierno argentino, el miedo, el panico que tienen a la libertad' (El Mundo, La Vanguardia). Sumar (Bluesky) pregunta si PP y Vox condenaran la expulsion."
   }
 ]
