@@ -2519,28 +2519,38 @@ def parejas(lista, tr, alto, escala):
             continue
         b = _busca(pal, c.get("hasta", ""), a[0]) if c.get("hasta") else None
         figs = []
-        for q in (c.get("quienes") or [])[:2]:
+        for q in (c.get("quienes") or [])[:4]:          # 12-dic-2026: también un grupo de 3-4 («Laporta, Rosell y Bartomeu»)
             r = figura_de(q, pols, {})
             if r:
-                f = recorte(Image.open(r), int(alto * 0.74))
+                f = recorte(Image.open(r), int(alto * (0.74 if len(c.get("quienes") or []) <= 2 else 0.66)))
                 if escala != 1.0:
                     f = f.resize((int(f.width * escala), int(f.height * escala)), Image.LANCZOS)
                 figs.append(f)
         if len(figs) < 2:
             print(f"AVISO pareja: falta la figura de {c.get('quienes')}; no sale")
             continue
-        out.append({"tipo": "pareja", "quienes": (c.get("quienes") or [])[:2], "t0": max(0.0, pal[a[0]][1] - 0.1),
+        out.append({"tipo": "pareja", "quienes": (c.get("quienes") or [])[:4], "t0": max(0.0, pal[a[0]][1] - 0.1),
                     "t1": (pal[b[1]][2] if b else pal[a[1]][2] + 2.5) + 0.1, "figs": figs,
                     "corazon": _corazon(170) if c.get("corazon", True) else None,
-                    "rotulo": _rotulo_nombre(c.get("rotulo") or " Y ".join(c["quienes"][:2]))})
+                    "rotulo": _rotulo_nombre(c.get("rotulo") or " Y ".join(c["quienes"][:2])),
+                    "tiempos": [pal[h[0]][1] - 0.05 if (h := _busca(pal, q.split()[-1], a[0])) else None
+                                for q in (c.get("quienes") or [])[:4]]})
     return out
 
 
 def _dibuja_pareja(fr, e, t, W, H):
     dt = t - e["t0"]
-    k = ease(min(1.0, dt / 0.28))
+    n_ = len(e["figs"])
+    xs = {2: (0.24, 0.76), 3: (0.2, 0.5, 0.8), 4: (0.14, 0.38, 0.62, 0.86)}[n_]
     for i, fig in enumerate(e["figs"]):
-        cx = int(W * (0.24 if i == 0 else 0.76) + (-1 if i == 0 else 1) * (1 - k) * W * 0.5)
+        # 12-dic-2026: en un grupo, cada uno entra cuando se le nombra (desde su lado)
+        ti = (e.get("tiempos") or [None] * n_)[i] if n_ > 2 else None
+        ti = e["t0"] if ti is None else max(e["t0"], ti)
+        if t < ti:
+            continue
+        k = ease(min(1.0, (t - ti) / 0.28))
+        lado = -1 if xs[i] < 0.5 else 1
+        cx = int(W * xs[i] + lado * (1 - k) * W * 0.5)
         y = max(H - fig.height + 6, int(H * 0.48))
         sombra = fig.getchannel("A").filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.45))
         capa = Image.new("RGBA", fig.size, (0, 0, 0, 0))
@@ -2832,6 +2842,24 @@ def short(fecha, n):
     escenas = _junta_escenas(escenas + menciones(tr, escenas, esc.alto, esc._escala_video()))
     escenas = gancho(tr, escenas, esc.alto, esc._escala_video(), S.get("protagonista") or quien,
                      S.get("kicker") or S.get("titulo", ""))
+    # 12-dic-2026 (fallo real: «HERENCIA» y «LLAMABA MUCHO» no salían por caer encima de un personaje nombrado): el golpe
+    # manda sobre la «mencion»: la mención se recorta (o se quita si le quedan menos de 0,9 s) y el golpe sale encima del
+    # presentador
+    if VISUAL and S.get("golpes"):
+        gps = _golpes(S.get("golpes") or [], tr)
+        sigue = []
+        for e in escenas:
+            if e["tipo"] == "mencion":
+                for g0, g1, _ in gps:
+                    if e["t0"] < g1 and g0 < e["t1"]:
+                        if g0 - e["t0"] >= 0.9:
+                            e["t1"] = g0 - 0.05
+                        else:
+                            e["t0"] = g1 + 0.05
+                if e["t1"] - e["t0"] < 0.9:
+                    continue
+            sigue.append(e)
+        escenas = sigue
     print("ESCENAS:", " | ".join(f"{e['tipo']} {e['t0']:.2f}-{e['t1']:.2f}" for e in escenas))
     # 12-dic-2026: mejoras de personajes y fondos (filo de luz del club, pasado en blanco y negro, luz viva, tono)
     esc.colores, esc.tono, esc.luz = S.get("colores") or {}, S.get("tono", ""), S.get("luz_viva", True)

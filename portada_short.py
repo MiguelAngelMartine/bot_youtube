@@ -171,14 +171,15 @@ def portada(fecha, n, fuente=None, salida=None):
     tamanos = (340, 310, 280, 250, 220, 190, 160, 130) if cartel else (128, 116, 104, 94, 84, 76, 68)
     for tam in tamanos:
         # 12-dic-2026: "portada_fuente" en el guion (o fuente=… para comparar) cambia la letra de la frase
-        f = P.fuente(fuente or S.get("portada_fuente") or ("Anton-Regular.ttf" if cartel else "Inter-Black.ttf"), tam)
+        # 12-dic-2026 (el usuario, comparativa de 9 letras: «la 9, para todas las portadas a partir de ahora»): Bangers
+        f = P.fuente(fuente or S.get("portada_fuente") or "Bangers-Regular.ttf", tam)
         lineas = P.envuelve(frase, f, W - (70 if cartel else 110))
         alto_txt = len(lineas) * int(tam * 1.12)
         if len(lineas) <= (2 if cartel else 4) and y0 + alto_txt + 110 <= limite \
                 and max(f.getlength(l) for l in lineas) <= W - (70 if cartel else 110):   # 12-dic-2026: «HEREDEROS» se cortaba
             break
     y = _texto(d, lineas, f, y0, S.get("destaca") or "", trazo=12 if cartel else 7)
-    if cartel:                                        # Anton baja más de su caja: el rótulo, algo más abajo
+    if cartel and "Anton" in f.path:                  # Anton baja más de su caja: el rótulo, algo más abajo
         y += int(f.size * 0.22)
     # rótulo de quién lo dice, bajo la frase
     # 11-dic-2026: sin cita (quien vacío) el rótulo salía rojo y vacío: va el nombre de quien sale en la portada
