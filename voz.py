@@ -187,6 +187,7 @@ ESCRIBE = {
     "VIP": "vip",               # 5-dic-2026: lo deletreaba; como palabra, el usuario elige la prueba A
     "Tchouaméni": "Chuaméni",   # 6-dic-2026: lo leía mal; con «Chuaméni» (prueba A) el usuario aprueba la toma «Fluidez 3»
     "Racing": "Rácin",          # 8-dic-2026: lo leía en inglés; el usuario elige la prueba A
+    "Gaspart": "Gaspár",        # 12-dic-2026: «suena raro»; el usuario elige la prueba B
     "Page": "Paje",             # 3-dic-2026: García-Page sonaba «Peig» (inglés); el usuario elige la prueba D («García-Paje»)
 }
 # 3-dic-2026 (el usuario: «la voz tiene que leer todo en español de España»): Tristán HD es multilingüe y lee en inglés lo
