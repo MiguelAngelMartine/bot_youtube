@@ -18,16 +18,25 @@ REGLAS = ("photorealistic editorial news photograph, dramatic cinematic lighting
           "no text, no letters, no logos, no flags with text. Scene: ")
 
 
+def es_g47():
+    """12-dic-2026 (el usuario: «tienes créditos para las imágenes; importante: utilízalos solo con el canal G47»): OpenAI
+    solo se usa en Grada 47 (la jornada de fútbol, una fecha «-futbol» o el catálogo futbol/imagenes)."""
+    import os
+    import sys
+    return "futbol" in os.environ.get("EH_IMAGENES", "") or any("futbol" in str(a) for a in sys.argv)
+
+
 def clave_openai():
-    """La clave de OpenAI del .env (nunca se imprime)."""
+    """La clave de OpenAI del .env (nunca se imprime). Vacía fuera de Grada 47 (es_g47)."""
+    if not es_g47():
+        return ""
     return dict(l.split("=", 1) for l in (RAIZ / ".env").read_text().splitlines()
                 if "=" in l and not l.strip().startswith("#")).get("OPENAI_API_KEY", "").strip().strip('"')
 
 
 def _openai(prompt, destino, size="1536x1024"):
     import base64
-    key = dict(l.split("=", 1) for l in (RAIZ / ".env").read_text().splitlines()
-               if "=" in l and not l.strip().startswith("#")).get("OPENAI_API_KEY", "").strip().strip('"')
+    key = clave_openai()                               # 12-dic-2026: solo Grada 47
     if not key:
         return False
     r = requests.post("https://api.openai.com/v1/images/generations", headers={"Authorization": f"Bearer {key}"}, timeout=180,
@@ -47,8 +56,7 @@ def miniatura_openai(gancho, contexto, destino, hueco=False):
     import io
 
     from PIL import Image, ImageOps
-    key = dict(l.split("=", 1) for l in (RAIZ / ".env").read_text().splitlines()
-               if "=" in l and not l.strip().startswith("#")).get("OPENAI_API_KEY", "").strip().strip('"')
+    key = clave_openai()                               # 12-dic-2026: solo Grada 47
     if not key:
         return False
     gancho = gancho.strip().strip("«»\"“”'").strip()     # 17-nov: el titular ya trae «»; sin esto salían ««…»»

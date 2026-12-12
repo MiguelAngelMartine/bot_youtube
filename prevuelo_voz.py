@@ -116,8 +116,8 @@ def _gemini(mp3, texto):
 def _openai(mp3, texto):
     """Oído subjetivo con OpenAI (de pago, fiable; respaldo de Gemini). Devuelve lista de problemas, o None si falla."""
     import requests
-    key = dict(l.split("=", 1) for l in (RAIZ / ".env").read_text(encoding="utf-8").splitlines()
-               if "=" in l and not l.strip().startswith("#")).get("OPENAI_API_KEY", "").strip().strip('"')
+    import imagen_fondo
+    key = imagen_fondo.clave_openai()                  # 12-dic-2026: OpenAI solo en Grada 47
     if not key:
         return None
     b64 = base64.b64encode(Path(mp3).read_bytes()).decode()

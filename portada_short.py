@@ -44,7 +44,7 @@ def _fondo(S, carpeta, n):
 def _personas(S):
     """Quién sale: el protagonista y, si lo hay, quien le replica (o la segunda persona con cita)."""
     if S.get("portada_quien"):                           # 3-dic-2026: el guion puede fijar quién sale en la portada
-        return [q for q in S["portada_quien"] if q][:3]   # 11-dic-2026: hasta tres («La Santísima Trinidad…»)
+        return [q for q in S["portada_quien"] if q][:4]   # 11-dic-2026: hasta tres; 12-dic-2026: cuatro («Los herederos»)
     # 3-dic-2026 (el usuario, con la portada de Simeone: «los primeros fotogramas de este estilo, con el personaje y la
     # frase gancho de turno»): por defecto, SOLO el protagonista, en plano medio con la cara grande
     return [q for q in [S.get("protagonista") or S.get("quien", "")] if q]
@@ -106,9 +106,18 @@ def portada(fecha, n):
     gente = [(q, r) for q, r in gente if r]
     top_cabeza = H
     if gente:
-        alto = int(H * (0.67 if len(gente) == 1 else 0.72 if len(gente) == 3 else 0.60))
+        alto = int(H * (0.67 if len(gente) == 1 else 0.72 if len(gente) == 3 else 0.66 if len(gente) == 4 else 0.60))
         figs = [P.recorte(r, alto) for _, r in gente]
-        if len(figs) == 3:                            # 11-dic-2026: trío; el del medio, delante y algo más grande
+        if len(figs) == 4:                            # 12-dic-2026: cuatro; los dos del centro, delante
+            esc = min(1.0, (W / 2.5) / max(f.width for f in figs))
+            figs = [f.resize((int(f.width * esc * (1.05 if i in (1, 2) else 0.92)),
+                              int(f.height * esc * (1.05 if i in (1, 2) else 0.92))), Image.LANCZOS)
+                    for i, f in enumerate(figs)]
+            xs = [0.13, 0.38, 0.62, 0.87]
+            pos = [(int(W * xs[i]) - figs[i].width // 2, H - figs[i].height + (30 if i in (1, 2) else 0)) for i in range(4)]
+            orden = [0, 3, 1, 2]
+            figs, pos = [figs[i] for i in orden], [pos[i] for i in orden]
+        elif len(figs) == 3:                            # 11-dic-2026: trío; el del medio, delante y algo más grande
             esc = min(1.0, (W / 1.9) / max(f.width for f in figs))
             figs = [f.resize((int(f.width * esc * (1.08 if i == 1 else 0.92)), int(f.height * esc * (1.08 if i == 1 else 0.92))),
                              Image.LANCZOS) for i, f in enumerate(figs)]
@@ -174,10 +183,12 @@ def portada(fecha, n):
     nom = S.get("quien") or next(iter(S.get("portada_quien") or []), "") or S.get("protagonista") or ""
     quien = ((S.get("nombres_cortos") or {}).get(nom) or nom).upper()
     if not S.get("quien") and len(S.get("portada_quien") or []) >= 3:   # 11-dic-2026: el trío, los tres apellidos
-        quien = " · ".join(((S.get("nombres_cortos") or {}).get(q) or q).split()[-1].upper() for q in S["portada_quien"][:3])
+        quien = " · ".join(((S.get("nombres_cortos") or {}).get(q) or q).split()[-1].upper() for q in S["portada_quien"][:4])
     if S.get("replica"):
         quien = f"{quien.split()[-1]} VS {S['replica']['quien'].upper().split()[-1]}"
     fr = P.fuente("Inter-Black.ttf", 46)
+    while fr.getlength(quien) + 60 > W - 40 and fr.size > 26:   # 12-dic-2026: cuatro apellidos, que quepan
+        fr = P.fuente("Inter-Black.ttf", fr.size - 2)
     wq = int(fr.getlength(quien)) + 60
     y += 18
     d.rectangle([(W - wq) // 2, y, (W + wq) // 2, y + 74], fill=P.ROJO + (255,))
