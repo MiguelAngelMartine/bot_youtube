@@ -5,6 +5,7 @@ Uso desde genera_video2: musica.mezcla(voz.wav, salida.wav, intro, outro, cortes
 from __future__ import annotations
 
 import wave
+from pathlib import Path
 
 import numpy as np
 from scipy.signal import butter, fftconvolve, sosfilt
@@ -184,6 +185,17 @@ def campana():
     return reverb(np.stack([x, x], axis=1), 1.2, 0.25)[:, 0]
 
 
+_SFX = {}
+
+
+def sfx(nombre):
+    """12-dic-2026: sonido real de la biblioteca canal/sfx (sfx-kit 1.0, CC0), en mono a 48 kHz."""
+    if nombre not in _SFX:
+        x, sr = lee_wav(Path(__file__).resolve().parent / "canal" / "sfx" / f"{nombre}.wav")
+        _SFX[nombre] = x[:, 0]
+    return _SFX[nombre]
+
+
 def lee_wav(ruta):
     with wave.open(str(ruta)) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
@@ -257,6 +269,9 @@ def mezcla(voz_wav, salida, intro, outro, cortes, nivel_fondo=0.16, nivel_hablan
             suma(ef, barrido_suave(), te - 0.15, 0.09)
         elif tipo == "golpe":                    # 28-nov-2026 (prueba visual): golpe grave para la palabra del remate
             suma(ef, bombo(), te, 0.5)
+        elif tipo.startswith("sfx:"):            # 12-dic-2026: sonido real de canal/sfx (sfx-kit, CC0): "sfx:nombre:ganancia"
+            _, nom, gan = tipo.split(":")
+            suma(ef, sfx(nom), te, float(gan))
         elif tipo == "campana":
             suma(ef, campana(), te, 0.22, pan=-0.2)
         else:

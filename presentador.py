@@ -1444,11 +1444,9 @@ def _golpe_img(texto, estilo=""):
         c.alpha_composite(cz, (base.width + 10, (c.height - cz.height) // 2))
         c.info["late"] = True
         return c
-    if estilo == "tachado":
+    if estilo == "tachado":                           # la raya se dibuja en cada fotograma (_golpe_en), avanzando
         c = _golpe_img(texto)
-        d = ImageDraw.Draw(c)
-        d.line([(20, c.height * 0.72), (c.width - 20, c.height * 0.28)], fill=(255, 255, 255, 255), width=22)
-        d.line([(20, c.height * 0.72), (c.width - 20, c.height * 0.28)], fill=ROJO + (255,), width=14)
+        c.info["tachado"] = True
         return c
     tam = 100
     f = fuente("Inter-Black.ttf", tam)
@@ -1461,6 +1459,72 @@ def _golpe_img(texto, estilo=""):
     d.rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=ROJO + (240,))
     d.text((w / 2, h * 0.48), texto, font=f, fill=AMARILLO + (255,), anchor="mm", stroke_width=4, stroke_fill=(20, 10, 10))
     return c
+
+
+_GOLPE_PAD = 70
+_GOLPE_BRILLO = {}
+
+
+def _golpe_brillo(im):
+    """El golpe con sombra debajo y un halo rojo alrededor (12-dic-2026, prueba B que gustó al usuario)."""
+    k = id(im)
+    if k not in _GOLPE_BRILLO:
+        P_ = _GOLPE_PAD
+        c = Image.new("RGBA", (im.width + 2 * P_, im.height + 2 * P_), (0, 0, 0, 0))
+        a = im.getchannel("A")
+        halo = Image.new("RGBA", c.size, ROJO + (0,))
+        m = Image.new("L", c.size, 0)
+        m.paste(a, (P_, P_))
+        halo.putalpha(m.filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(v * 0.6)))
+        sombra = Image.new("RGBA", c.size, (0, 0, 0, 0))
+        m2 = Image.new("L", c.size, 0)
+        m2.paste(a, (P_, P_ + 16))
+        sombra.putalpha(m2.filter(ImageFilter.GaussianBlur(4)).point(lambda v: int(v * 0.35)))
+        c.alpha_composite(halo)
+        c.alpha_composite(sombra)
+        c.alpha_composite(im, (P_, P_))
+        _GOLPE_BRILLO[k] = c
+    return _GOLPE_BRILLO[k]
+
+
+def _muelle(dt, w=22.0, z=0.38):
+    """Respuesta de un muelle amortiguado de 0 a 1 (se pasa un poco y vuelve)."""
+    if dt <= 0:
+        return 0.0
+    wd = w * math.sqrt(1 - z * z)
+    return 1 - math.exp(-z * w * dt) * (math.cos(wd * dt) + z / math.sqrt(1 - z * z) * math.sin(wd * dt))
+
+
+def _golpe_en(fr, im, g0, g1, t, y_top):
+    """12-dic-2026 (el usuario, tras la prueba B: «me gusta cómo entran las palabras gancho, hace que resalten»): el golpe
+    cae desde grande y girado con efecto muelle, tiembla al llegar, se queda algo torcido con su halo rojo; en el tachado
+    la raya se dibuja de izquierda a derecha y el del corazón late."""
+    dt = t - g0
+    x = _muelle(dt)
+    sc = 2.2 - 1.2 * x
+    rot = -12 + 9 * x
+    if im.info.get("late"):
+        sc *= 1.0 + 0.06 * abs(math.sin(math.pi * 1.8 * dt))
+    f_ = dt * FPS
+    tx = int(math.sin(f_ * 2.2) * (8 - f_) * 1.6) if f_ < 8 else 0
+    a_ = max(0.0, min(1.0, x * 1.5)) * max(0.0, min(1.0, (g1 - t) / 0.18))
+    c = _golpe_brillo(im)
+    if im.info.get("tachado"):
+        raya = max(0.0, min(1.0, (dt - 0.2) / 0.22))
+        if raya > 0:
+            c = c.copy()
+            d = ImageDraw.Draw(c)
+            P_ = _GOLPE_PAD
+            x0, y0, x1, y1 = P_ + 20, P_ + im.height * 0.72, P_ + im.width - 20, P_ + im.height * 0.28
+            xe, ye = x0 + (x1 - x0) * raya, y0 + (y1 - y0) * raya
+            d.line([(x0, y0), (xe, ye)], fill=(255, 255, 255, 255), width=22)
+            d.line([(x0, y0), (xe, ye)], fill=ROJO + (255,), width=14)
+    c2 = c.resize((max(1, int(c.width * sc)), max(1, int(c.height * sc))), Image.BICUBIC)
+    c2 = c2.rotate(-rot, resample=Image.BICUBIC, expand=True)
+    if a_ < 1:
+        c2.putalpha(c2.getchannel("A").point(lambda v, a_=a_: int(v * a_)))
+    cy = y_top + im.height // 2
+    fr.alpha_composite(c2, (540 - c2.width // 2 + tx, cy - c2.height // 2))
 
 
 def _golpes(lista, tr):
@@ -1878,6 +1942,80 @@ def _duelo_en(e, t):
                 im2.putalpha(im2.getchannel("A").point(lambda v_, f_=fr_: int(v_ * f_)))
             pan.alpha_composite(im2, (int(centros[0] - im2.width / 2), int(225 - im2.height / 2)))
     return pan
+
+
+SFX_REALES = not os.environ.get("EH_SFX_SINTETICOS")  # 12-dic-2026: sonidos reales de canal/sfx (sfx-kit, CC0), por defecto
+EMOJIS = bool(os.environ.get("EH_EMOJIS"))            # 12-dic-2026 (prueba): emojis animados de Noto (CC BY 4.0)
+EMOJI_DIR = Path(__file__).resolve().parent / "cache" / "emoji"
+
+
+def _emoji_cuadros(codigo):
+    """Los fotogramas (RGBA) y su duración en segundos del emoji animado de Noto (fonts.gstatic.com, CC BY 4.0)."""
+    from PIL import ImageSequence
+    EMOJI_DIR.mkdir(parents=True, exist_ok=True)
+    f = EMOJI_DIR / f"{codigo}.webp"
+    if not f.exists():
+        import urllib.request
+        urllib.request.urlretrieve(f"https://fonts.gstatic.com/s/e/notoemoji/latest/{codigo}/512.webp", f)
+    im = Image.open(f)
+    cuadros, durs = [], []
+    for q in ImageSequence.Iterator(im):
+        cuadros.append(q.convert("RGBA").copy())
+        durs.append(max(0.02, (q.info.get("duration") or 40) / 1000))
+    return cuadros, durs
+
+
+def _emojis(lista, tr):
+    """12-dic-2026 (el usuario: «un paso más allá»): "emojis": [{"cuando": "al amor", "emoji": "1f60d", "dur": 1.6,
+    "x": 0.82, "y": 0.33, "tam": 260}] -> [(t0, t1, cuadros, durs, x, y, tam)]: el emoji animado sale al decirse."""
+    pal = _palabras_p(tr)
+    out = []
+    for c in lista:
+        h = _busca(pal, c.get("cuando", ""))
+        if h is None:
+            print(f"AVISO emoji: no encuentro «{c.get('cuando')}»; no sale")
+            continue
+        cuadros, durs = _emoji_cuadros(c["emoji"])
+        t0 = pal[h[0]][1] - 0.05
+        out.append((t0, t0 + float(c.get("dur", 1.6)), cuadros, durs, float(c.get("x", 0.82)), float(c.get("y", 0.33)),
+                    int(c.get("tam", 260))))
+    return out
+
+
+def _sfx_reales(ef, escenas, golpes):
+    """12-dic-2026: cambia los efectos sintéticos por sonidos reales (canal/sfx): golpe de impacto, soplo, «pop», sello,
+    contador con su aterrizaje, rotulador para el tachado, campanilla para el corazón y tambor para el último golpe."""
+    tach = {round(g0, 3) for g0, _, im in golpes if im.info.get("tachado")}
+    late = {round(g0, 3) for g0, _, im in golpes if im.info.get("late")}
+    ultimo = round(max((g0 for g0, _, _ in golpes), default=-1), 3)
+    cifras = [e for e in escenas if e["tipo"] == "cifra" and re.search(r"\d", str(e.get("cifra", "")))]
+    out = []
+    for te, tipo in ef:
+        k = round(te, 3)
+        if tipo == "clic":
+            continue
+        # el golpe cae con muelle y llega a su sitio a los 0,1 s: el impacto suena ahí; la raya del tachado, a los 0,2 s
+        if tipo == "golpe" and k in tach:
+            out += [(te + 0.1, "sfx:impact-heavy-hard:0.45"), (te + 0.2, "sfx:writing-marker-draw:0.5")]
+        elif tipo == "golpe" and k in late:
+            out += [(te + 0.1, "sfx:impact-heavy-hard:0.45"), (te + 0.2, "sfx:tone-ding-high:0.35")]
+        elif tipo == "golpe" and k == ultimo:
+            out.append((te + 0.1, "sfx:cinematic-drum-big:0.55"))
+        elif tipo == "golpe":
+            out.append((te + 0.1, "sfx:impact-heavy-hard:0.55"))
+        elif tipo == "entrada":
+            out.append((te - 0.1, "sfx:whoosh-fast-soft:0.4"))
+        elif tipo == "pop":
+            out.append((te, "sfx:pop-medium-in:0.45"))
+        elif tipo == "sello":
+            out.append((te, "sfx:impact-medium-hard:0.6"))
+        elif tipo == "emoji":
+            out.append((te - 0.3, "sfx:pop-large-in:0.4"))
+        else:
+            out.append((te, tipo))
+    for e in cifras:                                  # el contador: tic-tic real y el número que aterriza
+        out += [(e["t0"], "sfx:data-countup-medium:0.45"), (e["t0"] + CUENTA, "sfx:data-number-land:0.6")]
+    return out
 
 
 CUENTA = 0.9                                          # 12-dic-2026: lo que tarda en contar una cifra (antes 0,55 s)
@@ -2565,6 +2703,11 @@ def short(fecha, n):
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas] + \
         [(g["t0"], g["t1"]) for g in tr if g.get("sin_presentador")]   # 5-dic-2026: «fondos_tramos»
     esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "gancho")]
+    capas_fuera = bool(os.environ.get("EH_CAPAS_FUERA"))   # 12-dic-2026 (prueba Remotion): subtítulos y golpes, aparte
+    if capas_fuera:
+        palabras = [{"w": pantalla(w), "t0": a, "t1": b} for g in tr if g["tipo"] == "P" and not g.get("cierre")
+                    for w, a, b in g.get("pal", []) if not any(o0 <= a <= o1 for o0, o1 in esc.sin_sub)]
+        esc.sin_sub = [(0.0, 1e9)]
     dibujados = sorted({q for q, f in esc.figs.items() if f is not None} |
                        {e.get("nombre") or "" for e in escenas if e["tipo"] == "mencion"} - {"", PRES_CRUCE})
     if dibujados:                                      # personas reales ilustradas: subir.py lo declara (contenido sintético)
@@ -2588,6 +2731,7 @@ def short(fecha, n):
     t_fin = next((g["t0"] for g in tr if g.get("cierre")), total)
     cortes = [g["t0"] - 0.3 for g in tr[1:] if g["tipo"] == "Q" or tr[tr.index(g) - 1]["tipo"] == "Q"]
     golpes, efectos = [], ()
+    emojis = _emojis(S.get("emojis") or [], tr) if (EMOJIS or S.get("con_emojis")) else []
     if VISUAL:
         golpes = _golpes(S.get("golpes") or [], tr)
         # 30-nov-2026: palabras clave repartidas por el vídeo, nunca encima de una escena (recorte, cifra, figura)
@@ -2618,25 +2762,50 @@ def short(fecha, n):
         # 5-dic-2026: en la gráfica de columnas, golpe de bombo cuando llega la columna destacada
         ef += [(e["tiempos"][k] + 0.45, "golpe") for e in escenas if e["tipo"] in ("columnas", "duelo")
                for k, col in enumerate(e.get("columnas") or e.get("lados") or []) if col.get("destaca")]
+        # 12-dic-2026: pareja («pop» al salir el corazón), sellos de las listas y emojis
+        ef += [(e["t0"] + 0.3, "pop") for e in escenas if e["tipo"] == "pareja" and e.get("corazon") is not None]
+        ef += [(e["tiempos"][k] + 0.53, "sello") for e in escenas if e["tipo"] == "lista"
+               for k, it in enumerate(e.get("items") or []) if it.get("sello")]
+        ef += [(m[0] + 0.35, "emoji") for m in emojis]
+        if SFX_REALES or S.get("sfx_reales", True):   # 12-dic-2026: sonidos reales por defecto (el usuario)
+            ef = _sfx_reales(ef, escenas, golpes)
+        else:
+            ef = [x for x in ef if x[1] not in ("sello", "emoji")]
         efectos = sorted(ef)
     # 22-nov-2026 (el usuario): los personajes y el presentador entran y salen SIN efectos de sonido
     musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.2, [], efectos=efectos, con_sintonia=False)
     f_fuente = fuente("Inter-SemiBold.ttf", 26)
+    if capas_fuera:                                   # 12-dic-2026: lo que dibuja Remotion encima (capas.json)
+        gp = []
+        for c in S.get("golpes") or []:
+            hit = next(((g0, g1) for g0, g1, im in golpes if im.size == _golpe_img(c.get("texto", "").upper(),
+                                                                                   c.get("estilo", "")).size), None)
+            if hit:
+                gp.append({"t0": hit[0], "t1": hit[1], "texto": c.get("texto", "").upper(), "estilo": c.get("estilo", "")})
+        (dia / "shorts" / f"short_{n}_capas.json").write_text(json.dumps(
+            {"fps": FPS, "dur": total, "palabras": palabras, "golpes": gp, "fin": t_fin}, ensure_ascii=False),
+            encoding="utf-8")
+        golpes = []
 
     def encabezado(fr, t):
         for e in escenas:                               # 30-nov: escena de dato (cifra o documento)
             if e["t0"] <= t <= e["t1"]:
                 _dibuja_escena(fr, e, t, 1080, 1920)
         for g0, g1, im in golpes:                       # 28-nov: la palabra del remate, grande, entra con un pequeño rebote
-            if g0 <= t <= g1:
-                a_ = min(1.0, (t - g0) / 0.12, (g1 - t) / 0.2)
-                sc = 1.0 + 0.18 * (1 - ease(min(1.0, (t - g0) / 0.22)))
-                if im.info.get("late"):                 # 12-dic-2026: el golpe con corazón late
-                    sc *= 1.0 + 0.07 * abs(math.sin(math.pi * 1.8 * (t - g0)))
-                im2 = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))))
-                if a_ < 1:
-                    im2.putalpha(im2.getchannel("A").point(lambda v, a_=a_: int(v * a_)))
-                fr.alpha_composite(im2, ((1080 - im2.width) // 2, int(1920 * 0.39) + 8 + (im.height - im2.height) // 2))
+            if g0 <= t <= g1:                           # 12-dic-2026: cae con muelle, tiembla y brilla (_golpe_en)
+                _golpe_en(fr, im, g0, g1, t, int(1920 * 0.39) + 8)
+        for m0, m1, cuadros, durs, x_, y_, tam_ in emojis:   # 12-dic-2026: emoji animado (Noto, CC BY 4.0)
+            if m0 <= t <= m1:
+                dt_ = t - m0
+                ciclo = sum(durs)
+                tt, k_ = (dt_ % ciclo if ciclo else 0), 0
+                while k_ < len(durs) - 1 and tt >= durs[k_]:
+                    tt -= durs[k_]
+                    k_ += 1
+                sc = min(1.0, dt_ / 0.18) * (1.0 + 0.25 * max(0.0, 1 - dt_ / 0.3)) * min(1.0, (m1 - t) / 0.15)
+                ts = max(1, int(tam_ * sc))
+                q2 = cuadros[k_].resize((ts, ts), Image.LANCZOS)
+                fr.alpha_composite(q2, (int(x_ * 1080 - ts / 2), int(y_ * 1920 - ts / 2)))
         if t >= t_fin:
             capa = Image.new("RGBA", fr.size, (8, 12, 24, int((150 if VISUAL else 200) * ease((t - t_fin) / 0.3))))
             fr.alpha_composite(capa)
