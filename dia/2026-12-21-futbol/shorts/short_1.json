@@ -1,0 +1,154 @@
+{
+ "titulo": "8-0: los penaltis del Barça esta Liga, el doble que nadie en Europa #Shorts",
+ "kicker": "PENALTIS",
+ "categoria": "POLÉMICA",
+ "quien": "",
+ "cargo": "",
+ "partido": "",
+ "cita": "",
+ "destaca": "8-0",
+ "protagonista": "Hansi Flick",
+ "fuente": "Footmercato, DAZN y El Debate",
+ "enlace": "https://www.footmercato.net/espagne/liga/statistique-equipe/penalties-provoques",
+ "voz": "Ocho a cero. No es una goleada del Barça: son sus penaltis esta Liga. Ocho a favor y ni uno en contra. El último, en Málaga, donde vieron un piscinazo de Adeyemi y el VAR vio penalti. Hemos mirado las cinco grandes ligas de Europa. En Alemania, el mejor va a más dos. En Italia, más tres. En Inglaterra, más cuatro. En Francia, el PSG, más cuatro. Y el Barça, más ocho: el doble que cualquiera. Dieciséis jornadas y ningún rival ha olido su área desde once metros. En el área azulgrana los penaltis son como los contratos con Negreira: nadie los ha visto. En estadística esto tiene un nombre muy técnico: valor atípico. Nosotros lo llamamos la liga de Tebas: ocho a cero.",
+ "pregunta": "¿Casualidad estadística o algo más?",
+ "quien_citas": {},
+ "fuentes_citas": {},
+ "citas_de_contexto": [],
+ "cargos": {
+  "Hansi Flick": "Entrenador del FC Barcelona",
+  "Javier Tebas": "Presidente de LaLiga",
+  "José María Enríquez Negreira": "Vicepresidente del CTA (1994-2018)"
+ },
+ "nombres_cortos": {
+  "Hansi Flick": "Flick",
+  "Javier Tebas": "Tebas"
+ },
+ "fondos_quien": {},
+ "fondos_nuevos": {},
+ "fondos_tramos": [
+  {
+   "desde": "Ocho a cero",
+   "fondo": "A pie de campo con el césped verde.png"
+  }
+ ],
+ "fondo_presentador": "A pie de campo con el césped verde.png",
+ "menciones": [],
+ "escenas_dato": [
+  {
+   "tipo": "cifra",
+   "desde": "Ocho a favor",
+   "hasta": "El último, en Málaga",
+   "cifra": "8",
+   "unidad": "PENALTIS A FAVOR",
+   "rotulo": "Barça · LaLiga 2026/27",
+   "detalle": "0 en contra tras 16 jornadas",
+   "fuente": "Footmercato · 12-dic-2026"
+  },
+  {
+   "tipo": "columnas",
+   "desde": "En Alemania",
+   "hasta": "Dieciséis jornadas",
+   "rotulo": "Saldo de penaltis · mejor de cada liga",
+   "fuente": "Footmercato · fussballtransfers · 12-dic-2026",
+   "remate": "EL DOBLE",
+   "columnas": [
+    {
+     "etiqueta": "Bayern",
+     "valor": 2,
+     "cuando": "En Alemania",
+     "escudo": "Bayern"
+    },
+    {
+     "etiqueta": "Inter",
+     "valor": 3,
+     "cuando": "En Italia",
+     "escudo": "Inter"
+    },
+    {
+     "etiqueta": "Sunderland",
+     "valor": 4,
+     "cuando": "En Inglaterra",
+     "escudo": "Sunderland"
+    },
+    {
+     "etiqueta": "PSG",
+     "valor": 4,
+     "cuando": "En Francia",
+     "escudo": "PSG"
+    },
+    {
+     "etiqueta": "Barça",
+     "valor": 8,
+     "cuando": "Y el Barça",
+     "escudo": "Barcelona",
+     "destaca": true
+    }
+   ]
+  }
+ ],
+ "golpes": [
+  {
+   "cuando": "un piscinazo",
+   "texto": "PISCINAZO"
+  },
+  {
+   "cuando": "nadie los ha visto",
+   "texto": "NADIE LOS HA VISTO",
+   "estilo": "tachado"
+  },
+  {
+   "cuando": "valor atípico",
+   "texto": "VALOR ATÍPICO"
+  },
+  {
+   "cuando": "la liga de Tebas",
+   "texto": "LA LIGA DE TEBAS"
+  }
+ ],
+ "tono": "frio",
+ "contexto": "A 12-dic-2026, tras el Málaga 0-6 Barça (jornada 16), el Barça suma 8 penaltis a favor y 0 en contra en LaLiga (Footmercato). El mejor saldo en Premier (Sunderland), Ligue 1 (PSG) es +4, en Serie A +3, en Bundesliga +2. En LaLiga, Osasuna y Real Madrid van a +4. El último penalti, en Málaga, fue discutido (El Debate: los locales lo vieron piscinazo; el VAR no corrigió).",
+ "hashtags": [
+  "#Barça",
+  "#penaltis",
+  "#LaLiga"
+ ],
+ "etiquetas": [
+  "penaltis",
+  "Barça",
+  "LaLiga",
+  "VAR",
+  "árbitros",
+  "Tebas",
+  "Negreira",
+  "Flick",
+  "estadística"
+ ],
+ "fuentes": [
+  "https://www.footmercato.net/espagne/liga/statistique-equipe/penalties-provoques",
+  "https://www.footmercato.net/espagne/liga/statistique-equipe/penalties-concedes",
+  "https://www.footmercato.net/angleterre/premier-league/statistique-equipe/penalties-provoques",
+  "https://www.footmercato.net/italie/serie-a/statistique-equipe/penalties-provoques",
+  "https://www.footmercato.net/france/ligue-1/statistique-equipe/penalties-provoques",
+  "https://www.fussballtransfers.com/deutschland/bundesliga/teamstatistik/elfmeter-erhalten",
+  "https://www.dazn.com/es-ES/news/futbol/penaltis-favor-contra-laliga-202627/2vwyc678m8g21ufine2t0vvs4",
+  "https://www.eldebate.com/deportes/futbol/la-liga/20261212/polemico-penalti-pitado-favor-barcelona-antes-descanso-supuso-03-ante-malaga_491111.html"
+ ],
+ "portada": "8-0",
+ "portada_estilo": "cartel",
+ "portada_quien": [
+  "Hansi Flick"
+ ],
+ "fondo": "Sala de Control VAR Futbolística.png",
+ "guion_aprobado": true,
+ "sintetico": true,
+ "personajes": [
+  "Karim Adeyemi"
+ ],
+ "voz_temperatura": "1.2",
+ "voz_sin_comas": false,
+ "nota": "Datos de Footmercato (LaLiga, Premier, Serie A, Ligue 1) y fussballtransfers (Bundesliga) consultados el 12-dic-2026; un equipo ausente de la tabla de concedidos cuenta como 0. En LaLiga, Osasuna y Real Madrid van a +4. El penalti de Málaga es discutido, no probado erróneo. Los árbitros dependen del CTA/RFEF, no de LaLiga: «la liga de Tebas» es una opinión irónica, no una acusación. No se relacionan los penaltis de esta temporada con el caso Negreira: es una comparación irónica (según la Fiscalía, con Negreira no hubo contrato escrito). La causa Negreira sigue sin juicio ni condena. En la gráfica sale un equipo por liga: en Bundesliga Bayern empata a +2 con Hoffenheim y Hamburgo; en Serie A Inter empata a +3 con Monza y Napoli.",
+ "portada_fuente": "Bangers-Regular.ttf",
+ "dossier": "penaltis_8_0.md",
+ "portada_rotulo": "PENALTIS"
+}

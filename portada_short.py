@@ -187,6 +187,8 @@ def portada(fecha, n, fuente=None, salida=None):
     quien = ((S.get("nombres_cortos") or {}).get(nom) or nom).upper()
     if not S.get("quien") and len(S.get("portada_quien") or []) >= 3:   # 11-dic-2026: el trío, los tres apellidos
         quien = " · ".join(((S.get("nombres_cortos") or {}).get(q) or q).split()[-1].upper() for q in S["portada_quien"][:4])
+    if S.get("portada_rotulo"):                       # 12-dic-2026: rótulo libre («PENALTIS») en vez del nombre
+        quien = S["portada_rotulo"].upper()
     if S.get("replica"):
         quien = f"{quien.split()[-1]} VS {S['replica']['quien'].upper().split()[-1]}"
     fr = P.fuente("Inter-Black.ttf", 46)

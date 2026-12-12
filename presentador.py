@@ -1906,8 +1906,25 @@ def _panel_columnas(c, alto=900):
     return im
 
 
+ESCUDOS = Path(__file__).resolve().parent / "futbol" / "imagenes" / "Escudos"
+
+
+def _escudo(nombre, lado):
+    """12-dic-2026: escudo real del club (futbol/imagenes/Escudos/<nombre>.png, de Wikipedia) encajado en lado×lado."""
+    f = ESCUDOS / f"{nombre}.png"
+    if not nombre or not f.exists():
+        return None
+    im = Image.open(f).convert("RGBA")
+    im.thumbnail((lado, lado), Image.LANCZOS)
+    return im
+
+
 def _columnas_en(e, t):
-    """Dibuja las columnas sobre una copia del panel en el instante t (cada una crece desde su «cuando»)."""
+    """Dibuja las columnas sobre una copia del panel en el instante t (cada una crece desde su «cuando»).
+    12-dic-2026 (el usuario: «una columna muy agresiva y con el doble de tamaño que la anterior para mostrar bien la
+    anomalía»): cada columna puede llevar "escudo" (futbol/imagenes/Escudos); la "destaca" sale disparada con rebote,
+    en rojo con resplandor y borde amarillo, deja una raya a la altura de la mayor de las demás, fogonazo al aterrizar
+    y el "remate" cae como sello grande."""
     pan = e["panel"].copy()
     d = ImageDraw.Draw(pan)
     cs = e.get("columnas") or []
@@ -1916,53 +1933,85 @@ def _columnas_en(e, t):
     W_, H_ = pan.size
     vals = [float(x.get("valor", 0)) for x in cs]
     vmax, vmin = max(max(vals), 0.0) or 1.0, min(min(vals), 0.0)
-    top, bot = 300, H_ - 150                          # zona de dibujo (arriba queda sitio para el valor y el remate)
+    con_escudo = any(col.get("escudo") for col in cs)
+    top, bot = 330, H_ - (260 if con_escudo else 150)  # abajo: escudo y nombre
     escala = (bot - top) / (vmax - vmin)
     y_cero = top + vmax * escala
-    x0, x1 = 50, W_ - 50
+    x0, x1 = 40, W_ - 40
     hueco = (x1 - x0) / len(cs)
-    ancho = min(120, hueco * 0.66)
+    ancho = min(130, hueco * 0.68)
     d.line((x0, y_cero, x1, y_cero), fill=(120, 128, 150, 255), width=3)
-    fe, fv = fuente("Inter-Bold.ttf", 30), fuente("Inter-Black.ttf", 48)
+    fe, fv = fuente("Inter-Bold.ttf", 30), fuente("Inter-Black.ttf", 52)
+    k_d = next((k for k, col in enumerate(cs) if col.get("destaca")), None)
     for k, (col, v) in enumerate(zip(cs, vals)):
         tc = e["tiempos"][k]
         if t < tc:
             continue
-        fr_ = ease(min(1.0, (t - tc) / 0.5))
         cx = x0 + hueco * (k + 0.5)
-        dest = bool(col.get("destaca"))
-        color = AMARILLO if dest else (128, 136, 156)
+        dest = k == k_d
+        fr_ = _back((t - tc) / 0.7) if dest else ease(min(1.0, (t - tc) / 0.5))
+        an = ancho * (1.25 if dest else 1.0)
         alto = v * escala * fr_
         ya, yb = sorted((y_cero - alto, y_cero))
+        if dest and abs(yb - ya) >= 2:            # resplandor rojo detrás de la columna de la anomalía
+            glow = Image.new("RGBA", pan.size, (0, 0, 0, 0))
+            ImageDraw.Draw(glow).rounded_rectangle((cx - an / 2 - 24, ya - 24, cx + an / 2 + 24, yb), 26,
+                                                   fill=(255, 40, 40, 160))
+            pan.alpha_composite(glow.filter(ImageFilter.GaussianBlur(22)))
+            d = ImageDraw.Draw(pan)
+        color = ROJO if dest else ((128, 136, 156) if k_d is not None else (AMARILLO if col.get("destaca") else (128, 136, 156)))
         if abs(yb - ya) >= 2:
-            d.rounded_rectangle((cx - ancho / 2, ya, cx + ancho / 2, yb), 10, fill=color + (255,))
-        txt = ("+" if v > 0 else ("−" if v < 0 else "")) + f"{abs(v) * fr_:.0f}"
-        # el valor, siempre encima de la línea del cero (el negativo no pisa el nombre del equipo)
-        d.text((cx, (ya if v >= 0 else y_cero) - 12), txt, font=fv,
+            d.rounded_rectangle((cx - an / 2, ya, cx + an / 2, yb), 12, fill=color + (255,))
+        if dest:
+            otros = [x for j, x in enumerate(vals) if j != k]
+            ref = max(otros) if otros else 0
+            if ref > 0 and fr_ >= 0.6:            # raya a la altura de la mayor de las demás: se ve que es el doble
+                yr = y_cero - ref * escala
+                for xx in range(int(x0), int(cx + an / 2), 30):
+                    d.line((xx, yr, xx + 16, yr), fill=(255, 255, 255, 230), width=5)
+            if abs(yb - ya) >= 2:
+                d.rounded_rectangle((cx - an / 2, ya, cx + an / 2, yb), 12, outline=AMARILLO + (255,), width=7)
+        txt = ("+" if v > 0 else ("−" if v < 0 else "")) + f"{abs(v) * min(1.0, fr_):.0f}"
+        fv_ = fuente("Inter-Black.ttf", 96) if dest else fv
+        d.text((cx, (ya if v >= 0 else y_cero) - 14), txt, font=fv_,
                fill=(AMARILLO if dest else (255, 255, 255)) + (255,), anchor="ms")
+        esc_ = _escudo(col.get("escudo"), 96 if dest else 84)
+        if esc_ is not None:
+            pan.alpha_composite(esc_, (int(cx - esc_.width / 2), int(bot + 20 + (96 - esc_.height) / 2)))
+            d = ImageDraw.Draw(pan)
         et = str(col.get("etiqueta", ""))
-        fe_ = fe
-        tam_e = 30
-        while fe_.getlength(et) > hueco - 8 and tam_e > 20:
+        fe_, tam_e = fe, 30
+        while fe_.getlength(et) > hueco - 6 and tam_e > 18:
             tam_e -= 1
             fe_ = fuente("Inter-Bold.ttf", tam_e)
-        d.text((cx, bot + 70), et, font=fe_, fill=(AMARILLO if dest else (230, 232, 240)) + (255,), anchor="ms")
-    k_d = next((k for k, col in enumerate(cs) if col.get("destaca")), None)
-    if e.get("remate") and k_d is not None and t >= e["tiempos"][k_d] + 0.6:
-        a_ = min(1.0, (t - e["tiempos"][k_d] - 0.6) / 0.15)
-        fr_t = fuente("Inter-Black.ttf", 44)
-        txt = e["remate"].upper()
-        w = int(fr_t.getlength(txt)) + 50
-        cx = x0 + hueco * (k_d + 0.5)
-        xr = min(W_ - 30 - w, max(30, cx - w + ancho / 2))
-        yr = max(130, int(y_cero - vals[k_d] * escala - 140))   # encima del valor
-        capa = Image.new("RGBA", (w, 70), (0, 0, 0, 0))
-        dc = ImageDraw.Draw(capa)
-        dc.rounded_rectangle((0, 0, w - 1, 69), 16, fill=ROJO + (255,))
-        dc.text((w / 2, 35), txt, font=fr_t, fill=(255, 255, 255, 255), anchor="mm")
-        if a_ < 1:
-            capa.putalpha(capa.getchannel("A").point(lambda v_, a_=a_: int(v_ * a_)))
-        pan.alpha_composite(capa, (int(xr), int(yr)))
+        d.text((cx, bot + (165 if con_escudo else 70)), et, font=fe_,
+               fill=(AMARILLO if dest else (230, 232, 240)) + (255,), anchor="ms")
+    if k_d is not None and t >= e["tiempos"][k_d]:
+        tl = e["tiempos"][k_d] + 0.55                 # aterriza: fogonazo y sello
+        if tl <= t < tl + 0.3:
+            fl = Image.new("RGBA", pan.size, (255, 255, 255, int(170 * (1 - (t - tl) / 0.3))))
+            fl.putalpha(Image.composite(fl.getchannel("A"), Image.new("L", pan.size, 0), pan.getchannel("A")))
+            pan.alpha_composite(fl)
+        if e.get("remate") and t >= tl + 0.1:
+            fr_ = min(1.0, (t - tl - 0.1) / 0.18)
+            if "_sello_c" not in e:
+                f = fuente("Inter-Black.ttf", 96)
+                txt = e["remate"].upper()
+                w, h = int(f.getlength(txt)) + 60, 140
+                im = Image.new("RGBA", (w + 24, h + 24), (0, 0, 0, 0))
+                di = ImageDraw.Draw(im)
+                di.rounded_rectangle((12, 12, w + 12, h + 12), 20, fill=AMARILLO + (255,), outline=(20, 20, 20, 255),
+                                     width=8)
+                di.text((12 + w / 2, 12 + h / 2), txt, font=f, fill=(20, 20, 20, 255), anchor="mm")
+                e["_sello_c"] = im.rotate(8, resample=Image.BICUBIC, expand=True)
+            se = e["_sello_c"]
+            sc = 2.0 - ease(fr_)
+            im2 = se.resize((max(1, int(se.width * sc)), max(1, int(se.height * sc))), Image.LANCZOS)
+            if fr_ < 1:
+                im2.putalpha(im2.getchannel("A").point(lambda v_, f_=fr_: int(v_ * f_)))
+            xs = x0 + hueco * max(0.5, k_d - 2.0)   # a la izquierda, sin pisar el número de la columna gorda
+            lim = x0 + hueco * (k_d + 0.5) - 150 - im2.width
+            pan.alpha_composite(im2, (int(max(10, min(lim, xs - im2.width / 2))), int(215 - im2.height / 2)))
     return pan
 
 
@@ -2318,7 +2367,10 @@ def _escenas(lista, tr):
         elif c.get("tipo") == "barras":
             e["panel"] = _panel_barras(c)
         elif c.get("tipo") in ("columnas", "lista", "duelo"):
-            e["panel"] = {"columnas": _panel_columnas, "lista": _panel_lista, "duelo": _panel_duelo}[c["tipo"]](c)
+            if c["tipo"] == "columnas" and any(x.get("escudo") for x in c.get("columnas") or []):
+                e["panel"] = _panel_columnas(c, alto=1040)    # 12-dic-2026: sitio para los escudos
+            else:
+                e["panel"] = {"columnas": _panel_columnas, "lista": _panel_lista, "duelo": _panel_duelo}[c["tipo"]](c)
             tiempos, j = [], a[0]
             for col in (c.get("columnas") or c.get("items") or c.get("lados") or []):
                 h = _busca(pal, col.get("cuando", ""), j) if col.get("cuando") else None
@@ -2642,6 +2694,13 @@ def _dibuja_escena(fr, e, t, W, H):
     elif e["tipo"] == "columnas":
         pan = _columnas_en(e, t)
         sc = 1.0
+        if vertical and pan.height > 950:
+            y0 = int(H * 0.40)
+        k_d = next((k for k, x in enumerate(e.get("columnas") or []) if x.get("destaca")), None)
+        if k_d is not None:                           # 12-dic-2026: el panel tiembla al aterrizar la columna del Barça
+            dl = t - e["tiempos"][k_d] - 0.55
+            if 0 <= dl < 0.45:
+                y0 += int(22 * math.sin(dl * 55) * (1 - dl / 0.45))
     elif e["tipo"] == "duelo":
         pan = _duelo_en(e, t)
         sc = 1.0
