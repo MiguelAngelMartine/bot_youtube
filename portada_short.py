@@ -87,7 +87,7 @@ def _texto(d, lineas, f, y, destaca, trazo=7):
     return y
 
 
-def portada(fecha, n):
+def portada(fecha, n, fuente=None, salida=None):
     dia = RAIZ / "dia" / fecha
     carpeta = dia / "shorts"
     S = json.loads((carpeta / f"short_{n}.json").read_text(encoding="utf-8"))
@@ -170,10 +170,12 @@ def portada(fecha, n):
         frase = frase.upper()
     tamanos = (340, 310, 280, 250, 220, 190, 160, 130) if cartel else (128, 116, 104, 94, 84, 76, 68)
     for tam in tamanos:
-        f = P.fuente("Anton-Regular.ttf" if cartel else "Inter-Black.ttf", tam)
+        # 12-dic-2026: "portada_fuente" en el guion (o fuente=… para comparar) cambia la letra de la frase
+        f = P.fuente(fuente or S.get("portada_fuente") or ("Anton-Regular.ttf" if cartel else "Inter-Black.ttf"), tam)
         lineas = P.envuelve(frase, f, W - (70 if cartel else 110))
         alto_txt = len(lineas) * int(tam * 1.12)
-        if len(lineas) <= (2 if cartel else 4) and y0 + alto_txt + 110 <= limite:
+        if len(lineas) <= (2 if cartel else 4) and y0 + alto_txt + 110 <= limite \
+                and max(f.getlength(l) for l in lineas) <= W - (70 if cartel else 110):   # 12-dic-2026: «HEREDEROS» se cortaba
             break
     y = _texto(d, lineas, f, y0, S.get("destaca") or "", trazo=12 if cartel else 7)
     if cartel:                                        # Anton baja más de su caja: el rótulo, algo más abajo
@@ -195,7 +197,7 @@ def portada(fecha, n):
     d.text((W // 2, y + 37), quien, font=fr, fill=BLANCO + (255,), anchor="mm")
     if y + 74 > limite + 40:
         print(f"  AVISO short_{n}: el rótulo queda cerca de las cabezas ({y + 74} > {limite})")
-    out = carpeta / f"short_{n}_portada.png"
+    out = Path(salida) if salida else carpeta / f"short_{n}_portada.png"
     lienzo.convert("RGB").save(out)
     return out
 
