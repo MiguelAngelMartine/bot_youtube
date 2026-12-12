@@ -1,0 +1,86 @@
+{
+ "titulo": "Fundación Franco: el juez la salva, por ahora",
+ "tono": "normal",
+ "fuentes": [
+  "El País",
+  "El Mundo",
+  "20minutos"
+ ],
+ "pasos": [
+  {
+   "di": "«Como decía Éric Cantona, seguiremos luchando contra el fascismo, siempre». Lo suelta, como lo oís, el ministro en funciones Ángel Víctor Torres.",
+   "ve": {
+    "tipo": "persona",
+    "persona": {
+     "nombre": "Ángel Víctor Torres",
+     "cargo": "Ministro de Política Territorial y Memoria Democrática en funciones",
+     "partido": "PSOE",
+     "cita": "(…) seguiremos luchando contra el fascismo, siempre",
+     "medio": "11-dic, según El País",
+     "cita_cuando": "seguiremos luchando contra"
+    },
+    "fuente": "según El País"
+   }
+  },
+  {
+   "di": "Y es que la Audiencia Nacional frena cautelarmente la extinción de la Fundación Franco por una posible «caducidad del procedimiento». Y encima, con costas para el Gobierno.",
+   "ve": {
+    "tipo": "claves",
+    "titulo": "Auto de la Audiencia Nacional",
+    "items": [
+     {
+      "icono": "mazo",
+      "texto": "Suspende cautelarmente el proceso de Cultura para extinguir la Fundación Franco",
+      "cuando": "la Audiencia Nacional"
+     },
+     {
+      "icono": "documento",
+      "texto": "Costas para el Gobierno. Es una cautelar, no una sentencia de fondo",
+      "cuando": "con costas para"
+     }
+    ],
+    "persona": "Ángel Víctor Torres",
+    "fuente": "según El País, El Mundo y 20minutos"
+   }
+  },
+  {
+   "di": "La fundación alegaba un daño «tremendo, inmediato y difícilmente reparable», y Cultura recurrirá. Vamos, que el juez deja la pelota en el tejado del próximo Gobierno, y punto pelota.",
+   "ve": {
+    "tipo": "citas",
+    "titulo": "Fundación Franco, en pausa",
+    "items": [
+     {
+      "nombre": "Fundación Nacional Francisco Franco",
+      "cargo": "Recurso ante la Audiencia Nacional",
+      "partido": "Institución",
+      "cita": "tremendo, inmediato y difícilmente reparable",
+      "medio": "según El País y El Mundo",
+      "cuando": "La fundación alegaba"
+     },
+     {
+      "nombre": "Ministerio de Cultura",
+      "cargo": "Gobierno en funciones",
+      "partido": "Gobierno",
+      "cita": "genera inseguridad jurídica y obstaculiza el cumplimiento de la ley de Memoria Democrática",
+      "medio": "según El País",
+      "cuando": "y Cultura recurrirá"
+     }
+    ],
+    "persona": "Ángel Víctor Torres",
+    "fuente": "según El País y El Mundo"
+   }
+  }
+ ],
+ "escenas_dato": [
+  {
+   "tipo": "documento",
+   "desde": "una posible «caducidad",
+   "lee": "caducidad del procedimiento",
+   "hasta": "caducidad del procedimiento",
+   "titulo": "Audiencia Nacional",
+   "articulo": "Auto del 11 de diciembre",
+   "texto": "(…) caducidad del procedimiento y vulneración del artículo 24.2 de la Constitución (…)",
+   "fuente": "Audiencia Nacional · según El País y El Mundo"
+  }
+ ]
+}
