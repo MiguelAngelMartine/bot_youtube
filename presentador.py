@@ -954,6 +954,7 @@ class Escena:
         # 30-nov-2026 (escenas de dato, prueba): ventanas en las que el presentador se aparta (sale una cifra o un
         # documento en su sitio) y ventanas sin subtítulo (el documento ya muestra lo que se lee)
         self.ocultos, self.sin_sub = [], []
+        self.colores, self.pasado, self.tono, self.luz = {}, [], "", False   # 12-dic-2026: mejoras de personajes y fondos
         self._ventanas()
 
     def _ventanas(self):
@@ -1110,6 +1111,10 @@ class Escena:
                 prev = self._vista(self.fondo_tr[j - 1], t)
                 fr = Image.blend(prev, fr, q)
         fr = fr.convert("RGBA")
+        if self.tono in TONOS:                        # 12-dic-2026: el color del fondo según el tono de la historia
+            fr.alpha_composite(Image.new("RGBA", fr.size, TONOS[self.tono]))
+        if self.luz:                                  # 12-dic-2026: focos del estadio con destellos y motas de luz
+            _luz_viva(fr, t)
         fr.alpha_composite(self.vi)
         n = min(int(t * FPS), len(self.env) - 1)
         habla = self.env[n]
@@ -1176,8 +1181,15 @@ class Escena:
             if a < 1:
                 f2 = f2.copy(); f2.putalpha(f2.getchannel("A").point(lambda v, a=a: int(v * a)))
                 sh = sh.copy(); sh.putalpha(sh.getchannel("A").point(lambda v, a=a: int(v * a)))
+            if clave != "P" and _k_pasado(t, self.pasado) < 0.5:   # 12-dic-2026: filo de luz con el color de su club
+                hl = _halo_club(f2, _color_de(clave, self.colores))
+                if hl is not None:
+                    if a < 1:
+                        hl = hl.copy(); hl.putalpha(hl.getchannel("A").point(lambda v, a=a: int(v * a)))
+                    fr.alpha_composite(hl, (x - HALO_PAD, y - HALO_PAD))
             fr.alpha_composite(sh, (x + 14, y + 10))
             fr.alpha_composite(f2, (x, y))
+        _pasado_en(fr, t, self.pasado)                # 12-dic-2026: lo que pasó antes, en blanco y negro con grano
         self._bocadillos(fr, t)
         g = next((g for g in self.tr if g["tipo"] == "P" and g["t0"] - 0.1 <= t <= g["t1"] + 0.25), None)
         if g and not g.get("cierre") and not any(o0 <= t <= o1 for o0, o1 in self.sin_sub):
@@ -1431,6 +1443,114 @@ def _corazon(tam, color=(230, 30, 60)):
     d = ImageDraw.Draw(im)
     d.polygon(pts, fill=color + (255,), outline=(255, 255, 255, 255))
     return im.resize((tam, tam), Image.LANCZOS)
+
+
+# ---------------------------------------------------------------- 12-dic-2026: mejoras de personajes y fondos
+# El usuario: «monta las mejoras con los fondos y los personajes». (1) filo de luz detrás de cada personaje con el color
+# de su club o institución; (2) lo que pasó antes (`"pasado"` en el guion), en blanco y negro con grano; (3) focos del
+# estadio con destellos y motas de luz; (4) el color del fondo según el tono (`"tono": "frio" | "calido"`).
+HALO_PAD = 40
+AZULGRANA = ((0, 77, 152), (165, 0, 68))
+CLUBES = [  # (claves en el nombre, color o par de colores)
+    (("laporta", "flick", "yamal", "deco", "lewandowski", "raphinha", "pedri", "gavi", "barça", "barca"), AZULGRANA),
+    (("florentino", "mbapp", "vinici", "bellingham", "ancelotti", "xabi", "courtois", "madrid"), (245, 210, 120)),
+    (("tebas", "laliga"), (255, 75, 60)),
+    (("louzán", "louzan", "soto", "rfef", "rubiales", "medina"), (210, 20, 40)),
+    (("negreira",), (160, 160, 165)),
+]
+TONOS = {"frio": (10, 30, 80, 40), "calido": (120, 60, 10, 32)}
+_HALOS = {}
+
+
+def _color_de(nombre, propios=None):
+    """El color del filo de luz de una persona: el que fije el guion ("colores": {"Nombre": [r, g, b]}) o el de su club."""
+    if propios and nombre in propios:
+        c = propios[nombre]
+        return tuple(tuple(x) for x in c) if c and isinstance(c[0], (list, tuple)) else tuple(c)
+    n = _n(nombre or "")
+    for claves, col in CLUBES:
+        if any(k in n for k in claves):
+            return col
+    return None
+
+
+def _halo_club(fig, color):
+    """Filo de luz de color detrás de la figura (su silueta, ensanchada y difuminada); azulgrana: azul a un lado y grana
+    al otro."""
+    if color is None:
+        return None
+    k = (id(fig), fig.size, color)
+    if k not in _HALOS:
+        P_ = HALO_PAD
+        m = Image.new("L", (fig.width + 2 * P_, fig.height + 2 * P_), 0)
+        m.paste(fig.getchannel("A"), (P_, P_))
+        m = m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(16)).point(lambda v: int(v * 0.75))
+        if isinstance(color[0], tuple):              # dos colores: de izquierda a derecha
+            g = Image.linear_gradient("L").rotate(90).resize(m.size)
+            a_ = Image.new("RGB", m.size, color[0])
+            b_ = Image.new("RGB", m.size, color[1])
+            col = Image.composite(a_, b_, g).convert("RGBA")
+        else:
+            col = Image.new("RGBA", m.size, color + (255,))
+        col.putalpha(m)
+        _HALOS[k] = col
+    return _HALOS[k]
+
+
+_GRANO = []
+
+
+def _k_pasado(t, ventanas):
+    for p0, p1 in ventanas:
+        if p0 - 0.25 <= t <= p1 + 0.25:
+            return max(0.0, min(1.0, (t - p0 + 0.25) / 0.25, (p1 + 0.25 - t) / 0.25))
+    return 0.0
+
+
+def _pasado_en(fr, t, ventanas):
+    """Lo de antes, en blanco y negro con grano (entra y sale con un fundido de 0,25 s)."""
+    for p0, p1 in ventanas:
+        if p0 - 0.25 <= t <= p1 + 0.25:
+            k = min(1.0, (t - p0 + 0.25) / 0.25, (p1 + 0.25 - t) / 0.25)
+            gris = fr.convert("L").convert("RGBA")
+            gris = Image.blend(gris, Image.new("RGBA", fr.size, (112, 96, 72, 255)), 0.12)   # un punto sepia
+            if not _GRANO:
+                import numpy as np
+                rng_ = np.random.default_rng(7)
+                for _ in range(6):
+                    ruido = rng_.integers(0, 256, (fr.height // 2, fr.width // 2), dtype=np.uint8)
+                    gr = Image.fromarray(ruido, "L").resize(fr.size)
+                    capa = Image.new("RGBA", fr.size, (255, 255, 255, 0))
+                    capa.putalpha(gr.point(lambda v: 28 if v > 200 else 0))
+                    _GRANO.append(capa)
+            gris.alpha_composite(_GRANO[int(t * 12) % len(_GRANO)])
+            fr.paste(Image.blend(fr, gris, max(0.0, k)))
+            return
+
+
+_MOTAS = None
+
+
+def _luz_viva(fr, t):
+    """Focos del estadio que respiran (destellos suaves arriba) y motas de luz que suben despacio."""
+    global _MOTAS
+    W, H = fr.size
+    if _MOTAS is None:
+        import random
+        r_ = random.Random(47)
+        _MOTAS = [(r_.uniform(0, W), r_.uniform(0, H * 0.6), r_.uniform(2, 5), r_.uniform(8, 22), r_.uniform(0, 6.28))
+                  for _ in range(36)]
+    capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    for k_, cx in enumerate((W * 0.18, W * 0.5, W * 0.82)):      # tres focos que laten a destiempo
+        b = 0.5 + 0.5 * math.sin(t * 1.3 + k_ * 2.1)
+        rad = 150
+        d.ellipse((cx - rad, H * 0.17 - rad, cx + rad, H * 0.17 + rad), fill=(255, 245, 220, int(16 + 26 * b)))
+    for x0, y0, r, v, ph in _MOTAS:
+        y_ = (y0 - v * t) % (H * 0.6)
+        a_ = int(70 + 60 * math.sin(t * 2 + ph))
+        d.ellipse((x0 - r, y_ - r, x0 + r, y_ + r), fill=(255, 240, 200, max(0, a_)))
+    fr.alpha_composite(capa.filter(ImageFilter.GaussianBlur(6)))
 
 
 def _golpe_img(texto, estilo=""):
@@ -2405,7 +2525,7 @@ def parejas(lista, tr, alto, escala):
         if len(figs) < 2:
             print(f"AVISO pareja: falta la figura de {c.get('quienes')}; no sale")
             continue
-        out.append({"tipo": "pareja", "t0": max(0.0, pal[a[0]][1] - 0.1),
+        out.append({"tipo": "pareja", "quienes": (c.get("quienes") or [])[:2], "t0": max(0.0, pal[a[0]][1] - 0.1),
                     "t1": (pal[b[1]][2] if b else pal[a[1]][2] + 2.5) + 0.1, "figs": figs,
                     "corazon": _corazon(170) if c.get("corazon", True) else None,
                     "rotulo": _rotulo_nombre(c.get("rotulo") or " Y ".join(c["quienes"][:2]))})
@@ -2421,6 +2541,9 @@ def _dibuja_pareja(fr, e, t, W, H):
         sombra = fig.getchannel("A").filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.45))
         capa = Image.new("RGBA", fig.size, (0, 0, 0, 0))
         capa.putalpha(sombra)
+        hl = _halo_club(fig, _color_de((e.get("quienes") or ["", ""])[i], e.get("colores") or {}))
+        if hl is not None:
+            fr.alpha_composite(hl, (cx - fig.width // 2 - HALO_PAD, y - HALO_PAD))
         fr.alpha_composite(capa, (cx - fig.width // 2 + 14, y + 10))
         fr.alpha_composite(fig, (cx - fig.width // 2, y))
     cz = e.get("corazon")
@@ -2476,6 +2599,12 @@ def _dibuja_figura_escena(fr, e, t, W, H):
     sombra = fig.getchannel("A").filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.45))
     capa = Image.new("RGBA", fig.size, (0, 0, 0, 0))
     capa.putalpha(sombra)
+    kp = _k_pasado(t, e.get("pasado") or [])
+    if kp > 0:                                        # 12-dic-2026: en el pasado, la figura también en blanco y negro
+        fig = Image.blend(fig, fig.convert("LA").convert("RGBA"), kp)
+    hl = _halo_club(fig, _color_de(e.get("nombre", ""), e.get("colores") or {})) if e["tipo"] == "mencion" and kp < 0.5 else None
+    if hl is not None:                                # 12-dic-2026: filo de luz con el color de su club
+        fr.alpha_composite(hl, (cx - fig.width // 2 - HALO_PAD, y - HALO_PAD))
     fr.alpha_composite(capa, (cx - fig.width // 2 + 14, y + 10))
     fr.alpha_composite(fig, (cx - fig.width // 2, y))
     r = e["rotulo"]
@@ -2700,6 +2829,18 @@ def short(fecha, n):
     escenas = gancho(tr, escenas, esc.alto, esc._escala_video(), S.get("protagonista") or quien,
                      S.get("kicker") or S.get("titulo", ""))
     print("ESCENAS:", " | ".join(f"{e['tipo']} {e['t0']:.2f}-{e['t1']:.2f}" for e in escenas))
+    # 12-dic-2026: mejoras de personajes y fondos (filo de luz del club, pasado en blanco y negro, luz viva, tono)
+    esc.colores, esc.tono, esc.luz = S.get("colores") or {}, S.get("tono", ""), S.get("luz_viva", True)
+    pal_ = _palabras_p(tr)
+    for c in S.get("pasado") or []:
+        a_ = _busca(pal_, c.get("desde", ""))
+        b_ = _busca(pal_, c.get("hasta", ""), a_[0]) if a_ and c.get("hasta") else None
+        if a_ and b_:
+            esc.pasado.append((pal_[a_[0]][1] - 0.1, pal_[b_[1]][2]))
+        else:
+            print(f"AVISO pasado: no encuentro «{c.get('desde')}» / «{c.get('hasta')}»; no sale")
+    for e in escenas:
+        e["colores"], e["pasado"] = esc.colores, esc.pasado
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas] + \
         [(g["t0"], g["t1"]) for g in tr if g.get("sin_presentador")]   # 5-dic-2026: «fondos_tramos»
     esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "gancho")]
