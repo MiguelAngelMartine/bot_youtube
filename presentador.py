@@ -2901,24 +2901,8 @@ def short(fecha, n):
     escenas = _junta_escenas(escenas + menciones(tr, escenas, esc.alto, esc._escala_video()))
     escenas = gancho(tr, escenas, esc.alto, esc._escala_video(), S.get("protagonista") or quien,
                      S.get("kicker") or S.get("titulo", ""))
-    # 12-dic-2026 (fallo real: «HERENCIA» y «LLAMABA MUCHO» no salían por caer encima de un personaje nombrado): el golpe
-    # manda sobre la «mencion»: la mención se recorta (o se quita si le quedan menos de 0,9 s) y el golpe sale encima del
-    # presentador
-    if VISUAL and S.get("golpes"):
-        gps = _golpes(S.get("golpes") or [], tr)
-        sigue = []
-        for e in escenas:
-            if e["tipo"] == "mencion":
-                for g0, g1, _ in gps:
-                    if e["t0"] < g1 and g0 < e["t1"]:
-                        if g0 - e["t0"] >= 0.9:
-                            e["t1"] = g0 - 0.05
-                        else:
-                            e["t0"] = g1 + 0.05
-                if e["t1"] - e["t0"] < 0.9:
-                    continue
-            sigue.append(e)
-        escenas = sigue
+    # 12-dic-2026: el golpe y la «mencion» conviven (el golpe sale encima del personaje); antes la mención se recortaba
+    # y desaparecía si le quedaban menos de 0,9 s (Adeyemi, con «PISCINAZO»)
     print("ESCENAS:", " | ".join(f"{e['tipo']} {e['t0']:.2f}-{e['t1']:.2f}" for e in escenas))
     # 12-dic-2026: mejoras de personajes y fondos (filo de luz del club, pasado en blanco y negro, luz viva, tono)
     esc.colores, esc.tono, esc.luz = S.get("colores") or {}, S.get("tono", ""), S.get("luz_viva", True)
@@ -2973,6 +2957,8 @@ def short(fecha, n):
         def _encaja(g):
             a, b, im = g
             for e in escenas:
+                if e["tipo"] == "mencion":           # 12-dic-2026: el golpe cae encima del personaje nombrado
+                    continue                         # (los dos a la vez: Adeyemi no desaparecía por «PISCINAZO»)
                 if a >= e["t1"] or b <= e["t0"] - 0.05:
                     continue
                 if a < e["t0"] - 0.7:
