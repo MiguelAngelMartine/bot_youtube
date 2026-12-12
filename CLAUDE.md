@@ -28,7 +28,7 @@
   publicado: lo publicado no se toca.
 - Las búsquedas web sencillas se pueden delegar en un ayudante barato; el diseño, el análisis y los cambios de código, nunca.
 - No proponer de nuevo lo que el usuario ya descartó (está en `oficina/HISTORIAL_DECISIONES.md`): ritmo «TikTok» de cortes
-  en los Shorts, LTX, caricaturas IA, voces de OpenAI/ElevenLabs, voz propia o clonada, estilo tablero, fondos borrosos, emojis animados (12-dic-2026: «no quedan profesionales»).
+  en los Shorts, LTX, caricaturas IA, voces de OpenAI/ElevenLabs, voz propia o clonada, estilo tablero, fondos borrosos, emojis animados (12-dic-2026: «no quedan profesionales»), filo de luz de color detrás de los personajes y escenas del pasado en blanco y negro (12-dic-2026).
 
 ## Mapa técnico (dónde está cada cosa)
 - **Jornada:** cron del servidor → `jornada.sh lanza --si-hora 10` (10:30 Madrid) → `jornada.py` (fases con programas y

@@ -1450,6 +1450,10 @@ def _corazon(tam, color=(230, 30, 60)):
 # de su club o institución; (2) lo que pasó antes (`"pasado"` en el guion), en blanco y negro con grano; (3) focos del
 # estadio con destellos y motas de luz; (4) el color del fondo según el tono (`"tono": "frio" | "calido"`).
 HALO_PAD = 40
+# 12-dic-2026 (el usuario, tras la prueba: «el filo de luz y las escenas en blanco y negro no me gustan como quedan, el resto
+# sí»): filo de luz y pasado en blanco y negro, DESCARTADOS; se quedan la luz viva y el tono. El código queda sin usarse.
+HALO_ACTIVO = False
+PASADO_ACTIVO = False
 AZULGRANA = ((0, 77, 152), (165, 0, 68))
 CLUBES = [  # (claves en el nombre, color o par de colores)
     (("laporta", "flick", "yamal", "deco", "lewandowski", "raphinha", "pedri", "gavi", "barça", "barca"), AZULGRANA),
@@ -1477,7 +1481,7 @@ def _color_de(nombre, propios=None):
 def _halo_club(fig, color):
     """Filo de luz de color detrás de la figura (su silueta, ensanchada y difuminada); azulgrana: azul a un lado y grana
     al otro."""
-    if color is None:
+    if color is None or not HALO_ACTIVO:
         return None
     k = (id(fig), fig.size, color)
     if k not in _HALOS:
@@ -2832,7 +2836,7 @@ def short(fecha, n):
     # 12-dic-2026: mejoras de personajes y fondos (filo de luz del club, pasado en blanco y negro, luz viva, tono)
     esc.colores, esc.tono, esc.luz = S.get("colores") or {}, S.get("tono", ""), S.get("luz_viva", True)
     pal_ = _palabras_p(tr)
-    for c in S.get("pasado") or []:
+    for c in (S.get("pasado") or []) if PASADO_ACTIVO else []:
         a_ = _busca(pal_, c.get("desde", ""))
         b_ = _busca(pal_, c.get("hasta", ""), a_[0]) if a_ and c.get("hasta") else None
         if a_ and b_:
