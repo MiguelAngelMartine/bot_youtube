@@ -844,8 +844,12 @@ def _subtitulo_frases(g, t, ancho, tam):
     for ln, an in zip(lineas, anchos):
         x = (c.width - an) / 2
         for w in ln.split():
-            d.text((x, y), w, font=f, fill=AMARILLO if iw == k - 1 else "white", stroke_width=max(3, tam // 14),
-                   stroke_fill=(10, 10, 20))
+            if iw == k - 1:                           # 12-dic-2026 (karaoke tipo TikTok): la palabra que suena, en
+                wl = f.getlength(w)                   # una pastilla amarilla con la letra oscura
+                d.rounded_rectangle([x - 7, y - 2, x + wl + 7, y + lh - 10], radius=12, fill=AMARILLO)
+                d.text((x, y), w, font=f, fill=(12, 14, 26))
+            else:
+                d.text((x, y), w, font=f, fill="white", stroke_width=max(3, tam // 14), stroke_fill=(10, 10, 20))
             x += f.getlength(w + " "); iw += 1
         y += lh
     return c
@@ -1838,11 +1842,20 @@ def _duelo_en(e, t):
     return pan
 
 
+CUENTA = 0.9                                          # 12-dic-2026: lo que tarda en contar una cifra (antes 0,55 s)
+
+
 def _numero_cifra(c, frac):
     """El número (cuenta desde 0 si es entero) y su unidad, centrados."""
     txt = str(c.get("cifra", ""))
-    if txt.isdigit() and frac < 1:
-        txt = str(round(int(txt) * ease(frac)))
+    # 12-dic-2026 (el usuario: contadores animados): cuenta también con prefijo, sufijo y punto de miles
+    # («+100.000 €», «PÁGINA 47»), con el mismo formato que el número final
+    m_ = re.match(r"^(\D*?)(\d{1,3}(?:\.\d{3})+|\d+)(\D*)$", txt)
+    if m_ and frac < 1:
+        fin_ = int(m_.group(2).replace(".", ""))
+        v_ = round(fin_ * ease(frac))
+        v_txt = f"{v_:,}".replace(",", ".") if "." in m_.group(2) else str(v_)
+        txt = m_.group(1) + v_txt + m_.group(3)
     fn, fu = fuente("Inter-Black.ttf", 330), fuente("Inter-Black.ttf", 130)
     unidad = c.get("unidad", "")
     wn, wu = fn.getlength(str(c.get("cifra", ""))), (fu.getlength(unidad) + 30 if unidad else 0)
@@ -2271,12 +2284,16 @@ def _dibuja_escena(fr, e, t, W, H):
         sc = 1.0
     elif e["tipo"] == "cifra":
         pan = e["panel"].copy()
-        num = _numero_cifra(e, min(1.0, dt / 0.55))
+        num = _numero_cifra(e, min(1.0, dt / CUENTA))
         if "_k" not in e:                             # 30-nov-2026 (fallo real: «116 ESCAÑOS» se salía del panel): la
             fin = _numero_cifra(e, 1.0)               # escala se fija con el número final y vale para toda la cuenta
             e["_k"] = min(1.0, (pan.width - 80) / fin.width)
-        if e["_k"] < 1.0:
-            num = num.resize((max(1, int(num.width * e["_k"])), max(1, int(num.height * e["_k"]))), Image.LANCZOS)
+        k_ = e["_k"]
+        dl_ = dt - CUENTA                             # 12-dic-2026: al llegar, el número rebota (crece y vuelve)
+        if 0 <= dl_ < 0.3:
+            k_ *= 1.0 + 0.09 * math.sin(math.pi * dl_ / 0.3) * (1 - dl_ / 0.3)
+        if k_ != 1.0:
+            num = num.resize((max(1, int(num.width * k_)), max(1, int(num.height * k_))), Image.LANCZOS)
         pan.alpha_composite(num, ((pan.width - num.width) // 2 + 10, 150 + (360 - num.height) // 2))
     else:
         pan = e["hoja"].copy()
@@ -2500,8 +2517,11 @@ def short(fecha, n):
         ef = [(w[2] + (0.05 if (i, "in") in esc.duro else 0.1), "entrada") for i, w in enumerate(esc.V) if w[2] > 0.3]
         ef += [(max(0.0, g["t0"] - 0.25), "pop") for g in tr if g["tipo"] == "Q"]
         ef += [(g0, "golpe") for g0, _, _ in golpes]
-        ef += [(e["t0"] + (0.55 if e["tipo"] == "cifra" else 0.0), "golpe" if e["tipo"] == "cifra" else "entrada")
+        ef += [(e["t0"] + (CUENTA if e["tipo"] == "cifra" else 0.0), "golpe" if e["tipo"] == "cifra" else "entrada")
                for e in escenas]
+        # 12-dic-2026 (contador animado): tic-tic mientras la cifra cuenta, hasta el golpe
+        ef += [(e["t0"] + 0.08 * j, "clic") for e in escenas if e["tipo"] == "cifra"
+               and re.search(r"\d", str(e.get("cifra", ""))) for j in range(int(CUENTA / 0.08))]
         # 5-dic-2026: en la gráfica de columnas, golpe de bombo cuando llega la columna destacada
         ef += [(e["tiempos"][k] + 0.45, "golpe") for e in escenas if e["tipo"] in ("columnas", "duelo")
                for k, col in enumerate(e.get("columnas") or e.get("lados") or []) if col.get("destaca")]
