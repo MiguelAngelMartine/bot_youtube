@@ -1,0 +1,94 @@
+{
+ "titulo": "01 / Delcy: «Lo hemos pillado»",
+ "tono": "normal",
+ "fuentes": [
+  "El Mundo",
+  "El País",
+  "20minutos",
+  "elDiario.es",
+  "EFE"
+ ],
+ "pasos": [
+  {
+   "di": "«Sánchez quería salvar a Delcy sin decirnos nada y lo hemos pillado». Así lo cuentan en Génova, después de que Feijóo exigiera mantenerle las sanciones mientras haya más de 300 presos políticos.",
+   "ve": {
+    "tipo": "persona",
+    "persona": {
+     "nombre": "Fuentes del PP",
+     "cargo": "Génova",
+     "partido": "PP",
+     "cita": "Sánchez quería salvar a Delcy sin decirnos nada y lo hemos pillado",
+     "medio": "según El Mundo",
+     "cita_cuando": "Sánchez quería salvar"
+    },
+    "sello": "SANCIONES UE",
+    "sello_cuando": "mantenerle las sanciones",
+    "fuente": "Fuentes del PP, según El Mundo, 11-dic-2026; Feijóo en X, según El País"
+   }
+  },
+  {
+   "di": "Y Moncloa va y contesta que «tampoco impondrá a los 27 Estados Miembro de la UE la voluntad de un partido político que, a fecha de hoy, no tiene ningún rol ejecutivo».",
+   "ve": {
+    "tipo": "citas",
+    "titulo": "Quién manda en Bruselas",
+    "items": [
+     {
+      "nombre": "Fuentes de Moncloa",
+      "cargo": "Gobierno en funciones",
+      "partido": "Gobierno",
+      "cita": "Tampoco impondrá a los 27 Estados Miembro de la UE la voluntad de un partido político que, a fecha de hoy, no tiene ningún rol ejecutivo",
+      "medio": "según El Mundo y 20minutos",
+      "cuando": "Moncloa va y contesta"
+     }
+    ],
+    "fuente": "Fuentes del Gobierno, según El Mundo y 20minutos, 11-dic-2026"
+   }
+  },
+  {
+   "di": "Pero hoy el Gobierno en funciones pide aplazar la votación del lunes hasta que haya un Gobierno investido. Y ojo, que las sanciones a 68 dirigentes vencen el 10 de enero.",
+   "ve": {
+    "tipo": "calendario",
+    "dia": "14",
+    "mes": "DIC",
+    "pie": "Votación en Bruselas que el Gobierno pide aplazar",
+    "items": [
+     {
+      "hora": "14 dic",
+      "texto": "Votación prevista de la prórroga de sanciones",
+      "cuando": "votación del lunes"
+     },
+     {
+      "hora": "10 ene",
+      "texto": "Vencen las sanciones a 68 dirigentes venezolanos",
+      "cuando": "vencen el 10"
+     }
+    ],
+    "fuente": "El País, elDiario.es, EFE y 20minutos"
+   }
+  },
+  {
+   "di": "Vamos, que uno pilla y el otro espera a que mande el que pilla. Esto es un sindiós.",
+   "ve": {
+    "tipo": "breve",
+    "persona": "Pedro Sánchez",
+    "lugar": "Bruselas",
+    "icono": "urna",
+    "titular": "El Gobierno en funciones pide a la UE aplazar la votación sobre las sanciones a Delcy Rodríguez",
+    "sub": "Hasta que haya un Gobierno investido",
+    "fuente": "El País, elDiario.es y EFE"
+   }
+  }
+ ],
+ "escenas_dato": [
+  {
+   "tipo": "cifra",
+   "desde": "las sanciones a 68",
+   "hasta": "el 10 de enero",
+   "cifra": "10",
+   "unidad": "ENE",
+   "rotulo": "Vencen las sanciones",
+   "detalle": "a 68 dirigentes venezolanos",
+   "fuente": "El País, 20minutos y El Mundo"
+  }
+ ]
+}
