@@ -1418,8 +1418,38 @@ def _cifras(lista, tr):
     return [x for x in out if x[1] - x[0] > 0.6]
 
 
-def _golpe_img(texto):
-    """28-nov: rótulo de una palabra del remate, en el hueco entre el subtítulo y la cabeza (como las cifras)."""
+def _corazon(tam, color=(230, 30, 60)):
+    """12-dic-2026: corazón relleno (curva clásica), para el golpe «AMOR» y la escena «pareja»."""
+    S_ = 4
+    im = Image.new("RGBA", (tam * S_, tam * S_), (0, 0, 0, 0))
+    pts = []
+    for i in range(200):
+        a = 2 * math.pi * i / 200
+        x = 16 * math.sin(a) ** 3
+        y = 13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)
+        pts.append((tam * S_ / 2 + x * tam * S_ / 36, tam * S_ / 2.1 - y * tam * S_ / 36))
+    d = ImageDraw.Draw(im)
+    d.polygon(pts, fill=color + (255,), outline=(255, 255, 255, 255))
+    return im.resize((tam, tam), Image.LANCZOS)
+
+
+def _golpe_img(texto, estilo=""):
+    """28-nov: rótulo de una palabra del remate, en el hueco entre el subtítulo y la cabeza (como las cifras).
+    12-dic-2026: "estilo": "tachado" (raya roja encima: «FOBIA») o "corazon" (corazón que late al lado: «AMOR»)."""
+    if estilo == "corazon":
+        base = _golpe_img(texto)
+        cz = _corazon(int(base.height * 1.25))
+        c = Image.new("RGBA", (base.width + cz.width + 10, max(base.height, cz.height)), (0, 0, 0, 0))
+        c.alpha_composite(base, (0, (c.height - base.height) // 2))
+        c.alpha_composite(cz, (base.width + 10, (c.height - cz.height) // 2))
+        c.info["late"] = True
+        return c
+    if estilo == "tachado":
+        c = _golpe_img(texto)
+        d = ImageDraw.Draw(c)
+        d.line([(20, c.height * 0.72), (c.width - 20, c.height * 0.28)], fill=(255, 255, 255, 255), width=22)
+        d.line([(20, c.height * 0.72), (c.width - 20, c.height * 0.28)], fill=ROJO + (255,), width=14)
+        return c
     tam = 100
     f = fuente("Inter-Black.ttf", tam)
     while f.getlength(texto) + 80 > 960 and tam > 50:   # 29-nov-2026: «EL BLANCO NO COTIZA» se salía de la pantalla
@@ -1445,7 +1475,8 @@ def _golpes(lista, tr):
             pal = [(re.sub(r"[^\w]", "", _n(w)), a, b) for w, a, b in g.get("pal", [])]   # «reclutas.» = «reclutas»
             hit = next((a for k, (w, a, b) in enumerate(pal) if [x for x, _, _ in pal[k:k + len(clave)]] == clave), None)
             if hit is not None:
-                out.append((hit - 0.05, min(g["t1"] + 0.6, hit + 1.8), _golpe_img(c.get("texto", "").upper())))
+                out.append((hit - 0.05, min(g["t1"] + 0.6, hit + 1.8),
+                            _golpe_img(c.get("texto", "").upper(), c.get("estilo", ""))))
                 break
     out.sort(key=lambda x: x[0])
     for k in range(1, len(out)):
@@ -1588,7 +1619,7 @@ def _panel_lista(c):
     "rotulo", "items": [{"texto": "TELE · 25 AÑOS", "cuando": "un trozo de la tele", "sello": "VENDIDO"}, …], "fuente"}.
     Devuelve el fondo del panel; los renglones y sellos se dibujan en cada fotograma."""
     n = max(2, len(c.get("items") or []))
-    W_, H_ = 940, 150 + 108 * n + 70
+    W_, H_ = 940, 150 + FILA_LISTA * n + 70             # 12-dic-2026: renglones más altos (antes 108)
     im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 40, fill=(10, 14, 28, 238), outline=AMARILLO + (255,), width=5)
@@ -1610,10 +1641,13 @@ def _panel_lista(c):
     return im
 
 
+FILA_LISTA = 140                                       # 12-dic-2026 (el usuario: «más impactante»): lista más grande
+
+
 def _sello(txt, color):
     """Sello de goma («VENDIDO»): letras gruesas con marco, algo girado."""
-    f = fuente("Inter-Black.ttf", 40)
-    w, h = int(f.getlength(txt)) + 36, 64
+    f = fuente("Inter-Black.ttf", 52)                 # 12-dic-2026: sello más grande (antes 40)
+    w, h = int(f.getlength(txt)) + 40, 80
     im = Image.new("RGBA", (w + 20, h + 20), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((10, 10, w + 10, h + 10), 12, outline=color + (255,), width=7)
@@ -1625,28 +1659,32 @@ def _lista_en(e, t):
     pan = e["panel"].copy()
     d = ImageDraw.Draw(pan)
     W_ = pan.width
-    fi = fuente("Inter-Black.ttf", 50)
+    fi = fuente("Inter-Black.ttf", 60)
     for k, it in enumerate(e.get("items") or []):
         tc = e["tiempos"][k]
         if t < tc:
             continue
-        y = 150 + 108 * k
+        y = 150 + FILA_LISTA * k
         a_ = min(1.0, (t - tc) / 0.15)
-        txt_i, fi_, tam_i = str(it.get("texto", "")).upper(), fi, 50
-        while fi_.getlength(txt_i) > W_ - 60 - 330 and tam_i > 30:   # el texto nunca pisa el sello
+        txt_i, fi_, tam_i = str(it.get("texto", "")).upper(), fi, 60
+        while fi_.getlength(txt_i) > W_ - 60 - 400 and tam_i > 30:   # el texto nunca pisa el sello
             tam_i -= 2
             fi_ = fuente("Inter-Black.ttf", tam_i)
-        d.text((60, y + 54), txt_i, font=fi_, fill=(255, 255, 255, int(255 * a_)), anchor="lm")
+        d.text((60 - int(40 * (1 - ease(a_))), y + FILA_LISTA // 2), txt_i, font=fi_,   # entra deslizando
+               fill=(255, 255, 255, int(255 * a_)), anchor="lm")
         st = (it.get("sello") or "").upper()
         if st and t >= tc + 0.35:
             fr_ = min(1.0, (t - tc - 0.35) / 0.18)
             col = ROJO if st == "VENDIDO" else (255, 140, 0)
             se = e.setdefault("_sellos", {}).get(st) or e["_sellos"].setdefault(st, _sello(st, col))
-            sc = 1.7 - 0.7 * ease(fr_)                 # cae como un golpe de sello
+            sc = 2.2 - 1.2 * ease(fr_)                 # cae como un golpe de sello (12-dic: desde más alto)
             im2 = se.resize((max(1, int(se.width * sc)), max(1, int(se.height * sc))), Image.LANCZOS)
             if fr_ < 1:
                 im2.putalpha(im2.getchannel("A").point(lambda v, f_=fr_: int(v * f_)))
-            pan.alpha_composite(im2, (W_ - 40 - im2.width + int((sc - 1) * se.width / 2), int(y + 54 - im2.height / 2)))
+            dl_ = t - tc - 0.53                         # 12-dic-2026: al caer, el sello tiembla
+            tb_ = int(9 * math.sin(dl_ * 60) * (1 - dl_ / 0.3)) if 0 <= dl_ < 0.3 else 0
+            pan.alpha_composite(im2, (W_ - 40 - im2.width + int((sc - 1) * se.width / 2) + tb_,
+                                      int(y + FILA_LISTA // 2 - im2.height / 2)))
     return pan
 
 
@@ -2204,6 +2242,58 @@ def menciones(tr, escenas, alto, escala):
     return out
 
 
+def parejas(lista, tr, alto, escala):
+    """12-dic-2026 (el usuario: «más impactante»; Laporta y Tebas «comen juntos»): escena «pareja», dos personas juntas
+    en el sitio del presentador, cada una entra por su lado, con un corazón que late entre las dos y su rótulo abajo.
+    En el JSON del Short: "parejas": [{"desde": "Tres meses después", "hasta": "y esa misma semana",
+    "quienes": ["Joan Laporta", "Javier Tebas"], "rotulo": "LAPORTA Y TEBAS", "corazon": true}]."""
+    pal = _palabras_p(tr)
+    _, _, pols = catalogo()
+    out = []
+    for c in lista or []:
+        a = _busca(pal, c.get("desde", ""))
+        if a is None:
+            print(f"AVISO pareja: no encuentro «{c.get('desde')}» en la voz; no sale")
+            continue
+        b = _busca(pal, c.get("hasta", ""), a[0]) if c.get("hasta") else None
+        figs = []
+        for q in (c.get("quienes") or [])[:2]:
+            r = figura_de(q, pols, {})
+            if r:
+                f = recorte(Image.open(r), int(alto * 0.74))
+                if escala != 1.0:
+                    f = f.resize((int(f.width * escala), int(f.height * escala)), Image.LANCZOS)
+                figs.append(f)
+        if len(figs) < 2:
+            print(f"AVISO pareja: falta la figura de {c.get('quienes')}; no sale")
+            continue
+        out.append({"tipo": "pareja", "t0": max(0.0, pal[a[0]][1] - 0.1),
+                    "t1": (pal[b[1]][2] if b else pal[a[1]][2] + 2.5) + 0.1, "figs": figs,
+                    "corazon": _corazon(170) if c.get("corazon", True) else None,
+                    "rotulo": _rotulo_nombre(c.get("rotulo") or " Y ".join(c["quienes"][:2]))})
+    return out
+
+
+def _dibuja_pareja(fr, e, t, W, H):
+    dt = t - e["t0"]
+    k = ease(min(1.0, dt / 0.28))
+    for i, fig in enumerate(e["figs"]):
+        cx = int(W * (0.24 if i == 0 else 0.76) + (-1 if i == 0 else 1) * (1 - k) * W * 0.5)
+        y = max(H - fig.height + 6, int(H * 0.48))
+        sombra = fig.getchannel("A").filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.45))
+        capa = Image.new("RGBA", fig.size, (0, 0, 0, 0))
+        capa.putalpha(sombra)
+        fr.alpha_composite(capa, (cx - fig.width // 2 + 14, y + 10))
+        fr.alpha_composite(fig, (cx - fig.width // 2, y))
+    cz = e.get("corazon")
+    if cz is not None and dt > 0.3:
+        sc = min(1.0, (dt - 0.3) / 0.15) * (1.0 + 0.12 * abs(math.sin(math.pi * 1.8 * (dt - 0.3))))
+        c2 = cz.resize((max(1, int(cz.width * sc)), max(1, int(cz.height * sc))), Image.LANCZOS)
+        fr.alpha_composite(c2, ((W - c2.width) // 2, int(H * 0.47) - c2.height // 2))
+    r = e["rotulo"]
+    fr.alpha_composite(r, ((W - r.width) // 2, int(H * 0.84)))
+
+
 def gancho(tr, escenas, alto, escala, protagonista, texto, dur=1.4):
     """Primer fotograma con impacto (TikTok usa el primero de portada): el protagonista en grande con el titular en letras
     de golpe, los primeros 1,4 s. Lo que empezaba antes se corre hasta después."""
@@ -2258,6 +2348,8 @@ def _dibuja_figura_escena(fr, e, t, W, H):
 
 
 def _dibuja_escena(fr, e, t, W, H):
+    if e["tipo"] == "pareja":
+        return _dibuja_pareja(fr, e, t, W, H)
     if e["tipo"] in ("mencion", "gancho"):
         return _dibuja_figura_escena(fr, e, t, W, H)
     vertical = H > W
@@ -2464,6 +2556,7 @@ def short(fecha, n):
     esc.rotulos = {q: c for q, c in (S.get("nombres_cortos") or {}).items() if c and _n(c) not in _n(q)}
     escenas = _escenas(escenas_validas(S.get("escenas_dato"), fecha), tr)     # 30-nov-2026: la cifra o el documento en el sitio del presentador
     escenas = _junta_escenas(escenas + periodicos(tr))      # 30-nov-2026: la cita de un medio, en su recorte de periódico
+    escenas = _junta_escenas(escenas + parejas(S.get("parejas"), tr, esc.alto, esc._escala_video()))   # 12-dic-2026
     # 30-nov-2026 (TikTok): quien se nombra sale en pantalla, y el primer segundo y medio, el protagonista con el titular
     escenas = _junta_escenas(escenas + menciones(tr, escenas, esc.alto, esc._escala_video()))
     escenas = gancho(tr, escenas, esc.alto, esc._escala_video(), S.get("protagonista") or quien,
@@ -2538,6 +2631,8 @@ def short(fecha, n):
             if g0 <= t <= g1:
                 a_ = min(1.0, (t - g0) / 0.12, (g1 - t) / 0.2)
                 sc = 1.0 + 0.18 * (1 - ease(min(1.0, (t - g0) / 0.22)))
+                if im.info.get("late"):                 # 12-dic-2026: el golpe con corazón late
+                    sc *= 1.0 + 0.07 * abs(math.sin(math.pi * 1.8 * (t - g0)))
                 im2 = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))))
                 if a_ < 1:
                     im2.putalpha(im2.getchannel("A").point(lambda v, a_=a_: int(v * a_)))
