@@ -10,7 +10,7 @@
  "protagonista": "Hansi Flick",
  "fuente": "Footmercato, DAZN y El Debate",
  "enlace": "https://www.footmercato.net/espagne/liga/statistique-equipe/penalties-provoques",
- "voz": "Ocho a cero. No es una goleada del Barça: son sus penaltis esta Liga. Ocho a favor y ni uno en contra. El último, en Málaga, donde vieron un piscinazo de Adeyemi y el VAR vio penalti. Hemos mirado las cinco grandes ligas de Europa. En Alemania, el mejor va a más dos. En Italia, más tres. En Inglaterra, más cuatro. En Francia, el PSG, más cuatro. Y el Barça, más ocho: el doble que cualquiera. Dieciséis jornadas y ningún rival ha olido su área desde once metros. En el área azulgrana los penaltis son como los contratos con Negreira: nadie los ha visto. En estadística esto tiene un nombre muy técnico: valor atípico. Nosotros lo llamamos la liga de Tebas: ocho a cero.",
+ "voz": "Ocho a cero. No es una goleada del Barça: son sus penaltis esta Liga. Ocho a favor y ni uno en contra. El último, en Málaga, donde vieron un piscinazo de Adeyemi y el VAR vio penalti. Hemos mirado las cinco grandes ligas de Europa. En Alemania, el mejor lleva más dos. En Italia, más tres. En Inglaterra, más cuatro. En Francia, el PSG, más cuatro. Y el Barça, más ocho: el doble que cualquiera. Dieciséis jornadas y ningún rival ha olido su área desde once metros. En el área azulgrana los penaltis son como los contratos con Negreira: nadie los ha visto. En estadística esto tiene un nombre muy técnico: valor atípico. Nosotros lo llamamos la liga de Tebas: ocho a cero.",
  "pregunta": "¿Casualidad estadística o algo más?",
  "quien_citas": {},
  "fuentes_citas": {},
@@ -143,7 +143,9 @@
  "guion_aprobado": true,
  "sintetico": true,
  "personajes": [
-  "Karim Adeyemi"
+  "Javier Tebas",
+  "Karim Adeyemi",
+  "Negreira"
  ],
  "voz_temperatura": "1.2",
  "voz_sin_comas": false,
