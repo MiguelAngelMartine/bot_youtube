@@ -9,6 +9,7 @@ elegir ese fotograma como miniatura»). Para cada Short del formato presentador:
 Uso: python portada_short.py AAAA-MM-DD [N ...]   (sin N: todos los Shorts del día)"""
 from __future__ import annotations
 
+import os
 import json
 import re
 import subprocess
@@ -213,7 +214,7 @@ def al_primer_fotograma(mp4, png):
     tmp = mp4.with_name(mp4.stem + "_conportada.mp4")
     subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(mp4), "-i", str(png), "-filter_complex",
                     "[1:v]scale=1080:1920,format=yuv420p[p];[0:v][p]overlay=0:0:enable='eq(n,0)'[v]",
-                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
+                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "0" if os.environ.get("EH_SIN_PERDIDA") == "1" else "17",
                     "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True)
     tmp.replace(mp4)
     marca = mp4.with_name(mp4.stem + "_portada.ok")
@@ -248,7 +249,7 @@ def al_principio(mp4, png, seg=1.4):
                         "-filter_complex",
                         "[1:v]format=yuv420p,setpts=PTS-STARTPTS[p];"
                         f"[0:v][p]overlay=0:0:eof_action=pass:enable='lt(t,{seg})'[v]",
-                        "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
+                        "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "0" if os.environ.get("EH_SIN_PERDIDA") == "1" else "17",
                         "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True)
     tmp.replace(mp4)
     mp4.with_name(mp4.stem + "_portada.ok").write_text(png.name, encoding="utf-8")

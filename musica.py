@@ -277,5 +277,11 @@ def mezcla(voz_wav, salida, intro, outro, cortes, nivel_fondo=0.16, nivel_hablan
         else:
             suma(ef, bw, te - 0.12, 0.2)
     x = v + fondo_tot + ef
+    import os
+    if os.environ.get("EH_PISTAS"):              # 13-dic-2026: pistas por separado para la postproducción (postpro.py)
+        d = Path(os.environ["EH_PISTAS"])
+        d.mkdir(parents=True, exist_ok=True)
+        for nom, pista in (("voz", v), ("musica", fondo_tot), ("efectos", ef)):
+            escribe_wav(d / f"{nom}.wav", pista)
     escribe_wav(salida, x * min(1.0, 0.95 / np.abs(x).max()))
     return total

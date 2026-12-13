@@ -60,3 +60,16 @@ y después por Telegram.
 - [ ] Verificador de Grada 47: comprueba cifras y citas del Short contra el dossier antes de enseñar el guion.
 - [ ] Revisor visual de Grada 47: mira la hoja de contactos y el informe de los revisores automáticos.
 - [ ] Analista de retención semanal que convierte los datos en cambios concretos para guiones y portadas.
+
+## Prueba sobre el Short 8-0 (13-dic-2026, copia en `dia/2099-12-21-futbol`, sin tocar lo publicado)
+Hecho y probado (todo tras variables de entorno, apagado por defecto hasta que el usuario lo apruebe):
+`revisor_imagen.py` (EH_REVISA: choques, rayas que cruzan texto, zonas de YouTube, escenas perdidas, hoja de contactos),
+`revisor_sonido.py` (LUFS, pico, silencios, voz sobre música), `postpro.py` (pistas EH_PISTAS, voz «de radio», música
+con hueco, volumen en dos pasadas, color y nitidez, una sola compresión; EH_SIN_PERDIDA en los intermedios),
+EH_ZONAS_SEGURAS (nombres y gráfica de columnas por encima de la franja de YouTube; raya del doble sin cruzar números),
+EH_SONIDO2 («tic» por columna, música fuera antes del remate).
+Resultado: lo que más se nota es la imagen (el revisor encontró nombres y escudos tapados por YouTube y la raya cruzando
+el «+3»); el sonido del original ya estaba en −14,8 LUFS, así que ahí la mejora es de matiz y la decide el oído del usuario.
+Ya existían antes de la prueba: diccionario de pronunciación (voz.py), efectos reales (canal/sfx), música que se aparta de
+la voz, −14 LUFS, acercamiento lento del fondo, informe de retención semanal (retencion_*.md).
+No probado aquí: plantillas nuevas, poses (créditos de imagen), tipografía, verificador y agentes, robustez de la jornada.

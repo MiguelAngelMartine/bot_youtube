@@ -43,6 +43,12 @@ TRANS = 0.4               # duración de entradas y salidas
 # (IA/poses), acercamiento lento y continuo del fondo, palabras del remate en grande («golpes»), efectos de sonido suaves
 # y etiqueta fuera de la zona de iconos. EH_VISUAL_CLASICO=1 vuelve al montaje anterior (solo para comparar).
 VISUAL = os.environ.get("EH_VISUAL_CLASICO") != "1"
+# 13-dic-2026: intermedios sin pérdida (la única compresión con pérdida la hace postpro.py al final)
+SIN_PERDIDA = os.environ.get("EH_SIN_PERDIDA") == "1"
+# 13-dic-2026 (prueba de mejoras; el revisor de imagen vio que YouTube tapaba los nombres y los escudos): todo lo que hay
+# que leer queda por encima de la franja de abajo (título y canal de YouTube Shorts)
+ZONAS_SEGURAS = os.environ.get("EH_ZONAS_SEGURAS") == "1"
+ALTO_COLUMNAS = 920 if ZONAS_SEGURAS else 1040
 
 
 # ---------------------------------------------------------------- catálogo de imágenes
@@ -1301,19 +1307,32 @@ def _render(esc, total, salida, audio, encabezado=None, nproc=None):
     nproc = nproc or max(1, min(4, (os.cpu_count() or 2) - 1))
     bordes = [nfr * k // nproc for k in range(nproc + 1)]
 
+    revisa = os.environ.get("EH_REVISA") == "1"       # 13-dic-2026: revisor automático de imagen (revisor_imagen.py)
+    if revisa:
+        import revisor_imagen as RI
+
     def trozo(k):
         a, b = bordes[k], bordes[k + 1]
+        if revisa:
+            RI.instala((esc.W, esc.H))
         ff = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
                                f"{esc.W}x{esc.H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                               "-crf", "15", "-pix_fmt", "yuv420p", str(tmp / f"t{k}.mp4")], stdin=subprocess.PIPE)
+                               "-crf", "0" if SIN_PERDIDA else "15", "-pix_fmt", "yuv420p", str(tmp / f"t{k}.mp4")], stdin=subprocess.PIPE)
         for n in range(a, b):
+            mira = revisa and n % RI.CADA == 0
+            if mira:
+                RI.empieza(n / FPS)
             fr = esc.cuadro(n / FPS)
             if encabezado:
                 encabezado(fr, n / FPS)
+            if mira:
+                RI.termina(fr)
             ff.stdin.write(fr.convert("RGB").tobytes())
             if k == 0 and (n - a) % (FPS * 15) == 0:
                 print(f"  fotograma {(n - a) * nproc}/{nfr} aprox.", flush=True)
         ff.stdin.close()
+        if revisa:
+            (tmp / f"cajas{k}.json").write_text(json.dumps(RI.hallazgos(), ensure_ascii=False), encoding="utf-8")
         return ff.wait()
 
     ctx = mp.get_context("fork")
@@ -1331,9 +1350,15 @@ def _render(esc, total, salida, audio, encabezado=None, nproc=None):
         p.join()
     if any(p.exitcode for p in ps):
         raise RuntimeError("falló un trozo del render")
+    if revisa:
+        todo = sum((json.loads((tmp / f"cajas{k}.json").read_text(encoding="utf-8")) for k in range(nproc)
+                    if (tmp / f"cajas{k}.json").exists()), [])
+        (Path(salida).parent / (Path(salida).stem + "_cajas.json")).write_text(json.dumps(todo, ensure_ascii=False),
+                                                                             encoding="utf-8")
     (tmp / "lista.txt").write_text("".join(f"file 't{k}.mp4'\n" for k in range(nproc)), encoding="utf-8")
     subprocess.run([FF, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "lista.txt"),
-                    "-i", str(audio), "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",   # 23-nov: más nitidez
+                    "-i", str(audio), "-c:v", "libx264", "-preset", "veryfast" if SIN_PERDIDA else "slow", "-crf", "0" if SIN_PERDIDA else "17",
+                    "-pix_fmt", "yuv420p",   # 23-nov: más nitidez. 13-dic: sin pérdida si luego va a postpro.py
                     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest",
                     str(salida)], check=True)
     import shutil
@@ -1934,7 +1959,7 @@ def _columnas_en(e, t):
     vals = [float(x.get("valor", 0)) for x in cs]
     vmax, vmin = max(max(vals), 0.0) or 1.0, min(min(vals), 0.0)
     con_escudo = any(col.get("escudo") for col in cs)
-    top, bot = 330, H_ - (260 if con_escudo else 150)  # abajo: escudo y nombre
+    top, bot = 330, H_ - ((205 if ZONAS_SEGURAS else 260) if con_escudo else 150)  # abajo: escudo y nombre
     escala = (bot - top) / (vmax - vmin)
     y_cero = top + vmax * escala
     x0, x1 = 40, W_ - 40
@@ -1967,7 +1992,10 @@ def _columnas_en(e, t):
             ref = max(otros) if otros else 0
             if ref > 0 and fr_ >= 0.6:            # raya a la altura de la mayor de las demás: se ve que es el doble
                 yr = y_cero - ref * escala
-                for xx in range(int(x0), int(cx + an / 2), 30):
+                # 13-dic-2026 (el revisor de imagen: la raya cruzaba el «+3» del Inter): empieza en la primera columna
+                # que llega a esa altura; las más bajas, a su izquierda, tienen su número justo donde pasaría la raya
+                k_ref = next((j for j, x in enumerate(vals) if j != k and x == ref), 0) if ZONAS_SEGURAS else 0
+                for xx in range(int(x0 + hueco * k_ref), int(cx + an / 2), 30):
                     d.line((xx, yr, xx + 16, yr), fill=(255, 255, 255, 230), width=5)
             if abs(yb - ya) >= 2:
                 d.rounded_rectangle((cx - an / 2, ya, cx + an / 2, yb), 12, outline=AMARILLO + (255,), width=7)
@@ -1977,14 +2005,15 @@ def _columnas_en(e, t):
                fill=(AMARILLO if dest else (255, 255, 255)) + (255,), anchor="ms")
         esc_ = _escudo(col.get("escudo"), 96 if dest else 84)
         if esc_ is not None:
-            pan.alpha_composite(esc_, (int(cx - esc_.width / 2), int(bot + 20 + (96 - esc_.height) / 2)))
+            pan.alpha_composite(esc_, (int(cx - esc_.width / 2), int(bot + (10 if ZONAS_SEGURAS else 20) +
+                                                                     (96 - esc_.height) / 2)))
             d = ImageDraw.Draw(pan)
         et = str(col.get("etiqueta", ""))
         fe_, tam_e = fe, 30
         while fe_.getlength(et) > hueco - 6 and tam_e > 18:
             tam_e -= 1
             fe_ = fuente("Inter-Bold.ttf", tam_e)
-        d.text((cx, bot + (165 if con_escudo else 70)), et, font=fe_,
+        d.text((cx, bot + ((140 if ZONAS_SEGURAS else 165) if con_escudo else 70)), et, font=fe_,
                fill=(AMARILLO if dest else (230, 232, 240)) + (255,), anchor="ms")
     if k_d is not None and t >= e["tiempos"][k_d]:
         tl = e["tiempos"][k_d] + 0.55                 # aterriza: fogonazo y sello
@@ -2022,7 +2051,7 @@ def _panel_duelo(c):
     "AL BARÇA", "valor": 6, "cuando": "seis faltas"}, {"etiqueta": "AL MADRID", "valor": 27, "cuando": "veintisiete",
     "destaca": true}], "remate": "×4,5", "fuente"}. Devuelve el fondo del panel; las columnas van en cada fotograma."""
     c = dict(c, columnas=c.get("lados") or [])
-    return _panel_columnas(c, alto=1040)          # más alto que el resto: que la diferencia se vea de lejos
+    return _panel_columnas(c, alto=ALTO_COLUMNAS)          # más alto que el resto: que la diferencia se vea de lejos
 
 
 def _back(x):
@@ -2368,7 +2397,7 @@ def _escenas(lista, tr):
             e["panel"] = _panel_barras(c)
         elif c.get("tipo") in ("columnas", "lista", "duelo"):
             if c["tipo"] == "columnas" and any(x.get("escudo") for x in c.get("columnas") or []):
-                e["panel"] = _panel_columnas(c, alto=1040)    # 12-dic-2026: sitio para los escudos
+                e["panel"] = _panel_columnas(c, alto=ALTO_COLUMNAS)    # 12-dic-2026: sitio para los escudos
             else:
                 e["panel"] = {"columnas": _panel_columnas, "lista": _panel_lista, "duelo": _panel_duelo}[c["tipo"]](c)
             tiempos, j = [], a[0]
@@ -2618,7 +2647,7 @@ def _dibuja_pareja(fr, e, t, W, H):
         c2 = cz.resize((max(1, int(cz.width * sc)), max(1, int(cz.height * sc))), Image.LANCZOS)
         fr.alpha_composite(c2, ((W - c2.width) // 2, int(H * 0.47) - c2.height // 2))
     r = e["rotulo"]
-    fr.alpha_composite(r, ((W - r.width) // 2, int(H * 0.84)))
+    fr.alpha_composite(r, ((W - r.width) // 2, int(H * (0.765 if ZONAS_SEGURAS else 0.84))))
 
 
 def gancho(tr, escenas, alto, escala, protagonista, texto, dur=1.4):
@@ -2674,7 +2703,7 @@ def _dibuja_figura_escena(fr, e, t, W, H):
     fr.alpha_composite(capa, (cx - fig.width // 2 + 14, y + 10))
     fr.alpha_composite(fig, (cx - fig.width // 2, y))
     r = e["rotulo"]
-    fr.alpha_composite(r, ((W - r.width) // 2, int(H * 0.84)))
+    fr.alpha_composite(r, ((W - r.width) // 2, int(H * (0.765 if ZONAS_SEGURAS else 0.84))))
     if e["tipo"] == "gancho":
         tit = e["titular"]
         fr.alpha_composite(tit, ((W - tit.width) // 2, int(H * 0.36)))
@@ -2696,6 +2725,8 @@ def _dibuja_escena(fr, e, t, W, H):
         sc = 1.0
         if vertical and pan.height > 950:
             y0 = int(H * 0.40)
+        elif vertical and ZONAS_SEGURAS and pan.height > 850:
+            y0 = int(H * 0.39) + 6                    # justo debajo del subtítulo
         k_d = next((k for k, x in enumerate(e.get("columnas") or []) if x.get("destaca")), None)
         if k_d is not None:                           # 12-dic-2026: el panel tiembla al aterrizar la columna del Barça
             dl = t - e["tiempos"][k_d] - 0.55
@@ -2990,8 +3021,28 @@ def short(fecha, n):
         else:
             ef = [x for x in ef if x[1] not in ("sello", "emoji")]
         efectos = sorted(ef)
+    sin_fondo = []
+    if os.environ.get("EH_SONIDO2") == "1" and VISUAL:   # 13-dic-2026 (prueba de mejoras): «tic» al subir cada columna
+        efectos = sorted(list(efectos) + [(e["tiempos"][k] + 0.05, "sfx:pop-medium-in:0.32") for e in escenas
+                                          if e["tipo"] == "columnas" for k, col in enumerate(e.get("columnas") or [])
+                                          if not col.get("destaca")])
+        if golpes:                                        # y la música se retira justo antes del remate final
+            ult = max(g0 for g0, _, _ in golpes)
+            sin_fondo = [(ult - 0.45, min(total, ult + 1.6))]
     # 22-nov-2026 (el usuario): los personajes y el presentador entran y salen SIN efectos de sonido
-    musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.2, [], efectos=efectos, con_sintonia=False)
+    musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.2, [], efectos=efectos, con_sintonia=False,
+                  sin_fondo=sin_fondo)
+    try:                                                # 13-dic-2026: lo que se montó, para el revisor de imagen
+        (dia / "shorts" / f"short_{n}_plan.json").write_text(json.dumps({
+            "total": round(total, 2),
+            "escenas": [{"tipo": e["tipo"], "t0": round(e["t0"], 2), "t1": round(e["t1"], 2),
+                         "nombre": e.get("nombre", "")} for e in escenas],
+            "golpes": [{"texto": next((c.get("texto", "").upper() for c in S.get("golpes") or []
+                                       if _golpe_img(c.get("texto", "").upper(), c.get("estilo", "")).size == im.size), ""),
+                        "t0": round(g0, 2), "t1": round(g1, 2)} for g0, g1, im in golpes]},
+            ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e_:
+        print(f"(plan sin guardar: {type(e_).__name__}: {e_})")
     f_fuente = fuente("Inter-SemiBold.ttf", 26)
     if capas_fuera:                                   # 12-dic-2026: lo que dibuja Remotion encima (capas.json)
         gp = []
