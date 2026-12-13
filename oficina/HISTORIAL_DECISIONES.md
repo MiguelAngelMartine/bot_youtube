@@ -326,3 +326,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 12-dic-2026: gráfica de columnas con escudos reales y columna del Barça agresiva (Short «8-0» de penaltis), a petición del usuario.
 - 13-dic-2026: prueba A/B del Short 8-0 con las mejoras (revisores, postproducción, zonas seguras). El usuario: «queda un poco mejor» → activado por defecto en los Shorts de los dos canales; pide «un salto mucho más grande de calidad, tanto visual como de voz».
 - 13-dic-2026: prueba de voces de Gemini (Charon, Algenib, Orus) frente a Tristán con el guion del 8-0; el usuario elige Orus y la quiere como voz (Grada 47). Las mejoras de calidad, solo gratis («todo tiene que ser gratis»): descartado el presentador que habla con servicio de pago.
+- 13-dic-2026: el usuario prueba Orus con acento murciano (A marcado, B suave) y elige la B como VOZ OFICIAL de los dos canales; Tristán queda de reserva.

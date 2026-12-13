@@ -111,6 +111,7 @@ def _credenciales_azure():
 
 
 _MOTOR = None
+_GEMINI_USADA = False                              # este proceso ya ha puesto trozos con la voz de Gemini
 
 
 def motor():
@@ -120,9 +121,9 @@ def motor():
     if _MOTOR:
         return _MOTOR
     import os
-    # 13-dic-2026 (el usuario: «quiero que la voz sea Orus»): Grada 47 usa Orus (jornada_futbol.ENV_MONTAJE); el canal de
-    # política sigue con Tristán hasta que el usuario diga otra cosa
-    if os.environ.get("EH_VOZ_GEMINI") == "1":
+    # 13-dic-2026 (el usuario: «a partir de ahora esta es la voz oficial»): Orus con deje murciano suave en LOS DOS canales,
+    # por defecto. EH_VOZ_GEMINI=0 vuelve a Tristán (solo para pruebas o si Gemini no responde)
+    if os.environ.get("EH_VOZ_GEMINI", "1") == "1":
         _MOTOR = "gemini"
         return _MOTOR
     if os.environ.get("VOZ_PRUEBA_EDGE") == "1":
@@ -490,16 +491,32 @@ def locuta(pasos, tono_seccion, wav_salida, modo="plano", cola=0.7):
     # lleva la config, VERSION_VOZ y las palabras del diccionario que salen en el texto.
     clave = clave_de(pasos, tono_seccion, modo, cola)
     wav_c, meta_c = CACHE / f"{clave}.wav", CACHE / f"{clave}.json"
+    if wav_c.exists() and meta_c.exists() and motor() == "gemini":
+        global _GEMINI_USADA
+        _GEMINI_USADA = True
     if motor() == "gemini" and not (wav_c.exists() and meta_c.exists()):
-        try:                                       # 13-dic-2026: si Gemini falla (cuota gratuita agotada), Tristán
-            return _guarda(clave, *_locuta(pasos, tono_seccion, wav_salida, modo, cola), wav_salida)
-        except Exception as e:
-            global _MOTOR
-            print(f"  AVISO voz: Gemini no ha podido ({type(e).__name__}: {e}); se usa Tristán", file=sys.stderr)
-            _MOTOR = None
-            import os
-            os.environ["EH_VOZ_GEMINI"] = "0"
-            return locuta(pasos, tono_seccion, wav_salida, modo, cola)
+        for espera in (0, 60, 180, 300):           # 13-dic-2026: cuota o saturación de Gemini: se espera y se reintenta
+            time.sleep(espera)
+            try:
+                r = _guarda(clave, *_locuta(pasos, tono_seccion, wav_salida, modo, cola), wav_salida)
+                _GEMINI_USADA = True
+                return r
+            except Exception as e:
+                error = f"{type(e).__name__}: {e}"
+                print(f"  AVISO voz: Gemini no ha podido ({error[:160]})", file=sys.stderr)
+        if _GEMINI_USADA:                          # el vídeo ya lleva trozos con Orus: nunca dos voces en el mismo vídeo
+            raise RuntimeError(f"Gemini no responde a mitad del vídeo (no se mezclan voces): {error[:160]}")
+        global _MOTOR
+        print("  AVISO voz: se usa Tristán para todo este vídeo", file=sys.stderr)
+        try:
+            import notifica
+            notifica.aviso(time.strftime("%Y-%m-%d"), "Voz: Gemini no responde; este vídeo sale con la voz de reserva (Tristán).")
+        except Exception:
+            pass
+        _MOTOR = None
+        import os
+        os.environ["EH_VOZ_GEMINI"] = "0"
+        return locuta(pasos, tono_seccion, wav_salida, modo, cola)
     if wav_c.exists() and meta_c.exists():
         shutil.copyfile(wav_c, wav_salida)
         m = json.loads(meta_c.read_text(encoding="utf-8"))
@@ -521,10 +538,12 @@ def _guarda(clave, palabras, dur, wav_salida):
 # capa gratuita (las dos claves de gem.py), con dirección de actor en el propio encargo.
 GEMINI_MODELO = "gemini-3.8-flash-tts"
 GEMINI_VOZ = "Orus"
-GEMINI_DIR = ("Lee como un presentador deportivo de televisión de Madrid, España, con acento castellano peninsular "
-              "(nada de acento latinoamericano: ceceo/distinción de la z y la c, «vosotros»). Tono de sorna e incredulidad, "
-              "irónico y afilado, como quien no se cree lo que está contando; ritmo ágil de Short, con pausas dramáticas "
-              "antes de los remates y énfasis en las cifras. Texto:\n\n")   # LA DE LA MUESTRA APROBADA: no tocar sin prueba
+# 13-dic-2026 (el usuario elige la muestra «B, murciano suave»: «a partir de ahora esta es la voz oficial», en los dos
+# canales). Es EXACTAMENTE el encargo de esa muestra: no se toca sin prueba de oído.
+GEMINI_DIR = ("Lee como un presentador deportivo de televisión nacido en Murcia, España, con un deje murciano suave "
+              "pero reconocible (alguna s final aspirada, entonación murciana), sin perder claridad de locutor. "
+              "Tono de sorna e incredulidad, irónico y afilado, como quien no se cree lo que está contando; ritmo ágil de Short, "
+              "con pausas dramáticas antes de los remates y énfasis en las cifras. Texto:\n\n")
 
 
 def _gemini_wav(texto, wav):
