@@ -3273,10 +3273,9 @@ def short(fecha, n):
                     continue                         # (los dos a la vez: Adeyemi no desaparecía por «PISCINAZO»)
                 if a >= e["t1"] or b <= e["t0"] - 0.05:
                     continue
-                if a >= e["t1"] - 0.3:               # 13-dic-2026 (fallo real: «CORREO VACÍO» rozaba por 0,04 s el
-                    a = e["t1"] + 0.02                # final de la escena y desaparecía): espera a que acabe
-                    if b - a < 0.8:
-                        return None
+                if a >= e["t1"] - 1.0:               # 13-dic-2026 (fallo real: «CORREO VACÍO» empezaba justo cuando
+                    a = e["t1"] + 0.02                # se iba la escena y desaparecía): espera a que acabe y se queda
+                    b = max(b, a + 1.0)               # al menos 1 s en pantalla
                     continue
                 if a < e["t0"] - 0.7:
                     b = e["t0"] - 0.05
