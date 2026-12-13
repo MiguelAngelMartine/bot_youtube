@@ -214,7 +214,7 @@ def al_primer_fotograma(mp4, png):
     tmp = mp4.with_name(mp4.stem + "_conportada.mp4")
     subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(mp4), "-i", str(png), "-filter_complex",
                     "[1:v]scale=1080:1920,format=yuv420p[p];[0:v][p]overlay=0:0:enable='eq(n,0)'[v]",
-                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "0" if os.environ.get("EH_SIN_PERDIDA") == "1" else "17",
+                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "0" if (Path(mp4).parent / ("pistas_" + Path(mp4).stem.split("_")[1])).exists() else "17",
                     "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True)
     tmp.replace(mp4)
     marca = mp4.with_name(mp4.stem + "_portada.ok")
@@ -249,7 +249,7 @@ def al_principio(mp4, png, seg=1.4):
                         "-filter_complex",
                         "[1:v]format=yuv420p,setpts=PTS-STARTPTS[p];"
                         f"[0:v][p]overlay=0:0:eof_action=pass:enable='lt(t,{seg})'[v]",
-                        "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "0" if os.environ.get("EH_SIN_PERDIDA") == "1" else "17",
+                        "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "0" if (Path(mp4).parent / ("pistas_" + Path(mp4).stem.split("_")[1])).exists() else "17",
                         "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True)
     tmp.replace(mp4)
     mp4.with_name(mp4.stem + "_portada.ok").write_text(png.name, encoding="utf-8")
@@ -274,6 +274,43 @@ def main(fecha, ns=None):
         if not hecha(mp4):
             al_principio(mp4, png)
         print(f"short_{n}: portada -> {png.name} (en el primer segundo del vídeo)")
+        acabado(fecha, n, carpeta, mp4)
+
+
+def acabado(fecha, n, carpeta, mp4):
+    """13-dic-2026 (aprobado por el usuario tras la prueba del 8-0): postproducción (postpro.py) y revisores automáticos
+    de imagen y sonido; el resumen y la hoja de contactos van por Telegram. Sin pistas (render antiguo), no hace nada."""
+    pistas = carpeta / f"pistas_{n}"
+    if not pistas.exists():
+        return
+    import postpro
+    import revisor_imagen as RI
+    import revisor_sonido as RS
+    post = carpeta / f"short_{n}_post.mp4"
+    postpro.postpro(fecha, n, post)
+    post.replace(mp4)                                  # el sin pérdida (pesado) se sustituye por el acabado
+    mp4.with_name(mp4.stem + "_portada.ok").touch()   # la portada ya va dentro: otra pasada no la vuelve a meter
+    import shutil
+    shutil.rmtree(pistas_copia := carpeta / f"pistas_{n}_usadas", ignore_errors=True)
+    pistas.rename(pistas_copia)                        # ya hecho: otra pasada de la portada no lo repite
+    texto = f"Short {n} de {fecha}: revisión automática\n"
+    try:
+        rev = RI.informe(fecha, n)
+        texto += "IMAGEN\n" + RI.en_llano(rev) + "\n"
+    except Exception as e:
+        texto += f"IMAGEN: el revisor falló ({type(e).__name__}: {e})\n"
+    try:
+        texto += "SONIDO\n" + RS.en_llano(RS.revisa(mp4, pistas_copia))
+    except Exception as e:
+        texto += f"SONIDO: el revisor falló ({type(e).__name__}: {e})"
+    print(texto)
+    try:
+        import notifica
+        hoja = carpeta / f"short_{n}_contactos.jpg"
+        if hoja.exists():
+            notifica.manda_foto(fecha, hoja, texto[:1000])
+    except Exception as e:
+        print(f"(aviso de revisión sin mandar: {type(e).__name__})")
 
 
 if __name__ == "__main__":

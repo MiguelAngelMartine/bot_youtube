@@ -43,12 +43,39 @@ TRANS = 0.4               # duración de entradas y salidas
 # (IA/poses), acercamiento lento y continuo del fondo, palabras del remate en grande («golpes»), efectos de sonido suaves
 # y etiqueta fuera de la zona de iconos. EH_VISUAL_CLASICO=1 vuelve al montaje anterior (solo para comparar).
 VISUAL = os.environ.get("EH_VISUAL_CLASICO") != "1"
-# 13-dic-2026: intermedios sin pérdida (la única compresión con pérdida la hace postpro.py al final)
-SIN_PERDIDA = os.environ.get("EH_SIN_PERDIDA") == "1"
-# 13-dic-2026 (prueba de mejoras; el revisor de imagen vio que YouTube tapaba los nombres y los escudos): todo lo que hay
-# que leer queda por encima de la franja de abajo (título y canal de YouTube Shorts)
-ZONAS_SEGURAS = os.environ.get("EH_ZONAS_SEGURAS") == "1"
+# 13-dic-2026 (el usuario aprueba la prueba del 8-0: «queda un poco mejor»), POR DEFECTO en los Shorts de los dos canales
+# (cada una se apaga con su variable a "0"):
+#  - intermedios sin pérdida: la única compresión con pérdida la hace postpro.py al final (solo Shorts)
+#  - zonas seguras: lo que hay que leer queda por encima de la franja de abajo (título y canal de YouTube Shorts)
+#  - revisor automático de imagen (revisor_imagen.py) y sonido v2 («tic» por columna, música fuera antes del remate)
+SIN_PERDIDA = os.environ.get("EH_SIN_PERDIDA", "1") == "1"
+ZONAS_SEGURAS = os.environ.get("EH_ZONAS_SEGURAS", "1") == "1"
 ALTO_COLUMNAS = 920 if ZONAS_SEGURAS else 1040
+# 13-dic-2026 (prueba «salto de calidad», todo gratis y en el servidor): fondo con profundidad real (la cámara se mece y
+# lo cercano se mueve más que lo lejano), personajes con la misma luz que el fondo y desenfoque de movimiento en los golpes
+CINE = os.environ.get("EH_CINE") == "1"
+TONO_FIG = ""                                          # el tono de la historia, también para las figuras de las escenas
+
+
+def _profundidad(ruta):
+    """Mapa de profundidad del fondo (Depth Anything V2 Small, en CPU, ~40 s la primera vez; luego, de la caché).
+    0 = lejos, 1 = cerca; suavizado para que el paralaje no rompa bordes."""
+    import hashlib
+    import numpy as np
+    ruta = Path(ruta)
+    clave = hashlib.sha1(f"{ruta.resolve()}:{ruta.stat().st_mtime_ns}".encode()).hexdigest()[:16]
+    cache = RAIZ / "cache" / "profundidad" / f"{clave}.npy"
+    if cache.exists():
+        return np.load(cache)
+    from transformers import pipeline
+    pipe = pipeline("depth-estimation", model="depth-anything/Depth-Anything-V2-Small-hf", device="cpu")
+    d = pipe(Image.open(ruta).convert("RGB"))["predicted_depth"]
+    a = (d.squeeze().numpy() if hasattr(d, "numpy") else np.array(d)).astype("float32")
+    lo, hi = np.percentile(a, 2), np.percentile(a, 98)
+    a = np.clip((a - lo) / max(hi - lo, 1e-6), 0, 1) ** 0.7
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    np.save(cache, a.astype("float16"))
+    return a
 
 
 # ---------------------------------------------------------------- catálogo de imágenes
@@ -939,6 +966,16 @@ class Escena:
             k = max(W / im.width, H / im.height) * 1.06
             self.fondos[f] = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
         self.fondo_tr = fondos_tr
+        self.prof = {}
+        if CINE and VISUAL:                           # 13-dic-2026: profundidad (antes del reparto en procesos)
+            import cv2
+            import numpy as np
+            for f, im in self.fondos.items():
+                try:
+                    d = cv2.resize(_profundidad(f).astype("float32"), im.size, interpolation=cv2.INTER_CUBIC)
+                    self.prof[f] = (np.asarray(im), cv2.GaussianBlur(d, (0, 0), 9))
+                except Exception as e:
+                    print(f"(sin profundidad para {Path(f).name}: {type(e).__name__}: {e})")
         vi = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         vd = ImageDraw.Draw(vi)
         for i in range(60):
@@ -1194,6 +1231,8 @@ class Escena:
                         hl = hl.copy(); hl.putalpha(hl.getchannel("A").point(lambda v, a=a: int(v * a)))
                     fr.alpha_composite(hl, (x - HALO_PAD, y - HALO_PAD))
             fr.alpha_composite(sh, (x + 14, y + 10))
+            if CINE:
+                f2 = _con_luz(f2, self.tono)
             fr.alpha_composite(f2, (x, y))
         _pasado_en(fr, t, self.pasado)                # 12-dic-2026: lo que pasó antes, en blanco y negro con grano
         self._bocadillos(fr, t)
@@ -1231,6 +1270,8 @@ class Escena:
         im = self.fondos[f]
         W, H = self.W, self.H
         z = 1.0                    # 23-nov-2026 (el usuario): fondo ESTÁTICO, sin zoom (el lento acercamiento saltaba cada 20 s)
+        if VISUAL and f in self.prof:                 # 13-dic-2026: cámara con profundidad (paralaje)
+            return self._vista_3d(f, t)
         if VISUAL:          # 28-nov: acercamiento continuo y lento (0,5 %/s, tope 5 %) que solo vuelve a
             # empezar cuando cambia el fondo (ahí hay corte); con coordenadas no enteras, para que no tiemble ni parpadee
             z = 1.0 + min(0.05, 0.005 * max(0.0, t - getattr(self, "_t_fondo", 0.0)))
@@ -1242,6 +1283,31 @@ class Escena:
         fw, fh = int(fw * min(1, k)), int(fh * min(1, k))
         fx, fy = (im.width - fw) // 2, (im.height - fh) // 2
         return im.crop((fx, fy, fx + fw, fy + fh)).resize((W, H), Image.BILINEAR)
+
+    def _vista_3d(self, f, t):
+        """El mismo acercamiento lento de siempre y, además, la cámara se mece despacio (periodos de 22 y 31 s): lo
+        cercano (césped, banda) se desplaza más que lo lejano (gradas, cielo). Sin saltos: todo es continuo."""
+        import cv2
+        import numpy as np
+        img, prof = self.prof[f]
+        W, H = self.W, self.H
+        if getattr(self, "_rejilla", (None,))[0] != f:
+            h, w = prof.shape
+            k0 = min(w / W, h / H)
+            gx, gy = np.meshgrid(np.arange(W, dtype=np.float32) - W / 2, np.arange(H, dtype=np.float32) - H / 2)
+            pg = cv2.remap(prof, (w / 2 + k0 * gx).astype(np.float32), (h / 2 + k0 * gy).astype(np.float32),
+                           cv2.INTER_LINEAR)
+            self._rejilla = (f, gx, gy, pg - 0.4, k0, w / 2, h / 2)
+        _, gx, gy, pg, k0, cx, cy = self._rejilla
+        tt = max(0.0, t - getattr(self, "_t_fondo", 0.0))
+        z = 1.0 + min(0.05, 0.005 * tt)
+        k = k0 / z
+        camx = 40.0 * math.sin(2 * math.pi * tt / 22.0)
+        camy = 8.0 * math.sin(2 * math.pi * tt / 31.0 + 0.7)
+        mx = cx + k * gx + camx * pg
+        my = cy + k * gy + camy * pg
+        out = cv2.remap(img, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+        return Image.fromarray(out)
 
     def _bocadillos(self, fr, t):
         W, H = self.W, self.H
@@ -1307,7 +1373,9 @@ def _render(esc, total, salida, audio, encabezado=None, nproc=None):
     nproc = nproc or max(1, min(4, (os.cpu_count() or 2) - 1))
     bordes = [nfr * k // nproc for k in range(nproc + 1)]
 
-    revisa = os.environ.get("EH_REVISA") == "1"       # 13-dic-2026: revisor automático de imagen (revisor_imagen.py)
+    corto = Path(salida).name.startswith("short_")
+    sin_perdida = SIN_PERDIDA and corto               # el largo va directo a su compresión final (sin postpro.py)
+    revisa = corto and os.environ.get("EH_REVISA", "1") == "1"   # 13-dic-2026: revisor automático (revisor_imagen.py)
     if revisa:
         import revisor_imagen as RI
 
@@ -1317,7 +1385,7 @@ def _render(esc, total, salida, audio, encabezado=None, nproc=None):
             RI.instala((esc.W, esc.H))
         ff = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
                                f"{esc.W}x{esc.H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                               "-crf", "0" if SIN_PERDIDA else "15", "-pix_fmt", "yuv420p", str(tmp / f"t{k}.mp4")], stdin=subprocess.PIPE)
+                               "-crf", "0" if sin_perdida else "15", "-pix_fmt", "yuv420p", str(tmp / f"t{k}.mp4")], stdin=subprocess.PIPE)
         for n in range(a, b):
             mira = revisa and n % RI.CADA == 0
             if mira:
@@ -1357,7 +1425,7 @@ def _render(esc, total, salida, audio, encabezado=None, nproc=None):
                                                                              encoding="utf-8")
     (tmp / "lista.txt").write_text("".join(f"file 't{k}.mp4'\n" for k in range(nproc)), encoding="utf-8")
     subprocess.run([FF, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "lista.txt"),
-                    "-i", str(audio), "-c:v", "libx264", "-preset", "veryfast" if SIN_PERDIDA else "slow", "-crf", "0" if SIN_PERDIDA else "17",
+                    "-i", str(audio), "-c:v", "libx264", "-preset", "veryfast" if sin_perdida else "slow", "-crf", "0" if sin_perdida else "17",
                     "-pix_fmt", "yuv420p",   # 23-nov: más nitidez. 13-dic: sin pérdida si luego va a postpro.py
                     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest",
                     str(salida)], check=True)
@@ -1488,6 +1556,31 @@ CLUBES = [  # (claves en el nombre, color o par de colores)
     (("negreira",), (160, 160, 165)),
 ]
 TONOS = {"frio": (10, 30, 80, 40), "calido": (120, 60, 10, 32)}
+_LUZ = {}
+
+
+def _con_luz(fig, tono):
+    """13-dic-2026 (prueba «salto de calidad»): la figura recortada recibe la luz de la escena: un punto menos de brillo
+    y contraste de estudio, el tono de color de la historia al 60 % y una caída de luz suave hacia abajo (el foco del
+    estadio viene de arriba). Así no parece pegada encima del fondo."""
+    clave = (id(fig), fig.size, tono)
+    if clave in _LUZ:
+        return _LUZ[clave][1]
+    import numpy as np
+    a = np.asarray(fig).astype(np.float32)
+    rgb, al = a[..., :3], a[..., 3:]
+    rgb = (rgb - 128) * 0.94 + 128 - 6                         # menos contraste de estudio, algo menos de luz
+    if tono in TONOS:
+        c = np.array(TONOS[tono][:3], np.float32)
+        w = TONOS[tono][3] / 255 * 0.6
+        rgb = rgb * (1 - w) + c * w + rgb * w * 0.55           # tinte sin apagar
+    caida = np.linspace(1.0, 0.82, rgb.shape[0], dtype=np.float32)[:, None, None]
+    rgb = np.clip(rgb * caida, 0, 255)
+    out = Image.fromarray(np.concatenate([rgb, al], axis=2).astype(np.uint8), "RGBA")
+    if len(_LUZ) > 64:
+        _LUZ.clear()
+    _LUZ[clave] = (fig, out)                                   # se guarda la figura para que su id no se reutilice
+    return out
 _HALOS = {}
 
 
@@ -1673,6 +1766,25 @@ def _golpe_en(fr, im, g0, g1, t, y_top):
     if a_ < 1:
         c2.putalpha(c2.getchannel("A").point(lambda v, a_=a_: int(v * a_)))
     cy = y_top + im.height // 2
+    if CINE and 0 < dt < 0.2:                                  # 13-dic-2026: desenfoque de movimiento al caer
+        import numpy as np
+        acu, n_ = None, 4
+        for j in range(n_):
+            dj = max(0.0, dt - j / (FPS * n_))
+            xj = _muelle(dj)
+            scj, rotj = 2.2 - 1.2 * xj, -12 + 9 * xj
+            cj = c.resize((max(1, int(c.width * scj)), max(1, int(c.height * scj))), Image.BICUBIC)
+            cj = cj.rotate(-rotj, resample=Image.BICUBIC, expand=True)
+            capa = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+            capa.paste(cj, (540 - cj.width // 2 + tx, cy - cj.height // 2))
+            arr = np.asarray(capa).astype(np.float32)
+            arr[..., :3] *= arr[..., 3:] / 255                 # premultiplicado: el promedio no oscurece los bordes
+            acu = arr if acu is None else acu + arr
+        acu /= n_
+        al_ = acu[..., 3:] * a_
+        rgb_ = np.where(acu[..., 3:] > 0, acu[..., :3] / np.maximum(acu[..., 3:], 1e-3) * 255, 0)
+        fr.alpha_composite(Image.fromarray(np.concatenate([np.clip(rgb_, 0, 255), al_], 2).astype(np.uint8), "RGBA"))
+        return
     fr.alpha_composite(c2, (540 - c2.width // 2 + tx, cy - c2.height // 2))
 
 
@@ -1959,7 +2071,7 @@ def _columnas_en(e, t):
     vals = [float(x.get("valor", 0)) for x in cs]
     vmax, vmin = max(max(vals), 0.0) or 1.0, min(min(vals), 0.0)
     con_escudo = any(col.get("escudo") for col in cs)
-    top, bot = 330, H_ - ((205 if ZONAS_SEGURAS else 260) if con_escudo else 150)  # abajo: escudo y nombre
+    top, bot = 330, H_ - ((215 if ZONAS_SEGURAS else 260) if con_escudo else 150)  # abajo: escudo y nombre
     escala = (bot - top) / (vmax - vmin)
     y_cero = top + vmax * escala
     x0, x1 = 40, W_ - 40
@@ -2013,7 +2125,7 @@ def _columnas_en(e, t):
         while fe_.getlength(et) > hueco - 6 and tam_e > 18:
             tam_e -= 1
             fe_ = fuente("Inter-Bold.ttf", tam_e)
-        d.text((cx, bot + ((140 if ZONAS_SEGURAS else 165) if con_escudo else 70)), et, font=fe_,
+        d.text((cx, bot + ((126 if ZONAS_SEGURAS else 165) if con_escudo else 70)), et, font=fe_,
                fill=(AMARILLO if dest else (230, 232, 240)) + (255,), anchor="ms")
     if k_d is not None and t >= e["tiempos"][k_d]:
         tl = e["tiempos"][k_d] + 0.55                 # aterriza: fogonazo y sello
@@ -2701,6 +2813,8 @@ def _dibuja_figura_escena(fr, e, t, W, H):
     if hl is not None:                                # 12-dic-2026: filo de luz con el color de su club
         fr.alpha_composite(hl, (cx - fig.width // 2 - HALO_PAD, y - HALO_PAD))
     fr.alpha_composite(capa, (cx - fig.width // 2 + 14, y + 10))
+    if CINE:
+        fig = _con_luz(fig, TONO_FIG)
     fr.alpha_composite(fig, (cx - fig.width // 2, y))
     r = e["rotulo"]
     fr.alpha_composite(r, ((W - r.width) // 2, int(H * (0.765 if ZONAS_SEGURAS else 0.84))))
@@ -2937,6 +3051,7 @@ def short(fecha, n):
     print("ESCENAS:", " | ".join(f"{e['tipo']} {e['t0']:.2f}-{e['t1']:.2f}" for e in escenas))
     # 12-dic-2026: mejoras de personajes y fondos (filo de luz del club, pasado en blanco y negro, luz viva, tono)
     esc.colores, esc.tono, esc.luz = S.get("colores") or {}, S.get("tono", ""), S.get("luz_viva", True)
+    globals()["TONO_FIG"] = esc.tono                   # 13-dic-2026: la misma luz para las figuras de las escenas
     pal_ = _palabras_p(tr)
     for c in (S.get("pasado") or []) if PASADO_ACTIVO else []:
         a_ = _busca(pal_, c.get("desde", ""))
@@ -3022,16 +3137,23 @@ def short(fecha, n):
             ef = [x for x in ef if x[1] not in ("sello", "emoji")]
         efectos = sorted(ef)
     sin_fondo = []
-    if os.environ.get("EH_SONIDO2") == "1" and VISUAL:   # 13-dic-2026 (prueba de mejoras): «tic» al subir cada columna
+    if os.environ.get("EH_SONIDO2", "1") == "1" and VISUAL:   # 13-dic-2026 (prueba de mejoras): «tic» al subir cada columna
         efectos = sorted(list(efectos) + [(e["tiempos"][k] + 0.05, "sfx:pop-medium-in:0.32") for e in escenas
                                           if e["tipo"] == "columnas" for k, col in enumerate(e.get("columnas") or [])
                                           if not col.get("destaca")])
         if golpes:                                        # y la música se retira justo antes del remate final
             ult = max(g0 for g0, _, _ in golpes)
             sin_fondo = [(ult - 0.45, min(total, ult + 1.6))]
+    # 13-dic-2026: pistas por separado (voz, música, efectos) para la postproducción (postpro.py, tras la portada)
+    pistas = dia / "shorts" / f"pistas_{n}"
+    import shutil as _sh
+    _sh.rmtree(pistas, ignore_errors=True)
+    if SIN_PERDIDA:
+        os.environ["EH_PISTAS"] = str(pistas)
     # 22-nov-2026 (el usuario): los personajes y el presentador entran y salen SIN efectos de sonido
     musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.2, [], efectos=efectos, con_sintonia=False,
                   sin_fondo=sin_fondo)
+    os.environ.pop("EH_PISTAS", None)
     try:                                                # 13-dic-2026: lo que se montó, para el revisor de imagen
         (dia / "shorts" / f"short_{n}_plan.json").write_text(json.dumps({
             "total": round(total, 2),
