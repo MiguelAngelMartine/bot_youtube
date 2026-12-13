@@ -29,7 +29,8 @@ import pausas
 RAIZ = Path(__file__).parent
 AZURE_VOZ = "es-ES-Tristan:DragonHDLatestNeural"    # muestra D, elegida el 2-nov-2026
 AZURE_VEL = "+8%"                                  # 22-nov-2026 (el usuario): «un punto más de velocidad»; el cierre, sin tocar
-AZURE_TEMP = "1.2"                                 # 21-nov-2026: el usuario elige la muestra «A3» (1,2: más regular, menos
+AZURE_TEMP = "1.5"                                 # 13-dic-2026 (el usuario elige la prueba C): más expresivo, con sorna
+AZURE_TEMP_ANTES = "1.2"                                 # 21-nov-2026: el usuario elige la muestra «A3» (1,2: más regular, menos
 #                                                    variación entre lecturas) con el ritmo corregido por trozos y filtro «radio».
 #                                                    Antes, 1,6 (14-nov, energética) y 1,0 («A», apagada).
 RADIO = ("highpass=f=70,equalizer=f=150:t=q:w=1.0:g=4,equalizer=f=350:t=q:w=1.5:g=1.5,"
@@ -246,7 +247,8 @@ def decimal_en_letra(m):
     return f"{num2words(ent, lang='es')} con {dec_txt}"
 # Versión del procesado de la voz: entra en la clave de la caché. Se sube SOLO cuando cambia cómo se genera la voz (no al
 # añadir palabras al diccionario: esas entran en la clave de los trozos que las llevan).
-VERSION_VOZ = "2026-11-21"
+VERSION_VOZ = "2026-12-13"   # 13-dic-2026: Tristán «expresivo» (prueba C del usuario): pausas antes de los remates,
+#                              cifras más lentas y temperatura 1,5
 
 
 def _pronuncia_ssml(texto):
@@ -346,12 +348,33 @@ def clave_de(pasos, tono_seccion, modo, cola):
                         motor(), dicc_de(texto)] + cfg + extra, ensure_ascii=False).encode()).hexdigest()[:20]
 
 
+_NUM = (r"(?:cero|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciséis|"
+        r"diecisiete|dieciocho|diecinueve|veinte|veinti\w+|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|"
+        r"cien|ciento|doscientos|trescientos|cuatrocientos|quinientos|seiscientos|setecientos|ochocientos|novecientos|mil|"
+        r"y|o|coma|con)")
+_CIFRA = re.compile(r"\b(?:" + _NUM + r"\s+)*" + _NUM + r"\s+(?:mil\s+)?(?:euros|millones|horas|mil|goles|penaltis|"
+                    r"partidos|puntos|años|días|minutos|votos|escaños|por ciento)\b", re.I)
+
+
+def expresiva(ssml):
+    """13-dic-2026 (el usuario elige la prueba C: «Tristán con las características que le dimos a Orus»): las cifras con
+    su unidad, un 12 % más lentas para que pesen; pausa dramática (450 ms) antes de cada frase corta de remate (4 palabras
+    o menos) y antes de la última frase; y 350 ms tras los dos puntos que anuncian el remate."""
+    ssml = _CIFRA.sub(lambda m: f"<prosody rate='-12%'>{m.group(0)}</prosody>", ssml)
+    partes = re.split(r"(?<=[.?])\s+", ssml)
+    out = []
+    for i, p in enumerate(partes):
+        n = len(re.sub(r"<[^>]+>", "", p).split())
+        out.append(("<break time='450ms'/>" if i and (n <= 4 or i == len(partes) - 1) else "") + p)
+    return re.sub(r":\s+(?!<break)", ":<break time='350ms'/> ", " ".join(out))
+
+
 def _azure_mp3(texto, mp3, vel=None, temp=None):
     from xml.sax.saxutils import escape
     clave, region = _credenciales_azure()
     _avisa_extranjeras(texto)                            # 3-dic-2026: lo que puede sonar a inglés, aviso por Telegram
     ssml = (f"<speak version='1.0' xml:lang='es-ES' xmlns='http://www.w3.org/2001/10/synthesis'>"
-            f"<voice name='{AZURE_VOZ}' parameters='temperature={temp or AZURE_TEMP}'><prosody rate='{vel or AZURE_VEL}'>{pausas_citas(_siglas_ssml(escape(sin_comas(comillas_en_frase(texto)))))}</prosody></voice></speak>")
+            f"<voice name='{AZURE_VOZ}' parameters='temperature={temp or AZURE_TEMP}'><prosody rate='{vel or AZURE_VEL}'>{expresiva(pausas_citas(_siglas_ssml(escape(sin_comas(comillas_en_frase(texto))))))}</prosody></voice></speak>")
     for intento in range(4):
         try:
             r = requests.post(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml.encode("utf-8"),
