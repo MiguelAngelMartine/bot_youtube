@@ -38,6 +38,14 @@ y después por Telegram.
 - [ ] Movimiento sutil: cámara lenta sobre el fondo, entrada suave de personajes (sin ritmo de cortes «TikTok»).
 - [ ] Poses de personajes frecuentes (Laporta, Tebas, Florentino, Louzán, Negreira); créditos de imagen solo en Grada 47.
 
+## 4b. Postproducción como fase propia (`postpro.py`, propuesta 13-dic)
+- [ ] El render entrega por separado imagen, voz, música y efectos (pistas), y la postproducción las mezcla.
+- [ ] Cadena de voz «de radio» para la voz de Azure: ecualización, compresión suave, de-esser y limitador.
+- [ ] Mezcla: la música baja sola con la voz; capa de efectos de sonido; volumen final a −14 LUFS.
+- [ ] Imagen: el mismo tratamiento de color (LUT) para todo el canal, nitidez ligera y exportación de alta calidad.
+- [ ] Se puede repetir sobre un vídeo ya montado en 1-2 minutos, sin volver a renderizar (10 min).
+- [ ] Al terminar pasan los revisores de imagen y sonido; solo entonces se entrega.
+
 ## 5. Medir y aprender
 - [ ] Retención por segundo de cada Short con `analitica.py`, con resumen semanal por Telegram de dónde se va la gente.
 - [ ] Cada fallo nuevo se guarda como caso de prueba que el revisor comprueba en todos los vídeos siguientes.
