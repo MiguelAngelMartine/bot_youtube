@@ -121,9 +121,9 @@ def motor():
     if _MOTOR:
         return _MOTOR
     import os
-    # 13-dic-2026 (el usuario: «a partir de ahora esta es la voz oficial»): Orus con deje murciano suave en LOS DOS canales,
-    # por defecto. EH_VOZ_GEMINI=0 vuelve a Tristán (solo para pruebas o si Gemini no responde)
-    if os.environ.get("EH_VOZ_GEMINI", "1") == "1":
+    # 13-dic-2026 (el usuario, tras ver que Gemini no lee igual dos veces y se queda sin cuota: «volvemos a Tristán»):
+    # Tristán es la voz oficial de los dos canales. Orus (Gemini) solo con EH_VOZ_GEMINI=1, para pruebas
+    if os.environ.get("EH_VOZ_GEMINI", "0") == "1":
         _MOTOR = "gemini"
         return _MOTOR
     if os.environ.get("VOZ_PRUEBA_EDGE") == "1":
@@ -333,7 +333,7 @@ def clave_de(pasos, tono_seccion, modo, cola):
     import json
     texto = " ".join(p["di"] for p in pasos)
     cfg = [AZURE_VOZ, AZURE_TEMP, AZURE_VEL, RADIO, AZURE_TEMP_CIERRE, RITMO, RITMO_TOL] if motor() == "azure" else \
-        ([GEMINI_MODELO, GEMINI_VOZ, GEMINI_DIR, RITMO] if motor() == "gemini" else [])
+        ([GEMINI_MODELO, GEMINI_VOZ, GEMINI_DIR, RITMO, GEMINI_TEMP, GEMINI_SEMILLA, GEMINI_TROZO] if motor() == "gemini" else [])
     extra = [["pausas citas", PAUSA_FIN_CITA, PAUSA_INI_CITA]] if pausas_citas(texto) != texto else []
     if LECTURA_ENTERA:
         extra.append("lectura entera")
@@ -538,13 +538,18 @@ def _guarda(clave, palabras, dur, wav_salida):
 # 13-dic-2026 (el usuario, tras oír tres voces de Gemini frente a Tristán: «Orus es la mejor»): voz de Gemini TTS, en la
 # capa gratuita (las dos claves de gem.py), con dirección de actor en el propio encargo.
 GEMINI_MODELO = "gemini-3.8-flash-tts"
+# 13-dic-2026 (el usuario: «quiero seguridad de que la voz va a ser siempre la misma»): modo estable. Con temperatura baja
+# y semilla fija, el mismo texto sale casi igual (medido: misma duración, ±0,01 s; sin ellas, hasta 10 s de diferencia).
+# Y el texto se pide en trozos de como mucho GEMINI_TROZO palabras (el tamaño de la muestra aprobada, el 8-0 entero).
+GEMINI_TEMP, GEMINI_SEMILLA, GEMINI_TROZO = 0.2, 47, 130
 GEMINI_VOZ = "Orus"
-# 13-dic-2026 (el usuario elige la muestra «B, murciano suave»: «a partir de ahora esta es la voz oficial», en los dos
-# canales). Es EXACTAMENTE el encargo de esa muestra: no se toca sin prueba de oído.
-GEMINI_DIR = ("Lee como un presentador deportivo de televisión nacido en Murcia, España, con un deje murciano suave "
-              "pero reconocible (alguna s final aspirada, entonación murciana), sin perder claridad de locutor. "
-              "Tono de sorna e incredulidad, irónico y afilado, como quien no se cree lo que está contando; ritmo ágil de Short, "
-              "con pausas dramáticas antes de los remates y énfasis en las cifras. Texto:\n\n")
+# 13-dic-2026 (el usuario: «Quiero esta voz siempre. Orus (firme). Dirigida con: acento de Madrid, sorna e incredulidad,
+# pausas antes de los remates. Quita el acento murciano»). Es EXACTAMENTE el encargo de esa muestra: no se toca sin prueba
+# de oído. Sustituye al «murciano suave» (la lectura entera no sonaba como la muestra).
+GEMINI_DIR = ("Lee como un presentador deportivo de televisión de Madrid, España, con acento castellano peninsular "
+              "(nada de acento latinoamericano: ceceo/distinción de la z y la c, «vosotros»). Tono de sorna e incredulidad, "
+              "irónico y afilado, como quien no se cree lo que está contando; ritmo ágil de Short, con pausas dramáticas "
+              "antes de los remates y énfasis en las cifras. Texto:\n\n")
 
 
 def _gemini_wav(texto, wav):
@@ -556,7 +561,8 @@ def _gemini_wav(texto, wav):
     for intento in range(3):
         for k in gem._claves():
             body = {"contents": [{"parts": [{"text": GEMINI_DIR + texto}]}],
-                    "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                    "generationConfig": {"responseModalities": ["AUDIO"], "temperature": GEMINI_TEMP, "seed": GEMINI_SEMILLA,
+                                         "speechConfig": {
                         "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOZ}}}}}
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELO}:generateContent",
@@ -591,8 +597,27 @@ def _locuta_gemini(pasos, wav_salida, cola):
     texto = " ".join(p["di"] for p in pasos)
     wav_salida = Path(wav_salida)
     crudo, w48 = Path(f"{wav_salida}.gem.wav"), Path(f"{wav_salida}.48.wav")
-    _gemini_wav(_texto_gemini(texto), crudo)
-    subprocess.run([V1.FF, "-y", "-loglevel", "error", "-i", str(crudo), "-ar", "48000", "-ac", "2", str(w48)], check=True)
+    # trozos de como mucho GEMINI_TROZO palabras, partidos por frases; se unen con una pausa corta de locutor
+    frs, trozos, cur = re.split(r"(?<=[.?!…])\s+", _texto_gemini(texto)), [], []
+    for f_ in frs:
+        if cur and len(" ".join(cur + [f_]).split()) > GEMINI_TROZO:
+            trozos.append(" ".join(cur)); cur = []
+        cur.append(f_)
+    if cur:
+        trozos.append(" ".join(cur))
+    partes = []
+    for i_, t_ in enumerate(trozos):
+        w_ = Path(f"{wav_salida}.gem{i_}.wav")
+        _gemini_wav(t_, w_)
+        partes.append(w_)
+    filtro = "".join(f"[{i_}:a]aresample=48000,aformat=channel_layouts=stereo[a{i_}];" for i_ in range(len(partes)))
+    pausa_ = "".join(f"[a{i_}]" + (f"apad=pad_dur=0.25[b{i_}];" if i_ + 1 < len(partes) else f"anull[b{i_}];")
+                     for i_ in range(len(partes)))
+    subprocess.run([V1.FF, "-y", "-loglevel", "error", *sum((["-i", str(w_)] for w_ in partes), []), "-filter_complex",
+                    filtro + pausa_ + "".join(f"[b{i_}]" for i_ in range(len(partes))) +
+                    f"concat=n={len(partes)}:v=0:a=1[o]", "-map", "[o]", str(w48)], check=True)
+    for w_ in partes:
+        w_.unlink(missing_ok=True)
     sr = 48000
     pal = a_silencios(pausas.lee(w48)[0], sr, alinea(w48, texto))
     v = ritmo_de(pal)
@@ -608,7 +633,7 @@ def _locuta_gemini(pasos, wav_salida, cola):
     x = x[int(ini * sr):int(fin * sr)]
     palabras = [(a - ini, b - ini, w) for a, b, w in pal]
     pausas.escribe(wav_salida, np.concatenate([x, np.zeros((int(cola * sr), 2), dtype=np.float32)]), sr)
-    crudo.unlink(missing_ok=True); w48.unlink(missing_ok=True)
+    w48.unlink(missing_ok=True)
     return palabras, len(x) / sr + cola
 
 
