@@ -106,6 +106,7 @@ def portada(fecha, n, fuente=None, salida=None):
     lienzo.alpha_composite(arriba, (0, 0))
     # personas (la cara, intacta: solo se escala)
     _, _, pols = P.catalogo()
+    P.fija_figuras(S, P.RAIZ / "dia" / fecha)
     gente = [(q, P.figura_de(q, pols, {})) for q in _personas(S)]
     gente = [(q, r) for q, r in gente if r]
     top_cabeza = H
@@ -136,9 +137,11 @@ def portada(fecha, n, fuente=None, salida=None):
             pos = [(W // 4 - figs[0].width // 2 - 20, H - figs[0].height),
                    (3 * W // 4 - figs[1].width // 2 + 20, H - figs[1].height)]
         else:                                         # 3-dic-2026 (portada «de miniatura»): plano medio, cara grande
-            k_ = 1.45
+            # 13-dic-2026: con una foto de medio cuerpo (Laporta con chubasquero) el plano medio era solo cara y borroso:
+            # el guion puede fijar la escala («portada_escala») y qué parte de la figura se ve («portada_ve», 0-1)
+            k_ = float(S.get("portada_escala") or 1.45)
             figs = [figs[0].resize((int(figs[0].width * k_), int(figs[0].height * k_)), Image.LANCZOS)]
-            pos = [((W - figs[0].width) // 2, H - int(figs[0].height * 0.62))]
+            pos = [((W - figs[0].width) // 2, H - int(figs[0].height * float(S.get("portada_ve") or 0.62)))]
         for f, (x, y) in zip(figs, pos):
             capa_f = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # capa entera: admite figuras que salen por el borde
             capa_f.paste(P.sombra(f), (x + 14, y + 10))

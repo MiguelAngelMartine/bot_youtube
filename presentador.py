@@ -230,6 +230,17 @@ def silueta(k):
 
 
 _ROLES = {}
+# 13-dic-2026 (el usuario: «recorta a Laporta con chubasquero y ponlo en la portada y donde salga en el vídeo»): el guion
+# puede fijar la imagen de una persona solo para ese vídeo con «figuras» {nombre: ruta relativa al día}; manda sobre el
+# catálogo y no entra en él (no aparece en otros vídeos)
+_FIJAS = {}
+
+
+def fija_figuras(S, dia):
+    _FIJAS.clear()
+    for q, r in (S.get("figuras") or {}).items():
+        if (Path(dia) / r).exists():
+            _FIJAS[_n(q)] = Path(dia) / r
 
 
 def siluetas_para(tramos, S=None):
@@ -264,6 +275,8 @@ def figura_de(nombre, pols, uso):
     if _n(nombre) == _n(PRES_CRUCE):                    # 5-dic-2026: el presentador como parte de un cruce
         poses = catalogo()[1]
         return poses[0] if poses else None
+    if _FIJAS.get(_n(nombre)):
+        return _FIJAS[_n(nombre)]
     if _ROLES.get(_n(nombre)):
         return _ROLES[_n(nombre)]
     if _SILUETAS.get(_n(nombre)):
@@ -3112,6 +3125,7 @@ def short(fecha, n):
     import short as SH
     dia = RAIZ / "dia" / fecha
     S = json.loads((dia / "shorts" / f"short_{n}.json").read_text(encoding="utf-8"))
+    fija_figuras(S, dia)
     if S.get("voz_temperatura"):                       # 6-dic-2026 (el usuario elige «Fluidez 3»: temperatura 1,0, voz
         import voz
         voz.AZURE_TEMP = str(S["voz_temperatura"])     # más regular): el guion puede fijar la temperatura de Tristán
