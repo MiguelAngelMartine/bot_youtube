@@ -28,7 +28,8 @@ import pausas
 
 RAIZ = Path(__file__).parent
 AZURE_VOZ = "es-ES-Tristan:DragonHDLatestNeural"    # muestra D, elegida el 2-nov-2026
-AZURE_VEL = "+8%"                                  # 22-nov-2026 (el usuario): «un punto más de velocidad»; el cierre, sin tocar
+AZURE_VEL = "+16%"                                 # 13-dic-2026 (el usuario elige la prueba V3: «a partir de ahora
+#                                                    este ritmo y este tono en todos los vídeos»); antes +8 % (22-nov)                                  # 22-nov-2026 (el usuario): «un punto más de velocidad»; el cierre, sin tocar
 AZURE_TEMP = "1.5"                                 # 13-dic-2026 (el usuario elige la prueba C): más expresivo, con sorna
 AZURE_TEMP_ANTES = "1.2"                                 # 21-nov-2026: el usuario elige la muestra «A3» (1,2: más regular, menos
 #                                                    variación entre lecturas) con el ritmo corregido por trozos y filtro «radio».
@@ -247,7 +248,7 @@ def decimal_en_letra(m):
     return f"{num2words(ent, lang='es')} con {dec_txt}"
 # Versión del procesado de la voz: entra en la clave de la caché. Se sube SOLO cuando cambia cómo se genera la voz (no al
 # añadir palabras al diccionario: esas entran en la clave de los trozos que las llevan).
-VERSION_VOZ = "2026-12-13"   # 13-dic-2026: Tristán «expresivo» (prueba C del usuario): pausas antes de los remates,
+VERSION_VOZ = "2026-12-13b"   # 13-dic-2026: Tristán «expresivo» (prueba C del usuario): pausas antes de los remates,
 #                              cifras más lentas y temperatura 1,5
 
 
@@ -357,16 +358,10 @@ _CIFRA = re.compile(r"\b(?:" + _NUM + r"\s+)*" + _NUM + r"\s+(?:mil\s+)?(?:euros
 
 
 def expresiva(ssml):
-    """13-dic-2026 (el usuario elige la prueba C: «Tristán con las características que le dimos a Orus»): las cifras con
-    su unidad, un 12 % más lentas para que pesen; pausa dramática (450 ms) antes de cada frase corta de remate (4 palabras
-    o menos) y antes de la última frase; y 350 ms tras los dos puntos que anuncian el remate."""
-    ssml = _CIFRA.sub(lambda m: f"<prosody rate='-12%'>{m.group(0)}</prosody>", ssml)
-    partes = re.split(r"(?<=[.?])\s+", ssml)
-    out = []
-    for i, p in enumerate(partes):
-        n = len(re.sub(r"<[^>]+>", "", p).split())
-        out.append(("<break time='450ms'/>" if i and (n <= 4 or i == len(partes) - 1) else "") + p)
-    return re.sub(r":\s+(?!<break)", ":<break time='350ms'/> ", " ".join(out))
+    """13-dic-2026 (el usuario elige la prueba V3 del Short de Tebas, estándar de los dos canales): ritmo rápido (+16 %),
+    temperatura 1,5 y las cifras con su unidad un 12 % más lentas para que pesen. SIN pausas añadidas: las pausas
+    automáticas antes de cada frase corta cortaban el ritmo y dejaban entonaciones raras («le falta ritmo tiktok»)."""
+    return _CIFRA.sub(lambda m: f"<prosody rate='-12%'>{m.group(0)}</prosody>", ssml)
 
 
 def _azure_mp3(texto, mp3, vel=None, temp=None):
