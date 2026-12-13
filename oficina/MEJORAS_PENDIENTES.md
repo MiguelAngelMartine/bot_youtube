@@ -1,0 +1,54 @@
+# Mejoras pendientes (lista de trabajo, no son normas)
+
+Objetivo del usuario (13-dic-2026): «muchísima más calidad y que los vídeos se monten bien a la primera, sin fallos ni de
+imagen ni de sonido». Lista viva: se añade lo que salga al analizar; cuando una mejora se aprueba y se hace, su regla pasa
+a `NORMAS.md` y se tacha aquí.
+
+Orden propuesto: 1 → 2 → 3 → 4. Cada paso se prueba sobre Shorts ya montados (nunca sobre lo publicado) y se manda el antes
+y después por Telegram.
+
+## 1. Antes de montar (prevención)
+- [ ] Diccionario de pronunciación fijo: cada corrección de oído («Gaspár», «el mejor lleva más dos») queda guardada y
+      `voz.py` la aplica sola.
+- [ ] Normalizar cifras y signos («+2», «8-0», «1-1», %) con reglas fijas, sin depender del guionista.
+- [ ] Voz primero: generar voz → control de calidad → audio al usuario por Telegram → solo entonces render.
+- [ ] Inventario de imágenes antes del render: fondos, personajes y escudos existen, tienen resolución y recorte limpio.
+
+## 2. Revisor automático de imagen (después de montar)
+- [ ] Choques entre elementos fotograma a fotograma (caso: sello «EL DOBLE» sobre el +8).
+- [ ] Zonas seguras de Shorts (botones de YouTube abajo y a la derecha; nada cortado).
+- [ ] Escenas perdidas: lo pedido en el guion contra lo que sale en el vídeo (caso: mención de Adeyemi bajo un golpe).
+- [ ] Hoja de contactos por Telegram: una imagen con un fotograma por escena y su minuto.
+- [ ] Autocorrección: si algo falla, recolocar o alargar y volver a comprobar antes de avisar.
+
+## 3. Revisor automático de sonido
+- [ ] Volumen estándar de YouTube (−14 LUFS), sin saturación ni picos.
+- [ ] Detector de huecos: silencios raros, frases cortadas, música que tapa la voz.
+- [ ] Sincronía de subtítulos y golpes con la palabra dicha.
+- [ ] Avisos de Whisper en lenguaje llano («*área* se entiende mal en el segundo 22»).
+
+## 4. Calidad de acabado
+- [ ] Diseño de sonido: whoosh e impacto en golpes y sellos, «tic» al subir columnas, golpe grave en la destacada, música
+      que baja con la voz y corte antes del remate.
+- [ ] Plantillas de datos: clasificación con fila resaltada, línea de tiempo, duelo/marcador, captura de la fuente
+      subrayada. Al menos una escena «para pausar» por Short.
+- [ ] Más calidad de exportación (bitrate/CRF).
+- [ ] Mismo tratamiento de color para todos los fondos del canal.
+- [ ] Sistema tipográfico fijo (tamaños, márgenes, sombras) en todas las plantillas.
+- [ ] Movimiento sutil: cámara lenta sobre el fondo, entrada suave de personajes (sin ritmo de cortes «TikTok»).
+- [ ] Poses de personajes frecuentes (Laporta, Tebas, Florentino, Louzán, Negreira); créditos de imagen solo en Grada 47.
+
+## 5. Medir y aprender
+- [ ] Retención por segundo de cada Short con `analitica.py`, con resumen semanal por Telegram de dónde se va la gente.
+- [ ] Cada fallo nuevo se guarda como caso de prueba que el revisor comprueba en todos los vídeos siguientes.
+
+## 6. Robustez de la jornada
+- [ ] Avisar días antes de que caduque la autorización de YouTube.
+- [ ] Si Gemini se satura, pasar a la alternativa antes de agotar el tiempo (caso: largo del 12-dic perdido).
+- [ ] Acelerar el render (aplazado por el usuario el 12-dic): vista previa rápida, Whisper en paralelo, portada en la
+      misma pasada.
+
+## 7. Agentes
+- [ ] Verificador de Grada 47: comprueba cifras y citas del Short contra el dossier antes de enseñar el guion.
+- [ ] Revisor visual de Grada 47: mira la hoja de contactos y el informe de los revisores automáticos.
+- [ ] Analista de retención semanal que convierte los datos en cambios concretos para guiones y portadas.
