@@ -1827,6 +1827,75 @@ def _muelle(dt, w=22.0, z=0.38):
     return 1 - math.exp(-z * w * dt) * (math.cos(wd * dt) + z / math.sqrt(1 - z * z) * math.sin(wd * dt))
 
 
+ESTALLIDO = 0.6                                        # s que dura el estallido de una gráfica al aterrizar
+
+
+def _estallidos(escenas):
+    """13-dic-2026 (el usuario: «las gráficas tienen que ser explosivas; impacto visual en todo momento»): instante y
+    sitio en que aterriza el dato fuerte de cada gráfica (la columna destacada, el lado gordo del duelo, la cifra)."""
+    out = []
+    for e in escenas:
+        if e["tipo"] in ("columnas", "duelo"):
+            cs = e.get("columnas") or e.get("lados") or []
+            k_d = next((k for k, x in enumerate(cs) if x.get("destaca")), None)
+            if k_d is None or not e.get("tiempos"):
+                continue
+            n = len(cs)
+            ancho_p = e["panel"].width if e.get("panel") is not None else 940
+            x0_p = (1080 - ancho_p) // 2
+            cx = x0_p + 40 + (ancho_p - 80) / n * (k_d + 0.5)
+            y0 = int(1920 * 0.39) + 6 if ZONAS_SEGURAS else int(1920 * 0.40)
+            out.append((e["tiempos"][k_d] + 0.55, cx, y0 + 330, ROJO))
+        elif e["tipo"] == "cifra" and re.search(r"\d", str(e.get("cifra", ""))):
+            out.append((e["t0"] + CUENTA, 540, int(1920 * 0.43) + 10 + 330, AMARILLO))
+    return out
+
+
+def _estallido_en(fr, cx, cy, dt, color):
+    """Fogonazo: rayos que salen del dato, una onda expansiva y chispas que vuelan y caen."""
+    import random
+    k = dt / ESTALLIDO
+    capa = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    rnd = random.Random(int(cx * 7 + cy))
+    a_ = int(255 * (1 - k) ** 1.5)
+    r_in, r_out = 60 + 260 * ease(min(1, k * 1.6)), 140 + 620 * ease(min(1, k * 1.3))
+    for i in range(22):                                   # rayos
+        ang = i / 22 * 2 * math.pi + rnd.uniform(-0.08, 0.08)
+        larg = r_out * rnd.uniform(0.7, 1.0)
+        w = int(rnd.uniform(10, 26) * (1 - k) + 3)
+        d.line([(cx + math.cos(ang) * r_in, cy + math.sin(ang) * r_in),
+                (cx + math.cos(ang) * larg, cy + math.sin(ang) * larg)],
+               fill=((255, 220, 60) if i % 2 else (255, 255, 235)) + (a_,), width=w)
+    rr = 80 + 700 * ease(k)                               # onda expansiva
+    d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=color + (int(200 * (1 - k)),), width=max(2, int(18 * (1 - k))))
+    for i in range(70):                                   # chispas
+        ang = rnd.uniform(0, 2 * math.pi)
+        v = rnd.uniform(700, 1700)
+        x = cx + math.cos(ang) * v * dt
+        y = cy + math.sin(ang) * v * dt + 1400 * dt * dt
+        r = max(1.0, rnd.uniform(5, 11) * (1 - k))
+        c = (255, 230, 120) if i % 3 else color
+        d.ellipse((x - r, y - r, x + r, y + r), fill=c + (a_,))
+    glow = capa.filter(ImageFilter.GaussianBlur(16))
+    fr.alpha_composite(glow)
+    fr.alpha_composite(glow)
+    fr.alpha_composite(capa)
+    if dt < 0.12:                                         # destello blanco
+        fr.alpha_composite(Image.new("RGBA", fr.size, (255, 255, 255, int(110 * (1 - dt / 0.12)))))
+
+
+def _empujon(fr, dt):
+    """Golpe de cámara: la imagen entera da un empujón hacia delante y vuelve (0,25 s)."""
+    if dt >= 0.25:
+        return
+    z = 1.0 + 0.06 * (1 - dt / 0.25) ** 2
+    W, H = fr.size
+    w2, h2 = int(W * z), int(H * z)
+    big = fr.resize((w2, h2), Image.BILINEAR)
+    fr.paste(big.crop(((w2 - W) // 2, (h2 - H) // 2, (w2 - W) // 2 + W, (h2 - H) // 2 + H)), (0, 0))
+
+
 def _golpe_en(fr, im, g0, g1, t, y_top):
     """12-dic-2026 (el usuario, tras la prueba B: «me gusta cómo entran las palabras gancho, hace que resalten»): el golpe
     cae desde grande y girado con efecto muelle, tiembla al llegar, se queda algo torcido con su halo rojo; en el tachado
@@ -2666,7 +2735,10 @@ def escenas_validas(lista, fecha, avisa=True):
             # (el 0 se quedaba en «» al quitarle los ceros de la derecha: solo se quitan tras la coma decimal)
             vals = [(f"{abs(b.get('valor', 0)):g}").replace(".", ",")
                     for b in (c.get("barras") or c.get("columnas") or c.get("lados") or [])]
-            malos = [x for x in vals if f" {P._n(x)} " not in f" {base} " and f" {P._n(x.replace(',', '.'))} " not in f" {base} "]
+            # 13-dic-2026: cantidades grandes escritas con punto de miles en las fuentes («300.000 €»)
+            miles = lambda x: f"{int(float(x.replace(',', '.'))):,}".replace(",", ".") if re.fullmatch(r"\d{4,}", x) else x
+            malos = [x for x in vals if f" {P._n(x)} " not in f" {base} " and f" {P._n(x.replace(',', '.'))} " not in f" {base} "
+                     and f" {P._n(miles(x))} " not in f" {base} "]
             if len(vals) < 2 or malos:
                 fuera.append(f"barras «{c.get('rotulo')}»: valores que no están en las fuentes ({', '.join(malos)})")
                 continue
@@ -3228,6 +3300,9 @@ def short(fecha, n):
         else:
             ef = [x for x in ef if x[1] not in ("sello", "emoji")]
         efectos = sorted(ef)
+    estallidos = _estallidos(escenas) if VISUAL and os.environ.get("EH_ESTALLIDO", "1") == "1" else []
+    if estallidos:
+        efectos = sorted(list(efectos) + [(tl, "sfx:cinematic-drum-big:0.5") for tl, *_ in estallidos])
     sin_fondo = []
     if os.environ.get("EH_SONIDO2", "1") == "1" and VISUAL:   # 13-dic-2026 (prueba de mejoras): «tic» al subir cada columna
         efectos = sorted(list(efectos) + [(e["tiempos"][k] + 0.05, "sfx:pop-medium-in:0.32") for e in escenas
@@ -3289,6 +3364,12 @@ def short(fecha, n):
                 ts = max(1, int(tam_ * sc))
                 q2 = cuadros[k_].resize((ts, ts), Image.LANCZOS)
                 fr.alpha_composite(q2, (int(x_ * 1080 - ts / 2), int(y_ * 1920 - ts / 2)))
+        for tl, cx_, cy_, col_ in estallidos:            # 13-dic-2026: la gráfica estalla al aterrizar el dato
+            if 0 <= t - tl < ESTALLIDO:
+                _estallido_en(fr, cx_, cy_, t - tl, col_)
+        for tl, *_ in estallidos:
+            if 0 <= t - tl < 0.25:
+                _empujon(fr, t - tl)
         if t >= t_fin:
             capa = Image.new("RGBA", fr.size, (8, 12, 24, int((150 if VISUAL else 200) * ease((t - t_fin) / 0.3))))
             fr.alpha_composite(capa)

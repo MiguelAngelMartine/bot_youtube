@@ -96,10 +96,13 @@ def portada(fecha, n, fuente=None, salida=None):
     # oscurece arriba (texto) y abajo (rótulo) para que se lea sobre cualquier fondo
     g = Image.linear_gradient("L").resize((W, H))
     capa = Image.new("RGBA", (W, H), (6, 10, 22, 255))
-    capa.putalpha(g.point(lambda v: int(110 + 0.35 * v)))   # 3-dic-2026: más oscuro, que mande la cara
+    # 13-dic-2026 (portada de los árbitros en el CTA): "portada_claro" en el guion, la imagen manda (velo suave)
+    claro = bool(S.get("portada_claro"))
+    capa.putalpha(g.point((lambda v: int(30 + 0.2 * v)) if claro else (lambda v: int(110 + 0.35 * v))))
     lienzo.alpha_composite(capa)
     arriba = Image.new("RGBA", (W, 760), (6, 10, 22, 255))
-    arriba.putalpha(Image.linear_gradient("L").rotate(180).resize((W, 760)).point(lambda v: int(v * 0.75)))
+    arriba.putalpha(Image.linear_gradient("L").rotate(180).resize((W, 760)).point(
+        (lambda v: int(v * 0.3)) if claro else (lambda v: int(v * 0.75))))
     lienzo.alpha_composite(arriba, (0, 0))
     # personas (la cara, intacta: solo se escala)
     _, _, pols = P.catalogo()
@@ -150,7 +153,8 @@ def portada(fecha, n, fuente=None, salida=None):
     d.rectangle([0, 12, W, 18], fill=P.AMARILLO + (255,))
     fm = P.fuente("Inter-Black.ttf", 40)
     # 29-nov-2026: el fútbol va en su propio canal, Grada 47: nunca la marca de El Hoyformativo
-    m1, m2, c2 = (("GRADA ", "47", (150, 240, 30)) if any(str(a).endswith("-futbol") for a in sys.argv[1:])
+    m1, m2, c2 = (("GRADA ", "47", (150, 240, 30)) if str(fecha).endswith("-futbol") or
+                  any(str(a).endswith("-futbol") for a in sys.argv[1:])
                   else ("EL HOY ", "FORMATIVO", P.AMARILLO))
     d.text((W // 2 - fm.getlength(m1 + m2) / 2, 70), m1, font=fm, fill=BLANCO + (255,), anchor="lm")
     d.text((W // 2 - fm.getlength(m1 + m2) / 2 + fm.getlength(m1), 70), m2, font=fm,
@@ -163,7 +167,9 @@ def portada(fecha, n, fuente=None, salida=None):
     if any(P._n(frase) in c for c in citas):
         frase = "«" + frase + "»"
     limite = (top_cabeza if gente else int(H * 0.62)) - 40
-    y0 = 150
+    y0 = int(S.get("portada_y") or 150)               # 13-dic-2026: la frase más abajo (p. ej. bajo un rótulo del fondo)
+    if S.get("portada_y"):
+        limite = max(limite, y0 + 420)
     # 5-dic-2026 (el usuario, portada «Se vende»: «un se vende más grande y una fuente más impactante»):
     # "portada_estilo": "cartel" -> frase corta en mayúsculas, letra Anton (condensada y gruesa) y mucho más grande
     cartel = S.get("portada_estilo") == "cartel"
