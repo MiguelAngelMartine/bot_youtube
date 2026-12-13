@@ -761,6 +761,39 @@ def _huecos_de_escena(tramos, audio, sr, t_ini):
     return np.concatenate(trozos), extra
 
 
+# 13-dic-2026 (el usuario: «dos victimismos al final, como si fuera Gollum con el anillo hablando solo»): voz más aguda,
+# rasposa, con eco corto y más baja. No cambia la duración (los tiempos de las palabras siguen valiendo).
+SUSURRO = ("asetrate=48000*1.12,aresample=48000,atempo=0.893,highpass=f=350,lowpass=f=7000,"
+           "acrusher=bits=10:mix=0.25,aecho=0.8:0.55:45|90:0.35|0.2,volume=0.6")
+
+
+def susurro(wav, tramos, desde):
+    """Aplica SUSURRO a la voz desde la palabra «desde» (la última vez que sale) hasta el final del wav."""
+    import imageio_ffmpeg
+    FF = imageio_ffmpeg.get_ffmpeg_exe()
+    claves = [re.sub(r"[^\w]", "", _n(x)) for x in desde.split()]
+    claves = [c for c in claves if c]
+    pal = [(re.sub(r"[^\w]", "", _n(w)), a) for g in tramos for w, a, b in (g.get("pal") or [])]
+    t0 = None                                          # la ÚLTIMA vez que sale la frase entera
+    for k in range(len(pal) - len(claves) + 1):
+        if [x for x, _ in pal[k:k + len(claves)]] == claves:
+            t0 = pal[k][1]
+    if t0 is None:
+        print(f"AVISO susurro: no encuentro «{desde}»")
+        return
+    wav = Path(wav)
+    ini, efe, out = wav.with_name("s_ini.wav"), wav.with_name("s_efe.wav"), wav.with_name("s_out.wav")
+    corte = max(0.0, t0 - 0.12)
+    subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(wav), "-t", f"{corte:.3f}", str(ini)], check=True)
+    subprocess.run([FF, "-y", "-loglevel", "error", "-ss", f"{corte:.3f}", "-i", str(wav), "-af", SUSURRO, "-ar", "48000",
+                    "-ac", "2", "-c:a", "pcm_s16le", str(efe)], check=True)
+    subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(ini), "-i", str(efe), "-filter_complex",
+                    "[0:a][1:a]concat=n=2:v=0:a=1[o]", "-map", "[o]", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le",
+                    str(out)], check=True)
+    out.replace(wav)
+    ini.unlink(missing_ok=True); efe.unlink(missing_ok=True)
+
+
 def locuta_tramos(tramos, tmp, t_ini=0.0):
     import voz
     if getattr(voz, "LECTURA_ENTERA", False):
@@ -3181,6 +3214,8 @@ def short(fecha, n):
             print(f"(Telegram: {e})")
     _ordena_lados(tr)
     total, env = locuta_tramos(tr, tmp)
+    if S.get("susurro_final"):                         # 13-dic-2026: «victimismo… victimismo…», como quien habla solo
+        susurro(tmp / "voz.wav", tr, S["susurro_final"])
     total += 1.2
     cifras = _cifras(S.get("cifras") or [], tr)
     fondos, _, _ = catalogo()
