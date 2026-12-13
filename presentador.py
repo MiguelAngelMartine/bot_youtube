@@ -687,8 +687,13 @@ def _locuta_entero(tramos, tmp, t_ini=0.0):
                 sr, ch = w.getframerate(), w.getnchannels()
                 x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, ch)
         amp = np.abs(x[:, 0].astype(np.int32))
-        fin = int(np.nonzero(amp > 300)[0][-1]) + int(0.08 * sr) if (amp > 300).any() else len(x)
-        x = x[:min(len(x), fin)]
+        # 13-dic-2026 (el usuario: «cuando dice temperatura y día suena muy abrupto»): la cola tras la última sílaba
+        # pasa de 0,08 s a 0,25 s con un fundido corto, para que la última palabra respire y no corte en seco
+        fin = int(np.nonzero(amp > 300)[0][-1]) + int(0.25 * sr) if (amp > 300).any() else len(x)
+        x = x[:min(len(x), fin)].copy()
+        if len(x) > int(0.15 * sr):
+            nf_ = int(0.15 * sr)
+            x[-nf_:] = (x[-nf_:].astype(np.float32) * np.linspace(1, 0, nf_)[:, None]).astype(np.int16)
         i = 0
         for g in bl:
             n = len(g["di"].split())
@@ -769,8 +774,13 @@ def locuta_tramos(tramos, tmp, t_ini=0.0):
             x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, ch)
         # recorta el silencio del final (la pausa la ponemos nosotros, medida)
         amp = np.abs(x[:, 0].astype(np.int32))
-        fin = int(np.nonzero(amp > 300)[0][-1]) + int(0.08 * sr) if (amp > 300).any() else len(x)
-        x = x[:min(len(x), fin)]
+        # 13-dic-2026 (el usuario: «cuando dice temperatura y día suena muy abrupto»): la cola tras la última sílaba
+        # pasa de 0,08 s a 0,25 s con un fundido corto, para que la última palabra respire y no corte en seco
+        fin = int(np.nonzero(amp > 300)[0][-1]) + int(0.25 * sr) if (amp > 300).any() else len(x)
+        x = x[:min(len(x), fin)].copy()
+        if len(x) > int(0.15 * sr):
+            nf_ = int(0.15 * sr)
+            x[-nf_:] = (x[-nf_:].astype(np.float32) * np.linspace(1, 0, nf_)[:, None]).astype(np.int16)
         dur = len(x) / sr
         g.update({"t0": t, "t1": t + dur, "pal": [(p[2], t + p[0], t + p[1]) for p in pal]})
         sig = tramos[k + 1] if k + 1 < len(tramos) else None
