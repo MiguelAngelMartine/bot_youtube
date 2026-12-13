@@ -491,7 +491,15 @@ class Jornada:
             import prevuelo_voz as PV
             G = json.loads(ep.read_text(encoding="utf-8"))
             lista = []
-            for s_ in G.get("secciones", []):
+            import voz as _voz
+            secs = G.get("secciones", [])
+            if _voz.motor() == "gemini":                    # 13-dic-2026: todo el largo en una petición (cuota), con el
+                import coletillas as _COL                   # MISMO texto que montará presentador.largo (sin el sumario
+                secs_m = [s_ for s_ in secs if not any((p.get("ve") or {}).get("tipo") == "sumario"   # y sin «¡!»):
+                                                      for p in s_.get("pasos", []))]                   # misma toma
+                secs = [{"titulo": "largo", "pasos": [{"di": " ".join(_COL.sin_exclamaciones(
+                    " ".join(p.get("di", "") for p in s_.get("pasos", [])).strip()) for s_ in secs_m)}]}]
+            for s_ in secs:
                 txt = " ".join(p.get("di", "") for p in s_.get("pasos", []))
                 if txt.strip():
                     v = PV.revisa(txt)

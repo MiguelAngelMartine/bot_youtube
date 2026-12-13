@@ -341,7 +341,8 @@ def clave_de(pasos, tono_seccion, modo, cola):
         extra.append("comillas en frase")
     if sin_comas(texto) != texto:
         extra.append("sin comas")
-    return hashlib.sha1(json.dumps([[p["di"], p.get("entona")] for p in pasos] + [tono_seccion, modo, cola, VERSION_VOZ,
+    norm = (lambda t: " ".join(t.split())) if motor() == "gemini" else (lambda t: t)   # 13-dic-2026: mismo texto, misma toma
+    return hashlib.sha1(json.dumps([[norm(p["di"]), p.get("entona")] for p in pasos] + [tono_seccion, modo, cola, VERSION_VOZ,
                         motor(), dicc_de(texto)] + cfg + extra, ensure_ascii=False).encode()).hexdigest()[:20]
 
 

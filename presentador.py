@@ -647,13 +647,45 @@ def _locuta_entero(tramos, tmp, t_ini=0.0):
     if cur:
         bloques.append(cur)
     sr, ch, trozos, t = 48000, 2, [], t_ini
+    grabado = {}
+    if voz.motor() == "gemini" and len(bloques) > 1:
+        # 13-dic-2026 (cuota gratuita de Gemini, ~10 peticiones al día por clave): los bloques seguidos van en UNA
+        # petición (hasta ~500 palabras) y el audio se corta por las palabras de cada bloque; la pausa entre secciones
+        # se pone igual que antes. El control de voz pide exactamente el mismo texto: misma toma, de la caché.
+        grupos, cur, n_ = [], [], 0
+        for k, bl in enumerate(bloques):
+            nw = sum(len(g["di"].split()) for g in bl)
+            if cur and n_ + nw > 500:
+                grupos.append(cur); cur, n_ = [], 0
+            cur.append(k); n_ += nw
+        if cur:
+            grupos.append(cur)
+        for gi, ks in enumerate(grupos):
+            wav = tmp / f"grupo_{gi:03d}.wav"
+            texto = " ".join(" ".join(g["di"] for g in bloques[k]) for k in ks)
+            pal, _ = voz.locuta([{"di": texto}], "normal", wav, cola=0.0)
+            with wave.open(str(wav)) as w:
+                sr, ch = w.getframerate(), w.getnchannels()
+                x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, ch)
+            i = 0
+            for j, k in enumerate(ks):
+                nw = sum(len(g["di"].split()) for g in bloques[k])
+                ps = pal[i:i + nw]
+                sig = pal[i + nw] if i + nw < len(pal) else None
+                a_ = max(0.0, ps[0][0] - 0.05) if j else 0.0
+                b_ = min(sig[0] - 0.02, ps[-1][1] + 0.12) if sig else len(x) / sr
+                grabado[k] = (x[int(a_ * sr):int(b_ * sr)], [(p0 - a_, p1 - a_, w_) for p0, p1, w_ in ps])
+                i += nw
     for k, bl in enumerate(bloques):
-        wav = tmp / f"bloque_{k:03d}.wav"
-        texto = " ".join(g["di"] for g in bl)
-        pal, _ = voz.locuta([{"di": texto}], "normal", wav, cola=0.0)
-        with wave.open(str(wav)) as w:
-            sr, ch = w.getframerate(), w.getnchannels()
-            x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, ch)
+        if k in grabado:
+            x, pal = grabado[k]
+        else:
+            wav = tmp / f"bloque_{k:03d}.wav"
+            texto = " ".join(g["di"] for g in bl)
+            pal, _ = voz.locuta([{"di": texto}], "normal", wav, cola=0.0)
+            with wave.open(str(wav)) as w:
+                sr, ch = w.getframerate(), w.getnchannels()
+                x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, ch)
         amp = np.abs(x[:, 0].astype(np.int32))
         fin = int(np.nonzero(amp > 300)[0][-1]) + int(0.08 * sr) if (amp > 300).any() else len(x)
         x = x[:min(len(x), fin)]
