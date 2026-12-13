@@ -35,6 +35,15 @@ IMAGEN = "eq=contrast=1.04:saturation=1.07,unsharp=5:5:0.35:5:5:0"
 LUFS, PICO, LRA = -14, -1.5, 11
 
 
+def _imagen():
+    """13-dic-2026 (prueba «salto de calidad», EH_1440=1): se sube a 1440x2560. YouTube da a los vídeos de más de 1080p
+    un códec y una tasa mejores, y en el móvil los textos y las caras llegan más limpios."""
+    import os
+    if os.environ.get("EH_1440") == "1":
+        return "scale=1440:2560:flags=lanczos," + IMAGEN
+    return IMAGEN
+
+
 def _mezcla(pistas, k=0):
     """Entradas y grafo de la mezcla; k = cuántas entradas van antes (el vídeo)."""
     entradas = []
@@ -63,7 +72,7 @@ def postpro(fecha, n, salida=None):
             f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
             "linear=true")
     subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(mp4), *entradas, "-filter_complex",
-                    grafo + f";[mx]{norm},aresample=48000[a];[0:v]{IMAGEN}[vo]",
+                    grafo + f";[mx]{norm},aresample=48000[a];[0:v]{_imagen()}[vo]",
                     "-map", "[vo]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "16",
                     "-profile:v", "high", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k",
                     "-movflags", "+faststart", "-shortest", str(salida)], check=True)

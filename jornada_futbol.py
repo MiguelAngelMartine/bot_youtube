@@ -39,7 +39,9 @@ sys.path.insert(0, str(RAIZ / "futbol"))
 import fuentes as F                                     # noqa: E402  (futbol/fuentes.py)
 
 CATALOGO = RAIZ / "futbol" / "imagenes"
-ENV_MONTAJE = {**os.environ, "EH_IMAGENES": "futbol/imagenes", "EH_SIN_MARCA": "1", "EH_VELO": "1", "EH_SIN_FIGURA_IA": "1"}
+ENV_MONTAJE = {**os.environ, "EH_IMAGENES": "futbol/imagenes", "EH_SIN_MARCA": "1", "EH_VELO": "1", "EH_SIN_FIGURA_IA": "1",
+               "EH_VOZ_GEMINI": "1"}   # 13-dic-2026 (el usuario): voz Orus de Gemini (gratis); Tristán si Gemini falla
+os.environ.setdefault("EH_VOZ_GEMINI", "1")           # también el control de voz que se hace aquí dentro (prevuelo_voz)
 CLAUDE_MIN = 30 * 60
 
 PRENSA_MADRID = {"Marca", "AS", "AS · Primera", "Defensa Central"}

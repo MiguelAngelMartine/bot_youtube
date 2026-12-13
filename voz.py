@@ -114,11 +114,17 @@ _MOTOR = None
 
 
 def motor():
-    """'azure' (siempre en produccion) o 'edge' (solo con VOZ_PRUEBA_EDGE=1). Se decide una vez por proceso."""
+    """'azure' (siempre en produccion) o 'edge' (solo con VOZ_PRUEBA_EDGE=1). Se decide una vez por proceso.
+    13-dic-2026 (prueba «salto de calidad»): 'gemini' con EH_VOZ_GEMINI=1 (voz Orus de Gemini TTS, gratis, dirigida)."""
     global _MOTOR
     if _MOTOR:
         return _MOTOR
     import os
+    # 13-dic-2026 (el usuario: «quiero que la voz sea Orus»): Grada 47 usa Orus (jornada_futbol.ENV_MONTAJE); el canal de
+    # política sigue con Tristán hasta que el usuario diga otra cosa
+    if os.environ.get("EH_VOZ_GEMINI") == "1":
+        _MOTOR = "gemini"
+        return _MOTOR
     if os.environ.get("VOZ_PRUEBA_EDGE") == "1":
         print("  AVISO voz: VOZ_PRUEBA_EDGE=1, voz de pruebas (Alvaro, NO monetizable: no subir)", file=sys.stderr, flush=True)
         _MOTOR = "edge"
@@ -325,7 +331,8 @@ def clave_de(pasos, tono_seccion, modo, cola):
     import hashlib
     import json
     texto = " ".join(p["di"] for p in pasos)
-    cfg = [AZURE_VOZ, AZURE_TEMP, AZURE_VEL, RADIO, AZURE_TEMP_CIERRE, RITMO, RITMO_TOL] if motor() == "azure" else []
+    cfg = [AZURE_VOZ, AZURE_TEMP, AZURE_VEL, RADIO, AZURE_TEMP_CIERRE, RITMO, RITMO_TOL] if motor() == "azure" else \
+        ([GEMINI_MODELO, GEMINI_VOZ, GEMINI_DIR, RITMO] if motor() == "gemini" else [])
     extra = [["pausas citas", PAUSA_FIN_CITA, PAUSA_INI_CITA]] if pausas_citas(texto) != texto else []
     if LECTURA_ENTERA:
         extra.append("lectura entera")
@@ -483,21 +490,114 @@ def locuta(pasos, tono_seccion, wav_salida, modo="plano", cola=0.7):
     # lleva la config, VERSION_VOZ y las palabras del diccionario que salen en el texto.
     clave = clave_de(pasos, tono_seccion, modo, cola)
     wav_c, meta_c = CACHE / f"{clave}.wav", CACHE / f"{clave}.json"
+    if motor() == "gemini" and not (wav_c.exists() and meta_c.exists()):
+        try:                                       # 13-dic-2026: si Gemini falla (cuota gratuita agotada), Tristán
+            return _guarda(clave, *_locuta(pasos, tono_seccion, wav_salida, modo, cola), wav_salida)
+        except Exception as e:
+            global _MOTOR
+            print(f"  AVISO voz: Gemini no ha podido ({type(e).__name__}: {e}); se usa Tristán", file=sys.stderr)
+            _MOTOR = None
+            import os
+            os.environ["EH_VOZ_GEMINI"] = "0"
+            return locuta(pasos, tono_seccion, wav_salida, modo, cola)
     if wav_c.exists() and meta_c.exists():
         shutil.copyfile(wav_c, wav_salida)
         m = json.loads(meta_c.read_text(encoding="utf-8"))
         return [tuple(x) for x in m["palabras"]], m["dur"]
-    palabras, dur = _locuta(pasos, tono_seccion, wav_salida, modo, cola)
+    return _guarda(clave, *_locuta(pasos, tono_seccion, wav_salida, modo, cola), wav_salida)
+
+
+def _guarda(clave, palabras, dur, wav_salida):
+    import json
+    import shutil
     CACHE.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(wav_salida, wav_c)
-    meta_c.write_text(json.dumps({"palabras": palabras, "dur": dur}, ensure_ascii=False), encoding="utf-8")
+    shutil.copyfile(wav_salida, CACHE / f"{clave}.wav")
+    (CACHE / f"{clave}.json").write_text(json.dumps({"palabras": [(float(a), float(b), w) for a, b, w in palabras],
+                                                     "dur": float(dur)}, ensure_ascii=False), encoding="utf-8")
     return palabras, dur
+
+
+# 13-dic-2026 (el usuario, tras oír tres voces de Gemini frente a Tristán: «Orus es la mejor»): voz de Gemini TTS, en la
+# capa gratuita (las dos claves de gem.py), con dirección de actor en el propio encargo.
+GEMINI_MODELO = "gemini-3.8-flash-tts"
+GEMINI_VOZ = "Orus"
+GEMINI_DIR = ("Lee como un presentador deportivo de televisión de Madrid, España, con acento castellano peninsular "
+              "(nada de acento latinoamericano: distinción de la z y la c). Tono de sorna e incredulidad, irónico y "
+              "afilado, como quien no se cree lo que está contando. Ritmo ágil y continuo de vídeo corto de YouTube, "
+              "sin pausas largas: solo una pausa breve antes del remate final. Énfasis en las cifras. Texto:\n\n")
+
+
+def _gemini_wav(texto, wav):
+    """Pide la voz a Gemini TTS y la escribe en wav (tal como llega: WAV o PCM de 24 kHz)."""
+    import base64
+    import gem
+    import wave as _w
+    error = ""
+    for intento in range(3):
+        for k in gem._claves():
+            body = {"contents": [{"parts": [{"text": GEMINI_DIR + texto}]}],
+                    "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                        "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOZ}}}}}
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODELO}:generateContent",
+                                  params={"key": k}, json=body, timeout=300)
+                if not r.ok:
+                    error = f"{r.status_code} {r.text[:120]}"
+                    continue
+                d = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                raw = base64.b64decode(d["data"])
+                if raw[:4] == b"RIFF":
+                    Path(wav).write_bytes(raw)
+                else:
+                    with _w.open(str(wav), "wb") as w:
+                        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(raw)
+                return
+            except (requests.RequestException, KeyError, IndexError, ValueError) as e:
+                error = type(e).__name__
+        time.sleep((5, 20, 0)[intento])
+    raise RuntimeError(f"Gemini no ha generado la voz: {error}")
+
+
+def _texto_gemini(texto):
+    """Lo que se le escribe distinto a la voz (ESCRIBE: «Gaspár», «Rácin»), solo si no cambia el número de palabras
+    (los tiempos de cada palabra se sacan del texto original)."""
+    for pal, alias in ESCRIBE.items():
+        if len(str(alias).split()) == len(pal.split()):
+            texto = re.sub(r"(?<![\wÁÉÍÓÚÑáéíóúñ])" + re.escape(pal) + r"(?![\wÁÉÍÓÚÑáéíóúñ])", str(alias), texto)
+    return texto
+
+
+def _locuta_gemini(pasos, wav_salida, cola):
+    texto = " ".join(p["di"] for p in pasos)
+    wav_salida = Path(wav_salida)
+    crudo, w48 = Path(f"{wav_salida}.gem.wav"), Path(f"{wav_salida}.48.wav")
+    _gemini_wav(_texto_gemini(texto), crudo)
+    subprocess.run([V1.FF, "-y", "-loglevel", "error", "-i", str(crudo), "-ar", "48000", "-ac", "2", str(w48)], check=True)
+    sr = 48000
+    pal = a_silencios(pausas.lee(w48)[0], sr, alinea(w48, texto))
+    v = ritmo_de(pal)
+    if v and v < RITMO * 0.93:                         # más lenta que Tristán: se acelera sin cambiar el tono
+        f = min(1.3, RITMO / v)
+        subprocess.run([V1.FF, "-y", "-loglevel", "error", "-i", str(crudo), "-af", f"atempo={f:.3f}", "-ar", "48000",
+                        "-ac", "2", str(w48)], check=True)
+        pal = a_silencios(pausas.lee(w48)[0], sr, alinea(w48, texto))
+        print(f"  voz Gemini: {v:.1f} síl/s → ×{f:.2f}", file=sys.stderr)
+    x, _ = pausas.lee(w48)
+    ini = max(0.0, pal[0][0] - 0.05) if pal else 0.0
+    fin = min(len(x) / sr, pal[-1][1] + 0.18) if pal else len(x) / sr
+    x = x[int(ini * sr):int(fin * sr)]
+    palabras = [(a - ini, b - ini, w) for a, b, w in pal]
+    pausas.escribe(wav_salida, np.concatenate([x, np.zeros((int(cola * sr), 2), dtype=np.float32)]), sr)
+    crudo.unlink(missing_ok=True); w48.unlink(missing_ok=True)
+    return palabras, len(x) / sr + cola
 
 
 def _locuta(pasos, tono_seccion, wav_salida, modo="plano", cola=0.7):
     """pasos: lista de {"di": ..., "entona"?: ...}. Escribe wav_salida (48 kHz estereo) y devuelve (palabras, duracion).
     modo: "plano" (ELEGIDO POR EL USUARIO: voz de la muestra 1 en todo, sin entonacion; solo pausas B), "seccion" (sobrios graves),
     "contexto" (cada frase con su registro) o "plano" (todo normal). cola: silencio al final de la seccion."""
+    if motor() == "gemini":
+        return _locuta_gemini(pasos, wav_salida, cola)
     wav_salida = Path(wav_salida)
     tmp = wav_salida.with_suffix("")
     trozos = []                                    # (texto, registro)

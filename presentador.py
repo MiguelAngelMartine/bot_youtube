@@ -23,6 +23,9 @@ import sys
 import time
 import unicodedata
 import wave
+import linecache
+linecache.getlines(__file__)   # 13-dic-2026: el revisor de imagen identifica cada elemento por su línea de código; se
+#                                guarda el texto al arrancar, así editar el fichero con un render en marcha no lo confunde
 from pathlib import Path
 
 import numpy as np
@@ -55,6 +58,49 @@ ALTO_COLUMNAS = 920 if ZONAS_SEGURAS else 1040
 # lo cercano se mueve más que lo lejano), personajes con la misma luz que el fondo y desenfoque de movimiento en los golpes
 CINE = os.environ.get("EH_CINE") == "1"
 TONO_FIG = ""                                          # el tono de la historia, también para las figuras de las escenas
+
+
+BANDA_SR = 640                                         # ancho (px del original) de la franja que se ve en vertical
+
+
+def _nitido(ruta, banda=BANDA_SR):
+    """13-dic-2026: los fondos miden 1672x941 y en vertical se ampliaban al doble (borrosos). Se amplía x2 con IA
+    (Swin2SR ligero, en CPU, por trozos de 256 px con solape; ~8 min la primera vez) SOLO la franja central que se ve en
+    un Short, y se guarda en la caché. Devuelve (imagen x2, x0 de la franja en el original)."""
+    import hashlib
+    import numpy as np
+    ruta = Path(ruta)
+    im = Image.open(ruta).convert("RGB")
+    x0 = max(0, (im.width - banda) // 2)
+    clave = hashlib.sha1(f"{ruta.resolve()}:{ruta.stat().st_mtime_ns}:{banda}".encode()).hexdigest()[:16]
+    cache = RAIZ / "cache" / "nitido" / f"{clave}.png"
+    if cache.exists():
+        return Image.open(cache).convert("RGB"), x0
+    import torch
+    from transformers import Swin2SRForImageSuperResolution
+    from transformers import Swin2SRImageProcessorPil as Proc
+    torch.set_num_threads(max(1, (os.cpu_count() or 2)))
+    m = "caidas/swin2SR-lightweight-x2-64"
+    proc, mod = Proc.from_pretrained(m), Swin2SRForImageSuperResolution.from_pretrained(m).eval()
+    src = im.crop((x0, 0, x0 + min(banda, im.width), im.height))
+    T, S_ = 256, 16
+    out = np.zeros((src.height * 2, src.width * 2, 3), np.float32)
+    for y in range(0, src.height, T - 2 * S_):
+        for x in range(0, src.width, T - 2 * S_):
+            a, b = max(0, x - S_), max(0, y - S_)
+            tile = src.crop((a, b, min(src.width, a + T), min(src.height, b + T)))
+            with torch.no_grad():
+                r = mod(**proc(tile, return_tensors="pt")).reconstruction
+            r = r.squeeze().clamp(0, 1).permute(1, 2, 0).numpy()[: tile.height * 2, : tile.width * 2]
+            # se pega solo el centro del trozo (el solape se descarta: sin costuras)
+            ix0, iy0 = (x - a) * 2, (y - b) * 2
+            w_ = min(T - 2 * S_, src.width - x) * 2
+            h_ = min(T - 2 * S_, src.height - y) * 2
+            out[y * 2:y * 2 + h_, x * 2:x * 2 + w_] = r[iy0:iy0 + h_, ix0:ix0 + w_]
+    res = Image.fromarray((out * 255).round().astype(np.uint8))
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    res.save(cache)
+    return res, x0
 
 
 def _profundidad(ruta):
@@ -961,8 +1007,16 @@ class Escena:
         self.sombras = {}
         # fondos (uno por tramo, con fundido al cambiar)
         self.fondos = {}
+        self._banda = {}
         for f in set(fondos_tr):
             im = Image.open(f).convert("RGB")
+            if CINE and vertical and im.width > im.height:    # 13-dic-2026: franja central ampliada x2 con IA
+                try:
+                    sr, x0 = _nitido(f)
+                    self._banda[f] = (x0, sr.width / 2)
+                    im = sr
+                except Exception as e:
+                    print(f"(fondo sin ampliar {Path(f).name}: {type(e).__name__}: {e})")
             k = max(W / im.width, H / im.height) * 1.06
             self.fondos[f] = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
         self.fondo_tr = fondos_tr
@@ -972,7 +1026,11 @@ class Escena:
             import numpy as np
             for f, im in self.fondos.items():
                 try:
-                    d = cv2.resize(_profundidad(f).astype("float32"), im.size, interpolation=cv2.INTER_CUBIC)
+                    d = _profundidad(f).astype("float32")
+                    if f in self._banda:              # la misma franja que el fondo ampliado
+                        x0_, an_ = self._banda[f]
+                        d = d[:, int(x0_):int(x0_ + an_)]
+                    d = cv2.resize(d, im.size, interpolation=cv2.INTER_CUBIC)
                     self.prof[f] = (np.asarray(im), cv2.GaussianBlur(d, (0, 0), 9))
                 except Exception as e:
                     print(f"(sin profundidad para {Path(f).name}: {type(e).__name__}: {e})")
@@ -2112,6 +2170,8 @@ def _columnas_en(e, t):
             if abs(yb - ya) >= 2:
                 d.rounded_rectangle((cx - an / 2, ya, cx + an / 2, yb), 12, outline=AMARILLO + (255,), width=7)
         txt = ("+" if v > 0 else ("−" if v < 0 else "")) + f"{abs(v) * min(1.0, fr_):.0f}"
+        if e.get("formato") == "euros":               # 13-dic-2026: cantidades de dinero («145.000 €», sin signo)
+            txt = f"{int(round(abs(v) * min(1.0, fr_))):,}".replace(",", ".") + " €"
         fv_ = fuente("Inter-Black.ttf", 96) if dest else fv
         d.text((cx, (ya if v >= 0 else y_cero) - 14), txt, font=fv_,
                fill=(AMARILLO if dest else (255, 255, 255)) + (255,), anchor="ms")
