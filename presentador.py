@@ -2274,6 +2274,8 @@ def _columnas_en(e, t):
         if e.get("formato") == "euros":               # 13-dic-2026: cantidades de dinero («145.000 €», sin signo)
             txt = f"{int(round(abs(v) * min(1.0, fr_))):,}".replace(",", ".") + " €"
         fv_ = fuente("Inter-Black.ttf", 96) if dest else fv
+        while fv_.getlength(txt) > hueco - 16 and fv_.size > 34:   # 13-dic-2026: «300.000 €» cabe en su columna
+            fv_ = fuente("Inter-Black.ttf", fv_.size - 4)
         d.text((cx, (ya if v >= 0 else y_cero) - 14), txt, font=fv_,
                fill=(AMARILLO if dest else (255, 255, 255)) + (255,), anchor="ms")
         esc_ = _escudo(col.get("escudo"), 96 if dest else 84)
@@ -3270,6 +3272,11 @@ def short(fecha, n):
                 if e["tipo"] == "mencion":           # 12-dic-2026: el golpe cae encima del personaje nombrado
                     continue                         # (los dos a la vez: Adeyemi no desaparecía por «PISCINAZO»)
                 if a >= e["t1"] or b <= e["t0"] - 0.05:
+                    continue
+                if a >= e["t1"] - 0.3:               # 13-dic-2026 (fallo real: «CORREO VACÍO» rozaba por 0,04 s el
+                    a = e["t1"] + 0.02                # final de la escena y desaparecía): espera a que acabe
+                    if b - a < 0.8:
+                        return None
                     continue
                 if a < e["t0"] - 0.7:
                     b = e["t0"] - 0.05
