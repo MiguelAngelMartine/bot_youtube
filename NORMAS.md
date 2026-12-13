@@ -196,8 +196,9 @@ Referencia: `dia/2026-11-22/shorts/short_1.json` (Morant y las «cuatro bofetada
 - **Grada 47 habla con Orus** (13-dic-2026, el usuario tras una prueba A/B de tres voces de Gemini frente a Tristán:
   «Orus es la mejor»; «quiero que la voz sea Orus»). Voz Orus de Gemini TTS (`gemini-3.8-flash-tts`, capa gratuita con
   las dos claves de `gem.py`), dirigida en el propio encargo: presentador deportivo de Madrid, acento castellano, sorna e
-  incredulidad, ritmo ágil sin pausas largas, pausa breve antes del remate, énfasis en las cifras (`voz.GEMINI_DIR`). Si
-  sale más lenta que Tristán se acelera sin cambiar el tono. Si Gemini falla (cuota), se usa Tristán y queda aviso en el
+  incredulidad, ritmo ágil de Short con pausas dramáticas antes de los remates y énfasis en las cifras: EXACTAMENTE el
+  encargo de la muestra aprobada (`voz.GEMINI_DIR`), sin acelerarla después (el usuario: Orus tal cual la muestra; no se
+  cambia sin prueba de oído). Si Gemini falla (cuota), se usa Tristán y queda aviso en el
   registro. `jornada_futbol.py` la activa (`EH_VOZ_GEMINI=1`); El Hoyformativo sigue con Tristán. El diccionario de
   pronunciación de fonemas no se aplica a Orus (solo las sustituciones escritas de una palabra, como «Gaspár»).
 - **Tristán HD de Azure** (`es-ES-Tristan:DragonHDLatestNeural`), **temperatura 1,2**, **velocidad +8 %** (22-nov-2026, el usuario: «un punto más de

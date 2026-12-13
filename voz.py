@@ -522,9 +522,9 @@ def _guarda(clave, palabras, dur, wav_salida):
 GEMINI_MODELO = "gemini-3.8-flash-tts"
 GEMINI_VOZ = "Orus"
 GEMINI_DIR = ("Lee como un presentador deportivo de televisión de Madrid, España, con acento castellano peninsular "
-              "(nada de acento latinoamericano: distinción de la z y la c). Tono de sorna e incredulidad, irónico y "
-              "afilado, como quien no se cree lo que está contando. Ritmo ágil y continuo de vídeo corto de YouTube, "
-              "sin pausas largas: solo una pausa breve antes del remate final. Énfasis en las cifras. Texto:\n\n")
+              "(nada de acento latinoamericano: ceceo/distinción de la z y la c, «vosotros»). Tono de sorna e incredulidad, "
+              "irónico y afilado, como quien no se cree lo que está contando; ritmo ágil de Short, con pausas dramáticas "
+              "antes de los remates y énfasis en las cifras. Texto:\n\n")   # LA DE LA MUESTRA APROBADA: no tocar sin prueba
 
 
 def _gemini_wav(texto, wav):
@@ -576,7 +576,7 @@ def _locuta_gemini(pasos, wav_salida, cola):
     sr = 48000
     pal = a_silencios(pausas.lee(w48)[0], sr, alinea(w48, texto))
     v = ritmo_de(pal)
-    if v and v < RITMO * 0.93:                         # más lenta que Tristán: se acelera sin cambiar el tono
+    if False and v and v < RITMO * 0.93:               # 13-dic-2026 (el usuario): Orus tal cual, sin acelerar
         f = min(1.3, RITMO / v)
         subprocess.run([V1.FF, "-y", "-loglevel", "error", "-i", str(crudo), "-af", f"atempo={f:.3f}", "-ar", "48000",
                         "-ac", "2", str(w48)], check=True)
