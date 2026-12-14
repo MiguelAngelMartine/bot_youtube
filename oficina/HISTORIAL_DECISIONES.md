@@ -331,3 +331,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 13-dic-2026: tres pruebas de Tristán con el guion de Negreira (A como siempre, B con pausas y cifras lentas, C como B con temperatura 1,5); el usuario elige la C como voz estándar.
 - 13-dic-2026: tras «le falta ritmo tiktok» en la voz del Short de Tebas, el usuario elige la V3 (+16 %, temperatura 1,5, cifras más lentas, sin pausas añadidas) para todos los vídeos de los dos canales.
 - 14-dic-2026: las menciones de personajes en los Shorts duran 2,5-4,5 s (el usuario: «salen y se van muy rápido»).
+- 14-dic-2026: control previo `previo.py` antes de cada montaje (escenas que se caerán, personajes sin hueco, frases atropelladas): el usuario, tras tres montajes repetidos del Short de Moncayola.

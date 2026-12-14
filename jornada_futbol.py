@@ -580,6 +580,9 @@ class JornadaFutbol:
         listos = []
         for n in hechos:
             mp4 = self.dia / "shorts" / f"short_{n}.mp4"
+            # 14-dic-2026 (el usuario: «el control de calidad debería detectarlo, ya que tarda tanto en montar»): control
+            # previo en segundos (escenas que se caerán, personajes sin hueco, frases que la voz leerá atropelladas)
+            self.py("previo.py", self.f, n, "--telegram", log="shorts.log", env=ENV_MONTAJE, timeout=600)
             if self.py("presentador.py", self.f, n, log="shorts.log", env=ENV_MONTAJE, timeout=2400) != 0 or not mp4.exists():
                 self.parte(f"short_{n}: FALLO al montar (mira shorts.log)")
                 continue
