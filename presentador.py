@@ -1884,6 +1884,7 @@ def _muelle(dt, w=22.0, z=0.38):
 
 
 ESTALLIDO = 0.6                                        # s que dura el estallido de una gráfica al aterrizar
+BRILLOS_GRAFICAS = os.environ.get("EH_BRILLOS") == "1"  # 14-dic-2026: apagados por defecto (el usuario: sin brillos)
 
 
 def _estallidos(escenas):
@@ -2305,7 +2306,7 @@ def _columnas_en(e, t):
         an = ancho * (1.25 if dest else 1.0)
         alto = v * escala * fr_
         ya, yb = sorted((y_cero - alto, y_cero))
-        if dest and abs(yb - ya) >= 2:            # resplandor rojo detrás de la columna de la anomalía
+        if BRILLOS_GRAFICAS and dest and abs(yb - ya) >= 2:   # resplandor rojo (apagado: el usuario, sin brillos)
             glow = Image.new("RGBA", pan.size, (0, 0, 0, 0))
             ImageDraw.Draw(glow).rounded_rectangle((cx - an / 2 - 24, ya - 24, cx + an / 2 + 24, yb), 26,
                                                    fill=(255, 40, 40, 160))
@@ -2414,7 +2415,7 @@ def _duelo_en(e, t):
         fr_ = _back((t - tc) / 0.7) if dest else ease(min(1.0, (t - tc) / 0.5))
         alto = max(6, v * escala * fr_)
         ya = bot - alto
-        if dest:                                      # resplandor rojo detrás de la columna gorda
+        if BRILLOS_GRAFICAS and dest:                 # resplandor rojo detrás de la columna gorda (apagado: sin brillos)
             glow = Image.new("RGBA", pan.size, (0, 0, 0, 0))
             ImageDraw.Draw(glow).rounded_rectangle((cx - ancho / 2 - 26, ya - 26, cx + ancho / 2 + 26, bot), 30,
                                                    fill=(255, 40, 40, 150))
@@ -3431,7 +3432,9 @@ def short(fecha, n):
                 ts = max(1, int(tam_ * sc))
                 q2 = cuadros[k_].resize((ts, ts), Image.LANCZOS)
                 fr.alpha_composite(q2, (int(x_ * 1080 - ts / 2), int(y_ * 1920 - ts / 2)))
-        for tl, cx_, cy_, col_ in estallidos:            # 13-dic-2026: la gráfica estalla al aterrizar el dato
+        # 14-dic-2026 (el usuario: «anota para próximos vídeos que no quiero brillos en las gráficas»): sin el fogonazo de
+        # rayos, chispas, resplandor y destello blanco; la gráfica sigue «aterrizando» con el empujón de cámara y el tambor
+        for tl, cx_, cy_, col_ in estallidos if BRILLOS_GRAFICAS else []:
             if 0 <= t - tl < ESTALLIDO:
                 _estallido_en(fr, cx_, cy_, t - tl, col_)
         for tl, *_ in estallidos:
