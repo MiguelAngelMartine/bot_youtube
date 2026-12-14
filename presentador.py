@@ -2833,7 +2833,9 @@ NOMBRES_COMUNES = {"jose", "juan", "carlos", "antonio", "pedro", "luis", "javier
 APELLIDOS_COMUNES = APELLIDOS_AMBIGUOS | {"hernandez", "sanchez", "gomez", "diaz", "ruiz", "alvarez", "jimenez", "moreno",
                                           "romero", "torres", "navarro", "dominguez", "vazquez", "ramos", "gil", "serrano",
                                           "blanco", "suarez", "molina", "castro", "ortiz", "rubio", "marin", "sanz", "iglesias"}
-MENCION_MIN, MENCION_MAX, MENCION_REPITE = 1.5, 3.2, 6.0
+# 14-dic-2026 (el usuario: «hay unas imágenes de personajes que salen y se van muy rápido»): la mención dura al menos
+# 2,5 s y hasta 4,5 s (antes 1,5-3,2: Moncayola y Bellingham salían menos de 2 s)
+MENCION_MIN, MENCION_MAX, MENCION_REPITE = 2.5, 4.5, 6.0
 
 
 def _indice_menciones():
