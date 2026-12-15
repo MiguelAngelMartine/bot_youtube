@@ -59,6 +59,22 @@ def anclas(S):
     for g in S.get("golpes") or []:
         if _pos(voz_n, g.get("cuando", "")) < 0:
             av.append(f"golpe «{g.get('texto')}»: «{g.get('cuando')}» no está en la voz")
+    # 15-dic-2026 (Short «Para Tebas, relato»: tres golpes «RELATO» no salieron): un golpe que cae dentro de una escena
+    # de dato o pegado a su final (menos de ~1 s de voz) no sale; se avisa antes de montar
+    tramos = []
+    for e in S.get("escenas_dato") or []:
+        a, b = _pos(voz_n, e.get("desde", "")), _pos(voz_n, e.get("hasta", ""))
+        if a >= 0 and b >= a:
+            tramos.append((a, b + len(_n(e.get("hasta", ""))), e))
+    for g in S.get("golpes") or []:
+        k = _pos(voz_n, g.get("cuando", ""))
+        for a, b, e in tramos:
+            # dentro de la escena, o pegado a su final con otra escena justo detrás (sin hueco para su segundo mínimo)
+            otra = any(k < a2 <= k + 30 for a2, _b2, _e2 in tramos)
+            if k >= 0 and (a <= k <= b or (b < k <= b + 18 and otra)):
+                av.append(f"golpe «{g.get('texto')}»: cae dentro o justo detrás de la escena {e.get('tipo')} "
+                          f"«{e.get('desde')}» y no saldrá (adelanta el «hasta» de la escena o mueve el golpe)")
+                break
     citas = [_n(c) for c in (S.get("quien_citas") or {})]
     for e in S.get("escenas_dato") or []:
         if e.get("tipo") == "documento" and any(_n(e.get("desde", "")) in c for c in citas):
