@@ -236,6 +236,12 @@ _ROLES = {}
 _FIJAS = {}
 
 
+def _fija_de(nombre):
+    """Imagen fijada por el guion para alguien cuyo nombre del catálogo es «Laporta» o «Joan Laporta»."""
+    n = _n(nombre)
+    return next((r for q, r in _FIJAS.items() if q == n or q.split()[-1] == n.split()[-1]), None)
+
+
 def fija_figuras(S, dia):
     _FIJAS.clear()
     for q, r in (S.get("figuras") or {}).items():
@@ -2911,6 +2917,7 @@ def menciones(tr, escenas, alto, escala):
                     t1 = a - 0.05
             libre = t1 - t0 >= 0.9 and all(t1 <= a or t0 >= b for a, b in ocupado)
             if libre and not vecina and t0 - ultima.get(nombre, -99) >= MENCION_REPITE:
+                ruta = _fija_de(nombre) or ruta           # 15-dic-2026: la imagen fijada por el guion («figuras»)
                 fig = recorte(Image.open(ruta), alto)
                 if escala != 1.0:
                     fig = fig.resize((int(fig.width * escala), int(fig.height * escala)), Image.LANCZOS)
@@ -3084,6 +3091,11 @@ def _dibuja_escena(fr, e, t, W, H):
     elif e["tipo"] == "lista":
         pan = _lista_en(e, t)
         sc = 1.0
+        # 15-dic-2026 (Short de Laporta, 6 logros: la lista bajaba hasta la franja de YouTube): una lista larga sube
+        # justo debajo del subtítulo y, si aun así no cabe, se escala para acabar por encima de esa franja
+        if vertical and ZONAS_SEGURAS and y0 + pan.height > H - 340 - 10:
+            y0 = int(H * 0.39) + 6
+            sc = min(1.0, (H - 340 - 10 - y0) / pan.height)
     elif e["tipo"] == "cifra":
         pan = e["panel"].copy()
         num = _numero_cifra(e, min(1.0, dt / CUENTA))
