@@ -771,6 +771,8 @@ class Jornada:
         hechos = []
         for j in jsons:
             k = j.stem.split("_")[1]
+            # 15-dic-2026 (como en Grada 47): control previo en segundos antes del render, con aviso por Telegram
+            self.py("previo.py", self.f, k, "--telegram", log="shorts.log", timeout=600)
             if self.py("presentador.py", self.f, k, log="shorts.log", timeout=1800) == 0 and (carpeta / f"short_{k}.mp4").exists():
                 hechos.append(k)
         if hechos:
