@@ -2014,17 +2014,20 @@ def _golpes(lista, tr):
     """[(t0, t1, imagen)]: «golpes»: [{"cuando": "reclutas", "texto": "RECLUTAS"}]; sale al decirse y se va al empezar el
     siguiente o a los 1,8 s (nunca dos a la vez)."""
     out = []
+    # 15-dic-2026 (fallo real, Short «Para Tebas, relato»: «Relato. En expulsiones» no salía porque «Relato.» cierra un
+    # tramo y «En expulsiones» abre el siguiente): el «cuando» se busca en las palabras de TODOS los tramos seguidas
+    todas = [(re.sub(r"[^\w]", "", _n(w)), a, b, g) for g in tr if g["tipo"] == "P" and not g.get("cierre")
+             for w, a, b in g.get("pal", [])]                                   # «reclutas.» = «reclutas»
     for c in lista:
         clave = _n(c.get("cuando", "")).split()
-        for g in tr:
-            if g["tipo"] != "P" or g.get("cierre") or not clave:
-                continue
-            pal = [(re.sub(r"[^\w]", "", _n(w)), a, b) for w, a, b in g.get("pal", [])]   # «reclutas.» = «reclutas»
-            hit = next((a for k, (w, a, b) in enumerate(pal) if [x for x, _, _ in pal[k:k + len(clave)]] == clave), None)
-            if hit is not None:
-                out.append((hit - 0.05, min(g["t1"] + 0.6, hit + 1.8),
-                            _golpe_img(c.get("texto", "").upper(), c.get("estilo", ""))))
-                break
+        clave = [re.sub(r"[^\w]", "", x) for x in clave]
+        if not clave:
+            continue
+        k_ = next((k for k in range(len(todas)) if [x[0] for x in todas[k:k + len(clave)]] == clave), None)
+        if k_ is not None:
+            hit, g = todas[k_][1], todas[k_][3]
+            out.append((hit - 0.05, min(g["t1"] + 0.6, hit + 1.8),
+                        _golpe_img(c.get("texto", "").upper(), c.get("estilo", ""))))
     out.sort(key=lambda x: x[0])
     for k in range(1, len(out)):
         if out[k][0] < out[k - 1][1] + 0.05:
