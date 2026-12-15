@@ -197,6 +197,7 @@ ESCRIBE = {
     "Tchouaméni": "Chuaméni",   # 6-dic-2026: lo leía mal; con «Chuaméni» (prueba A) el usuario aprueba la toma «Fluidez 3»
     "Racing": "Rácin",          # 8-dic-2026: lo leía en inglés; el usuario elige la prueba A
     "Gaspart": "Gaspár",        # 12-dic-2026: «suena raro»; el usuario elige la prueba B
+    "fair play": "fer pléi",   # 15-dic-2026: lo leía raro (Short de Laporta); propuesta del guionista, pendiente del oído del usuario
     "Page": "Paje",             # 3-dic-2026: García-Page sonaba «Peig» (inglés); el usuario elige la prueba D («García-Paje»)
 }
 # 3-dic-2026 (el usuario: «la voz tiene que leer todo en español de España»): Tristán HD es multilingüe y lee en inglés lo
@@ -540,7 +541,29 @@ def locuta(pasos, tono_seccion, wav_salida, modo="plano", cola=0.7):
         shutil.copyfile(wav_c, wav_salida)
         m = json.loads(meta_c.read_text(encoding="utf-8"))
         return [tuple(x) for x in m["palabras"]], m["dur"]
-    return _guarda(clave, *_locuta(pasos, tono_seccion, wav_salida, modo, cola), wav_salida)
+    # 15-dic-2026 (Short de Laporta): Tristán HD con temperatura 1,5 se saltó una frase entera («pagaría un millón…
+    # su trabajo»): Whisper las coloca todas en 0,2 s. Si hay palabras «comidas», la toma se repite (hasta 3 veces).
+    for intento in range(3):
+        pal, dur = _locuta(pasos, tono_seccion, wav_salida, modo, cola)
+        comidas = palabras_comidas(pal)
+        if not comidas:
+            break
+        print(f"  AVISO voz: se ha comido «{comidas[:80]}»; se repite la toma ({intento + 1}/3)", file=sys.stderr)
+    return _guarda(clave, pal, dur, wav_salida)
+
+
+def palabras_comidas(pal, minimo=4, dur_min=0.035):
+    """Texto de la racha más larga de `minimo` o más palabras seguidas que duran menos de `dur_min` s cada una (la voz
+    se las ha saltado y Whisper las ha amontonado). Vacío si no hay."""
+    racha, peor = [], []
+    for a, b, w in pal:
+        if b - a < dur_min and re.search(r"\w", str(w)):
+            racha.append(str(w))
+            if len(racha) > len(peor):
+                peor = list(racha)
+        else:
+            racha = []
+    return " ".join(peor) if len(peor) >= minimo else ""
 
 
 def _guarda(clave, palabras, dur, wav_salida):

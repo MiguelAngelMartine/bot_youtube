@@ -122,6 +122,9 @@ def ritmo(S):
     texto = COL.sin_exclamaciones(S["voz"])
     tmp = RAIZ / "cache" / "previo.wav"
     pal, _ = voz.locuta([{"di": texto}], "normal", tmp, cola=0.0)
+    comidas = voz.palabras_comidas(pal)
+    if comidas:                       # 15-dic-2026: la toma de la caché se saltó palabras (no es de ritmo: está rota)
+        return [f"la voz se ha SALTADO «{comidas[:90]}»: hay que repetir la toma (borrar su caché)"]
     frases, cur = [], []
     for p in pal:
         cur.append(p)
