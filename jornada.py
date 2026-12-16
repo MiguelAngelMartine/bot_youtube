@@ -10,6 +10,7 @@ Uso: python jornada.py AAAA-MM-DD     (salida 0 = vídeo y Shorts subidos; 1 = f
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -18,6 +19,8 @@ from pathlib import Path
 import agente_gemini as AG
 
 RAIZ = Path(__file__).parent
+# 16-dic-2026 (el usuario: «que se parezca más a G47, que tiene más calidad»): letreros de los fondos difuminados, como en G47
+os.environ.setdefault("EH_VELO", "1")
 PY = str(RAIZ / ".venv" / "bin" / "python")
 CLAUDE_MIN = 30 * 60                                   # tope de un puesto hecho por Claude (respaldo)
 
@@ -663,7 +666,7 @@ class Jornada:
             extra = (" Es un Short de LAS MEJORES FRASES de una sola persona (campo \"frases\"): salen TODAS sus frases "
                      "literales «», en ese orden, cada una con su contexto breve, sin declarar ganador ni valorar quién "
                      "estuvo mejor (NORMAS.md §3).") if mf else ""
-            self.claude("redactor", extra.strip() + f" Reescribe SOLO los campos \"voz\", \"ambiente\", \"quien_citas\", \"golpes\" y \"escenas_dato\" de {j.name} (un Short vertical de "
+            self.claude("redactor", extra.strip() + f" Reescribe SOLO los campos \"voz\", \"ambiente\", \"quien_citas\", \"golpes\", \"escenas_dato\", \"fondos_tramos\", \"fondo_presentador\", \"portada\", \"portada_estilo\", \"portada_quien\", \"portada_rotulo\", \"portada_fuente\", \"protagonista\", \"nota\" y \"fuentes\" de {j.name} (un Short vertical de "
                         "25-40 s). Tono Vikingo ácido y desenfadado con coletillas y frases hechas (lee tu agente y "
                         "NORMAS.md (§4)). Usa SOLO el tema de ESTE Short (su gancho, cita, contexto y réplica); "
                         "PROHIBIDO colar material de otros Shorts o bloques (bleed). Escribe para el formato PRESENTADOR "
@@ -686,14 +689,13 @@ class Jornada:
                         "las citas «» ni los demás campos. En \"quien_citas\" (28-nov-2026: sin él, el político no sale en "
                         "pantalla y la cita la lee el presentador) pon {\"cita tal cual va entre «» en voz\": \"Nombre "
                         "Apellido de quien la dijo\"} para CADA cita «» de voz, comprobando en el material quién la "
-                        "dijo; si no consta quién, esa cita fuera. En \"golpes\" (28-nov-2026, estándar visual: salen en grande "
-                        "en pantalla con un golpe de bombo) pon las 1-2 palabras clave del REMATE, en el orden en que se "
-                        "dicen, así: [{\"cuando\": \"reclutas\", \"texto\": \"RECLUTAS\"}, {\"cuando\": \"primos\", "
+                        "dijo; si no consta quién, esa cita fuera. En \"golpes\" (16-dic-2026, estilo Grada 47: salen en grande "
+                        "en pantalla con un golpe de bombo) pon 6-9 golpes REPARTIDOS por todo el Short (las pullas y las palabras clave, uno cada 4-5 s, "
+                        "nunca dentro de una cita «» ni de una escena de dato), en el orden en que se dicen, así: [{\"cuando\": \"reclutas\", \"texto\": \"RECLUTAS\"}, {\"cuando\": \"primos\", "
                         "\"texto\": \"PRIMOS\"}] («cuando» = la palabra tal cual se dice en voz, sin puntuación; «texto» = "
-                        "1-2 palabras en mayúsculas, sin insultos ni valoraciones); si el remate no tiene una palabra que "
-                        "lo resuma, []. En \"escenas_dato\" (30-nov-2026, NORMAS.md §4 «Noticias sin personajes» y §6 "
+                        "1-3 palabras en mayúsculas, irónicas, sin insultos ni delitos sin sentencia). En \"escenas_dato\" (30-nov-2026, NORMAS.md §4 «Noticias sin personajes» y §6 "
                         "«Escenas de dato»: la cifra o el documento ocupan el sitio del presentador): si el Short (o un tramo "
-                        "suyo) no tiene citas, pon 1-3 escenas con la cifra más llamativa del material (tal cual está en las "
+                        "suyo) no tiene citas, o (16-dic-2026, estilo Grada 47) si el material trae una cifra llamativa (años de condena, euros, votos, escaños), pon 1-3 escenas con la cifra más llamativa del material (tal cual está en las "
                         "fuentes) o la frase LITERAL de un documento oficial (ley, BOE, sentencia, comunicado) que la voz lee "
                         "letra a letra; entre dos escenas, siempre una frase irónica del presentador. Formato: "
                         "[{\"tipo\": \"cifra\", \"desde\": \"se constituyen\", \"hasta\": \"de la mañana\", \"cifra\": "
@@ -702,7 +704,7 @@ class Jornada:
                         "\"si transcurrido\", \"hasta\": \"nuevas elecciones\", \"titulo\": \"Constitución Española\", "
                         "\"articulo\": \"Artículo 99.5\", \"texto\": \"texto literal (…)\", \"fuente\": \"Texto literal · "
                         "BOE\"}] («desde», «hasta» y «lee» = palabras tal cual se dicen en voz, sin puntuación). Si el Short "
-                        "va de citas y no hace falta, [].",
+                        "va de citas y no hay cifra, []. ESTILO VISUAL GRADA 47 (16-dic-2026, el usuario: «quiero que se parezca más a G47»): en \"fondos_tramos\" parte la narración en 4-6 tramos y dale a cada uno el fondo del SITIO del que se habla en ese momento (sede del partido de quien habla, tribunal, Congreso, Moncloa...): [{\"desde\": \"palabras tal cual se dicen en voz al empezar el tramo\", \"fondo\": \"nombre EXACTO de un fichero de Imagenes/Fondos\"}] (solo ficheros que existan: " + ", ".join(sorted(p.name for p in (RAIZ / 'Imagenes' / 'Fondos').glob('*.png'))) + "); \"fondo_presentador\" = el fondo del primer tramo. \"portada\": la frase de más gancho, literal si va entre comillas, en MAYÚSCULAS, 3-7 palabras; \"portada_estilo\": \"cartel\"; \"portada_quien\": [\"Nombre Apellido\"] del protagonista (y de quien replica si es un cruce), con figura en Imagenes/Políticos; \"portada_rotulo\": el kicker en mayúsculas; \"portada_fuente\": \"Bangers-Regular.ttf\"; \"protagonista\": Nombre Apellido; \"fuentes\": las URLs del material; \"nota\": si el guion junta hechos que pueden leerse como insinuación contra alguien con nombre, una nota aclaratoria (estado real del caso, lo que no consta), si no, \"\" (NORMAS §3).",
                         j.relative_to(RAIZ), modelo="opus", motivo="el guion de los Shorts siempre lo escribe Opus")
         import shorts_guion as SG                          # 19-nov (usuario: «estás repitiendo partes»): control medible
         for j in jsons:
