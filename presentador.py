@@ -3327,7 +3327,9 @@ def short(fecha, n):
     if dibujados:                                      # personas reales ilustradas: subir.py lo declara (contenido sintético)
         S["sintetico"], S["personajes"] = True, dibujados
         (dia / "shorts" / f"short_{n}.json").write_text(json.dumps(S, ensure_ascii=False, indent=1), encoding="utf-8")
-    cab = SH._cabecera(fecha, S.get("categoria", ""))
+    # 16-dic-2026 (Short de Louzán: la carpeta 2026-12-31-futbol ponía «31 DIC» en un vídeo del 16): «fecha_rotulo» en el
+    # guion manda sobre la fecha de la carpeta
+    cab = SH._cabecera(S.get("fecha_rotulo") or fecha, S.get("categoria", ""))
     kick = SH._kicker((S.get("kicker") or quien).upper())
     if VISUAL:                                  # la etiqueta y la fecha bajan a la fila del kicker, a la derecha:
         eti = cab.crop((1080 - 420, 40, 1080, 145))    # arriba a la derecha las tapan los iconos de YouTube
