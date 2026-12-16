@@ -12,7 +12,7 @@ import gem
 
 RAIZ = Path(__file__).parent
 
-PROMPT = """Eres el recopilador de un informativo diario de política española neutral. Abajo tienes las noticias del
+PROMPT = """Eres el recopilador de un informativo diario de política española irónico y riguroso en los hechos. Abajo tienes las noticias del
 día, una por línea: número | medio | titular | resumen. Agrúpalas por TEMA.
 - Solo política española y sus consecuencias: Gobierno, partidos, Parlamento, justicia con dimensión política,
   elecciones y campaña, grandes sucesos con responsabilidad pública, movilizaciones.

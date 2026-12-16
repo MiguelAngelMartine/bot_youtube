@@ -86,7 +86,7 @@ def dossier_tema(fecha, tid):
     textos = articulos(dia, [n["enlace"] for n in orden])[:MAX_ART]
     titulares = "\n".join(f"- {n['medio']}: {n['titular']} ({n['enlace']})" for n in tema["noticias"])
     contexto = (dia / "contexto.md").read_text(encoding="utf-8")[:6000] if (dia / "contexto.md").exists() else ""
-    prompt = (f"Eres investigador de un informativo de política española neutral. Escribe el dossier del tema "
+    prompt = (f"Eres investigador de un informativo de política española riguroso. Escribe el dossier del tema "
               f"«{tema['tema']}» del {fecha}.\n\n{REGLAS}\n\nCONTEXTO VERIFICADO DE DÍAS ANTERIORES:\n{contexto}\n\n"
               f"TITULARES DEL TEMA (todos los medios):\n{titulares}\n\nTEXTOS COMPLETOS DE LOS ARTÍCULOS:\n\n"
               + "\n\n=====\n\n".join(textos))
@@ -108,7 +108,7 @@ def dossier_frases(fecha):
     ej = RAIZ / "oficina" / "EJEMPLOS_GANCHOS.md"           # 8-nov: así elige el director los ganchos
     ejemplos = ("ASÍ ELIGE LOS GANCHOS EL DIRECTOR (imítalo; marca en cada frase su trozo de más impacto como "
                 "**Gancho:**):\n" + ej.read_text(encoding="utf-8")[:5000] + "\n\n") if ej.exists() else ""
-    prompt = ejemplos + (f"Eres investigador de un informativo de política española neutral. Del {fecha}, en campaña electoral, "
+    prompt = ejemplos + (f"Eres investigador de un informativo de política española riguroso. Del {fecha}, en campaña electoral, "
               f"recoge LAS FRASES DEL DÍA CON MÁS GANCHO de todos los partidos (sobre todo de sus redes oficiales: las publicaciones de abajo; y de Isabel Díaz Ayuso si ha dicho algo) ({PARTIDOS}): mítines, entrevistas, "
               f"ruedas de prensa y mensajes en X o redes que recogen los medios. Para cada ataque, la respuesta del "
               f"aludido si está en los textos. Busca el mismo número de frases por partido; si de alguno no hay, dilo.\n\n"

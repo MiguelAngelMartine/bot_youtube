@@ -19,7 +19,7 @@ from PIL import Image
 import investiga as I
 
 RAIZ = Path(__file__).parent
-CRITERIOS = """Eres director de arte de un canal de YouTube de noticias de política española, neutral y riguroso, y
+CRITERIOS = """Eres director de arte de un canal de YouTube de noticias de política española, irónico, con pullas fuertes y riguroso en los hechos, y
 experto en miniaturas que consiguen clics sin engañar. Te doy varias versiones de la miniatura de un vídeo; cada una
 va dos veces: a tamaño completo y reducida a 320 px de ancho (como se ve en el móvil). Evalúa CADA versión de 0 a 10:
 - legibilidad en el móvil (a 320 px): ¿se lee el titular de un vistazo?;

@@ -24,7 +24,7 @@ Escribe `dia/<fecha>/publicacion.md` con:
    - Al final: «El Hoyformativo: la política española del día, en claro y con fuentes. Nuevo episodio cada tarde.».
 3. **Etiquetas** (15-25, separadas por comas, ≤ 480 caracteres en total): temas, personas, partidos e instituciones que **salen en el vídeo**, con las variantes con que se buscan (por ejemplo «Óscar Puente», «ministro de Transportes»), más «política española», «noticias España», «resumen del día» y «El Hoyformativo».
 4. **Hashtags:** exactamente 3 (YouTube muestra los 3 primeros encima del título; con más de 15 los ignora todos): uno del tema principal (#Urda), uno general (#PolíticaEspaña) y #ElHoyformativo. Sin espacios ni tildes raras que rompan el enlace.
-5. **Comentario fijado:** una pregunta neutral para la comunidad sobre el tema principal, que no tome partido, y la invitación a señalar errores para la fe de erratas.
+5. **Comentario fijado:** una pregunta irónica para la comunidad sobre el tema principal, y la invitación a señalar errores para la fe de erratas.
 6. **Lista de comprobación para YouTube Studio:**
    - Categoría: Noticias y política.
    - Contenido alterado o sintético: **Sí** si alguna viñeta dibuja a una persona real (`subir.py` lo marca solo; si avisa de que no pudo, márcalo a mano); si no, No (la voz es sintética pero no imita a nadie, y se declara en la descripción). Declararlo no afecta a los ingresos.

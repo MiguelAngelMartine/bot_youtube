@@ -92,7 +92,7 @@ def chequea(fecha, nn):
     gracia = sum(1 for r in COLETILLAS_RE if r.search(voz))   # tono Vikingo: coletillas/conectores con gancho
     if gracia < 2:
         fallos.append(f"suena plano: solo {gracia} coletilla(s)/conector(es) con gancho (mínimo 2; tono Vikingo "
-                      "obligatorio, no un lector de titulares). Añade chascarrillos repartidos por igual.")
+                      "obligatorio, no un lector de titulares). Añade pullas fuertes e irónicas a quien sale en la noticia (NORMAS §3).")
     palabras = len(voz.split())
     print(f"bloque {nn}: {palabras} palabras, ~{palabras / 2.75:.0f} s")
     print("\n".join("- " + f for f in fallos) if fallos else "OK: sin problemas mecánicos")

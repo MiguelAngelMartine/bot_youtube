@@ -137,7 +137,7 @@ class Jornada:
                 f"HOY EL VÍDEO ES MONOGRÁFICO: TODOS los bloques tratan SOLO de «{m['tema']}»; ningún otro tema del día "
                 f"entra. {m.get('instrucciones', '')} Mismo formato «2 minutos» (4 bloques, 2:00 como mucho) y breves vacío. El campo "
                 "\"id\" de cada bloque tiene que ser el nombre de un dossier que exista en dossier/ (varios bloques pueden "
-                "compartir dossier). Equilibrio estricto entre los dos protagonistas (mismo número de frases y de tiempo).")
+                "compartir dossier). Pulla fuerte a cada protagonista que sale, sin cuota de equilibrio (NORMAS §3, 16-dic-2026).")
 
     def comunes(self):
         # 19-nov-2026: NORMAS.md (la guía única: tono, paleta de coletillas, reglas del guion) y EJEMPLOS_GANCHOS.md SIEMPRE
@@ -670,7 +670,7 @@ class Jornada:
                         "(NORMAS.md §4 «Escribir para el presentador»: cada cita literal sola, con quién la dice JUSTO antes, "
                         "y una frase del presentador entre cita y cita). Si tiene réplica, sigue «El Short de cruce modelo» "
                         "(NORMAS.md §4): frase que lo desata, puente de ≤ 12 palabras, réplica; contexto del presentador "
-                        "entre cruces; remate neutral; pregunta corta con el nombre; ≤ 45 s (unas 105 palabras con el cierre; 23-nov-2026: la retención cae a la mitad pasados los 45 s). Abre con el gancho literal, sin "
+                        "entre cruces; remate con pulla fuerte e irónica a quien sale (NORMAS §3, 16-dic-2026); pregunta corta con el nombre; ≤ 45 s (unas 105 palabras con el cierre; 23-nov-2026: la retención cae a la mitad pasados los 45 s). Abre con el gancho literal, sin "
                         "preguntas en el cuerpo. El gancho se dice UNA SOLA VEZ: ni la entrada ni la cita que viene "
                         "después lo repiten (si la cita empieza por el gancho, tras él va solo el RESTO de la cita). NADA SE "
                         "DICE DOS VECES: cada dato, cada cita y cada idea, una sola vez; si la entrada ya lo cuenta, el "

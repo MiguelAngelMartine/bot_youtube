@@ -36,7 +36,7 @@ Antes de empezar, mira con Read `canal/miniatura_referencia.png`: es la línea q
 Las letras y los colores son llamativos; **el texto es literal**:
 - solo citas textuales que salgan en el vídeo, o hechos que el vídeo cuente;
 - nada de adjetivos ni valoraciones propias («acorralado», «humillado», «escándalo»), ni signos de exclamación;
-- nada que el vídeo no diga: YouTube penaliza las miniaturas engañosas y el canal promete rigor y neutralidad;
+- nada que el vídeo no diga: YouTube penaliza las miniaturas engañosas y el canal promete rigor;
 - una pregunta solo si el vídeo la responde o explica qué se sabe («¿Qué falló en Urda?»).
 
 ## Plantillas profesionales (4-nov-2026)
@@ -107,7 +107,7 @@ Siempre el **estilo completo**: protagonista recortado, titular enorme con relie
 Reglas:
 - Solo fotos de licencia libre buscadas con `fotos.py` (con su crédito); nunca fotos de medios o agencias, ni logos de partidos.
 - Nunca fotos de víctimas.
-- Equilibrio: si la miniatura enfrenta a dos personas, que sean de los dos lados de la noticia y con el mismo trato.
+- Si la miniatura enfrenta a dos personas, que sean las de la noticia (sin cuota de equilibrio desde el 16-dic-2026, NORMAS §3).
 
 Responde con el titular, la etiqueta, la foto del protagonista (licencia, autor), la de fondo y una línea sobre cómo queda.
 

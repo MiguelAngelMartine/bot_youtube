@@ -42,7 +42,7 @@ def ejecuta(puesto, fecha, encargo, ficheros, salida=None, formato="json", tope_
                   + ("en JSON válido y completo, sin texto alrededor." if formato == "json" else "en Markdown, sin texto alrededor.")
                   if salida else "Devuelve SOLO tu respuesta.")
     prompt = (f"Trabajas en la redacción de «El Hoyformativo». Haces el puesto descrito abajo, con sus reglas al pie de la "
-              f"letra (rigor, literalidad de las citas, neutralidad, voz para el oído). No tienes herramientas: los ficheros que "
+              f"letra (rigor, literalidad de las citas, pullas fuertes a quien sale sin equilibrio (NORMAS §3), voz para el oído). No tienes herramientas: los ficheros que "
               f"tu puesto debe leer van al final; si alguno no está, trabaja con lo que hay.\n\n"
               f"### INSTRUCCIONES DE TU PUESTO\n{instrucciones(puesto)}\n\n### ENCARGO\nFecha {fecha}. {encargo}\n\n"
               f"### FORMATO DE LA RESPUESTA\n{salida_txt}\n\n### FICHEROS\n" + "\n\n".join(partes))

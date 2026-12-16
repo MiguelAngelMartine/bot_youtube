@@ -163,7 +163,7 @@ def reaccion(salida, frase, destaca, quien, rival, nombre, nombre_rival, fondo_r
     im.convert("RGB").save(salida, quality=95)
 
 
-CRITERIOS = """Eres director de arte de un canal de YouTube de noticias de política española (neutral y riguroso) y experto
+CRITERIOS = """Eres director de arte de un canal de YouTube de noticias de política española (irónico, con pullas fuertes y riguroso en los hechos) y experto
 en miniaturas que consiguen clics sin engañar. Te doy varias versiones de la miniatura de un vídeo; cada una va a tamaño
 completo y reducida a 320 px (como se ve en el móvil). Puntúa CADA una de 0 a 10 con este brief:
 1. Caras GRANDES y nítidas (del pecho para arriba, al menos media miniatura de alto); se reconoce a la persona a 320 px.

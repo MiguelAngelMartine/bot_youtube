@@ -2,7 +2,7 @@
 por un humano con mucha experiencia en vídeos de YouTube y experto en marketing digital»). Gemini, con ese papel,
 revisa cada pieza antes del montaje: puntúa el gancho y pule título, gancho, portada y pregunta. Todo lo que propone
 pasa las reglas del canal: el gancho y la portada tienen que ser trozos LITERALES de la cita (sin cambiar el sentido),
-el título y la portada sin tacos ni insultos (apto_anuncios), verbos neutros y sin tomar partido. Si no las cumple, se
+el título y la portada sin tacos ni insultos (apto_anuncios), sin afirmar delitos sin sentencia (NORMAS §3). Si no las cumple, se
 queda lo de antes."""
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import apto_anuncios as AA
 import gem
 
 SHORT = """Eres un productor de YouTube Shorts con 10 años de experiencia y experto en marketing digital, en un canal de
-política española neutral y riguroso. Te paso varios Shorts candidatos del día. Para CADA uno:
+política española irónico, con pullas fuertes y riguroso en los hechos. Te paso varios Shorts candidatos del día. Para CADA uno:
 - "nota" (0-10): fuerza del gancho para detener el scroll en el primer segundo (frase corta, directa, con nombre propio y
   conflicto), interés general y potencial de comentarios. Sé exigente: 8+ solo si es de verdad muy fuerte.
 - "gancho": el trozo LITERAL de la cita (palabra por palabra, 3-10 palabras) con más impacto. No cambies ni una palabra.
@@ -22,7 +22,7 @@ política española neutral y riguroso. Te paso varios Shorts candidatos del dí
 - "titulo": ≤ 70 caracteres, como lo escribiría un experto: la frase o su parte más fuerte entre comillas y quién la dice,
   verbo neutro («dice», «responde», «afirma»), sin tacos ni insultos personales, sin clickbait engañoso, con #Shorts al final.
   NO añadas lugares, fechas ni hechos que no estén en la cita o el contexto.
-- "pregunta": de sí o no, ≤ 6 palabras, que NOMBRA por su apellido a quien dijo la frase, sin tomar partido
+- "pregunta": de sí o no, ≤ 6 palabras, que NOMBRA por su apellido a quien dijo la frase, con ironía
   («¿Tiene razón Ayuso?», «¿Se pasó Rufián?»); nunca sobre el futuro ni dirigida al espectador.
 Responde SOLO JSON: {{"shorts": [{{"n": 1, "nota": 0, "gancho": "...", "portada": "...", "titulo": "...", "pregunta": "..."}}]}}
 
@@ -30,7 +30,7 @@ CANDIDATOS:
 {candidatos}"""
 
 LARGO = """Eres un estratega de YouTube con 10 años de experiencia y experto en marketing digital, en un canal de política
-española neutral y riguroso. Este es el vídeo de hoy (4-5 min). Escribe 5 títulos candidatos y elige el mejor:
+española irónico, con pullas fuertes y riguroso en los hechos. Este es el vídeo de hoy (4-5 min). Escribe 5 títulos candidatos y elige el mejor:
 - ≤ 70 caracteres; empieza por la frase literal más fuerte del día entre «» o por el conflicto con nombres propios;
 - verbos neutros, sin tacos ni insultos personales, sin clickbait engañoso, sin el nombre del canal;
 - que el que lo vea en el móvil entienda quién se enfrenta a quién y quiera saber más;

@@ -17,11 +17,11 @@ RAIZ = Path(__file__).parent
 EJEMPLOS = (RAIZ / "oficina" / "EJEMPLOS_GANCHOS.md").read_text(encoding="utf-8") if (RAIZ / "oficina" / "EJEMPLOS_GANCHOS.md").exists() else ""   # EJEMPLOS_GANCHOS: aprende del director
 
 PROMPT = """Eres el guionista de Shorts de «El Hoyformativo»: política española en tono DESENFADADO Y CON OPINIÓN LIGERA, estilo «La
-Pulla» o «Vikingo Blanco» (lee NORMAS.md (§4)). Humor e ironía sobre TODOS por igual, SIN tomar partido. Elige las {n} FRASES MÁS IMPACTANTES (de más a menos) del día
+Pulla» o «Vikingo Blanco» (lee NORMAS.md (§4)). Pullas SUPER FUERTES e irónicas a quien salga en la noticia, del partido que sea, SIN neutralidad ni equilibrio (NORMAS §3, 16-dic-2026); límites: hechos con fuente, citas literales, nada de delitos sin sentencia, sin insultos propios. Elige las {n} FRASES MÁS IMPACTANTES (de más a menos) del día
 para hacer un Short de alrededor de 1 minuto con cada una. Reglas:
 - 27-nov-2026 (el usuario): el guion es un RELATO fluido y conexo, nunca un telegrama: cada frase nace de la anterior con conectores naturales, las citas se presentan dentro de la frase («…», remató) y nunca se apilan fragmentos sin verbo. Para ajustar la duración se quita una idea entera, nunca conectores ni verbos. Léelo en voz alta: si suena a lista, reescríbelo.
 - PARTITURA DE TRISTÁN (NORMAS §4, 28-nov-2026): la voz entona solo con tu puntuación. El enlace entre frases lo pone la PALABRA que abre la siguiente («Y…», «Pero…», «Y remató…») tras un punto, no una cadena de comas: Tristán baja el tono en la coma que cierra un inciso o que va antes de «porque» y la frase suena cortada. Un inciso como mucho por frase; dos puntos para presentar citas; unas 15 palabras como mucho entre pausas (si no, atropella); citas que empiezan por «Que/Cómo/Quién» con comas internas que marquen cómo se dijo (puede leerlas como pregunta); la pulla irónica corta al final de la frase («…, qué casualidad.»).
-- IRONÍA ENLAZADA (NORMAS §4, estilo modelo del 27-nov-2026): la pulla va DENTRO de la frase que la provoca y lleva a la siguiente («…aunque sea el único que ha ganado sus cinco partidos; así que, o la máquina no ve el fútbol, o él no lee las estadísticas»; «Con esa delicadeza tan suya respondió…»; «y sacó su lado más tierno: «…»»; «En realidad tiene seis, así que…»). Nunca frases sueltas de dos palabras ni remates aislados; la ironía y el sarcasmo reparten dentro de la misma frase.
+- IRONÍA ENLAZADA (NORMAS §4, estilo modelo del 27-nov-2026): la pulla va DENTRO de la frase que la provoca y lleva a la siguiente («…aunque sea el único que ha ganado sus cinco partidos; así que, o la máquina no ve el fútbol, o él no lee las estadísticas»; «Con esa delicadeza tan suya respondió…»; «y sacó su lado más tierno: «…»»; «En realidad tiene seis, así que…»). Nunca frases sueltas de dos palabras ni remates aislados; la pulla va a por quien sale en la noticia, sin repartir.
 - Prioriza los de la sección «GANCHOS DEL DÍA» (al principio del material; los «del director», primero): frases cortas
   con impacto, zascas y cruces con respuesta.
 - La frase tiene que estar LITERAL en el material de abajo (cópiala letra a letra; un programa lo comprueba) y ser
@@ -58,7 +58,7 @@ para hacer un Short de alrededor de 1 minuto con cada una. Reglas:
   en redes a otro político), «ÚLTIMA HORA» (un hecho noticioso de hoy: decisión, anuncio, dato) o «ANÁLISIS» (explica
   datos o antecedentes). Que sea verdad: «ÚLTIMA HORA» solo si el hecho es de hoy.
 - "pregunta" (4-dic-2026: NO se lee, va en la descripción; el Short termina en el remate): de sí o no, ≤ 6 palabras, que NOMBRA por su apellido a quien dijo la frase y pregunta
-  por la frase, sin tomar partido: «¿Tiene razón Ayuso?», «¿Se pasó Rufián?», «¿Exagera Abascal?», «¿Acierta Colau?».
+  por la frase: «¿Tiene razón Ayuso?», «¿Se pasó Rufián?», «¿Exagera Abascal?», «¿Acierta Colau?».
   Nunca preguntas sobre el futuro ni dirigidas al espectador («¿Subirán los impuestos?», «¿Te pagarían un programa?»).
 - "escenas": 6 descripciones EN INGLÉS de lo que se ve, para seis viñetas de cómic animadas DISTINTAS que cuenten la
   noticia en orden (la primera, la del gancho), cada una con algo que se mueva (gente que camina, gesticula, escribe...)
@@ -92,7 +92,7 @@ VALORATIVAS = ["arremet", "carga contra", "cargó contra", "cargan contra", "est
                "responde", "réplica", "contesta", "considera que", "polémic", "escándalo", "lapidari"]
 
 
-VERIFICA = """Eres verificador de un informativo neutral. Para cada FRASE numerada, di si está respaldada por el MATERIAL
+VERIFICA = """Eres verificador de un informativo riguroso. Para cada FRASE numerada, di si está respaldada por el MATERIAL
 (los hechos, las cifras, las fechas y las atribuciones tienen que estar en él; una interpretación de intenciones, un
 adjetivo valorativo o un dato que no aparece = NO respaldada). Responde SOLO JSON: {{"respaldadas": [números]}}
 
@@ -225,12 +225,12 @@ def _norm(s):
     return re.sub(r"\s+", " ", s).strip(' ."')
 
 
-MEJORES = """Eres el guionista de Shorts de «El Hoyformativo» (tono Vikingo desenfadado, NEUTRAL: lee NORMAS.md §3-§4).
+MEJORES = """Eres el guionista de Shorts de «El Hoyformativo» (tono Vikingo desenfadado, pullas SUPER FUERTES e irónicas a quien salga en la noticia, del partido que sea, SIN neutralidad ni equilibrio (NORMAS §3, 16-dic-2026); límites: hechos con fuente, citas literales, nada de delitos sin sentencia, sin insultos propios: lee NORMAS.md §3-§4).
 El director quiere un Short de 25-40 s con LAS MEJORES FRASES de {persona} sobre «{tema}». Elige sus {k} frases con más
 impacto (las más comentadas por los medios, las más directas, las que más retratan el cara a cara), de más a menos. Reglas:
 - 27-nov-2026 (el usuario): el guion es un RELATO fluido y conexo, nunca un telegrama: cada frase nace de la anterior con conectores naturales, las citas se presentan dentro de la frase («…», remató) y nunca se apilan fragmentos sin verbo. Para ajustar la duración se quita una idea entera, nunca conectores ni verbos. Léelo en voz alta: si suena a lista, reescríbelo.
 - PARTITURA DE TRISTÁN (NORMAS §4, 28-nov-2026): la voz entona solo con tu puntuación. El enlace entre frases lo pone la PALABRA que abre la siguiente («Y…», «Pero…», «Y remató…») tras un punto, no una cadena de comas: Tristán baja el tono en la coma que cierra un inciso o que va antes de «porque» y la frase suena cortada. Un inciso como mucho por frase; dos puntos para presentar citas; unas 15 palabras como mucho entre pausas (si no, atropella); citas que empiezan por «Que/Cómo/Quién» con comas internas que marquen cómo se dijo (puede leerlas como pregunta); la pulla irónica corta al final de la frase («…, qué casualidad.»).
-- IRONÍA ENLAZADA (NORMAS §4, estilo modelo del 27-nov-2026): la pulla va DENTRO de la frase que la provoca y lleva a la siguiente («…aunque sea el único que ha ganado sus cinco partidos; así que, o la máquina no ve el fútbol, o él no lee las estadísticas»; «Con esa delicadeza tan suya respondió…»; «y sacó su lado más tierno: «…»»; «En realidad tiene seis, así que…»). Nunca frases sueltas de dos palabras ni remates aislados; la ironía y el sarcasmo reparten dentro de la misma frase.
+- IRONÍA ENLAZADA (NORMAS §4, estilo modelo del 27-nov-2026): la pulla va DENTRO de la frase que la provoca y lleva a la siguiente («…aunque sea el único que ha ganado sus cinco partidos; así que, o la máquina no ve el fútbol, o él no lee las estadísticas»; «Con esa delicadeza tan suya respondió…»; «y sacó su lado más tierno: «…»»; «En realidad tiene seis, así que…»). Nunca frases sueltas de dos palabras ni remates aislados; la pulla va a por quien sale en la noticia, sin repartir.
 - Cada frase tiene que ser de {persona} DICHA en «{tema}» (no de otro día ni de su entorno) y estar LITERAL en el material
   de abajo, entre comillas del medio (cópiala letra a letra; un programa lo comprueba). Entera palabras suyas, 4+ palabras,
   sin comillas dentro. Nada de tacos ni insultos vejatorios. NUNCA frases de su equipo, su entorno, «fuentes» o su
