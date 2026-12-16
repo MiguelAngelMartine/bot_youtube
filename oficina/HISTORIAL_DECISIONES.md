@@ -335,3 +335,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 14-dic-2026: sin brillos en las gráficas (resplandor, rayos, chispas, destello): el usuario.
 - 15-dic-2026: el guion se aprueba antes que la voz; cada cambio, guion entero otra vez (el usuario).
 - 16-dic-2026: «Gerard» → «Yerard» en la voz (prueba B, Short de Gerard López). Jugadas reales (Busquets-Motta, Alves-Pepe, botella de Mestalla): el usuario prefiere recrearlas con IA antes que usar fotos de agencia sin licencia.
+- 16-dic-2026: presentador de política que mueve la boca (prueba A, Wav2Lip en el servidor, 10 s del Short de Feijóo): descartado, «la A queda horrible» (el usuario). Pendiente probar LatentSync (B), que necesita cuenta gratuita de Hugging Face.
