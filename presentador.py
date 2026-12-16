@@ -2882,6 +2882,13 @@ def _rotulo_nombre(nombre):
     return im
 
 
+def _fin_oculto(tr, i):
+    """Fin del hueco sin presentador de un tramo «sin_presentador»: hasta que empieza el tramo siguiente (16-dic-2026,
+    Short de Gerard López: entre dos jugadas a pantalla completa el presentador asomaba medio segundo en la pausa)."""
+    sig = next((g["t0"] for g in tr[i + 1:] if g.get("t0") is not None), None)
+    return max(tr[i]["t1"], sig - 0.02) if sig is not None else tr[i]["t1"]
+
+
 def menciones(tr, escenas, alto, escala):
     """Escenas «mencion»: al nombrar a alguien con figura, sale él en el sitio del presentador (con su nombre abajo) hasta
     que acaba la frase. Solo en la narración del presentador; nunca encima de otra escena ni de la cita de esa persona;
@@ -2890,7 +2897,9 @@ def menciones(tr, escenas, alto, escala):
     ocupado = [(e["t0"], e["t1"]) for e in escenas]
     ultima, out = {}, []
     for k, g in enumerate(tr):
-        if g["tipo"] != "P" or g.get("cierre") or g.get("sin_imagen") or not g.get("pal"):
+        # 16-dic-2026 (Short de Gerard López): en un tramo «sin_presentador» el fondo es la escena (la jugada recreada):
+        # la figura del nombrado la tapaba
+        if g["tipo"] != "P" or g.get("cierre") or g.get("sin_imagen") or g.get("sin_presentador") or not g.get("pal"):
             continue
         pal = g["pal"]
         nw = [re.sub(r"[^\w]", "", _n(w)) for w, _, _ in pal]
@@ -3306,7 +3315,7 @@ def short(fecha, n):
     for e in escenas:
         e["colores"], e["pasado"] = esc.colores, esc.pasado
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas] + \
-        [(g["t0"], g["t1"]) for g in tr if g.get("sin_presentador")]   # 5-dic-2026: «fondos_tramos»
+        [(g["t0"] - 0.32, _fin_oculto(tr, i)) for i, g in enumerate(tr) if g.get("sin_presentador")]   # 5-dic-2026: «fondos_tramos»
     esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "gancho")]
     capas_fuera = bool(os.environ.get("EH_CAPAS_FUERA"))   # 12-dic-2026 (prueba Remotion): subtítulos y golpes, aparte
     if capas_fuera:
