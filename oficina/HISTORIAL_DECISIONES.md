@@ -334,3 +334,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 14-dic-2026: control previo `previo.py` antes de cada montaje (escenas que se caerán, personajes sin hueco, frases atropelladas): el usuario, tras tres montajes repetidos del Short de Moncayola.
 - 14-dic-2026: sin brillos en las gráficas (resplandor, rayos, chispas, destello): el usuario.
 - 15-dic-2026: el guion se aprueba antes que la voz; cada cambio, guion entero otra vez (el usuario).
+- 16-dic-2026: «Gerard» → «Yerard» en la voz (prueba B, Short de Gerard López). Jugadas reales (Busquets-Motta, Alves-Pepe, botella de Mestalla): el usuario prefiere recrearlas con IA antes que usar fotos de agencia sin licencia.
