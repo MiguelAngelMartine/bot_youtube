@@ -2731,8 +2731,13 @@ def _escenas(lista, tr):
         b = _busca(pal, c.get("hasta", ""), a[0]) if c.get("hasta") else None
         t0 = pal[a[0]][1] - 0.35
         t1 = (pal[b[1]][2] if b else pal[a[1]][2] + 2.5) + 0.35
+        if c.get("fin_extra") is not None and c.get("tipo") in ("objeto", "mapa"):   # 17-dic-2026: cuánto se queda
+            t1 = (pal[b[1]][2] if b else pal[a[1]][2]) + float(c["fin_extra"])          # tras «hasta» (0,35 por defecto)
         e = dict(c, t0=max(0.0, t0), t1=t1)
-        if c.get("tipo") == "cifra":
+        if c.get("tipo") in ("objeto", "mapa"):          # 17-dic-2026: escena_objeto.py
+            import escena_objeto as EO
+            e.update(EO.prepara(c, pal, _busca, TONO_FIG))
+        elif c.get("tipo") == "cifra":
             e["panel"] = _panel_cifra(c)
         elif c.get("tipo") == "barras":
             e["panel"] = _panel_barras(c)
@@ -2786,8 +2791,21 @@ def escenas_validas(lista, fecha, avisa=True):
     dia = RAIZ / "dia" / fecha
     base = P._fuentes(fecha) + " " + P._n(" ".join(f.read_text(encoding="utf-8", errors="ignore")
                                                     for f in (dia / "dossier").glob("*.md")))
-    buenas, fuera = [], []
+    buenas, fuera, objetos = [], [], []
     for c in lista or []:
+        # 17-dic-2026 (prueba «animaciones con la noticia»): objeto ilustrado o mapa, en escena_objeto.py; no cuentan en
+        # el tope de 3 escenas de dato, pero la cifra del radio del mapa tiene que estar en las fuentes
+        if isinstance(c, dict) and c.get("tipo") in ("objeto", "mapa") and c.get("desde"):
+            import escena_objeto as EO
+            malos = [x for x in re.findall(r"\d+(?:[.,]\d+)?", c.get("radio", "")) if f" {P._n(x)} " not in f" {base} "]
+            faltan = [i for i in [c.get("imagen")] + [x.get("imagen") for x in c.get("extra") or []]
+                      if c["tipo"] == "objeto" and (not i or not (EO.OBJETOS / i).exists())]
+            if malos or faltan:
+                fuera.append(f"{c['tipo']} «{c.get('desde')}»: {'cifra sin fuente ' + ', '.join(malos) if malos else ''}"
+                             f"{'sin imagen ' + ', '.join(map(str, faltan)) if faltan else ''}")
+            else:
+                objetos.append(c)
+            continue
         if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento", "barras", "columnas", "lista", "duelo") or not c.get("desde"):
             fuera.append(f"{c}: formato")
             continue
@@ -2831,7 +2849,7 @@ def escenas_validas(lista, fecha, avisa=True):
         buenas = buenas[:3]
     if fuera and avisa:
         print("AVISO escenas de dato quitadas:", "; ".join(fuera))
-    return buenas
+    return buenas + objetos[:4]
 
 
 # 30-nov-2026 (el usuario: «los Shorts también los subo a TikTok: el primer fotograma tiene que tener impacto; y cuando
@@ -3068,6 +3086,9 @@ def _dibuja_figura_escena(fr, e, t, W, H):
 
 
 def _dibuja_escena(fr, e, t, W, H):
+    if e["tipo"] in ("objeto", "mapa"):              # 17-dic-2026: objeto ilustrado o mapa animado
+        import escena_objeto as EO
+        return EO.dibuja(fr, e, t, W, H, int(H * 0.43) + 10 if H > W else 160)
     if e["tipo"] == "pareja":
         return _dibuja_pareja(fr, e, t, W, H)
     if e["tipo"] in ("mencion", "gancho"):
@@ -3291,6 +3312,7 @@ def short(fecha, n):
     # 4-dic-2026 (Deco salió como «ANDERSON LUÍS DE SOUZA»): quien es conocido por un apodo que no está en su nombre
     # completo («nombres_cortos»: Deco) sale con el apodo en el rótulo de la cita; los apellidos (Simeone) no cambian nada
     esc.rotulos = {q: c for q, c in (S.get("nombres_cortos") or {}).items() if c and _n(c) not in _n(q)}
+    globals()["TONO_FIG"] = S.get("tono", "")         # 17-dic-2026: los objetos ilustrados, con la luz de la historia
     escenas = _escenas(escenas_validas(S.get("escenas_dato"), fecha), tr)     # 30-nov-2026: la cifra o el documento en el sitio del presentador
     escenas = _junta_escenas(escenas + periodicos(tr))      # 30-nov-2026: la cita de un medio, en su recorte de periódico
     escenas = _junta_escenas(escenas + parejas(S.get("parejas"), tr, esc.alto, esc._escala_video()))   # 12-dic-2026
@@ -3393,6 +3415,10 @@ def short(fecha, n):
             ef = _sfx_reales(ef, escenas, golpes)
         else:
             ef = [x for x in ef if x[1] not in ("sello", "emoji")]
+        for e in escenas:                              # 17-dic-2026: objetos que caen, alfiler del mapa, sello
+            if e["tipo"] in ("objeto", "mapa"):
+                import escena_objeto as EO
+                ef += EO.efectos(e)
         efectos = sorted(ef)
     estallidos = _estallidos(escenas) if VISUAL and os.environ.get("EH_ESTALLIDO", "1") == "1" else []
     if estallidos:
