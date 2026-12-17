@@ -2223,12 +2223,31 @@ def _lista_en(e, t):
         y = 150 + FILA_LISTA * k
         a_ = min(1.0, (t - tc) / 0.15)
         txt_i, fi_, tam_i = str(it.get("texto", "")).upper(), fi, 60
-        while fi_.getlength(txt_i) > W_ - 60 - 400 and tam_i > 30:   # el texto nunca pisa el sello
-            tam_i -= 2
-            fi_ = fuente("Inter-Black.ttf", tam_i)
+        if "_tam" not in e:                            # 17-dic-2026: todos los renglones al MISMO tamaño (el del que
+            tams = []                                  # menos cabe), para que la lista se lea como una lista
+            for it_ in e.get("items") or []:
+                hueco = 170 if (it_.get("sello") or "").upper() == "CHECK" else 400   # el check ocupa menos
+                tx_, tm_ = str(it_.get("texto", "")).upper(), 60
+                while fuente("Inter-Black.ttf", tm_).getlength(tx_) > W_ - 60 - hueco and tm_ > 30:   # nunca pisa el sello
+                    tm_ -= 2
+                tams.append(tm_)
+            e["_tam"] = min(tams or [60])
+        tam_i = e["_tam"]
+        fi_ = fuente("Inter-Black.ttf", tam_i)
         d.text((60 - int(40 * (1 - ease(a_))), y + FILA_LISTA // 2), txt_i, font=fi_,   # entra deslizando
                fill=(255, 255, 255, int(255 * a_)), anchor="lm")
         st = (it.get("sello") or "").upper()
+        if st == "CHECK" and t >= tc + 0.3:            # 17-dic-2026 (el usuario: «lista de logros conseguidos»): check
+            import escena_objeto as EO                 # verde (icono de línea Tabler) que salta al lado del logro
+            if "_check" not in e:
+                fondo_c = Image.new("RGBA", (112, 112), (0, 0, 0, 0))
+                ImageDraw.Draw(fondo_c).ellipse((6, 6, 106, 106), fill=(30, 170, 80, 255))
+                fondo_c.alpha_composite(EO.icono("check", 112, color=(255, 255, 255), grosor=2.6))
+                e["_check"] = fondo_c
+            q = EO._muelle(min(1.0, (t - tc - 0.3) / 0.4))
+            im2 = e["_check"].resize((max(1, int(112 * q)), max(1, int(112 * q))), Image.LANCZOS) if q < 1 else e["_check"]
+            pan.alpha_composite(im2, (int(W_ - 40 - 56 - im2.width / 2), int(y + FILA_LISTA // 2 - im2.height / 2)))
+            continue
         if st and t >= tc + 0.35:
             fr_ = min(1.0, (t - tc - 0.35) / 0.18)
             col = ROJO if st == "VENDIDO" else (255, 140, 0)
@@ -3416,7 +3435,9 @@ def short(fecha, n):
         # 12-dic-2026: pareja («pop» al salir el corazón), sellos de las listas y emojis
         ef += [(e["t0"] + 0.3, "pop") for e in escenas if e["tipo"] == "pareja" and e.get("corazon") is not None]
         ef += [(e["tiempos"][k] + 0.53, "sello") for e in escenas if e["tipo"] == "lista"
-               for k, it in enumerate(e.get("items") or []) if it.get("sello")]
+               for k, it in enumerate(e.get("items") or []) if it.get("sello") and it["sello"].upper() != "CHECK"]
+        ef += [(e["tiempos"][k] + 0.42, "sfx:tone-ding-high:0.35") for e in escenas if e["tipo"] == "lista"   # 17-dic-2026
+               for k, it in enumerate(e.get("items") or []) if (it.get("sello") or "").upper() == "CHECK"]
         ef += [(m[0] + 0.35, "emoji") for m in emojis]
         if SFX_REALES or S.get("sfx_reales", True):   # 12-dic-2026: sonidos reales por defecto (el usuario)
             ef = _sfx_reales(ef, escenas, golpes)
