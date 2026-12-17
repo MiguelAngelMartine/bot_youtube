@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).parent
 ICONOS = RAIZ / "Imagenes" / "Iconos"
-TIPOS = ("ficha", "mapa")
+TIPOS = ("ficha", "mapa", "logro")
 PANEL = (940, 720)                                    # el mismo tamaño que la tarjeta de cifra
 NAVY = (10, 14, 28)
 AMARILLO, ROJO, BLANCO = (255, 205, 0), (200, 16, 46), (255, 255, 255)
@@ -234,6 +234,8 @@ def prepara(c, pal, busca, tono=""):
         h = busca(pal, frase, desde_k) if frase else None
         return pal[h[0]][1] if h else None
 
+    if c["tipo"] == "logro":
+        return {}
     e = {"base": _tarjeta(c.get("rotulo", ""))}
     if c["tipo"] == "mapa":
         e["caja"] = (40, 150, PANEL[0] - 40, PANEL[1] - 40)
@@ -253,8 +255,98 @@ def prepara(c, pal, busca, tono=""):
     return e
 
 
+LOGRO = (1010, 720)
+
+
+def _cifra_txt(valor, frac):
+    """«1.333» contando: el número en el instante frac (0-1), con el punto de los miles."""
+    import re as _re
+    if not _re.fullmatch(r"[\d.]+", str(valor).strip()):   # «8-0» y similares: se muestran tal cual, sin contar
+        return str(valor)
+    v = _re.sub(r"[^\d]", "", str(valor))
+    n = int(round(int(v) * _ease(frac)))
+    return f"{n:,}".replace(",", ".")
+
+
+def _logro(e, t):
+    """17-dic-2026 (el usuario: «se ven muchos datos pero no tienen impacto… te vas perdiendo»): UN logro a pantalla
+    completa, como en un videojuego. Barra «LOGRO DESBLOQUEADO n/total» con trofeo que cae de arriba, la cifra gigante que
+    cuenta, el texto debajo y «+100» al terminar. Con "bloqueado": true, el logro que nadie consigue: gris, candado, «0».
+      {"tipo": "logro", "desde", "hasta", "n": 1, "total": 3, "cifra": "78", "texto": "JORNADAS SIN PENALTI EN CONTRA",
+       "detalle": "Con uno menos: 471", "fuente": "Fútbolgate"}"""
+    P = _P()
+    W_, H_ = LOGRO
+    dt = t - e["t0"]
+    bloq = bool(e.get("bloqueado"))
+    acento = (150, 156, 175) if bloq else AMARILLO
+    pan = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(pan)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 44, fill=NAVY + (240,), outline=acento + (255,), width=6)
+    # la barra del logro cae desde arriba con rebote
+    q = _muelle(min(1.0, dt / 0.35))
+    yb = int(-150 * (1 - q)) + 34
+    barra = Image.new("RGBA", (W_ - 60, 118), (0, 0, 0, 0))
+    db = ImageDraw.Draw(barra)
+    db.rounded_rectangle((0, 0, W_ - 61, 117), 30, fill=acento + (255,))
+    db.ellipse((14, 9, 114, 109), fill=NAVY + (255,))
+    if "_ic" not in e:
+        e["_ic"] = icono("lock" if bloq else "trophy", 66, color=acento, grosor=2.2)
+    barra.alpha_composite(e["_ic"], (31, 26))
+    fb = P.fuente("Inter-Black.ttf", 50)
+    db.text((140, 59), "LOGRO BLOQUEADO" if bloq else "LOGRO DESBLOQUEADO", font=fb, fill=NAVY + (255,), anchor="lm")
+    if e.get("n") and e.get("total"):
+        db.text((W_ - 90, 59), f"{e['n']}/{e['total']}", font=P.fuente("Inter-Black.ttf", 44), fill=NAVY + (255,),
+                anchor="rm")
+    pan.alpha_composite(barra, (30, max(0, yb)) if yb >= 0 else (30, 0))
+    # la cifra gigante, contando
+    fr = min(1.0, max(0.0, dt - 0.3) / 0.9)
+    txt = "0" if bloq else _cifra_txt(e.get("cifra", ""), fr)
+    tam = 250
+    fc = P.fuente("Inter-Black.ttf", tam)
+    fin = "0" if bloq else _cifra_txt(e.get("cifra", ""), 1.0)
+    while fc.getlength(fin) > W_ - 120 and tam > 120:
+        tam -= 10
+        fc = P.fuente("Inter-Black.ttf", tam)
+    k = 1.0
+    dl = dt - 1.2                                      # al llegar, la cifra rebota (crece y vuelve)
+    if 0 <= dl < 0.3 and not bloq:
+        k = 1.0 + 0.1 * math.sin(math.pi * dl / 0.3) * (1 - dl / 0.3)
+    if dt >= 0.3 or bloq:
+        num = Image.new("RGBA", (W_, tam + 60), (0, 0, 0, 0))
+        ImageDraw.Draw(num).text((W_ / 2, (tam + 60) / 2), txt, font=fc, fill=acento + (255,), anchor="mm")
+        if k != 1.0:
+            num = num.resize((int(num.width * k), int(num.height * k)), Image.LANCZOS)
+        pan.alpha_composite(num, (int((W_ - num.width) / 2), int(330 - num.height / 2)))
+    # el texto debajo, en una o dos líneas
+    if dt >= 0.5:
+        a_ = min(1.0, (dt - 0.5) / 0.2)
+        tx = str(e.get("texto", "")).upper()
+        tt = 62
+        ft = P.fuente("Inter-Black.ttf", tt)
+        while len(P.envuelve(tx, ft, W_ - 100)) > 2 and tt > 36:
+            tt -= 2
+            ft = P.fuente("Inter-Black.ttf", tt)
+        lineas = P.envuelve(tx, ft, W_ - 100)[:2]
+        for i_, l_ in enumerate(lineas):
+            d.text((W_ / 2, 545 + (i_ - (len(lineas) - 1) / 2) * tt * 1.1), l_, font=ft,
+                   fill=BLANCO + (int(255 * a_),), anchor="mm")
+        if e.get("detalle"):
+            d.text((W_ / 2, 650), str(e["detalle"]), font=P.fuente("Inter-Bold.ttf", 38),
+                   fill=(190, 196, 214, int(255 * a_)), anchor="mm")
+    if not bloq and dt >= 1.2:                         # «+100» que sube al terminar de contar
+        qp = min(1.0, (dt - 1.2) / 0.35)
+        d.text((W_ - 50, 200 + int(20 * (1 - _ease(qp)))), "+100", font=P.fuente("Inter-Black.ttf", 56),
+               fill=(40, 200, 90, int(255 * qp)), anchor="rm")
+    if e.get("fuente"):
+        d.text((W_ / 2, H_ - 30), f"Fuente: {e['fuente']}", font=P.fuente("Inter-SemiBold.ttf", 26),
+               fill=(160, 166, 186, 255), anchor="mm")
+    return pan
+
+
 def panel(e, t):
     """La tarjeta en el instante t; presentador.py la coloca, con la misma entrada y sombra que una cifra."""
+    if e["tipo"] == "logro":
+        return _logro(e, t)
     pan = e["base"].copy()
     dt = t - e["t0"]
     W_, H_ = PANEL
@@ -325,8 +417,14 @@ def panel(e, t):
 
 
 def efectos(e):
-    """Sonidos reales: rotulador al trazar el icono o el círculo, soplo y «pop» del alfiler, golpe del sello."""
+    """Sonidos reales: rotulador al trazar el icono o el círculo, soplo y «pop» del alfiler, golpe del sello; en los
+    logros, la barra que cae, el contador, el aterrizaje de la cifra y el «ding» del +100 (o el golpe del bloqueado)."""
     out = []
+    if e["tipo"] == "logro":
+        if e.get("bloqueado"):
+            return [(e["t0"] + 0.3, "sfx:impact-heavy-hard:0.55")]
+        return [(e["t0"] + 0.25, "sfx:data-countup-medium:0.35"), (e["t0"] + 1.2, "sfx:data-number-land:0.5"),
+                (e["t0"] + 1.25, "sfx:tone-ding-high:0.35")]
     if e["tipo"] == "mapa":
         out.append((e["t0"] + 0.40, "sfx:writing-marker-draw:0.3"))
         if e.get("t_fuera") is not None:
