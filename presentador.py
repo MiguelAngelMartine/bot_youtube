@@ -2186,8 +2186,9 @@ def _panel_lista(c):
         tam -= 2
         f = fuente("Inter-Black.ttf", tam)
     w = int(f.getlength(rot)) + 60
-    d.rounded_rectangle(((W_ - w) // 2, 36, (W_ + w) // 2, 36 + tam + 30), 18, fill=ROJO + (255,))
-    d.text((W_ / 2, 36 + (tam + 30) / 2), rot, font=f, fill=(255, 255, 255, 255), anchor="mm")
+    x_r = 40 if c.get("estilo") == "logros" else (W_ - w) // 2   # 17-dic-2026: en «logros», a la izquierda (contador a la derecha)
+    d.rounded_rectangle((x_r, 36, x_r + w, 36 + tam + 30), 18, fill=ROJO + (255,))
+    d.text((x_r + w / 2, 36 + (tam + 30) / 2), rot, font=f, fill=(255, 255, 255, 255), anchor="mm")
     if c.get("fuente"):
         ff, tf, tam_f = fuente("Inter-SemiBold.ttf", 26), f"Fuente: {c['fuente']}", 26
         while ff.getlength(tf) > W_ - 60 and tam_f > 18:
@@ -2260,6 +2261,82 @@ def _lista_en(e, t):
             tb_ = int(9 * math.sin(dl_ * 60) * (1 - dl_ / 0.3)) if 0 <= dl_ < 0.3 else 0
             pan.alpha_composite(im2, (W_ - 40 - im2.width + int((sc - 1) * se.width / 2) + tb_,
                                       int(y + FILA_LISTA // 2 - im2.height / 2)))
+    return pan
+
+
+def _logros_en(e, t):
+    """17-dic-2026 (el usuario: «una lista de logros conseguidos… visualmente que la lista sea más impactante»): lista con
+    "estilo": "logros". Cada logro entra con rebote en su franja y se queda; la cifra va grande en amarillo; el último en
+    entrar lleva filo amarillo; los conseguidos («sello»: «CHECK») reciben un check verde que salta y suben el contador
+    «n/total» junto al rótulo; los demás llevan su sello («EN CURSO», «PENDIENTE»). Sin brillos (NORMAS, 14-dic-2026)."""
+    import escena_objeto as EO
+    pan = e["panel"].copy()
+    d = ImageDraw.Draw(pan)
+    W_ = pan.width
+    items = e.get("items") or []
+    partes = []                                        # (cifra, texto) de cada logro: la cifra en su columna
+    for it_ in items:
+        m_ = re.match(r"^([\d.,]+)\s+(.*)$", str(it_.get("texto", "")).upper())
+        partes.append((m_.group(1), m_.group(2)) if m_ else ("", str(it_.get("texto", "")).upper()))
+    fc = fuente("Inter-Black.ttf", 76)
+    col = max([int(fc.getlength(c_)) for c_, _ in partes if c_] or [0]) + (28 if any(c_ for c_, _ in partes) else 0)
+    ancho_t = W_ - 58 - col - 180                      # sitio del texto (a la derecha, el check o el sello)
+    if "_tam" not in e:                                # todos al mismo tamaño, hasta en dos líneas, el del que menos cabe
+        tams = []
+        for _, tx_ in partes:
+            tm_ = 46
+            while len(envuelve(tx_, fuente("Inter-Black.ttf", tm_), ancho_t)) > 2 and tm_ > 26:
+                tm_ -= 2
+            tams.append(tm_)
+        e["_tam"] = min(tams or [46])
+    tam = e["_tam"]
+    fb = fuente("Inter-Black.ttf", tam)
+    vistos = [k for k in range(len(items)) if t >= e["tiempos"][k]]
+    ultimo = vistos[-1] if vistos else None
+    hechos = 0
+    for k in vistos:
+        it, tc = items[k], e["tiempos"][k]
+        y = 150 + FILA_LISTA * k
+        q = EO._muelle(min(1.0, (t - tc) / 0.45))
+        dx = int(-160 * (1 - q))
+        a_ = min(1.0, (t - tc) / 0.12)
+        d.rounded_rectangle((30 + dx, y + 10, W_ - 30 + dx, y + FILA_LISTA - 10), 22,
+                            fill=(24, 31, 54, int(235 * a_)),
+                            outline=AMARILLO + (255,) if k == ultimo else None, width=4 if k == ultimo else 0)
+        cifra, txt = partes[k]
+        x, yc = 58 + dx, y + FILA_LISTA // 2
+        if cifra:                                      # la cifra grande y en amarillo, alineada a la derecha de su columna
+            d.text((x + col - 28, yc), cifra, font=fc, fill=AMARILLO + (int(255 * a_),), anchor="rm")
+        lineas = envuelve(txt, fb, ancho_t)[:2]
+        for n_, l_ in enumerate(lineas):
+            d.text((x + col, yc + (n_ - (len(lineas) - 1) / 2) * tam * 1.08), l_, font=fb,
+                   fill=(255, 255, 255, int(255 * a_)), anchor="lm")
+        st = (it.get("sello") or "").upper()
+        if st == "CHECK" and t >= tc + 0.3:
+            hechos += 1
+            if "_check" not in e:
+                c_ = Image.new("RGBA", (104, 104), (0, 0, 0, 0))
+                ImageDraw.Draw(c_).ellipse((4, 4, 100, 100), fill=(30, 170, 80, 255))
+                c_.alpha_composite(EO.icono("check", 104, color=(255, 255, 255), grosor=2.6))
+                e["_check"] = c_
+            qc = EO._muelle(min(1.0, (t - tc - 0.3) / 0.4))
+            im2 = e["_check"] if qc >= 1 else e["_check"].resize((max(1, int(104 * qc)),) * 2, Image.LANCZOS)
+            pan.alpha_composite(im2, (int(W_ - 56 - 52 - im2.width / 2), int(yc - im2.height / 2)))
+        elif st and t >= tc + 0.35:
+            fr_ = min(1.0, (t - tc - 0.35) / 0.18)
+            se = e.setdefault("_sellos", {}).get(st) or e["_sellos"].setdefault(st, _sello(st, (255, 140, 0)))
+            sc = 1.9 - 1.0 * ease(fr_)
+            im2 = se.resize((max(1, int(se.width * sc * 0.82)), max(1, int(se.height * sc * 0.82))), Image.LANCZOS)
+            if fr_ < 1:
+                im2.putalpha(im2.getchannel("A").point(lambda v, f_=fr_: int(v * f_)))
+            pan.alpha_composite(im2, (int(W_ - 44 - im2.width), int(yc - im2.height / 2)))
+    total = sum(1 for it in items if (it.get("sello") or "").upper() == "CHECK")
+    if total and vistos:                               # contador de logros junto al rótulo
+        fcnt = fuente("Inter-Black.ttf", 40)
+        txt_c = f"{hechos}/{total}"
+        w_c = int(fcnt.getlength(txt_c)) + 36
+        d.rounded_rectangle((W_ - 40 - w_c, 40, W_ - 40, 104), 16, fill=AMARILLO + (255,))
+        d.text((W_ - 40 - w_c / 2, 72), txt_c, font=fcnt, fill=(10, 14, 28, 255), anchor="mm")
     return pan
 
 
@@ -3145,13 +3222,18 @@ def _dibuja_escena(fr, e, t, W, H):
             if 0 <= dl < 0.45:
                 y0 += int(22 * math.sin(dl * 55) * (1 - dl / 0.45))
     elif e["tipo"] == "lista":
-        pan = _lista_en(e, t)
+        pan = _logros_en(e, t) if e.get("estilo") == "logros" else _lista_en(e, t)
         sc = 1.0
         # 15-dic-2026 (Short de Laporta, 6 logros: la lista bajaba hasta la franja de YouTube): una lista larga sube
         # justo debajo del subtítulo y, si aun así no cabe, se escala para acabar por encima de esa franja
         if vertical and ZONAS_SEGURAS and y0 + pan.height > H - 340 - 10:
             y0 = int(H * 0.39) + 6
             sc = min(1.0, (H - 340 - 10 - y0) / pan.height)
+        if e.get("estilo") == "logros":                # 17-dic-2026: la tarjeta tiembla al caer cada check
+            for k_, it_ in enumerate(e.get("items") or []):
+                dl_ = t - e["tiempos"][k_] - 0.55
+                if (it_.get("sello") or "").upper() == "CHECK" and 0 <= dl_ < 0.3:
+                    y0 += int(12 * math.sin(dl_ * 55) * (1 - dl_ / 0.3))
     elif e["tipo"] in ("ficha", "mapa"):             # 17-dic-2026: ficha con icono o mapa (escena_objeto.py), en la
         import escena_objeto as EO                    # misma tarjeta que la cifra y con la misma entrada
         pan = EO.panel(e, t)
