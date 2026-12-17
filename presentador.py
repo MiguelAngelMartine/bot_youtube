@@ -2175,6 +2175,8 @@ def _panel_lista(c):
     "rotulo", "items": [{"texto": "TELE · 25 AÑOS", "cuando": "un trozo de la tele", "sello": "VENDIDO"}, …], "fuente"}.
     Devuelve el fondo del panel; los renglones y sellos se dibujan en cada fotograma."""
     n = max(2, len(c.get("items") or []))
+    if c.get("estilo") == "logros":                    # 17-dic-2026: logros de videojuego, sin caja: rótulo y tarjetas
+        return _panel_logros(c)
     W_, H_ = 940, 150 + FILA_LISTA * n + 70             # 12-dic-2026: renglones más altos (antes 108)
     im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -2264,28 +2266,51 @@ def _lista_en(e, t):
     return pan
 
 
+FILA_LOGRO, CAB_LOGRO, W_LOGRO = 122, 96, 1010
+
+
+def _panel_logros(c):
+    """Lienzo transparente de la lista «logros»: solo el rótulo (las tarjetas, el marcador y la fuente, en cada fotograma)."""
+    n = max(2, len(c.get("items") or []))
+    W_, H_ = W_LOGRO, CAB_LOGRO + FILA_LOGRO * n + 52
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    rot = (c.get("rotulo") or "").upper()
+    tam = 50
+    f = fuente("Inter-Black.ttf", tam)
+    while f.getlength(rot) > W_ - 330 and tam > 28:
+        tam -= 2
+        f = fuente("Inter-Black.ttf", tam)
+    w = int(f.getlength(rot)) + 60
+    d.rounded_rectangle((10, 6, 10 + w, 6 + tam + 32), 18, fill=ROJO + (255,))
+    d.text((10 + w / 2, 6 + (tam + 32) / 2), rot, font=f, fill=(255, 255, 255, 255), anchor="mm")
+    return im
+
+
 def _logros_en(e, t):
     """17-dic-2026 (el usuario: «una lista de logros conseguidos… que la lista sea más impactante»; de 4 estilos elige el B,
-    «logros de videojuego»): lista con "estilo": "logros". Cada logro es una tarjeta que entra con rebote al nombrarse y se
-    queda; los conseguidos («sello»: «CHECK») llevan trofeo amarillo que salta, «LOGRO DESBLOQUEADO» y «+100», y suman al
-    marcador de puntos junto al rótulo; los demás, medalla gris con su estado («EN CURSO», «PENDIENTE»). Sin brillos."""
+    «logros de videojuego»; después: la lista salía pequeña y con un hueco vacío): lista con "estilo": "logros". Sin caja:
+    el rótulo y, debajo, tarjetas a todo lo ancho que entran con rebote al nombrarse y se quedan apiladas; los conseguidos
+    («sello»: «CHECK») llevan trofeo amarillo que salta, «LOGRO DESBLOQUEADO» y «+100», y suman al marcador de puntos; los
+    demás, medalla gris con su estado («EN CURSO», «PENDIENTE»). La fuente va bajo la última tarjeta. Sin brillos."""
     import escena_objeto as EO
     pan = e["panel"].copy()
     d = ImageDraw.Draw(pan)
     W_ = pan.width
     items = e.get("items") or []
     if "_trofeo" not in e:
-        e["_trofeo"] = EO.icono("trophy", 64, color=(10, 14, 28), grosor=2.2)
-        e["_medalla"] = EO.icono("award", 64, color=(150, 156, 175), grosor=2.0)
-    fe, fm = fuente("Inter-Black.ttf", 26), fuente("Inter-Black.ttf", 28)
+        e["_trofeo"] = EO.icono("trophy", 62, color=(10, 14, 28), grosor=2.2)
+        e["_medalla"] = EO.icono("award", 62, color=(150, 156, 175), grosor=2.0)
+    fe, fm = fuente("Inter-Black.ttf", 28), fuente("Inter-Black.ttf", 32)
+    x_t = 150                                          # donde empieza el texto (tras el trofeo)
     if "_tam" not in e:                                # todos al mismo tamaño, el del que menos cabe
         tams = []
         for it_ in items:
-            tm_ = 46
-            while fuente("Inter-Black.ttf", tm_).getlength(str(it_.get("texto", "")).upper()) > W_ - 60 - 170 - 40 and tm_ > 26:
+            tm_ = 50
+            while fuente("Inter-Black.ttf", tm_).getlength(str(it_.get("texto", "")).upper()) > W_ - x_t - 40 and tm_ > 26:
                 tm_ -= 2
             tams.append(tm_)
-        e["_tam"] = min(tams or [46])
+        e["_tam"] = min(tams or [50])
     fb = fuente("Inter-Black.ttf", e["_tam"])
     vistos = [k for k in range(len(items)) if t >= e["tiempos"][k]]
     ultimo = vistos[-1] if vistos else None
@@ -2293,40 +2318,50 @@ def _logros_en(e, t):
     for k in vistos:
         it, tc = items[k], e["tiempos"][k]
         ok = (it.get("sello") or "").upper() == "CHECK"
-        y = 150 + FILA_LISTA * k
-        q = EO._muelle(min(1.0, (t - tc) / 0.45))
-        dx = int(-180 * (1 - q))
-        a_ = min(1.0, (t - tc) / 0.12)
+        y = CAB_LOGRO + FILA_LOGRO * k
+        q = EO._muelle(min(1.0, (t - tc) / 0.4))
+        a_ = min(1.0, (t - tc) / 0.1)
         sale = t >= tc + 0.3                           # el logro se «desbloquea» 0,3 s después de entrar
+        tarjeta = Image.new("RGBA", (W_, FILA_LOGRO), (0, 0, 0, 0))
+        dt_ = ImageDraw.Draw(tarjeta)
         borde = AMARILLO if (ok and sale) else (90, 96, 120)
-        d.rounded_rectangle((26 + dx, y + 8, W_ - 26 + dx, y + FILA_LISTA - 8), 26, fill=(18, 22, 38, int(245 * a_)),
-                            outline=borde + (255,), width=5 if k == ultimo else 3)
-        cx, cy = 26 + dx + 72, y + FILA_LISTA // 2
+        dt_.rounded_rectangle((4, 6, W_ - 5, FILA_LOGRO - 6), 26, fill=(14, 18, 32, 245), outline=borde + (255,),
+                              width=6 if k == ultimo else 3)
+        cx, cy = 74, FILA_LOGRO // 2
         if ok and sale:                                # el trofeo salta dentro de su círculo amarillo
             qs = EO._muelle(min(1.0, (t - tc - 0.3) / 0.4))
-            r = int(48 * qs)
-            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=AMARILLO + (255,))
-            ic = e["_trofeo"] if qs >= 1 else e["_trofeo"].resize((max(1, int(64 * qs)),) * 2, Image.LANCZOS)
-            pan.alpha_composite(ic, (int(cx - ic.width / 2), int(cy - ic.height / 2)))
+            r = int(46 * qs)
+            dt_.ellipse((cx - r, cy - r, cx + r, cy + r), fill=AMARILLO + (255,))
+            ic = e["_trofeo"] if qs >= 1 else e["_trofeo"].resize((max(1, int(62 * qs)),) * 2, Image.LANCZOS)
+            tarjeta.alpha_composite(ic, (int(cx - ic.width / 2), int(cy - ic.height / 2)))
             puntos += 100
         else:
-            d.ellipse((cx - 48, cy - 48, cx + 48, cy + 48), fill=(60, 66, 90, int(255 * a_)))
-            pan.alpha_composite(e["_medalla"], (int(cx - 32), int(cy - 32)))
-        x = 26 + dx + 150
+            dt_.ellipse((cx - 46, cy - 46, cx + 46, cy + 46), fill=(60, 66, 90, 255))
+            tarjeta.alpha_composite(e["_medalla"], (int(cx - 31), int(cy - 31)))
         estado = "LOGRO DESBLOQUEADO" if ok else (it.get("sello") or "").upper()
         if not ok or sale:
-            d.text((x, y + 40), estado, font=fe, fill=(AMARILLO if ok else (255, 140, 0)) + (int(255 * a_),), anchor="lm")
-        d.text((x, y + 88), str(it.get("texto", "")).upper(), font=fb, fill=(255, 255, 255, int(255 * a_)), anchor="lm")
+            dt_.text((x_t, 36), estado, font=fe, fill=(AMARILLO if ok else (255, 140, 0)) + (255,), anchor="lm")
+        dt_.text((x_t, 82), str(it.get("texto", "")).upper(), font=fb, fill=(255, 255, 255, 255), anchor="lm")
         if ok and sale:                                # «+100» que sube un poco al aparecer
             qp = min(1.0, (t - tc - 0.3) / 0.35)
-            d.text((W_ - 50 + dx, y + 40 + int(14 * (1 - ease(qp)))), "+100", font=fm,
-                   fill=(40, 200, 90, int(255 * qp)), anchor="rm")
+            dt_.text((W_ - 30, 36 + int(14 * (1 - ease(qp)))), "+100", font=fm, fill=(40, 200, 90, int(255 * qp)),
+                     anchor="rm")
+        if q < 1 or a_ < 1:                            # entra creciendo desde el centro con rebote (sin salirse)
+            k_ = max(0.05, 0.6 + 0.4 * q)
+            tarjeta = tarjeta.resize((max(1, int(W_ * k_)), max(1, int(FILA_LOGRO * k_))), Image.LANCZOS)
+            if a_ < 1:
+                tarjeta.putalpha(tarjeta.getchannel("A").point(lambda v, f_=a_: int(v * f_)))
+        pan.alpha_composite(tarjeta, (int((W_ - tarjeta.width) / 2), int(y + (FILA_LOGRO - tarjeta.height) / 2)))
     if vistos:                                         # marcador de puntos junto al rótulo
-        fcnt = fuente("Inter-Black.ttf", 38)
+        fcnt = fuente("Inter-Black.ttf", 44)
         txt_c = f"{puntos} PTS"
-        w_c = int(fcnt.getlength(txt_c)) + 40
-        d.rounded_rectangle((W_ - 40 - w_c, 40, W_ - 40, 104), 16, fill=AMARILLO + (255,))
-        d.text((W_ - 40 - w_c / 2, 72), txt_c, font=fcnt, fill=(10, 14, 28, 255), anchor="mm")
+        w_c = int(fcnt.getlength(txt_c)) + 44
+        d.rounded_rectangle((W_ - 10 - w_c, 6, W_ - 10, 88), 18, fill=AMARILLO + (255,))
+        d.text((W_ - 10 - w_c / 2, 47), txt_c, font=fcnt, fill=(10, 14, 28, 255), anchor="mm")
+        if e.get("fuente"):                            # la fuente, bajo la última tarjeta
+            ff = fuente("Inter-SemiBold.ttf", 26)
+            d.text((W_ / 2, CAB_LOGRO + FILA_LOGRO * (ultimo + 1) + 22), f"Fuente: {e['fuente']}", font=ff,
+                   fill=(225, 228, 238, 255), anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, 200))
     return pan
 
 
