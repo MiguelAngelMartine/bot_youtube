@@ -1,6 +1,6 @@
 """LOCUCION de Urni. Devuelve el wav y el tiempo de cada palabra (para subtitulos, escenas y pausas).
 Voz principal (elegida por el usuario el 2-nov-2026): Tristan HD de Azure Speech (plan gratuito F0, clave en .env),
-a velocidad normal. Azure HD no da el tiempo de cada palabra: se saca escuchando el audio con Whisper "tiny" y se casa
+a velocidad normal. Azure HD no da el tiempo de cada palabra: se saca escuchando el audio con Whisper "large-v3" y se casa
 con el guion exacto; el recorte de pausas se protege para que no coma sonido.
 TODO LO QUE SE SUBE A YOUTUBE TIENE QUE SER MONETIZABLE (norma del usuario, 2-nov-2026): la voz anterior (edge-tts
 Alvaro) no tiene licencia comercial, asi que NO es reserva automatica. Si Azure no responde, se reintenta ~10 min y,
@@ -38,8 +38,10 @@ RADIO = ("highpass=f=70,equalizer=f=150:t=q:w=1.0:g=4,equalizer=f=350:t=q:w=1.5:
          "equalizer=f=5500:t=q:w=2.0:g=-5,lowpass=f=12500,"
          "acompressor=threshold=-16dB:ratio=3:attack=4:release=130,alimiter=limit=0.92")   # 12-nov: filtro «radio»
 AZURE_MAX = 2500                                   # caracteres por peticion (el plan F0 admite hasta 3.000)
-WHISPER = "tiny"                                   # 4x mas rapido que el audio en el servidor
-SESGO = {"tiny": 0.085, "base": 0.0}               # retraso medio medido contra los tiempos exactos de edge-tts (2-nov)
+# 17-dic-2026 (el usuario: «siempre tenemos que usar el mejor Whisper»): large-v3, ~6x la duración del audio en el servidor
+# (tiny tardaba 0,2x); medido contra edge-tts: desviación 0,064 s frente a 0,081 s de tiny
+WHISPER = "large-v3"
+SESGO = {"tiny": 0.085, "base": 0.0, "large-v3": -0.05}   # desfase medio contra los tiempos exactos de edge-tts (tiny 2-nov, large-v3 17-dic)
 VOZ = "es-ES-AlvaroNeural"                         # solo pruebas a mano (sin licencia comercial)
 BASE = (14, 6)                                    # +14 % de velocidad, +6 Hz (la muestra 1 elegida)
 REGISTRO = {                                       # (velocidad %, tono Hz)
