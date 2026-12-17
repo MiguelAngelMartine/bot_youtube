@@ -418,6 +418,9 @@ class JornadaFutbol:
                       "escribas nada.", f"guion del Short {n}")
             if sal.exists() and self.control(n):
                 hechos.append(n)
+                import ganchos_short as GS                 # 17-dic-2026: los tres ganchos, por Telegram
+                S = self.json(sal) or {}
+                GS.avisa(self.f, S, S.get("titulo", f"short_{n}"))
             elif sal.exists():
                 sal.rename(sal.with_name(f"descartado_{n}.json"))
         return hechos
@@ -453,6 +456,8 @@ class JornadaFutbol:
                 fallos += [f"fondo que no existe: {f}" for f in (S.get("fondos_quien") or {}).values()
                            if not (CATALOGO / "Fondos" / f).exists()]
                 fallos += ["menciona El Hoyformativo"] if "hoyformativo" in _n(json.dumps(S, ensure_ascii=False)) else []
+                import ganchos_short as GS                 # 17-dic-2026: tres ganchos, el elegido abre la voz
+                fallos += GS.revisa(S)
             if not fallos:
                 for g in S.get("golpes") or []:          # «cuando» = la palabra tal cual, sin puntuación
                     g["cuando"] = re.sub(r"[^\w\sáéíóúñü]", "", g.get("cuando", ""), flags=re.I).strip()

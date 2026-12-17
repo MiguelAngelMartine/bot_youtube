@@ -676,12 +676,13 @@ class Jornada:
         # 2) ESENCIA DEL CANAL: el GUION de cada Short lo escribe SIEMPRE Opus (tono ácido/Vikingo, coletillas, adaptado a
         # la voz), SOLO su propio tema (prohibido el bleed). Opus reescribe «voz» y «ambiente» de cada short_N.json.
         borrador = {j: _json.loads(j.read_text(encoding="utf-8")).get("voz", "") for j in jsons}   # comprobado literal
+        import ganchos_short as GS                         # 17-dic-2026: tres ganchos por Short
         for j in jsons:
             mf = (_json.loads(j.read_text(encoding="utf-8")) or {}).get("mejores_frases")
             extra = (" Es un Short de LAS MEJORES FRASES de una sola persona (campo \"frases\"): salen TODAS sus frases "
                      "literales «», en ese orden, cada una con su contexto breve, sin declarar ganador ni valorar quién "
                      "estuvo mejor (NORMAS.md §3).") if mf else ""
-            self.claude("redactor", extra.strip() + f" Reescribe SOLO los campos \"voz\", \"ambiente\", \"quien_citas\", \"golpes\", \"escenas_dato\", \"fondos_tramos\", \"fondo_presentador\", \"portada\", \"portada_estilo\", \"portada_quien\", \"portada_rotulo\", \"portada_fuente\", \"protagonista\", \"nota\" y \"fuentes\" de {j.name} (un Short vertical de "
+            self.claude("redactor", extra.strip() + f" Reescribe SOLO los campos \"ganchos\", \"gancho_elegido\", \"voz\", \"ambiente\", \"quien_citas\", \"golpes\", \"escenas_dato\", \"fondos_tramos\", \"fondo_presentador\", \"portada\", \"portada_estilo\", \"portada_quien\", \"portada_rotulo\", \"portada_fuente\", \"protagonista\", \"nota\" y \"fuentes\" de {j.name} (un Short vertical de "
                         "25-40 s). Tono Vikingo ácido y desenfadado con coletillas y frases hechas (lee tu agente y "
                         "NORMAS.md (§4)). Usa SOLO el tema de ESTE Short (su gancho, cita, contexto y réplica); "
                         "PROHIBIDO colar material de otros Shorts o bloques (bleed). Escribe para el formato PRESENTADOR "
@@ -697,7 +698,7 @@ class Jornada:
                         "esta»: varía los enlaces. Al terminar, relee el guion entero buscando repeticiones. Nada de «.:» ni «?:», y TERMINA en el remate, que enlaza con la frase del "
                         "principio y la portada para que al repetirse el Short el final lleve a la primera frase (4-dic-2026: "
                         "SIN pregunta ni «Te leo en comentarios» en la voz; la pregunta, en el campo «pregunta», va a la "
-                        "descripción). ELIGE Y ABRE CON LA FRASE DE MÁS GANCHO: "
+                        "descripción). " + GS.REGLA + " ELIGE Y ABRE CON LA FRASE DE MÁS GANCHO: "
                         "expresión coloquial, metáfora, insulto político o sorpresa (NORMAS.md §4). CONTEXTO EN LOS CRUCES (23-nov-2026, el usuario: «hay frases buenas que, sin contexto, no parecen tener conexión con lo que se está contando»): cada cita tiene que entenderse SOLA para quien no sabe nada de la noticia. Justo antes o justo después, una frase corta dice DE QUÉ habla (el tema concreto: «sobre su voto en blanco», «sobre la censura en Pinto») y, si hace falta, a qué responde. El puente de un cruce puede llevar el tema («Sobre el voto en blanco, Bono le pide:») sin pasar de 12 palabras. Mejor 2-3 citas bien explicadas que 5 sueltas (45 s como mucho); si una frase buena necesita demasiado contexto, cámbiala por otra. Antes de terminar, relee el guion como alguien que no sabe nada: si alguna cita no se entiende, añádele su contexto o quítala. En «ambiente», SOLO sitios relacionados con la política (Senado, Congreso, "
                         "Moncloa, palacios de congresos, sedes de partidos, parlamentos, ayuntamientos, ministerios, salas de "
                         "prensa) o paisajes urbanos sobrios; nunca playas, puertos, terrazas ni calles turísticas. No toques "
@@ -722,6 +723,17 @@ class Jornada:
                         "va de citas y no hay cifra, []. ESTILO VISUAL GRADA 47 (16-dic-2026, el usuario: «quiero que se parezca más a G47»): en \"fondos_tramos\" parte la narración en 4-6 tramos y dale a cada uno el fondo del SITIO del que se habla en ese momento (sede del partido de quien habla, tribunal, Congreso, Moncloa...): [{\"desde\": \"palabras tal cual se dicen en voz al empezar el tramo\", \"fondo\": \"nombre EXACTO de un fichero de Imagenes/Fondos\"}] (solo ficheros que existan: " + ", ".join(sorted(p.name for p in (RAIZ / 'Imagenes' / 'Fondos').glob('*.png'))) + "); \"fondo_presentador\" = el fondo del primer tramo. \"portada\": la frase de más gancho, literal si va entre comillas, en MAYÚSCULAS, 3-7 palabras; \"portada_estilo\": \"cartel\"; \"portada_quien\": [\"Nombre Apellido\"] del protagonista (y de quien replica si es un cruce), con figura en Imagenes/Políticos; \"portada_rotulo\": el kicker en mayúsculas; \"portada_fuente\": \"Bangers-Regular.ttf\"; \"protagonista\": Nombre Apellido; \"fuentes\": las URLs del material; \"nota\": si el guion junta hechos que pueden leerse como insinuación contra alguien con nombre, una nota aclaratoria (estado real del caso, lo que no consta), si no, \"\" (NORMAS §3).",
                         j.relative_to(RAIZ), modelo="opus", motivo="el guion de los Shorts siempre lo escribe Opus")
         import shorts_guion as SG                          # 19-nov (usuario: «estás repitiendo partes»): control medible
+        for j in jsons:                                    # 17-dic-2026: tres ganchos, el elegido abre la voz
+            fg = GS.revisa(_json.loads(j.read_text(encoding="utf-8")))
+            if fg:
+                self.parte(f"{j.name}: ganchos ({'; '.join(fg)[:200]}), vuelve a Opus")
+                self.claude("redactor", f"Los ganchos de {j.name} no cumplen: {'; '.join(fg)}. " + GS.REGLA +
+                            " Arregla SOLO \"ganchos\", \"gancho_elegido\" y el principio de \"voz\"; las citas «», "
+                            "letra a letra como estaban. No toques los demás campos.", j.relative_to(RAIZ), modelo="opus",
+                            motivo="tres ganchos del Short")
+                fg = GS.revisa(_json.loads(j.read_text(encoding="utf-8")))
+                if fg:
+                    self.parte(f"{j.name}: AVISO, los ganchos siguen sin cumplir: {'; '.join(fg)[:200]}")
         for j in jsons:
             voz_ = _json.loads(j.read_text(encoding="utf-8")).get("voz", "")
             reps = SG.repeticiones(voz_) + SG.vetadas(voz_)        # 19-nov: y nunca «zasca»
@@ -784,6 +796,9 @@ class Jornada:
             COL.registra(self.f, *(_json.loads(j.read_text(encoding="utf-8")).get("voz", "") for j in jsons))
         except Exception:
             pass
+        for j in jsons:                                    # 17-dic-2026: los tres ganchos, por Telegram
+            S_ = _json.loads(j.read_text(encoding="utf-8"))
+            GS.avisa(self.f, S_, S_.get("titulo", j.stem))
         # 3) RENDER de cada Short con el motor de ambiente.
         hechos = []
         for j in jsons:

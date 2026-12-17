@@ -49,6 +49,7 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
   ahorra trabajo a los tertulianos.»; «Con esa finura de notario llamó Figueroa a Soto Grado desde el VAR».
 
 ## Guion (campo "voz")
+- **Tres ganchos (17-dic-2026, NORMAS §4 «Tres ganchos por Short»).** Antes de escribir la voz, escribe en "ganchos" TRES aperturas DISTINTAS para los primeros 3 s: [{"texto": "la primera frase tal cual se dirá (como mucho 18 palabras hasta el primer punto)", "tipo": "cita|choque|cifra", "por_que": "por qué retiene, en 6-12 palabras"}]. Cada una dice el CHOQUE y deja claro de qué va sin explicarlo todo: «cita» = la frase literal más fuerte seguida, en la MISMA frase, de quién la dice y contra qué/quién («…», le suelta Rufián a Sánchez en pleno Congreso); «choque» = el contraste en una frase (promesa contra realidad, lo que dijo antes contra lo de hoy); «cifra» = el dato que escandaliza con su protagonista. PROHIBIDO: una cita sin saber de qué va (críptica), empezar explicando el contexto, empezar por un medio, preguntas. En "gancho_elegido" pon el índice (0, 1 o 2) del que más retiene y ABRE la "voz" con ese texto LETRA A LETRA; el resto del guion sigue sin repetir lo que ya dijo el gancho. Las citas de los tres ganchos, literales como en las fuentes. Lee `archivo/aprendizajes_retencion_futbol.md` si existe. El control (`ganchos_short.revisa`) lo comprueba y los tres se mandan por Telegram.
 - Abre con el **gancho literal** (la frase más fuerte), sin presentación. Cierra con el REMATE, que
   enlaza con la portada y el gancho para que el Short se repita en bucle (NORMAS, 4-dic-2026): SIN pregunta ni «Te leo en
   comentarios» en la `voz`. La pregunta corta nombrando al protagonista va en el campo `pregunta` (sale en la descripción).
@@ -71,7 +72,7 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
 ## El fichero (dia/<fecha>-futbol/shorts/short_N.json) — mismos campos que los Shorts ya hechos
 Mira `dia/2026-11-29-futbol/shorts/short_3.json` como modelo. Campos:
 - `quien` (protagonista), `cargo`, `cargos` {persona: cargo corto}, `partido` (club), `categoria` («POLÉMICA»…),
-  `kicker` (2-4 palabras en mayúsculas), `cita` (= el gancho literal), `destaca` (1 palabra de la cita), `portada`
+  `ganchos` y `gancho_elegido` (los tres ganchos, arriba), `kicker` (2-4 palabras en mayúsculas), `cita` (= el gancho literal), `destaca` (1 palabra de la cita), `portada`
   (3-7 palabras LITERALES de una cita del protagonista, las de más gancho: es la frase enorme del primer segundo del
   vídeo, la portada tipo miniatura para TikTok, 3-dic-2026; `destaca` debe ser una palabra de ella), `fuente` y
   `enlace` (del gancho), `contexto` (hechos y fuentes), `pregunta`, `voz`, `titulo` (≤ 90 caracteres + « #Shorts», con la
