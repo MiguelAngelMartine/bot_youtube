@@ -152,7 +152,7 @@ class Jornada:
         # van con el guionista.
         # 17-dic-2026 (mejora 4): datos_oficiales.md, cifras del INE y BOE del día con su fuente, para las escenas de dato
         return [self.dia / "contexto.md", self.dia / "correcciones.md", self.dia / "ganchos_director.md",
-                self.dia / "datos_oficiales.md",
+                self.dia / "datos_oficiales.md", RAIZ / "archivo" / "aprendizajes_retencion.md",   # 17-dic: mejora 6
                 self.dia / "encargo.json", RAIZ / "archivo" / "palabras_vetadas.json",   # lista negra de palabras para la voz
                 RAIZ / "NORMAS.md", RAIZ / "oficina" / "EJEMPLOS_GANCHOS.md",
                 RAIZ / "archivo" / "coletillas_evitar.txt"]   # coletillas usadas estos días: NO repetir (variedad)

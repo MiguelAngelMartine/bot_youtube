@@ -383,6 +383,10 @@ class JornadaFutbol:
         md = [f"# Material de Grada 47 · {self.fecha}", "",
               "- Candidatos con puntuación (más puntos = más polémica medible): `candidatos.json` (cada noticia con su "
               "`texto` en articulos/ si se pudo bajar).", "- Redes: `redes.md`. Titulares del día: `noticias.json`.",
+              # 17-dic-2026 (mejora 6): lo que retiene y lo que echa a la gente, de la retención real de los Shorts
+              *(["- Lee `archivo/aprendizajes_retencion_futbol.md`: lecciones de la retención real de nuestros Shorts "
+                 "(qué gancho, tramos y cierre retienen). Aplícalas al escribir."]
+                if (RAIZ / "archivo" / "aprendizajes_retencion_futbol.md").exists() else []),
               "", "## Fondos disponibles (futbol/imagenes/Fondos/)", *[f"- {f}" for f in fondos],
               "", "## Personajes con figura (futbol/imagenes/Personajes/)", ", ".join(pers)]
         (self.dia / "material.md").write_text("\n".join(md) + "\n", encoding="utf-8")

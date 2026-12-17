@@ -29,6 +29,12 @@ def main(dias=7):
         datos += "\n\n" + retencion.main(14, 80)
     except Exception as e:
         print(f"(retención sin hacer: {type(e).__name__})")
+    try:                                               # 17-dic-2026: también las lecciones de Grada 47 (su propio token)
+        import subprocess
+        subprocess.run([sys.executable, "-W", "ignore", "retencion.py", "14", "80", "futbol"], cwd=analitica.RAIZ, timeout=1800,
+                       capture_output=True)
+    except Exception as e:
+        print(f"(retención de Grada 47 sin hacer: {type(e).__name__})")
     conclusiones = gem.pide(PROMPT.format(datos=datos[:20000]), temperatura=0.3) or "(Gemini no ha respondido: solo las cifras)"
     tabla = [l for l in datos.splitlines() if l.startswith("| 20")]
     mejores = sorted(tabla, key=lambda l: -int((l.split("|")[4].strip() or "0")))[:5]

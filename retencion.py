@@ -6,7 +6,10 @@ patrones en normas del guion). Para cada Short publicado con vistas suficientes,
     de shorts.log), cuánto se pierde por SEGUNDO en cada tipo de tramo (gancho, cita, presentador, puente, cierre) y los
     tramos concretos donde más gente se va.
 Escribe archivo/retencion_<fecha>.md y lo resume por Telegram. Lo llama informe_semanal.py.
-Uso: python retencion.py [días=14] [mínimo de vistas=80]"""
+17-dic-2026 (el usuario aprueba la mejora 6, cerrar el círculo): además saca archivo/aprendizajes_retencion[_futbol].md,
+las lecciones para el guionista (qué ganchos, tramos y cierres retienen y cuáles echan a la gente, con los guiones de los
+Shorts que mejor y peor van), que la jornada le da en cada guion. Con «futbol», lo mismo para Grada 47.
+Uso: python retencion.py [días=14] [mínimo de vistas=80] [futbol]"""
 from __future__ import annotations
 
 import json
@@ -65,13 +68,19 @@ def main(dias=14, minimo=80):
     ya = build("youtubeAnalytics", "v2", credentials=cred)
     fin, ini = date.today(), date.today() - timedelta(days=60)
     shorts = []
-    for d in range(dias + 1):
-        dia = RAIZ / "dia" / str(fin - timedelta(days=d))
-        reg = dia / "shorts" / "youtube.json"
-        if reg.exists():
-            for v in json.loads(reg.read_text(encoding="utf-8")):
-                if v.get("id"):
-                    shorts.append((dia, v.get("short", ""), v["id"], v.get("titulo", "")))
+    # 17-dic-2026: por fecha de subida (las carpetas de Grada 47 no siempre llevan la fecha del día) y por canal
+    import time as _t
+    for reg in sorted(RAIZ.glob("dia/*/shorts/youtube.json")):
+        dia = reg.parent.parent
+        if bool(subir.CANAL) != dia.name.endswith("-futbol") or _t.time() - reg.stat().st_mtime > (dias + 1) * 86400:
+            continue
+        try:
+            regs = json.loads(reg.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for v in regs if isinstance(regs, list) else []:
+            if isinstance(v, dict) and v.get("id"):
+                shorts.append((dia, v.get("short", ""), v["id"], v.get("titulo", "")))
     if not shorts:
         print("sin Shorts")
         return ""
@@ -80,7 +89,7 @@ def main(dias=14, minimo=80):
         for it in yt.videos().list(part="statistics,status,contentDetails",
                                    id=",".join(s[2] for s in shorts[k:k + 50])).execute()["items"]:
             datos[it["id"]] = it
-    filas, por_clase, peores = [], defaultdict(list), []
+    filas, por_clase, peores, guiones = [], defaultdict(list), [], {}
     for dia, short, vid, titulo in shorts:
         it = datos.get(vid)
         if not it or it["status"]["privacyStatus"] != "public" or int(it["statistics"].get("viewCount", 0)) < minimo:
@@ -97,6 +106,10 @@ def main(dias=14, minimo=80):
         a3 = _en(curva, min(1.0, 3 / dur))
         filas.append((titulo[:60], int(it["statistics"]["viewCount"]), dur, a3, _en(curva, 0.5), _en(curva, 0.99),
                       max(y for _, y in curva)))
+        try:
+            guiones[titulo[:60]] = json.loads((dia / "shorts" / f"{short}.json").read_text(encoding="utf-8")).get("voz", "")
+        except Exception:
+            pass
         tr, total = _tramos(dia, short)
         if tr and total:
             for clase, t0, t1, txt in tr:
@@ -123,12 +136,53 @@ def main(dias=14, minimo=80):
             md.append(f"- {perd:.1f}/s · {t} · {c} en el segundo {t0:.0f}" + (f" · «{txt}»" if txt else ""))
     else:
         md += ["", "_Aún no hay Shorts publicados con los tramos guardados (empiezan con los del formato presentador)._"]
-    out = RAIZ / "archivo" / f"retencion_{fin}.md"
+    suf = "_futbol" if subir.CANAL else ""
+    out = RAIZ / "archivo" / f"retencion_{fin}{suf}.md"
     out.write_text("\n".join(md) + "\n", encoding="utf-8")
+    if filas:
+        try:
+            aprendizajes(md, filas, guiones, suf)
+        except Exception as e:
+            print(f"(aprendizajes sin sacar: {type(e).__name__})")
     print("\n".join(md))
     return "\n".join(md)
 
 
+LECCIONES = """Eres el analista de audiencia de un canal de YouTube Shorts {canal}. Con la RETENCIÓN real de los últimos Shorts
+(cuánta gente sigue a los 3 s, a la mitad y al final; cuánto se pierde por segundo en cada tipo de tramo; los tramos donde
+más gente se va) y los GUIONES de los que mejor y peor retienen, escribe de 5 a 8 lecciones CONCRETAS para el guionista:
+qué tipo de gancho retiene, qué tramos echan a la gente (y cómo evitarlo), cómo cerrar, duración. Cada lección, una línea
+que empiece por «Funciona:» o «Evitar:», apoyada en un dato de la tabla (cítalo) y con un ejemplo corto de los guiones.
+No inventes nada que no salga de los datos. Si hay pocos Shorts, dilo y sé prudente. Responde solo la lista en Markdown.
+
+RETENCIÓN:
+{tabla}
+
+GUIONES QUE MEJOR RETIENEN (a la mitad):
+{mejores}
+
+GUIONES QUE PEOR RETIENEN:
+{peores}"""
+
+
+def aprendizajes(md, filas, guiones, suf=""):
+    import gem
+    orden = sorted(filas, key=lambda f: -f[4])
+    g = lambda fs: "\n\n".join(f"«{f[0]}» ({f[4]:.0%} a la mitad, {f[5]:.0%} al final): {guiones.get(f[0], '')[:900]}"
+                                for f in fs if guiones.get(f[0]))
+    r = gem.pide(LECCIONES.format(canal="de fútbol irónico (Grada 47)" if suf else "de política española irónica "
+                                  "(El Hoyformativo)", tabla="\n".join(md)[:8000], mejores=g(orden[:3]),
+                                  peores=g(orden[-3:])), temperatura=0.2)
+    if not r:
+        return
+    hoy = date.today()
+    (RAIZ / "archivo" / f"aprendizajes_retencion{suf}.md").write_text(
+        f"# Lo que retiene y lo que echa a la gente ({hoy}, {len(filas)} Shorts con datos reales)\n\n"
+        "Lecciones sacadas de la retención real de YouTube (retencion.py, cada lunes). Úsalas al escribir: no son normas "
+        "nuevas, son datos; si chocan con NORMAS.md, manda NORMAS.md.\n\n" + r.strip() + "\n", encoding="utf-8")
+    print(f"aprendizajes -> archivo/aprendizajes_retencion{suf}.md")
+
+
 if __name__ == "__main__":
-    a = sys.argv[1:]
+    a = [x for x in sys.argv[1:] if x != "futbol"]
     main(int(a[0]) if a else 14, int(a[1]) if len(a) > 1 else 80)
