@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).parent
 ICONOS = RAIZ / "Imagenes" / "Iconos"
-TIPOS = ("ficha", "mapa", "logro", "cuenta")
+TIPOS = ("ficha", "mapa", "logro", "cuenta", "camino", "verifica")
 PANEL = (940, 720)                                    # el mismo tamaño que la tarjeta de cifra
 NAVY = (10, 14, 28)
 AMARILLO, ROJO, BLANCO = (255, 205, 0), (200, 16, 46), (255, 255, 255)
@@ -236,6 +236,23 @@ def prepara(c, pal, busca, tono=""):
 
     if c["tipo"] == "logro":
         return {}
+    if c["tipo"] == "camino":                         # 18-dic-2026: el instante en que se llega a cada parada
+        t0_ = pal[desde_k][1] if pal else 0
+        ts, ult = [], t0_
+        for x in c.get("paradas") or []:
+            tx = cuando(x.get("cuando", ""))
+            ult = tx if tx is not None and tx >= ult else ult + 0.8
+            ts.append(ult)
+        return {"t_paradas": ts, **_camino_fijo(len(ts))}
+    if c["tipo"] == "verifica":                       # 18-dic-2026: cuándo se tacha la palabra y cuándo cae el sello
+        ob = c.get("objetivo") or {}
+        e = {"t_obj": cuando(ob.get("cuando", "")) if ob else None}
+        if ob and e["t_obj"] is None:
+            e["t_obj"] = (pal[desde_k][1] if pal else 0) + 0.8
+        if c.get("sello"):
+            e["t_sello"] = cuando(c["sello"].get("cuando", ""))
+            e["sello_img"] = _sello(c["sello"]["texto"].upper())
+        return e
     if c["tipo"] == "cuenta":                         # los instantes de cada paso de la cuenta atrás y del sello
         t0_ = pal[desde_k][1] if pal else 0
         ts, ult = [], t0_
@@ -422,12 +439,268 @@ def _cuenta(e, t):
     return pan
 
 
+CAMINO = (1010, 740)
+
+
+def _camino_fijo(n):
+    """Nodos de la carretera (de abajo arriba, en zigzag) y los puntos de cada tramo (curvas suaves)."""
+    W_, H_ = CAMINO
+    nodos = [(125 if k % 2 == 0 else 245, int(668 - k * (474 / max(1, n - 1)))) for k in range(n)]
+    ini = (185, H_ + 20)
+    tramos, prev = [], ini
+    for nd in nodos:
+        (x0, y0), (x1, y1) = prev, nd
+        dy = (y0 - y1) * 0.45
+        pts = []
+        for i in range(41):
+            u = i / 40
+            a_, b_, c_, d_ = (1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3
+            pts.append((a_ * x0 + b_ * x0 + c_ * x1 + d_ * x1, a_ * y0 + b_ * (y0 - dy) + c_ * (y1 + dy) + d_ * y1))
+        tramos.append(pts)
+        prev = nd
+    return {"nodos": nodos, "tramos": tramos}
+
+
+def _carretera(d, pts, alfa=255):
+    """Asfalto con arcén blanco y la línea discontinua amarilla del centro (coordenadas ya en supermuestreo)."""
+    if len(pts) < 2:
+        return
+    d.line(pts, fill=(235, 238, 245, alfa), width=58 * SS, joint="curve")
+    d.line(pts, fill=(48, 54, 80, alfa), width=48 * SS, joint="curve")
+    acum, on = 0.0, True
+    for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+        acum += math.hypot(xb - xa, yb - ya)
+        if on:
+            d.line(((xa, ya), (xb, yb)), fill=AMARILLO + (alfa,), width=5 * SS)
+        if acum > 22 * SS:
+            acum, on = 0.0, not on
+
+
+def _etiqueta_parada(x, activo):
+    """Cartel de la parada: año en amarillo, qué pasó en blanco y el detalle en gris."""
+    P = _P()
+    w, h = 650, 100
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 16, fill=(24, 32, 58, 250),
+                        outline=(AMARILLO if activo else (70, 78, 110)) + (255,), width=4 if activo else 2)
+    d.rounded_rectangle((0, 0, 12, h - 1), 6, fill=ROJO + (255,))
+    fa = P.fuente("Inter-Black.ttf", 36)
+    ano = str(x.get("ano", ""))
+    wa = int(fa.getlength(ano)) + 26
+    d.rounded_rectangle((28, 14, 28 + wa, 62), 10, fill=AMARILLO + (255,))
+    d.text((28 + wa / 2, 38), ano, font=fa, fill=NAVY + (255,), anchor="mm")
+    tit = str(x.get("texto", "")).upper()
+    tam = 34
+    ft = P.fuente("Inter-Black.ttf", tam)
+    while ft.getlength(tit) > w - wa - 70 and tam > 22:
+        tam -= 1
+        ft = P.fuente("Inter-Black.ttf", tam)
+    d.text((44 + wa, 38), tit, font=ft, fill=BLANCO + (255,), anchor="lm")
+    det = str(x.get("detalle", ""))
+    if det:
+        tam = 27
+        fd = P.fuente("Inter-SemiBold.ttf", tam)
+        while fd.getlength(det) > w - 60 and tam > 18:
+            tam -= 1
+            fd = P.fuente("Inter-SemiBold.ttf", tam)
+        d.text((30, 79), det, font=fd, fill=(175, 182, 205, 255), anchor="lm")
+    return im
+
+
+def _camino(e, t):
+    """18-dic-2026 (Short de oro de Grada 47, concepto «el buen camino de la ética»): la carretera sube en zigzag; al
+    nombrar cada parada, el tramo se asfalta, el coche llega, cae el mazo rojo y entra su cartel. Por delante, el camino
+    que falta, en tenue. {"tipo": "camino", "desde", "hasta", "rotulo", "paradas": [{"ano", "texto", "detalle",
+    "cuando"}…], "fuente"}"""
+    P = _P()
+    W_, H_ = CAMINO
+    pan = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d0 = ImageDraw.Draw(pan)
+    d0.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 44, fill=NAVY + (240,), outline=AMARILLO + (255,), width=6)
+    paradas, ts = e.get("paradas") or [], e.get("t_paradas") or []
+    capa = Image.new("RGBA", (W_ * SS, H_ * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    esc = lambda pts: [(x * SS, y * SS) for x, y in pts]
+    todo = [p_ for tr in e["tramos"] for p_ in tr]
+    _carretera(d, esc(todo), alfa=55)                 # el camino que queda, en tenue
+    hecho, cabeza = [], None
+    for k, tr in enumerate(e["tramos"]):
+        tk = ts[k] if k < len(ts) else 1e9
+        u = _ease((t - tk) / 0.5) if t >= tk else 0.0
+        if u <= 0:
+            break
+        m = max(2, int(len(tr) * u))
+        hecho += tr[:m]
+        cabeza = tr[m - 1]
+    _carretera(d, esc(hecho))
+    for k, (nx, ny) in enumerate(e["nodos"]):          # mazo rojo en cada parada alcanzada
+        if k < len(ts) and t >= ts[k] + 0.5:
+            q = _muelle(min(1.0, (t - ts[k] - 0.5) / 0.35))
+            r = 40 * max(0.05, q) * SS
+            d.ellipse((nx * SS - r, ny * SS - r, nx * SS + r, ny * SS + r), fill=ROJO + (255,),
+                      outline=BLANCO + (255,), width=5 * SS)
+    if cabeza is not None and not (len(ts) and t >= ts[-1] + 0.5):   # el coche: punto amarillo en la punta
+        cx_, cy_ = cabeza[0] * SS, cabeza[1] * SS
+        r = 20 * SS
+        d.ellipse((cx_ - r, cy_ - r, cx_ + r, cy_ + r), fill=AMARILLO + (255,), outline=NAVY + (255,), width=4 * SS)
+    pan.alpha_composite(capa.resize((W_, H_), Image.LANCZOS))
+    if "_mazo" not in e:
+        e["_mazo"] = icono("gavel", 44, color=BLANCO, grosor=2.4)
+    for k, (nx, ny) in enumerate(e["nodos"]):
+        if k < len(ts) and t >= ts[k] + 0.5 + 0.12:
+            _pon(pan, e["_mazo"], nx, ny)
+    actual = max([k for k, tk in enumerate(ts) if t >= tk + 0.3] or [-1])
+    for k, (nx, ny) in enumerate(e["nodos"]):          # carteles: entran deslizando desde la derecha
+        if k < len(ts) and t >= ts[k] + 0.3 and k < len(paradas):
+            q = _muelle(min(1.0, (t - ts[k] - 0.3) / 0.45))
+            et = _etiqueta_parada(paradas[k], k == actual)
+            pan.alpha_composite(et, (int(330 + 260 * (1 - q)), int(ny - et.height / 2)))
+    rot = (e.get("rotulo") or "").upper()             # el rótulo, encima de todo
+    if rot:
+        f = P.fuente("Inter-Black.ttf", 46)
+        w = int(f.getlength(rot)) + 60
+        d1 = ImageDraw.Draw(pan)
+        d1.rounded_rectangle(((W_ - w) // 2, 30, (W_ + w) // 2, 104), 20, fill=ROJO + (255,))
+        d1.text((W_ / 2, 67), rot, font=f, fill=BLANCO + (255,), anchor="mm")
+    if e.get("fuente"):                               # bajo el rótulo (abajo pisaba el cartel de la primera parada)
+        ImageDraw.Draw(pan).text((W_ / 2, 124), f"Fuente: {e['fuente']}", font=P.fuente("Inter-SemiBold.ttf", 22),
+                                 fill=(150, 156, 178, 255), anchor="mm")
+    return pan
+
+
+def _tokens_cita(cita):
+    """«…con [educación] y…» → [(palabra, es_objetivo)] (los corchetes marcan las palabras que se verifican)."""
+    out = []
+    for m in re.finditer(r"\[([^\]]+)\]([^\s\[]*)|(\S+)", cita):
+        if m.group(1):
+            out.append((m.group(1), True))
+            if m.group(2):
+                out.append((m.group(2), None))         # la puntuación pegada, sin espacio delante
+        else:
+            out.append((m.group(3), False))
+    return out
+
+
+def _verifica(e, t):
+    """18-dic-2026 (Short de oro de Grada 47, concepto «verificador frase a frase»): la frase literal, con las palabras de
+    las que presume en amarillo. La que se está verificando se subraya; al decir el dato, una raya roja la tacha y abajo
+    cae la prueba (cifra y qué pasó). Las ya tachadas siguen tachadas. Al final, el sello.
+      {"tipo": "verifica", "desde", "hasta", "rotulo", "cita": "«…de la [ética]…»", "tachadas": ["ética"],
+       "objetivo": {"palabra", "cuando", "cifra", "texto", "fuente"}, "sello": {"texto", "cuando"}}"""
+    P = _P()
+    W_, H_ = CAMINO
+    pan = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(pan)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 44, fill=NAVY + (240,), outline=AMARILLO + (255,), width=6)
+    rot = (e.get("rotulo") or "").upper()
+    if rot:
+        f = P.fuente("Inter-Black.ttf", 46)
+        w = int(f.getlength(rot)) + 60
+        d.rounded_rectangle(((W_ - w) // 2, 30, (W_ + w) // 2, 104), 20, fill=ROJO + (255,))
+        d.text((W_ / 2, 67), rot, font=f, fill=BLANCO + (255,), anchor="mm")
+    ob = e.get("objetivo") or {}
+    t_ob = e.get("t_obj")
+    tachadas = {x.lower() for x in e.get("tachadas") or []}
+    fn, fo = P.fuente("Inter-Bold.ttf", 50), P.fuente("Inter-Black.ttf", 52)
+    # composición de la frase en renglones (centrados)
+    toks = _tokens_cita(e.get("cita", ""))
+    lineas, cur, ancho = [], [], 0.0
+    esp = fn.getlength(" ")
+    for w_, obj in toks:
+        f_ = fo if obj else fn
+        wl = f_.getlength(w_)
+        extra = 0 if obj is None or not cur else esp
+        if cur and ancho + extra + wl > W_ - 120:
+            lineas.append((cur, ancho))
+            cur, ancho, extra = [], 0.0, 0
+        cur.append((w_, obj, wl, extra))
+        ancho += extra + wl
+    if cur:
+        lineas.append((cur, ancho))
+    alto_l = 72
+    y = 150 + max(0, (330 - alto_l * len(lineas)) / 2)
+    rayas = []
+    for cur, ancho in lineas:
+        x = (W_ - ancho) / 2
+        for w_, obj, wl, extra in cur:
+            x += extra
+            pal_ = w_.lower()
+            if obj:
+                es_act = bool(ob) and pal_ == str(ob.get("palabra", "")).lower()
+                tachada = pal_ in tachadas or (es_act and t_ob is not None and t >= t_ob)
+                col = (140, 146, 170) if tachada else AMARILLO
+                if es_act and not tachada:            # la que se verifica: subrayado que late
+                    a_ = int(170 + 85 * math.sin((t - e["t0"]) * 7))
+                    d.rounded_rectangle((x - 8, y - 8, x + wl + 8, y + alto_l - 14), 10, outline=AMARILLO + (a_,), width=4)
+                d.text((x, y), w_, font=fo, fill=col + (255,))
+                if tachada:
+                    p_ = 1.0 if pal_ in tachadas else _ease((t - t_ob) / 0.28)
+                    rayas.append((x - 10, y + 34, x - 10 + (wl + 20) * p_, y + 26))
+            else:
+                d.text((x, y), w_, font=fn, fill=BLANCO + (255,))
+            x += wl
+        y += alto_l
+    for x0, y0, x1, y1 in rayas:                       # las rayas rojas, por encima del texto
+        d.line((x0, y0, x1, y1), fill=ROJO + (255,), width=11)
+    # la prueba: entra de golpe al tacharse
+    if ob and t_ob is not None and t >= t_ob + 0.15:
+        q = _muelle(min(1.0, (t - t_ob - 0.15) / 0.4))
+        caja = Image.new("RGBA", (W_ - 80, 210), (0, 0, 0, 0))
+        dc = ImageDraw.Draw(caja)
+        dc.rounded_rectangle((0, 0, caja.width - 1, caja.height - 1), 24, fill=(36, 10, 20, 245),
+                             outline=ROJO + (255,), width=5)
+        cif, txt = str(ob.get("cifra", "")), str(ob.get("texto", "")).upper()
+        if cif:
+            fc = P.fuente("Inter-Black.ttf", 112)
+            dc.text((30, 105), cif, font=fc, fill=AMARILLO + (255,), anchor="lm")
+            x_t, w_t = 30 + fc.getlength(cif) + 34, caja.width - (30 + fc.getlength(cif) + 34) - 26
+        else:
+            x_t, w_t = 30, caja.width - 60
+        tam = 46
+        ft = P.fuente("Inter-Black.ttf", tam)
+        partes = txt.split()
+
+        def corta(ft):
+            ls, c_ = [], ""
+            for p_ in partes:
+                if ft.getlength((c_ + " " + p_).strip()) > w_t and c_:
+                    ls.append(c_)
+                    c_ = p_
+                else:
+                    c_ = (c_ + " " + p_).strip()
+            return ls + [c_]
+        ls = corta(ft)
+        while (len(ls) > 3 or any(ft.getlength(l_) > w_t for l_ in ls)) and tam > 26:
+            tam -= 2
+            ft = P.fuente("Inter-Black.ttf", tam)
+            ls = corta(ft)
+        y_t = 105 - (len(ls) - 1) * (tam + 8) / 2
+        for l_ in ls:
+            dc.text((x_t, y_t), l_, font=ft, fill=BLANCO + (255,), anchor="lm")
+            y_t += tam + 8
+        if ob.get("fuente"):
+            dc.text((caja.width - 24, caja.height - 18), f"Fuente: {ob['fuente']}", font=P.fuente("Inter-SemiBold.ttf", 21),
+                    fill=(200, 170, 180, 255), anchor="rm")
+        _pon(pan, caja, W_ / 2, 590 + 40 * (1 - q), k=max(0.05, 0.85 + 0.15 * q), alfa=min(1.0, q * 2.5))
+    if e.get("t_sello") is not None and t >= e["t_sello"]:   # el sello cae grande, se estampa y tiembla
+        qs = min(1.0, (t - e["t_sello"]) / 0.18)
+        dl = t - e["t_sello"] - 0.18
+        tb2 = 9 * math.sin(dl * 60) * (1 - dl / 0.3) if 0 <= dl < 0.3 else 0
+        _pon(pan, e["sello_img"], W_ / 2 + tb2, 560, k=(2.0 - 1.1 * _ease(qs)), alfa=min(1.0, qs * 1.6))
+    return pan
+
+
 def panel(e, t):
     """La tarjeta en el instante t; presentador.py la coloca, con la misma entrada y sombra que una cifra."""
     if e["tipo"] == "logro":
         return _logro(e, t)
     if e["tipo"] == "cuenta":
         return _cuenta(e, t)
+    if e["tipo"] == "camino":
+        return _camino(e, t)
+    if e["tipo"] == "verifica":
+        return _verifica(e, t)
     pan = e["base"].copy()
     dt = t - e["t0"]
     W_, H_ = PANEL
@@ -501,6 +774,16 @@ def efectos(e):
     """Sonidos reales: rotulador al trazar el icono o el círculo, soplo y «pop» del alfiler, golpe del sello; en los
     logros, la barra que cae, el contador, el aterrizaje de la cifra y el «ding» del +100 (o el golpe del bloqueado)."""
     out = []
+    if e["tipo"] == "camino":                         # el coche arranca (soplo) y el mazo cae (golpe)
+        for tt in e.get("t_paradas") or []:
+            out += [(tt, "sfx:whoosh-medium-soft:0.3"), (tt + 0.5, "sfx:impact-medium-hard:0.45")]
+        return out
+    if e["tipo"] == "verifica":                       # rotulador al tachar, golpe al caer la prueba, golpe del sello
+        if e.get("t_obj") is not None and e.get("objetivo"):
+            out += [(e["t_obj"], "sfx:writing-marker-draw:0.45"), (e["t_obj"] + 0.2, "sfx:impact-medium-hard:0.5")]
+        if e.get("t_sello") is not None:
+            out.append((e["t_sello"] + 0.16, "sfx:impact-heavy-hard:0.6"))
+        return out
     if e["tipo"] == "cuenta":
         out = [(tt + 0.14, "sfx:impact-medium-hard:0.5") for tt in e.get("t_pasos") or []]
         if e.get("t_sello") is not None:
