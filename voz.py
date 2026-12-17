@@ -38,10 +38,12 @@ RADIO = ("highpass=f=70,equalizer=f=150:t=q:w=1.0:g=4,equalizer=f=350:t=q:w=1.5:
          "equalizer=f=5500:t=q:w=2.0:g=-5,lowpass=f=12500,"
          "acompressor=threshold=-16dB:ratio=3:attack=4:release=130,alimiter=limit=0.92")   # 12-nov: filtro «radio»
 AZURE_MAX = 2500                                   # caracteres por peticion (el plan F0 admite hasta 3.000)
-# 17-dic-2026 (el usuario: «siempre tenemos que usar el mejor Whisper»): large-v3, ~6x la duración del audio en el servidor
-# (tiny tardaba 0,2x); medido contra edge-tts: desviación 0,064 s frente a 0,081 s de tiny
-WHISPER = "large-v3"
-SESGO = {"tiny": 0.085, "base": 0.0, "large-v3": -0.05}   # desfase medio contra los tiempos exactos de edge-tts (tiny 2-nov, large-v3 17-dic)
+# 17-dic-2026 (el usuario: «a los que solo pase el Whisper small no merece la pena el mejor Whisper»): el ALINEADO de tiempos
+# (subtítulos, golpes, escenas) usa «small»; el control de calidad (voz_calidad.py) sigue con large-v3. Medido contra los
+# tiempos exactos de edge-tts (60 palabras): small, sesgo -0,004 s y desviación 0,085 s en 38 s; large-v3, -0,076 s y 0,103 s
+# en 270 s. Small es igual de preciso para esto y 7 veces más rápido.
+WHISPER = "small"
+SESGO = {"tiny": 0.085, "base": 0.0, "small": 0.0, "large-v3": -0.05}   # desfase medio contra edge-tts (small y large-v3, 17-dic)
 VOZ = "es-ES-AlvaroNeural"                         # solo pruebas a mano (sin licencia comercial)
 BASE = (14, 6)                                    # +14 % de velocidad, +6 Hz (la muestra 1 elegida)
 REGISTRO = {                                       # (velocidad %, tono Hz)
