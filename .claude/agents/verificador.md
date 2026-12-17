@@ -16,6 +16,9 @@ Te darán una fecha (y, en la segunda vuelta, «solo bloques NN, MM»: entonces 
 
 Para cada frase y cada dato en pantalla:
 1. Búscalo en `dia/<fecha>/dossier/<id>.md`. Si el dossier tiene dudas, abre la noticia original con WebFetch.
+   Mira también `dia/<fecha>/revision/verificaciones.md` (17-dic-2026): desmentidos ya publicados por EFE Verifica, Maldita,
+   Newtral… sobre las personas del día. Si el bloque da por bueno algo que un verificador ha calificado de falso,
+   engañoso o sin pruebas, es CORREGIR (con el enlace del desmentido).
 2. Señala como problema:
    - una cifra, fecha, hora, lugar o cargo distinto del de la fuente;
    - una cita que no es literal o está mal atribuida;

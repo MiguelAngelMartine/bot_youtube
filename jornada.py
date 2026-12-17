@@ -110,6 +110,11 @@ class Jornada:
             if self.py("investiga.py", self.f, i, log="recogida.log", timeout=900) != 0:
                 self.puesto("investigador", f"Tema {i}: escribe su dossier.", [self.dia / "temas.json", self.dia / "redes.md"],
                             self.dia / "dossier" / f"{i}.md", "md")
+        try:                                            # 17-dic-2026: cifras oficiales del día (INE, BOE), gratis
+            import datos_oficiales
+            datos_oficiales.main(self.f)
+        except Exception as ex_:
+            self.parte(f"datos oficiales sin sacar ({type(ex_).__name__})")
         self.parte(f"recogida y dossieres listos ({len(list((self.dia / 'dossier').glob('*.md')))} temas)")
         return True
 
@@ -145,7 +150,9 @@ class Jornada:
     def comunes(self):
         # 19-nov-2026: NORMAS.md (la guía única: tono, paleta de coletillas, reglas del guion) y EJEMPLOS_GANCHOS.md SIEMPRE
         # van con el guionista.
+        # 17-dic-2026 (mejora 4): datos_oficiales.md, cifras del INE y BOE del día con su fuente, para las escenas de dato
         return [self.dia / "contexto.md", self.dia / "correcciones.md", self.dia / "ganchos_director.md",
+                self.dia / "datos_oficiales.md",
                 self.dia / "encargo.json", RAIZ / "archivo" / "palabras_vetadas.json",   # lista negra de palabras para la voz
                 RAIZ / "NORMAS.md", RAIZ / "oficina" / "EJEMPLOS_GANCHOS.md",
                 RAIZ / "archivo" / "coletillas_evitar.txt"]   # coletillas usadas estos días: NO repetir (variedad)
@@ -279,6 +286,14 @@ class Jornada:
         dossieres = sorted((self.dia / "dossier").glob("*.md"))
         revs = {"verificador": "verificacion.md", "defensor-neutralidad": "neutralidad.md", "asesor-cumplimiento": "cumplimiento.md"}
         pendientes = [b.stem for b in bloques]
+        # 17-dic-2026 (mejora 5 aprobada por el usuario): desmentidos ya publicados por los verificadores (EFE Verifica y,
+        # con clave, Google Fact Check) sobre las personas del día, para que la mesa no dé por bueno algo desmentido
+        try:
+            import verifica_hechos
+            verifica_hechos.main(self.f)
+        except Exception as ex_:
+            self.parte(f"verificaciones publicadas sin buscar ({type(ex_).__name__})")
+        verif = [self.dia / "revision" / "verificaciones.md"] if (self.dia / "revision" / "verificaciones.md").exists() else []
         for vuelta in (1, 2):
             from concurrent.futures import ThreadPoolExecutor
 
@@ -286,8 +301,8 @@ class Jornada:
                 puesto, nom = item
                 self.puesto(puesto, f"Revisa los bloques {', '.join(pendientes)} (vuelta {vuelta}). Una sección por bloque "
                             f"«## Bloque NN» con APTO o CORREGIR, y cada problema con la frase exacta y el cambio.",
-                            [self.dia / "bloques" / f"{n}.json" for n in pendientes] + dossieres + [self.dia / "escaleta.json",
-                                                                                                   *self.comunes()],
+                            [self.dia / "bloques" / f"{n}.json" for n in pendientes] + dossieres + verif +
+                            [self.dia / "escaleta.json", *self.comunes()],
                             self.dia / "revision" / nom, "md")
             with ThreadPoolExecutor(3) as ex:            # los tres revisores a la vez
                 list(ex.map(revisa, revs.items()))
