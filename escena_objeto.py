@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).parent
 ICONOS = RAIZ / "Imagenes" / "Iconos"
-TIPOS = ("ficha", "mapa", "logro")
+TIPOS = ("ficha", "mapa", "logro", "cuenta")
 PANEL = (940, 720)                                    # el mismo tamaño que la tarjeta de cifra
 NAVY = (10, 14, 28)
 AMARILLO, ROJO, BLANCO = (255, 205, 0), (200, 16, 46), (255, 255, 255)
@@ -236,6 +236,18 @@ def prepara(c, pal, busca, tono=""):
 
     if c["tipo"] == "logro":
         return {}
+    if c["tipo"] == "cuenta":                         # los instantes de cada paso de la cuenta atrás y del sello
+        t0_ = pal[desde_k][1] if pal else 0
+        ts, ult = [], t0_
+        for x in c.get("pasos") or []:
+            tx = cuando(x.get("cuando", ""))
+            ult = tx if tx is not None and tx >= ult else ult
+            ts.append(ult)
+        e = {"t_pasos": ts}
+        if c.get("sello"):
+            e["t_sello"] = cuando(c["sello"].get("cuando", ""))
+            e["sello_img"] = _sello(c["sello"]["texto"].upper())
+        return e
     e = {"base": _tarjeta(c.get("rotulo", ""))}
     if c["tipo"] == "mapa":
         e["caja"] = (40, 150, PANEL[0] - 40, PANEL[1] - 40)
@@ -343,10 +355,79 @@ def _logro(e, t):
     return pan
 
 
+def _cuenta(e, t):
+    """17-dic-2026 (Short de Tebas: «20 denuncias, 5 al TAD, 3 expedientes, 1 sanción»): cuenta atrás que va cayendo. Cada
+    paso entra de golpe (grande, se encoge y tiembla) con su texto debajo; abajo, el recorrido con los pasos anteriores
+    tachados en rojo; al final, el sello. {"tipo": "cuenta", "desde", "hasta", "rotulo", "pasos": [{"cifra", "texto",
+    "cuando"}…], "sello": {"texto", "cuando"}, "fuente"}"""
+    P = _P()
+    W_, H_ = LOGRO
+    pan = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(pan)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 44, fill=NAVY + (240,), outline=AMARILLO + (255,), width=6)
+    rot = (e.get("rotulo") or "").upper()
+    if rot:
+        f = P.fuente("Inter-Black.ttf", 50)
+        w = int(f.getlength(rot)) + 60
+        d.rounded_rectangle(((W_ - w) // 2, 34, (W_ + w) // 2, 116), 20, fill=ROJO + (255,))
+        d.text((W_ / 2, 75), rot, font=f, fill=BLANCO + (255,), anchor="mm")
+    pasos, ts = e.get("pasos") or [], e.get("t_pasos") or []
+    k = max([i for i, tt in enumerate(ts) if t >= tt] or [0])
+    paso, dt = pasos[k] if pasos else {}, t - (ts[k] if ts else e["t0"])
+    # la cifra del paso: entra grande y cae a su sitio con un temblor
+    q = min(1.0, max(0.0, dt) / 0.16)
+    esc = 1.8 - 0.8 * _ease(q)
+    tb = 10 * math.sin(dt * 60) * (1 - (dt - 0.16) / 0.3) if 0.16 <= dt < 0.46 else 0
+    final = k == len(pasos) - 1
+    col = ROJO if final else AMARILLO
+    fc = P.fuente("Inter-Black.ttf", 280)
+    num = Image.new("RGBA", (W_, 320), (0, 0, 0, 0))
+    ImageDraw.Draw(num).text((W_ / 2, 160), str(paso.get("cifra", "")), font=fc, fill=col + (255,), anchor="mm")
+    num = num.resize((int(W_ * esc), int(320 * esc)), Image.LANCZOS)
+    num.putalpha(num.getchannel("A").point(lambda v: int(v * min(1.0, q * 1.5))))
+    dx_s = 0
+    if e.get("t_sello") is not None and t >= e["t_sello"]:   # con el sello, la cifra se aparta a la izquierda
+        dx_s = -230 * _ease((t - e["t_sello"]) / 0.2)
+    pan.alpha_composite(num, (int((W_ - num.width) / 2 + tb + dx_s), int(320 - num.height / 2)))
+    tx = str(paso.get("texto", "")).upper()
+    ft = P.fuente("Inter-Black.ttf", 58)
+    while ft.getlength(tx) > W_ - 100 and ft.size > 34:
+        ft = P.fuente("Inter-Black.ttf", ft.size - 2)
+    d.text((W_ / 2, 500), tx, font=ft, fill=BLANCO + (int(255 * min(1.0, dt / 0.2)) if dt > 0 else 0,), anchor="mm")
+    # el recorrido: 20 › 5 › 3 › 1, con los pasos ya superados tachados
+    fr = P.fuente("Inter-Black.ttf", 50)
+    piezas = [str(x.get("cifra", "")) for x in pasos]
+    sep = "  ›  "
+    total = sum(fr.getlength(x) for x in piezas) + fr.getlength(sep) * (len(piezas) - 1)
+    x = (W_ - total) / 2
+    for i, pz in enumerate(piezas):
+        visto = i <= k
+        c_ = (AMARILLO if i == k else (120, 126, 150)) if visto else (55, 60, 80)
+        d.text((x, 610), pz, font=fr, fill=c_ + (255,), anchor="lm")
+        wpz = fr.getlength(pz)
+        if i < k:                                      # superado: raya roja
+            d.line((x - 6, 612, x + wpz + 6, 606), fill=ROJO + (255,), width=7)
+        x += wpz
+        if i < len(piezas) - 1:
+            d.text((x, 610), sep, font=fr, fill=(55, 60, 80, 255), anchor="lm")
+            x += fr.getlength(sep)
+    if e.get("t_sello") is not None and t >= e["t_sello"]:   # el sello cae grande, se estampa y tiembla
+        qs = min(1.0, (t - e["t_sello"]) / 0.18)
+        dl = t - e["t_sello"] - 0.18
+        tb2 = 9 * math.sin(dl * 60) * (1 - dl / 0.3) if 0 <= dl < 0.3 else 0
+        _pon(pan, e["sello_img"], W_ / 2 + 150 + tb2, 320, k=(2.0 - 1.25 * _ease(qs)), alfa=min(1.0, qs * 1.6))
+    if e.get("fuente"):
+        d.text((W_ / 2, H_ - 30), f"Fuente: {e['fuente']}", font=P.fuente("Inter-SemiBold.ttf", 26),
+               fill=(160, 166, 186, 255), anchor="mm")
+    return pan
+
+
 def panel(e, t):
     """La tarjeta en el instante t; presentador.py la coloca, con la misma entrada y sombra que una cifra."""
     if e["tipo"] == "logro":
         return _logro(e, t)
+    if e["tipo"] == "cuenta":
+        return _cuenta(e, t)
     pan = e["base"].copy()
     dt = t - e["t0"]
     W_, H_ = PANEL
@@ -420,6 +501,11 @@ def efectos(e):
     """Sonidos reales: rotulador al trazar el icono o el círculo, soplo y «pop» del alfiler, golpe del sello; en los
     logros, la barra que cae, el contador, el aterrizaje de la cifra y el «ding» del +100 (o el golpe del bloqueado)."""
     out = []
+    if e["tipo"] == "cuenta":
+        out = [(tt + 0.14, "sfx:impact-medium-hard:0.5") for tt in e.get("t_pasos") or []]
+        if e.get("t_sello") is not None:
+            out.append((e["t_sello"] + 0.16, "sfx:impact-heavy-hard:0.6"))
+        return out
     if e["tipo"] == "logro":
         if e.get("bloqueado"):
             return [(e["t0"] + 0.3, "sfx:impact-heavy-hard:0.55")]
