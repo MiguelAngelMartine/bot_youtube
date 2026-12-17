@@ -1,266 +1,340 @@
-"""ESCENAS DE OBJETO Y DE MAPA (17-dic-2026, prueba del usuario: «animaciones con la noticia que se cuenta»; «todo tiene que
-estar bien integrado y fluido»). Van en el sitio del presentador, como la cifra, en `escenas_dato` del guion:
+"""FICHAS Y MAPAS ANIMADOS CON EL GRAFISMO DEL CANAL (17-dic-2026, prueba del usuario: «animaciones con la noticia que se
+cuenta»; «todo tiene que estar bien integrado y fluido»). La primera prueba (objetos de FLUX recortados, con borde de
+pegatina) se descartó: «no queda nada profesional, las imágenes quedan muy raras». Ahora todo es grafismo de informativo,
+dibujado por código, sin IA:
 
-  {"tipo": "objeto", "desde": "se planta con el móvil", "hasta": "Sarah Santaolalla", "imagen": "Móvil grabando.png",
-   "anima": "entra" | "cae" | "tiembla", "rec": true,
-   "extra": [{"imagen": "Zapato de tacón negro.png", "cuando": "un tacón", "anima": "cae", "x": 0.72, "y": 0.30, "escala": 0.45}],
-   "sello": {"texto": "SIN DECLARAR", "cuando": "declarar"}}
-  {"tipo": "mapa", "desde": "a menos de 500 metros", "hasta": "por lo visto sí", "radio": "500 M", "centro": "SU CASA",
-   "fuera": "SU TRABAJO", "fuera_cuando": "Al trabajo"}
+  - la MISMA tarjeta que las escenas de cifra (azul marino, filo amarillo, rótulo en rojo), en el mismo sitio y con la
+    misma entrada; presentador.py la compone igual que una cifra;
+  - iconos de línea de Tabler Icons (MIT, gratis; Imagenes/Iconos/*.svg) en amarillo, que se trazan solos al entrar;
+  - textos que entran deslizando y sellos que caen como los de las listas.
 
-Las imágenes salen de Imagenes/Objetos (objetos sueltos con fondo transparente; se reutilizan). El plano del mapa se dibuja
-por código (sin texto inventado). Todo entra con curvas suaves (muelle amortiguado), flota levemente mientras está en
-pantalla y lleva la misma luz que las figuras de la historia, con borde blanco de pegatina y sombra suave."""
+En `escenas_dato` del guion:
+  {"tipo": "ficha", "desde": "se planta con el móvil", "hasta": "Sarah Santaolalla", "rotulo": "EN LA PUERTA DE SU TRABAJO",
+   "icono": "device-mobile", "rec": true,
+   "texto": "LA CULPA: UN TACÓN", "texto_cuando": "culpa",
+   "sello": {"texto": "SIN DECLARAR", "cuando": "de momento"}}
+  {"tipo": "mapa", "desde": "a menos de 500 metros", "hasta": "por lo visto sí", "rotulo": "NO PUEDE ACERCARSE A SU CASA",
+   "radio": "500 M", "centro": "SU CASA", "fuera": "SU TRABAJO", "fuera_cuando": "Al trabajo"}
+"""
 from __future__ import annotations
 
 import math
 import random
+import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).parent
-OBJETOS = RAIZ / "Imagenes" / "Objetos"
-CAJA = (900, 700)                                     # hueco del panel (debajo del subtítulo, encima de la franja de YouTube)
+ICONOS = RAIZ / "Imagenes" / "Iconos"
+TIPOS = ("ficha", "mapa")
+PANEL = (940, 720)                                    # el mismo tamaño que la tarjeta de cifra
+NAVY = (10, 14, 28)
+AMARILLO, ROJO, BLANCO = (255, 205, 0), (200, 16, 46), (255, 255, 255)
+SS = 2                                                # supermuestreo de los trazos (bordes limpios)
+
+
+def _P():
+    import presentador as P
+    return P
+
+
+def _ease(x):
+    x = min(max(x, 0.0), 1.0)
+    return 1 - (1 - x) ** 3
 
 
 def _muelle(x):
-    """0 → 1 con un pequeño rebote amortiguado (entra, se pasa un poco y se asienta): más vivo que un ease simple."""
     if x <= 0:
         return 0.0
     if x >= 1:
         return 1.0
-    return 1 - math.exp(-7.0 * x) * math.cos(5.0 * x)   # rebote corto (~3 %): no se pasa de largo ni asoma cortado
+    return 1 - math.exp(-7.0 * x) * math.cos(5.0 * x)
 
 
-def _suave(x):
-    x = min(max(x, 0.0), 1.0)
-    return x * x * (3 - 2 * x)
+# ---------------------------------------------------------------- iconos de línea (SVG de Tabler → trazos)
+def _trazos(nombre):
+    """Polilíneas del icono en coordenadas 0-24 (la rejilla de Tabler)."""
+    from svg.path import Close, Move, parse_path
+    raiz = ET.parse(ICONOS / f"{nombre}.svg").getroot()
+    polis = []
+    for el in raiz.iter():
+        tag = el.tag.split("}")[-1]
+        if el.get("stroke") == "none":
+            continue
+        if tag == "path":
+            actual = []
+            for seg in parse_path(el.get("d", "")):
+                if isinstance(seg, Move):
+                    if len(actual) > 1:
+                        polis.append(actual)
+                    actual = [seg.end]
+                    continue
+                n = 1 if type(seg).__name__ in ("Line", "Close") else 14
+                if not actual:
+                    actual = [seg.start]
+                actual += [seg.point(k / n) for k in range(1, n + 1)]
+                if isinstance(seg, Close) and len(actual) > 1:
+                    polis.append(actual)
+                    actual = []
+            if len(actual) > 1:
+                polis.append(actual)
+        elif tag == "line":
+            polis.append([complex(float(el.get("x1")), float(el.get("y1"))),
+                          complex(float(el.get("x2")), float(el.get("y2")))])
+        elif tag in ("circle", "ellipse"):
+            cx, cy = float(el.get("cx")), float(el.get("cy"))
+            rx = float(el.get("r") or el.get("rx"))
+            ry = float(el.get("r") or el.get("ry"))
+            polis.append([complex(cx + rx * math.cos(a), cy + ry * math.sin(a))
+                          for a in (2 * math.pi * k / 40 for k in range(41))])
+        elif tag == "rect":
+            x, y, w, h = (float(el.get(k, 0)) for k in ("x", "y", "width", "height"))
+            polis.append([complex(x, y), complex(x + w, y), complex(x + w, y + h), complex(x, y + h), complex(x, y)])
+        elif tag in ("polyline", "polygon"):
+            nums = [float(v) for v in re.findall(r"-?\d*\.?\d+", el.get("points", ""))]
+            pts = [complex(nums[i], nums[i + 1]) for i in range(0, len(nums) - 1, 2)]
+            polis.append(pts + (pts[:1] if tag == "polygon" else []))
+    return polis
 
 
-def _pegatina(im, borde=12):
-    """Borde blanco alrededor de la silueta y sombra suave: el objeto se lee bien sobre cualquier fondo."""
-    im = im.convert("RGBA")
-    pad = borde * 3
-    base = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
-    base.alpha_composite(im, (pad, pad))
-    a = base.getchannel("A").point(lambda v: 255 if v > 40 else 0)
-    gordo = a.filter(ImageFilter.MaxFilter(borde * 2 + 1)).filter(ImageFilter.GaussianBlur(1.2))
-    blanco = Image.new("RGBA", base.size, (255, 255, 255, 0))
-    blanco.putalpha(gordo)
-    sombra = Image.new("RGBA", base.size, (0, 0, 0, 0))
-    sombra.putalpha(gordo.filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.55)))
-    out = Image.new("RGBA", (base.width + 24, base.height + 30), (0, 0, 0, 0))
-    out.alpha_composite(sombra, (18, 26))
-    out.alpha_composite(blanco, (0, 0))
-    out.alpha_composite(base, (0, 0))
-    return out
+def _largo(poli):
+    return sum(abs(b - a) for a, b in zip(poli, poli[1:]))
 
 
-def _carga(nombre, alto_max, ancho_max, tono=""):
-    import presentador as P
-    im = Image.open(OBJETOS / nombre).convert("RGBA")
-    k = min(alto_max / im.height, ancho_max / im.width)
-    im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
-    try:
-        im = P._con_luz(im, tono)                     # la misma luz y tono de color que las figuras de la historia
-    except Exception:
-        pass
-    return _pegatina(im)
-
-
-def _plano(seed=7):
-    """Plano de calles visto desde arriba, dibujado (manzanas, calles, un parque), sin ningún texto."""
-    W, H = CAJA
-    rnd = random.Random(seed)
-    im = Image.new("RGBA", (W, H), (236, 226, 204, 255))
+def icono(nombre, tam, p=1.0, color=AMARILLO, grosor=1.6):
+    """El icono a `tam` px, trazado hasta la fracción p (0-1) de su recorrido: se dibuja solo, como a mano."""
+    polis = _trazos(nombre)
+    total = sum(max(_largo(x), 0.05) for x in polis) or 1
+    k = tam * SS / 24
+    g = max(2, int(grosor * k))
+    im = Image.new("RGBA", (tam * SS, tam * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    xs, ys = [0], [0]
-    while xs[-1] < W:
-        xs.append(xs[-1] + rnd.randint(110, 170))
-    while ys[-1] < H:
-        ys.append(ys[-1] + rnd.randint(100, 150))
-    for i in range(len(xs) - 1):
-        for j in range(len(ys) - 1):
-            x0, y0, x1, y1 = xs[i] + 14, ys[j] + 14, xs[i + 1] - 14, ys[j + 1] - 14
-            col = (205, 232, 190, 255) if rnd.random() < 0.10 else (222, 208, 182, 255)
-            d.rounded_rectangle((x0, y0, x1, y1), 10, fill=col)
-            if col[1] == 232:                         # parque: unos árboles
-                for _ in range(6):
-                    cx, cy = rnd.randint(x0 + 12, max(x0 + 13, x1 - 12)), rnd.randint(y0 + 12, max(y0 + 13, y1 - 12))
-                    d.ellipse((cx - 9, cy - 9, cx + 9, cy + 9), fill=(150, 196, 130, 255))
-    d.line((0, H * 0.15, W, H * 0.72), fill=(255, 255, 255, 255), width=22)   # una avenida en diagonal
-    d.line((W * 0.12, H, W * 0.55, 0), fill=(255, 255, 255, 255), width=16)
-    m = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(m).rounded_rectangle((0, 0, W - 1, H - 1), 36, fill=255)
-    im.putalpha(m)
-    ImageDraw.Draw(im).rounded_rectangle((0, 0, W - 1, H - 1), 36, outline=(255, 255, 255, 255), width=8)
+    resto = total * min(max(p, 0.0), 1.0)
+    for poli in polis:
+        if resto <= 0:
+            break
+        pts = [poli[0]]
+        for a, b in zip(poli, poli[1:]):
+            l_ = abs(b - a)
+            if l_ >= resto:
+                pts.append(a + (b - a) * (resto / l_ if l_ else 1))
+                resto = 0
+                break
+            pts.append(b)
+            resto -= l_
+        resto -= 0.05 if _largo(poli) < 0.05 else 0
+        xy = [(z.real * k, z.imag * k) for z in pts]
+        if len(xy) > 1:
+            d.line(xy, fill=color + (255,), width=g, joint="curve")
+        for x_, y_ in (xy[0], xy[-1]):               # puntas redondeadas
+            d.ellipse((x_ - g / 2, y_ - g / 2, x_ + g / 2, y_ + g / 2), fill=color + (255,))
+    return im.resize((tam, tam), Image.LANCZOS)
+
+
+# ---------------------------------------------------------------- piezas de la tarjeta
+def _tarjeta(rotulo):
+    """La tarjeta de las escenas de cifra (presentador._panel_cifra) sin número: fondo, filo y rótulo rojo."""
+    P = _P()
+    W_, H_ = PANEL
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 40, fill=NAVY + (238,), outline=AMARILLO + (255,), width=5)
+    rot = (rotulo or "").upper()
+    if rot:
+        tam = 54
+        f = P.fuente("Inter-Black.ttf", tam)
+        while f.getlength(rot) > W_ - 140 and tam > 30:
+            tam -= 2
+            f = P.fuente("Inter-Black.ttf", tam)
+        w = int(f.getlength(rot)) + 60
+        d.rounded_rectangle(((W_ - w) // 2, 44, (W_ + w) // 2, 44 + tam + 34), 18, fill=ROJO + (255,))
+        d.text((W_ / 2, 44 + (tam + 34) / 2), rot, font=f, fill=BLANCO + (255,), anchor="mm")
     return im
 
 
-def _icono_casa(tam=70):
-    im = Image.new("RGBA", (tam, tam), (0, 0, 0, 0))
+def _pastilla(texto, tam=40, fondo=NAVY + (240,), color=BLANCO + (255,)):
+    f = _P().fuente("Inter-Black.ttf", tam)
+    w = int(f.getlength(texto)) + 40
+    h = tam + 28
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.polygon([(tam * 0.5, 2), (tam - 2, tam * 0.45), (2, tam * 0.45)], fill=(200, 16, 46, 255))
-    d.rectangle((tam * 0.18, tam * 0.44, tam * 0.82, tam - 4), fill=(255, 255, 255, 255), outline=(200, 16, 46, 255), width=4)
-    d.rectangle((tam * 0.42, tam * 0.64, tam * 0.58, tam - 4), fill=(200, 16, 46, 255))
-    return im
-
-
-def _alfiler(tam=86, color=(255, 205, 0, 255)):
-    im = Image.new("RGBA", (tam, int(tam * 1.35)), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    r = tam / 2
-    d.polygon([(r * 0.35, r * 1.35), (r * 1.65, r * 1.35), (r, tam * 1.33)], fill=color)
-    d.ellipse((2, 2, tam - 2, tam - 2), fill=color, outline=(30, 30, 30, 255), width=4)
-    d.ellipse((r - r * 0.35, r - r * 0.35, r + r * 0.35, r + r * 0.35), fill=(30, 30, 30, 255))
-    return im
-
-
-def _etiqueta(texto, tam=40, fondo=(12, 14, 26, 235), color=(255, 255, 255, 255)):
-    import presentador as P
-    f = P.fuente("Inter-Black.ttf", tam)
-    w = int(f.getlength(texto)) + 36
-    im = Image.new("RGBA", (w, tam + 26), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, w - 1, tam + 25), 14, fill=fondo)
-    d.text((18, 8), texto, font=f, fill=color)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 14, fill=fondo)
+    d.text((w / 2, h / 2), texto, font=f, fill=color, anchor="mm")
     return im
 
 
 def _sello(texto):
-    import presentador as P
-    f = P.fuente("Inter-Black.ttf", 96)
-    w = int(f.getlength(texto)) + 70
-    im = Image.new("RGBA", (w, 160), (0, 0, 0, 0))
+    """Sello rojo macizo con letras blancas, algo girado: se lee bien sobre el azul de la tarjeta."""
+    f = _P().fuente("Inter-Black.ttf", 92)
+    w, h = int(f.getlength(texto)) + 90, 150
+    out = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
+    ImageDraw.Draw(out).rounded_rectangle((20, 28, w + 20, h + 28), 20, fill=(0, 0, 0, 150))
+    out = out.filter(ImageFilter.GaussianBlur(10))
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((6, 6, w - 7, 153), 18, outline=(214, 22, 40, 255), width=10)
-    d.text((35, 22), texto, font=f, fill=(214, 22, 40, 255))
-    # tinta irregular, como un sello de goma
-    ruido = Image.effect_noise(im.size, 60).point(lambda v: 255 if v > 70 else 120)
-    im.putalpha(ImageChops.multiply(im.getchannel("A"), ruido))
-    return im.rotate(-9, resample=Image.BICUBIC, expand=True)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 20, fill=(214, 22, 40, 250), outline=BLANCO + (255,), width=8)
+    d.text((w / 2, h / 2 + 2), texto, font=f, fill=BLANCO + (255,), anchor="mm")
+    out.alpha_composite(im, (20, 20))
+    return out.rotate(-8, resample=Image.BICUBIC, expand=True)
 
 
+def _pon(base, im, cx, cy, k=1.0, alfa=1.0):
+    if k != 1.0:
+        im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+    if alfa < 1.0:
+        im = im.copy()
+        im.putalpha(im.getchannel("A").point(lambda v: int(v * alfa)))
+    base.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+
+def _plano(caja, seed=7):
+    """Plano de calles en los tonos del canal (manzanas azul oscuro, calles más claras), sin ningún texto."""
+    x0, y0, x1, y1 = caja
+    W, H = x1 - x0, y1 - y0
+    rnd = random.Random(seed)
+    im = Image.new("RGBA", (W, H), (34, 44, 72, 255))
+    d = ImageDraw.Draw(im)
+    xs, ys = [-20], [-20]
+    while xs[-1] < W:
+        xs.append(xs[-1] + rnd.randint(95, 140))
+    while ys[-1] < H:
+        ys.append(ys[-1] + rnd.randint(80, 120))
+    for i in range(len(xs) - 1):
+        for j in range(len(ys) - 1):
+            col = (26, 52, 52, 255) if rnd.random() < 0.08 else (20, 27, 48, 255)
+            d.rounded_rectangle((xs[i] + 9, ys[j] + 9, xs[i + 1] - 9, ys[j + 1] - 9), 6, fill=col)
+    d.line((0, H * 0.22, W, H * 0.80), fill=(58, 72, 108, 255), width=20)   # dos avenidas
+    d.line((W * 0.18, H, W * 0.62, 0), fill=(58, 72, 108, 255), width=15)
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, W - 1, H - 1), 26, fill=255)
+    im.putalpha(m)
+    return im
+
+
+def _alfiler(tam=70, color=ROJO):
+    s = SS * 2
+    im = Image.new("RGBA", (tam * s, int(tam * 1.4) * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    r = tam * s / 2
+    d.polygon([(r * 0.28, r * 1.3), (r * 1.72, r * 1.3), (r, tam * 1.38 * s)], fill=color + (255,))
+    d.ellipse((0, 0, tam * s, tam * s), fill=color + (255,), outline=BLANCO + (255,), width=4 * s)
+    d.ellipse((r - r * 0.36, r - r * 0.36, r + r * 0.36, r + r * 0.36), fill=BLANCO + (255,))
+    return im.resize((tam, int(tam * 1.4)), Image.LANCZOS)
+
+
+# ---------------------------------------------------------------- preparación y dibujo
 def prepara(c, pal, busca, tono=""):
-    """Imágenes y tiempos de la escena (a partir de las palabras dichas)."""
+    """Piezas fijas y tiempos de la escena (a partir de las palabras dichas)."""
     a = busca(pal, c.get("desde", ""))
-    e = {}
     desde_k = a[0] if a else 0
 
     def cuando(frase):
         h = busca(pal, frase, desde_k) if frase else None
         return pal[h[0]][1] if h else None
 
+    e = {"base": _tarjeta(c.get("rotulo", ""))}
     if c["tipo"] == "mapa":
-        e["plano"] = _plano()
-        e["casa"], e["pin"] = _icono_casa(), _alfiler()
-        e["et_radio"] = _etiqueta(c.get("radio", ""), 46, fondo=(200, 16, 46, 240))
-        e["et_centro"] = _etiqueta(c.get("centro", ""), 34)
-        e["et_fuera"] = _etiqueta(c.get("fuera", ""), 34, fondo=(255, 205, 0, 245), color=(20, 20, 20, 255))
+        e["caja"] = (40, 150, PANEL[0] - 40, PANEL[1] - 40)
+        e["plano"] = _plano(e["caja"])
+        e["casa"] = icono("home", 60, color=NAVY, grosor=2.2)
+        e["pin"] = _alfiler()
+        e["et_radio"] = _pastilla(c.get("radio", ""), 42, fondo=AMARILLO + (255,), color=NAVY + (255,))
+        e["et_centro"] = _pastilla(c.get("centro", ""), 32)
+        e["et_fuera"] = _pastilla(c.get("fuera", ""), 32, fondo=ROJO + (255,))
         e["t_fuera"] = cuando(c.get("fuera_cuando", ""))
         return e
-    e["img"] = _carga(c["imagen"], CAJA[1] * c.get("escala", 0.9), CAJA[0] * c.get("escala", 0.9), tono)
-    e["extras"] = []
-    for x in c.get("extra") or []:
-        e["extras"].append(dict(x, img=_carga(x["imagen"], CAJA[1] * x.get("escala", 0.45), CAJA[0] * x.get("escala", 0.45),
-                                              tono), t=cuando(x.get("cuando", ""))))
+    e["t_texto"] = cuando(c.get("texto_cuando", "")) if c.get("texto") else None
+    if c.get("texto") and e["t_texto"] is None:
+        e["t_texto"] = (pal[desde_k][1] if pal else 0) + 0.9
     if c.get("sello"):
-        e["sello_img"], e["t_sello"] = _sello(c["sello"]["texto"]), cuando(c["sello"].get("cuando", ""))
+        e["sello_img"], e["t_sello"] = _sello(c["sello"]["texto"].upper()), cuando(c["sello"].get("cuando", ""))
     return e
 
 
-def _pon(fr, im, cx, cy, ang=0.0, k=1.0, alfa=1.0):
-    if k != 1.0:
-        im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BILINEAR)
-    if abs(ang) > 0.05:
-        im = im.rotate(ang, resample=Image.BICUBIC, expand=True)
-    if alfa < 1.0:
-        im = im.copy()
-        im.putalpha(im.getchannel("A").point(lambda v: int(v * alfa)))
-    fr.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
-
-
-def _anima(anima, dt, t_rel_fin):
-    """(dx, dy, ángulo, escala) del objeto principal en el instante dt desde que entra."""
-    flota_y = 7 * math.sin(dt * 2.2)                  # respira mientras está en pantalla
-    flota_a = 1.6 * math.sin(dt * 1.7 + 0.8)
-    if anima == "cae":
-        p = _muelle(min(1.0, dt / 0.55))
-        return 0, -900 * (1 - p) + flota_y, 25 * (1 - p) + flota_a, 1.0
-    if anima == "tiembla":
-        p = _muelle(min(1.0, dt / 0.45))
-        temb = 9 * math.sin(dt * 38) * math.exp(-1.2 * max(0.0, dt - 0.4)) if dt > 0.35 else 0
-        return temb, 0 + flota_y, flota_a, 0.55 + 0.45 * p
-    p = _muelle(min(1.0, dt / 0.5))                   # «entra»: desde la derecha con un giro que se asienta
-    return 1000 * (1 - p), flota_y, -12 * (1 - p) + flota_a, 1.0
-
-
-def dibuja(fr, e, t, W, H, y0):
-    """Dibuja la escena en el hueco que empieza en y0 (debajo del subtítulo)."""
+def panel(e, t):
+    """La tarjeta en el instante t; presentador.py la coloca, con la misma entrada y sombra que una cifra."""
+    pan = e["base"].copy()
     dt = t - e["t0"]
-    sale = max(0.0, t - (e["t1"] - 0.22)) / 0.22      # salida: se encoge y se desvanece en 0,22 s
-    k_sal, a_sal = 1.0 - 0.25 * _suave(sale), 1.0 - _suave(sale)
-    cx, cy = W / 2, y0 + CAJA[1] / 2
+    W_, H_ = PANEL
     if e["tipo"] == "mapa":
-        p = _muelle(min(1.0, dt / 0.5))
-        _pon(fr, e["plano"], cx, cy + 300 * (1 - p), ang=-2.0 + 3 * (1 - p), k=(0.9 + 0.1 * p) * k_sal, alfa=a_sal)
-        if a_sal <= 0.02:
-            return
-        # la casa en el centro, el círculo de 500 m que crece y la etiqueta del radio
-        ccx, ccy = cx - 70, cy + 10
-        r = 230 * _suave(min(1.0, max(0.0, dt - 0.35) / 0.7))
+        x0, y0, x1, y1 = e["caja"]
+        pan.alpha_composite(e["plano"], (x0, y0))
+        ccx, ccy = x0 + (x1 - x0) * 0.40, y0 + (y1 - y0) * 0.50
+        r = 175 * _ease(max(0.0, dt - 0.30) / 0.75)  # el radio de 500 m se traza alrededor de la casa
         if r > 2:
-            capa = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+            capa = Image.new("RGBA", (W_ * SS, H_ * SS), (0, 0, 0, 0))
             d = ImageDraw.Draw(capa)
-            d.ellipse((ccx - r, ccy - r, ccx + r, ccy + r), fill=(200, 16, 46, int(60 * a_sal)))
-            n = 48                                    # borde a trazos
-            for i in range(n):
-                if i % 2 == 0:
-                    a0, a1 = 360 * i / n + dt * 12, 360 * (i + 1) / n + dt * 12
-                    d.arc((ccx - r, ccy - r, ccx + r, ccy + r), a0, a1, fill=(200, 16, 46, int(255 * a_sal)), width=7)
-            if r > 200:
-                d.line((ccx, ccy, ccx + r * 0.94, ccy - r * 0.34), fill=(200, 16, 46, int(255 * a_sal)), width=5)
-            fr.alpha_composite(capa)
-        _pon(fr, e["casa"], ccx, ccy, alfa=a_sal)
-        _pon(fr, e["et_centro"], ccx, ccy + 70, alfa=a_sal)
-        if r > 200:
-            q = _muelle(min(1.0, (dt - 1.05) / 0.4))
-            _pon(fr, e["et_radio"], ccx + r * 0.55, ccy - r * 0.5, k=0.6 + 0.4 * q, alfa=a_sal * min(1.0, q * 3))
-        if e.get("t_fuera") and t >= e["t_fuera"]:   # el alfiler del trabajo cae FUERA del círculo, con bote
-            q = _muelle(min(1.0, (t - e["t_fuera"]) / 0.5))
-            px, py = ccx + 330, ccy + 175
-            _pon(fr, e["pin"], px, py - 500 * (1 - q) - 40, alfa=a_sal)
-            _pon(fr, e["et_fuera"], px - 10, py + 45, k=0.7 + 0.3 * q, alfa=a_sal * min(1.0, q * 2))
-        return
-    dx, dy, ang, k = _anima(e.get("anima", "entra"), dt, e["t1"] - e["t0"])
-    _pon(fr, e["img"], cx + dx, cy + dy, ang=ang, k=k * k_sal, alfa=a_sal)
-    if e.get("rec") and dt > 0.45 and int(dt * 2.2) % 2 == 0 and a_sal > 0.5:   # «REC» que parpadea
-        rec = _etiqueta("● REC", 36, fondo=(0, 0, 0, 170), color=(255, 50, 50, 255))
-        _pon(fr, rec, cx + dx - e["img"].width * 0.28, cy + dy - e["img"].height * 0.36)
-    for x in e["extras"]:
-        if x["t"] is None or t < x["t"]:
-            continue
-        ddx, ddy, dang, dk = _anima(x.get("anima", "cae"), t - x["t"], 9)
-        _pon(fr, x["img"], W * x.get("x", 0.72) + ddx, y0 + CAJA[1] * x.get("y", 0.3) + ddy,
-             ang=dang + (360 * (1 - _suave(min(1.0, (t - x["t"]) / 0.55))) if x.get("anima", "cae") == "cae" else 0),
-             k=dk * k_sal, alfa=a_sal)
-    if e.get("t_sello") is not None and t >= e["t_sello"]:
-        q = min(1.0, (t - e["t_sello"]) / 0.16)       # el sello baja grande y se estampa
-        temb = 10 * math.sin((t - e["t_sello"]) * 60) * max(0.0, 1 - (t - e["t_sello"]) / 0.35)
-        _pon(fr, e["sello_img"], cx + temb, cy + 40, k=(1.9 - 0.9 * _suave(q)) * k_sal, alfa=min(1.0, q * 1.5) * a_sal)
+            R, cx, cy = r * SS, ccx * SS, ccy * SS
+            d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=AMARILLO + (38,))
+            n = 44
+            for i in range(0, n, 2):                  # borde a trazos que gira despacio
+                a0 = 360 * i / n + dt * 10
+                d.arc((cx - R, cy - R, cx + R, cy + R), a0, a0 + 360 / n, fill=AMARILLO + (255,), width=6 * SS)
+            pan.alpha_composite(capa.resize((W_, H_), Image.LANCZOS))
+        ImageDraw.Draw(pan).ellipse((ccx - 42, ccy - 42, ccx + 42, ccy + 42), fill=AMARILLO + (255,))
+        _pon(pan, e["casa"], ccx, ccy - 2)
+        _pon(pan, e["et_centro"], ccx, ccy + 80)
+        if r >= 174:                                  # la etiqueta del radio, en el borde del círculo
+            q = _muelle(min(1.0, (dt - 1.05) / 0.35))
+            if q > 0:
+                _pon(pan, e["et_radio"], ccx + r * 0.72, ccy - r * 0.72, k=max(0.05, 0.6 + 0.4 * q),
+                     alfa=min(1.0, q * 3))
+        if e.get("t_fuera") is not None and t >= e["t_fuera"]:   # el trabajo, FUERA del círculo: el alfiler cae
+            q = _muelle(min(1.0, (t - e["t_fuera"]) / 0.45))
+            px, py = x1 - 150, y1 - 160
+            ImageDraw.Draw(pan).ellipse((px - 22 * q, py + 46 - 7 * q, px + 22 * q, py + 46 + 7 * q),
+                                        fill=(0, 0, 0, int(120 * min(q, 1.0))))
+            _pon(pan, e["pin"], px, py - 260 * (1 - q))
+            _pon(pan, e["et_fuera"], px, py + 92, k=max(0.05, 0.7 + 0.3 * q), alfa=min(1.0, q * 2))
+        return pan
+    tiene_texto = bool(e.get("texto"))
+    tam = 300 if tiene_texto else 380
+    icy = 345 if tiene_texto else 410
+    p = _ease((dt - 0.12) / 0.75)                     # el icono se traza solo
+    if p > 0:
+        ic = e.get("_ic") if p >= 1 else None
+        if ic is None:
+            ic = icono(e["icono"], tam, p)
+            if p >= 1:
+                e["_ic"] = ic
+        _pon(pan, ic, W_ / 2, icy)
+    if e.get("rec") and p >= 1 and int((dt - 0.9) * 2.4) % 2 == 0:   # «● REC» que parpadea en la pantalla
+        if "_rec" not in e:
+            e["_rec"] = _pastilla("● REC", 30, fondo=(0, 0, 0, 0), color=(255, 60, 70, 255))
+        _pon(pan, e["_rec"], W_ / 2, icy - tam * 0.18)
+    if tiene_texto and e.get("t_texto") is not None and t >= e["t_texto"]:
+        P = _P()
+        a_ = _ease((t - e["t_texto"]) / 0.22)
+        txt = e["texto"].upper()
+        tam_t = 66
+        f = P.fuente("Inter-Black.ttf", tam_t)
+        while f.getlength(txt) > W_ - 100 and tam_t > 40:
+            tam_t -= 2
+            f = P.fuente("Inter-Black.ttf", tam_t)
+        ImageDraw.Draw(pan).text((W_ / 2 - 40 * (1 - a_), 590), txt, font=f, fill=BLANCO + (int(255 * a_),),
+                                 anchor="mm")
+    if e.get("t_sello") is not None and t >= e["t_sello"]:   # el sello cae grande, se estampa y tiembla
+        q = min(1.0, (t - e["t_sello"]) / 0.18)
+        dl = t - e["t_sello"] - 0.18
+        tb = 9 * math.sin(dl * 60) * (1 - dl / 0.3) if 0 <= dl < 0.3 else 0
+        _pon(pan, e["sello_img"], W_ / 2 + tb, icy + 10,
+             k=2.2 - 1.2 * _ease(q), alfa=min(1.0, q * 1.6))
+    return pan
 
 
 def efectos(e):
-    """Sonidos reales: soplo al entrar, golpe al caer un objeto o el alfiler, impacto del sello."""
+    """Sonidos reales: rotulador al trazar el icono o el círculo, soplo y «pop» del alfiler, golpe del sello."""
     out = []
-    for x in e.get("extras") or []:
-        if x.get("t") is not None:
-            out += [(x["t"] - 0.05, "sfx:whoosh-medium-soft:0.4"), (x["t"] + 0.42, "sfx:impact-medium-hard:0.45")]
-    if e.get("t_sello") is not None:
-        out.append((e["t_sello"] + 0.12, "sfx:impact-heavy-hard:0.6"))
-    if e.get("t_fuera") is not None:
-        out += [(e["t_fuera"] - 0.05, "sfx:whoosh-medium-soft:0.4"), (e["t_fuera"] + 0.4, "sfx:pop-large-in:0.45")]
     if e["tipo"] == "mapa":
-        out.append((e["t0"] + 0.45, "sfx:writing-marker-draw:0.35"))   # el círculo que se traza
+        out.append((e["t0"] + 0.40, "sfx:writing-marker-draw:0.3"))
+        if e.get("t_fuera") is not None:
+            out += [(e["t_fuera"] - 0.05, "sfx:whoosh-medium-soft:0.35"), (e["t_fuera"] + 0.3, "sfx:pop-large-in:0.45")]
+        return out
+    out.append((e["t0"] + 0.15, "sfx:writing-marker-draw:0.25"))
+    if e.get("t_texto") is not None:
+        out.append((e["t_texto"], "sfx:pop-medium-in:0.4"))
+    if e.get("t_sello") is not None:
+        out.append((e["t_sello"] + 0.16, "sfx:impact-heavy-hard:0.6"))
     return out

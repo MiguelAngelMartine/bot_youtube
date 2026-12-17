@@ -2731,10 +2731,10 @@ def _escenas(lista, tr):
         b = _busca(pal, c.get("hasta", ""), a[0]) if c.get("hasta") else None
         t0 = pal[a[0]][1] - 0.35
         t1 = (pal[b[1]][2] if b else pal[a[1]][2] + 2.5) + 0.35
-        if c.get("fin_extra") is not None and c.get("tipo") in ("objeto", "mapa"):   # 17-dic-2026: cuánto se queda
+        if c.get("fin_extra") is not None and c.get("tipo") in ("ficha", "mapa"):    # 17-dic-2026: cuánto se queda
             t1 = (pal[b[1]][2] if b else pal[a[1]][2]) + float(c["fin_extra"])          # tras «hasta» (0,35 por defecto)
         e = dict(c, t0=max(0.0, t0), t1=t1)
-        if c.get("tipo") in ("objeto", "mapa"):          # 17-dic-2026: escena_objeto.py
+        if c.get("tipo") in ("ficha", "mapa"):           # 17-dic-2026: escena_objeto.py
             import escena_objeto as EO
             e.update(EO.prepara(c, pal, _busca, TONO_FIG))
         elif c.get("tipo") == "cifra":
@@ -2793,16 +2793,17 @@ def escenas_validas(lista, fecha, avisa=True):
                                                     for f in (dia / "dossier").glob("*.md")))
     buenas, fuera, objetos = [], [], []
     for c in lista or []:
-        # 17-dic-2026 (prueba «animaciones con la noticia»): objeto ilustrado o mapa, en escena_objeto.py; no cuentan en
+        # 17-dic-2026 (prueba «animaciones con la noticia»): ficha con icono o mapa, en escena_objeto.py; no cuentan en
         # el tope de 3 escenas de dato, pero la cifra del radio del mapa tiene que estar en las fuentes
-        if isinstance(c, dict) and c.get("tipo") in ("objeto", "mapa") and c.get("desde"):
+        if isinstance(c, dict) and c.get("tipo") in ("ficha", "mapa") and c.get("desde"):
             import escena_objeto as EO
-            malos = [x for x in re.findall(r"\d+(?:[.,]\d+)?", c.get("radio", "")) if f" {P._n(x)} " not in f" {base} "]
-            faltan = [i for i in [c.get("imagen")] + [x.get("imagen") for x in c.get("extra") or []]
-                      if c["tipo"] == "objeto" and (not i or not (EO.OBJETOS / i).exists())]
+            textos = " ".join(str(c.get(k, "")) for k in ("radio", "rotulo", "texto")) + " " + \
+                str((c.get("sello") or {}).get("texto", ""))
+            malos = [x for x in re.findall(r"\d+(?:[.,]\d+)?", textos) if f" {P._n(x)} " not in f" {base} "]
+            faltan = [c.get("icono")] if c["tipo"] == "ficha" and not (EO.ICONOS / f"{c.get('icono')}.svg").exists() else []
             if malos or faltan:
                 fuera.append(f"{c['tipo']} «{c.get('desde')}»: {'cifra sin fuente ' + ', '.join(malos) if malos else ''}"
-                             f"{'sin imagen ' + ', '.join(map(str, faltan)) if faltan else ''}")
+                             f"{'sin icono ' + ', '.join(map(str, faltan)) if faltan else ''}")
             else:
                 objetos.append(c)
             continue
@@ -3086,9 +3087,6 @@ def _dibuja_figura_escena(fr, e, t, W, H):
 
 
 def _dibuja_escena(fr, e, t, W, H):
-    if e["tipo"] in ("objeto", "mapa"):              # 17-dic-2026: objeto ilustrado o mapa animado
-        import escena_objeto as EO
-        return EO.dibuja(fr, e, t, W, H, int(H * 0.43) + 10 if H > W else 160)
     if e["tipo"] == "pareja":
         return _dibuja_pareja(fr, e, t, W, H)
     if e["tipo"] in ("mencion", "gancho"):
@@ -3129,6 +3127,9 @@ def _dibuja_escena(fr, e, t, W, H):
         if vertical and ZONAS_SEGURAS and y0 + pan.height > H - 340 - 10:
             y0 = int(H * 0.39) + 6
             sc = min(1.0, (H - 340 - 10 - y0) / pan.height)
+    elif e["tipo"] in ("ficha", "mapa"):             # 17-dic-2026: ficha con icono o mapa (escena_objeto.py), en la
+        import escena_objeto as EO                    # misma tarjeta que la cifra y con la misma entrada
+        pan = EO.panel(e, t)
     elif e["tipo"] == "cifra":
         pan = e["panel"].copy()
         num = _numero_cifra(e, min(1.0, dt / CUENTA))
@@ -3415,8 +3416,8 @@ def short(fecha, n):
             ef = _sfx_reales(ef, escenas, golpes)
         else:
             ef = [x for x in ef if x[1] not in ("sello", "emoji")]
-        for e in escenas:                              # 17-dic-2026: objetos que caen, alfiler del mapa, sello
-            if e["tipo"] in ("objeto", "mapa"):
+        for e in escenas:                              # 17-dic-2026: icono que se traza, alfiler del mapa, sello
+            if e["tipo"] in ("ficha", "mapa"):
                 import escena_objeto as EO
                 ef += EO.efectos(e)
         efectos = sorted(ef)
