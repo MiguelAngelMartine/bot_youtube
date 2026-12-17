@@ -279,14 +279,12 @@ def subir(dia_txt):
                                  media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream")).execute()
         except Exception as e:
             avisos.append(f"subtitulos no puestos ({type(e).__name__})")
-    try:                                                # 23-nov-2026: listas de reproducción
-        if CANAL:                                       # las listas guardadas son del canal de política
-            raise RuntimeError("listas solo en el canal de política")
+    try:                                                # 23-nov-2026: listas de reproducción (17-dic: también Grada 47)
         import listas
         G_ = json.loads((dia / "episodio.json").read_text(encoding="utf-8"))
-        pers = [it.get("persona") for s_ in G_["secciones"] for p_ in s_.get("pasos", [])
+        pers = [it.get("persona") for s_ in G_.get("secciones", []) for p_ in s_.get("pasos", [])
                 for it in (p_.get("ve") or {}).get("items", []) if isinstance(it, dict) and isinstance(it.get("persona"), str)]
-        listas.anade(yt, vid, "largo", pers)
+        listas.anade(yt, vid, "largo", pers, CANAL)
     except Exception as e:
         avisos.append(f"listas sin actualizar ({type(e).__name__})")
     info = {"id": vid, "url": f"https://youtu.be/{vid}", "studio": f"https://studio.youtube.com/video/{vid}/edit",
@@ -480,11 +478,10 @@ def subir_shorts(dia_txt, solo=None):
         portada = carpeta / f"{f.stem}_portada.png"
         # 29-nov-2026 (el usuario: «a los shorts no le pongas miniatura, no funciona»): ya no se pone miniatura
         try:                                            # 23-nov-2026: listas de reproducción (la general y por persona)
-            if CANAL:                                   # 29-nov: las listas guardadas son del canal de política
-                raise RuntimeError("listas solo en el canal de política")
-            import listas
+            import listas                               # 17-dic: Grada 47 con sus propias listas (archivo/listas_futbol.json)
             listas.anade(yt, vid, "short", list(S.get("personajes") or []) + [S.get("quien", ""),
-                                                                           (S.get("replica") or {}).get("quien", "")])
+                                                                           (S.get("replica") or {}).get("quien", "")]
+                         + list(S.get("portada_quien") or []), CANAL)
         except Exception as e:
             print(f"(listas: {type(e).__name__})")
         hechos.append({"short": f.stem, "id": vid, "url": f"https://youtube.com/shorts/{vid}", "titulo": titulo,
