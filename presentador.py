@@ -2103,8 +2103,14 @@ def _panel_cifra(c):
             d.text((W_ / 2, 560 + (k_ - (len(lineas_d) - 1) / 2) * tam_d * 1.15), l_, font=fd,
                    fill=(255, 255, 255, 255), anchor="mm")
     if c.get("fuente"):
-        d.text((W_ / 2, H_ - 52), f"Fuente: {c['fuente']}", font=fuente("Inter-SemiBold.ttf", 34),
-               fill=(175, 182, 200, 255), anchor="mm")
+        # 17-dic-2026 (Short de Bruselas: «Fuente: Tribunal General de la UE (22-5-2019, asunto T-791/16)» se cortaba por
+        # los dos lados): la línea de la fuente encoge hasta caber en el panel
+        txt_f, tam_f = f"Fuente: {c['fuente']}", 34
+        ff = fuente("Inter-SemiBold.ttf", tam_f)
+        while ff.getlength(txt_f) > W_ - 80 and tam_f > 22:
+            tam_f -= 1
+            ff = fuente("Inter-SemiBold.ttf", tam_f)
+        d.text((W_ / 2, H_ - 52), txt_f, font=ff, fill=(175, 182, 200, 255), anchor="mm")
     return im
 
 
