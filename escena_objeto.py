@@ -28,7 +28,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).parent
 ICONOS = RAIZ / "Imagenes" / "Iconos"
-TIPOS = ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj")
+TIPOS = ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra")
 PANEL = (940, 720)                                    # el mismo tamaño que la tarjeta de cifra
 NAVY = (10, 14, 28)
 AMARILLO, ROJO, BLANCO = (255, 205, 0), (200, 16, 46), (255, 255, 255)
@@ -236,6 +236,16 @@ def prepara(c, pal, busca, tono=""):
 
     if c["tipo"] == "logro":
         return {}
+    if c["tipo"] == "jarra":                          # 18-dic-2026: cuándo cae el sello y cuándo entra el texto
+        t0_ = pal[desde_k][1] if pal else 0
+        ts = cuando((c.get("sello") or {}).get("cuando", ""))
+        e = {"t_lleno": t0_ + 1.5}
+        if c.get("sello"):
+            e["t_sello"] = max(ts or 0.0, t0_ + 1.5)
+            e["sello_img"] = _sello(c["sello"]["texto"].upper())
+        if c.get("texto"):
+            e["t_texto"] = cuando(c.get("texto_cuando", "")) or t0_ + 2.2
+        return e
     if c["tipo"] == "reloj":                          # 18-dic-2026: cuándo se enciende lo que falta y su texto
         tt = cuando(c.get("texto_cuando", "")) if c.get("texto") else None
         return {"t_texto": tt}
@@ -766,6 +776,108 @@ def _reloj(e, t):
     return pan
 
 
+def _jarra(e, t):
+    """18-dic-2026 (Short de Grada 47, «cerveza para todos» de Tebas): una jarra de cerveza dibujada que se llena
+    desde abajo con burbujas, la espuma sube y rebosa por el borde, cae el sello y entra el remate.
+    {"tipo": "jarra", "desde", "hasta", "fin_extra", "rotulo", "sello": {"texto", "cuando"}, "texto", "texto_cuando"}"""
+    P = _P()
+    W_, H_ = CAMINO
+    pan = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(pan)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 44, fill=NAVY + (240,), outline=AMARILLO + (255,), width=6)
+    rot = (e.get("rotulo") or "").upper()
+    if rot:
+        f = P.fuente("Inter-Black.ttf", 48)
+        w = int(f.getlength(rot)) + 60
+        d.rounded_rectangle(((W_ - w) // 2, 30, (W_ + w) // 2, 108), 20, fill=ROJO + (255,))
+        d.text((W_ / 2, 69), rot, font=f, fill=BLANCO + (255,), anchor="mm")
+    dt = t - e["t0"] - 0.35
+    u = _ease(max(0.0, dt) / 1.5)                     # nivel de la cerveza (0 vacía, 1 llena)
+    cx, yt, yb, wt, wb = W_ / 2 - 30, 225, 590, 330, 250
+    S = SS
+    capa = Image.new("RGBA", (W_ * S, H_ * S), (0, 0, 0, 0))
+    dc = ImageDraw.Draw(capa)
+
+    def xs(y):                                         # bordes interiores del vaso a la altura y
+        a = (y - yt) / (yb - yt)
+        hw = (wt + (wb - wt) * a) / 2
+        return cx - hw, cx + hw
+    # asa a la derecha
+    ax = cx + (wt + wb) / 4 + 6
+    dc.rounded_rectangle(((ax - 10) * S, 300 * S, (ax + 95) * S, 510 * S), 60 * S, outline=(235, 240, 255, 200), width=22 * S)
+    dc.rounded_rectangle(((ax - 10) * S, 300 * S, (ax + 95) * S, 510 * S), 60 * S, outline=NAVY + (255,), width=8 * S)
+    # vidrio
+    l0, r0 = xs(yt); l1, r1 = xs(yb)
+    dc.polygon([(l0 * S, yt * S), (r0 * S, yt * S), (r1 * S, yb * S), (l1 * S, yb * S)], fill=(200, 215, 255, 34))
+    # cerveza
+    nivel = yb - (yb - yt - 18) * u
+    if u > 0.01:
+        for y in range(int(nivel), yb):
+            a = (y - nivel) / max(1, yb - nivel)
+            col = (int(250 - 40 * a), int(176 - 70 * a), int(28 - 10 * a), 255)
+            l, r = xs(y)
+            dc.line(((l + 6) * S, y * S, (r - 6) * S, y * S), fill=col, width=S)
+        rnd = random.Random(3)                         # burbujas que suben
+        for i in range(34):
+            bx = rnd.uniform(-0.38, 0.38)
+            ph = rnd.random()
+            vel = rnd.uniform(0.35, 0.7)
+            y = yb - 10 - ((ph + dt * vel) % 1.0) * (yb - yt)
+            if y < nivel + 10:
+                continue
+            l, r = xs(y)
+            x = cx + bx * (r - l)
+            rr = rnd.uniform(2.5, 5.5)
+            dc.ellipse(((x - rr) * S, (y - rr) * S, (x + rr) * S, (y + rr) * S), fill=(255, 236, 170, 200))
+    # contorno del vaso y brillo
+    dc.line([(l0 * S, yt * S), (l1 * S, yb * S), (r1 * S, yb * S), (r0 * S, yt * S)], fill=(235, 240, 255, 230), width=7 * S, joint="curve")
+    dc.rounded_rectangle(((l1 - 6) * S, (yb - 4) * S, (r1 + 6) * S, (yb + 22) * S), 10 * S, fill=(235, 240, 255, 230))
+    dc.line(((l0 + 28) * S, (yt + 50) * S, (l1 + 24) * S, (yb - 60) * S), fill=(255, 255, 255, 120), width=7 * S)
+    # espuma: crece al final del llenado y rebosa
+    fq = _ease((dt - 1.0) / 0.9)
+    if fq > 0:
+        alto = 26 + 54 * fq
+        top = nivel - alto * 0.55
+        l, r = xs(max(yt, nivel))
+        rnd = random.Random(11)
+        n = 9
+        for i in range(n):
+            x = l - 8 * fq + (r - l + 16 * fq) * (i + 0.5) / n
+            rr = (r - l) / n * (0.75 + 0.25 * fq) + rnd.uniform(-4, 6)
+            yy = top - 8 * fq * math.sin(i * 1.7 + 1)
+            dc.ellipse(((x - rr) * S, (yy - rr * 0.9) * S, (x + rr) * S, (yy + rr * 0.9) * S), fill=(252, 250, 240, 255))
+        dc.rectangle(((l + 4) * S, top * S, (r - 4) * S, (nivel + 8) * S), fill=(252, 250, 240, 255))
+        gq = _ease((dt - 1.6) / 1.2)                   # chorretones por fuera del vaso
+        for (fx, lg) in ((0.18, 170), (0.72, 110)):
+            if gq <= 0:
+                continue
+            y0_ = top + 10
+            x0_ = l + (r - l) * fx
+            lado = -1 if fx < 0.5 else 1
+            x0_ = (l - 4) if lado < 0 else (r + 4)
+            y1_ = y0_ + lg * gq
+            def xb(y):
+                ll, rr_ = xs(min(yb, max(yt, y)))
+                return (ll - 2) if lado < 0 else (rr_ + 2)
+            pts = [(xb(y) * S, y * S) for y in range(int(y0_), int(y1_) + 1, 4)]
+            if len(pts) > 1:
+                dc.line(pts, fill=(252, 250, 240, 255), width=20 * S, joint="curve")
+                xe, ye = pts[-1]
+                dc.ellipse((xe - 11 * S, ye - 6 * S, xe + 11 * S, ye + 16 * S), fill=(252, 250, 240, 255))
+    pan.alpha_composite(capa.resize((W_, H_), Image.LANCZOS))
+    if e.get("t_sello") is not None and t >= e["t_sello"]:
+        q = min(1.0, (t - e["t_sello"]) / 0.18)
+        dl = t - e["t_sello"] - 0.18
+        tb = 9 * math.sin(dl * 60) * (1 - dl / 0.3) if 0 <= dl < 0.3 else 0
+        _pon(pan, e["sello_img"], W_ / 2 + 150 + tb, 450, k=(2.0 - 1.2 * _ease(q)) * 0.85, alfa=min(1.0, q * 1.6))
+    if e.get("t_texto") is not None and t >= e["t_texto"] and e.get("texto"):
+        q = min(1.0, (t - e["t_texto"]) / 0.16)
+        if "_tx" not in e:
+            e["_tx"] = _pastilla(e["texto"].upper(), 58, fondo=AMARILLO + (255,), color=NAVY + (255,))
+        _pon(pan, e["_tx"], W_ / 2, 672, k=1.6 - 0.6 * _ease(q), alfa=min(1.0, q * 1.6))
+    return pan
+
+
 def _tokens_cita(cita):
     """«…con [educación] y…» → [(palabra, es_objetivo)] (los corchetes marcan las palabras que se verifican)."""
     out = []
@@ -900,6 +1012,8 @@ def panel(e, t):
         return _verifica(e, t)
     if e["tipo"] == "reloj":
         return _reloj(e, t)
+    if e["tipo"] == "jarra":
+        return _jarra(e, t)
     pan = e["base"].copy()
     dt = t - e["t0"]
     W_, H_ = PANEL
@@ -981,6 +1095,13 @@ def efectos(e):
         if e.get("t_zoom") is not None:               # la cámara se aleja y las paradas rebotan una a una
             out.append((e["t_zoom"], "sfx:whoosh-medium-soft:0.35"))
             out += [(e["t_zoom"] + 1.0 + 0.16 * k, "sfx:pop-medium-in:0.3") for k in range(len(ts))]
+        return out
+    if e["tipo"] == "jarra":                          # se sirve (soplo), la espuma rebosa (pop), sello y remate
+        out = [(e["t0"] + 0.35, "sfx:whoosh-medium-soft:0.3"), (e["t0"] + 1.6, "sfx:pop-large-in:0.35")]
+        if e.get("t_sello") is not None:
+            out.append((e["t_sello"] + 0.16, "sfx:impact-heavy-hard:0.6"))
+        if e.get("t_texto") is not None:
+            out.append((e["t_texto"], "sfx:pop-medium-in:0.4"))
         return out
     if e["tipo"] == "reloj":                          # el contador corre y, al llegar, golpe; lo que falta, golpe seco
         out = [(e["t0"] + 0.35, "sfx:data-countup-medium:0.35"), (e["t0"] + 3.55, "sfx:data-number-land:0.5")]

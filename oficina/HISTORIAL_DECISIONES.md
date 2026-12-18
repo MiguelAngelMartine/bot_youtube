@@ -349,3 +349,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
   - los carteles son grandes y entran a la vez que la voz;
   - termina con un plano general con todas las paradas.
   Se estrena también la escena «reloj»: los minutos jugados contados en partidos de 90' (Short de Endrick).
+- 18-dic-2026: Short «Cerveza para todos» (Tebas) de Grada 47 con escena nueva «jarra» (jarra dibujada que se llena, espuma que rebosa, sello y remate); el usuario pide guion más sencillo y gancho «Cerveza para todos».
