@@ -343,3 +343,9 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 17-dic-2026: prueba de «escenas de objeto» (el usuario: «animaciones con la noticia que se cuenta»): `escena_objeto.py`, objeto ilustrado con borde de pegatina que entra con muelle suave, flota, cae o tiembla, con sello y «REC», y mapa dibujado por código con el radio de una orden de alejamiento; imágenes en `Imagenes/Objetos` (FLUX gratis + rembg; OpenAI prohibido en El Hoyformativo salvo indicación expresa). Copia de prueba del Short de Quiles en `dia/2026-12-16-quiles-objetos`. Descartado como gag el coche de Carrero Blanco (atentado con tres muertos: humillación de víctimas, art. 578 CP y normas de YouTube). Pendiente de que el usuario decida si pasa a la jornada.
 - 17-dic-2026: el alineado de tiempos de la voz vuelve a un Whisper pequeño (small) por decisión del usuario; large-v3 se queda para el control de calidad y las transcripciones. Small medido contra edge-tts: igual de preciso y 7 veces más rápido.
 - 17-dic-2026: tres ganchos por Short en los dos canales (mejora «subir de nivel» 2, aprobada por el usuario): la retención real muestra que el gancho pierde 4,3 puntos/s frente a 0,9 en las citas; `ganchos_short.py`.
+- 18-dic-2026: Short de oro de Grada 47 (ética de Laporta). De los dos conceptos, el usuario prefiere «el buen camino» y deja a Claude al mando de la creatividad y del control final. El camino v2:
+  - la carretera ocupa el panel y la cámara la recorre;
+  - el marcador lleva la cara del protagonista;
+  - los carteles son grandes y entran a la vez que la voz;
+  - termina con un plano general con todas las paradas.
+  Se estrena también la escena «reloj»: los minutos jugados contados en partidos de 90' (Short de Endrick).

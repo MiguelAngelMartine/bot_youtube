@@ -24,11 +24,11 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).parent
 ICONOS = RAIZ / "Imagenes" / "Iconos"
-TIPOS = ("ficha", "mapa", "logro", "cuenta", "camino", "verifica")
+TIPOS = ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj")
 PANEL = (940, 720)                                    # el mismo tamaño que la tarjeta de cifra
 NAVY = (10, 14, 28)
 AMARILLO, ROJO, BLANCO = (255, 205, 0), (200, 16, 46), (255, 255, 255)
@@ -236,6 +236,9 @@ def prepara(c, pal, busca, tono=""):
 
     if c["tipo"] == "logro":
         return {}
+    if c["tipo"] == "reloj":                          # 18-dic-2026: cuándo se enciende lo que falta y su texto
+        tt = cuando(c.get("texto_cuando", "")) if c.get("texto") else None
+        return {"t_texto": tt}
     if c["tipo"] == "camino":                         # 18-dic-2026: el instante en que se llega a cada parada
         t0_ = pal[desde_k][1] if pal else 0
         ts, ult = [], t0_
@@ -243,7 +246,8 @@ def prepara(c, pal, busca, tono=""):
             tx = cuando(x.get("cuando", ""))
             ult = tx if tx is not None and tx >= ult else ult + 0.8
             ts.append(ult)
-        return {"t_paradas": ts, **_camino_fijo(len(ts))}
+        return {"t_paradas": ts, "t_inicio": t0_, "t_zoom": cuando(c.get("zoom_cuando", "")),
+                **_camino_fijo(len(ts))}
     if c["tipo"] == "verifica":                       # 18-dic-2026: cuándo se tacha la palabra y cuándo cae el sello
         ob = c.get("objetivo") or {}
         e = {"t_obj": cuando(ob.get("cuando", "")) if ob else None}
@@ -439,123 +443,248 @@ def _cuenta(e, t):
     return pan
 
 
-CAMINO = (1010, 740)
+CAMINO = (1010, 740)                                  # tamaño del panel de «verifica»
+CAMINO_V = (1010, 810)                                # 18-dic-2026 (v2): el camino sube justo bajo el subtítulo y crece
+PASO_C, X_C, INICIO_C = 330, (165, 345), (255, 330)   # mundo del camino: distancia entre paradas, zigzag y salida
+CABEZA_C = 0.46                                       # a qué altura del panel va el coche (la cámara lo sigue)
+
+
+def _bezier(a, b, n=48):
+    (x0, y0), (x1, y1) = a, b
+    dy = (y0 - y1) * 0.5
+    pts = []
+    for i in range(n + 1):
+        u = i / n
+        a_, b_, c_, d_ = (1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3
+        pts.append((a_ * x0 + b_ * x0 + c_ * x1 + d_ * x1, a_ * y0 + b_ * (y0 - dy) + c_ * (y1 + dy) + d_ * y1))
+    return pts
 
 
 def _camino_fijo(n):
-    """Nodos de la carretera (de abajo arriba, en zigzag) y los puntos de cada tramo (curvas suaves)."""
-    W_, H_ = CAMINO
-    nodos = [(125 if k % 2 == 0 else 245, int(668 - k * (474 / max(1, n - 1)))) for k in range(n)]
-    ini = (185, H_ + 20)
-    tramos, prev = [], ini
+    """El camino en coordenadas de «mundo» (la parada 0 en y=0 y las siguientes hacia arriba, en zigzag); la cámara
+    lo recorre y al final se aleja para verlo entero."""
+    nodos = [(X_C[k % 2], -k * PASO_C) for k in range(n)]
+    tramos, prev = [], INICIO_C
     for nd in nodos:
-        (x0, y0), (x1, y1) = prev, nd
-        dy = (y0 - y1) * 0.45
-        pts = []
-        for i in range(41):
-            u = i / 40
-            a_, b_, c_, d_ = (1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3
-            pts.append((a_ * x0 + b_ * x0 + c_ * x1 + d_ * x1, a_ * y0 + b_ * (y0 - dy) + c_ * (y1 + dy) + d_ * y1))
-        tramos.append(pts)
+        tramos.append(_bezier(prev, nd))
         prev = nd
     return {"nodos": nodos, "tramos": tramos}
 
 
-def _carretera(d, pts, alfa=255):
+def _carretera(d, pts, alfa=255, k=1.0):
     """Asfalto con arcén blanco y la línea discontinua amarilla del centro (coordenadas ya en supermuestreo)."""
     if len(pts) < 2:
         return
-    d.line(pts, fill=(235, 238, 245, alfa), width=58 * SS, joint="curve")
-    d.line(pts, fill=(48, 54, 80, alfa), width=48 * SS, joint="curve")
+    d.line(pts, fill=(235, 238, 245, alfa), width=max(4, int(84 * k * SS)), joint="curve")
+    d.line(pts, fill=(48, 54, 80, alfa), width=max(3, int(70 * k * SS)), joint="curve")
     acum, on = 0.0, True
     for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
         acum += math.hypot(xb - xa, yb - ya)
         if on:
-            d.line(((xa, ya), (xb, yb)), fill=AMARILLO + (alfa,), width=5 * SS)
-        if acum > 22 * SS:
+            d.line(((xa, ya), (xb, yb)), fill=AMARILLO + (alfa,), width=max(2, int(6 * k * SS)))
+        if acum > 26 * k * SS:
             acum, on = 0.0, not on
 
 
+def _lineas(texto, f, ancho):
+    out, cur = [], ""
+    for w in texto.split():
+        prueba = (cur + " " + w).strip()
+        if cur and f.getlength(prueba) > ancho:
+            out.append(cur)
+            cur = w
+        else:
+            cur = prueba
+    return out + ([cur] if cur else [])
+
+
 def _etiqueta_parada(x, activo):
-    """Cartel de la parada: año en amarillo, qué pasó en blanco y el detalle en gris."""
+    """Cartel grande de la parada (se lee en el móvil): año en amarillo, qué pasó en blanco, el detalle en gris."""
     P = _P()
-    w, h = 650, 100
+    w = 600
+    fa, ft, fd = P.fuente("Inter-Black.ttf", 46), P.fuente("Inter-Black.ttf", 42), P.fuente("Inter-SemiBold.ttf", 29)
+    tit = _lineas(str(x.get("texto", "")).upper(), ft, w - 60)[:2]
+    det = _lineas(str(x.get("detalle", "")), fd, w - 60)[:2]
+    h = 30 + 62 + 16 + 50 * len(tit) + (8 + 36 * len(det) if det else 0) + 24
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, w - 1, h - 1), 16, fill=(24, 32, 58, 250),
-                        outline=(AMARILLO if activo else (70, 78, 110)) + (255,), width=4 if activo else 2)
-    d.rounded_rectangle((0, 0, 12, h - 1), 6, fill=ROJO + (255,))
-    fa = P.fuente("Inter-Black.ttf", 36)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 20, fill=(24, 32, 58, 248),
+                        outline=(AMARILLO if activo else (70, 78, 110)) + (255,), width=5 if activo else 2)
+    d.rounded_rectangle((0, 0, 14, h - 1), 7, fill=ROJO + (255,))
     ano = str(x.get("ano", ""))
-    wa = int(fa.getlength(ano)) + 26
-    d.rounded_rectangle((28, 14, 28 + wa, 62), 10, fill=AMARILLO + (255,))
-    d.text((28 + wa / 2, 38), ano, font=fa, fill=NAVY + (255,), anchor="mm")
-    tit = str(x.get("texto", "")).upper()
-    tam = 34
-    ft = P.fuente("Inter-Black.ttf", tam)
-    while ft.getlength(tit) > w - wa - 70 and tam > 22:
-        tam -= 1
-        ft = P.fuente("Inter-Black.ttf", tam)
-    d.text((44 + wa, 38), tit, font=ft, fill=BLANCO + (255,), anchor="lm")
-    det = str(x.get("detalle", ""))
-    if det:
-        tam = 27
-        fd = P.fuente("Inter-SemiBold.ttf", tam)
-        while fd.getlength(det) > w - 60 and tam > 18:
-            tam -= 1
-            fd = P.fuente("Inter-SemiBold.ttf", tam)
-        d.text((30, 79), det, font=fd, fill=(175, 182, 205, 255), anchor="lm")
+    wa = int(fa.getlength(ano)) + 34
+    d.rounded_rectangle((34, 30, 34 + wa, 92), 12, fill=AMARILLO + (255,))
+    d.text((34 + wa / 2, 61), ano, font=fa, fill=NAVY + (255,), anchor="mm")
+    y = 108
+    for ln in tit:
+        d.text((34, y), ln, font=ft, fill=BLANCO + (255,))
+        y += 50
+    y += 8
+    for ln in det:
+        d.text((34, y), ln, font=fd, fill=(178, 185, 208, 255))
+        y += 36
     return im
 
 
-def _camino(e, t):
-    """18-dic-2026 (Short de oro de Grada 47, concepto «el buen camino de la ética»): la carretera sube en zigzag; al
-    nombrar cada parada, el tramo se asfalta, el coche llega, cae el mazo rojo y entra su cartel. Por delante, el camino
-    que falta, en tenue. {"tipo": "camino", "desde", "hasta", "rotulo", "paradas": [{"ano", "texto", "detalle",
-    "cuando"}…], "fuente"}"""
+def _resumen_parada(x):
+    """La parada en una línea, para el plano general final: «2014  LA FIFA PROHÍBE FICHAR AL BARÇA»."""
     P = _P()
-    W_, H_ = CAMINO
+    fa, ft = P.fuente("Inter-Black.ttf", 40), P.fuente("Inter-Black.ttf", 36)
+    ano, tit = str(x.get("ano", "")), str(x.get("corto") or x.get("texto", "")).upper()
+    wa = int(fa.getlength(ano)) + 24
+    while ft.size > 24 and ft.getlength(tit) > 800 - wa - 40:
+        ft = P.fuente("Inter-Black.ttf", ft.size - 1)
+    w = wa + int(ft.getlength(tit)) + 44
+    im = Image.new("RGBA", (w, 70), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, 69), 16, fill=(24, 32, 58, 245))
+    d.rounded_rectangle((7, 7, 7 + wa, 62), 11, fill=AMARILLO + (255,))
+    d.text((7 + wa / 2, 35), ano, font=fa, fill=NAVY + (255,), anchor="mm")
+    d.text((wa + 24, 35), tit, font=ft, fill=BLANCO + (255,), anchor="lm")
+    return im
+
+
+def _avatar(nombre, tam=118):
+    """El «estás aquí» del camino: la cara del protagonista en un círculo con aro amarillo y pico, como en un mapa."""
+    P = _P()
+    try:
+        ruta = P.figura_de(nombre, P.catalogo()[2], {}) if nombre else None
+    except Exception:
+        ruta = None
+    s = SS * 2
+    T = tam * s
+    out = Image.new("RGBA", (T + 8 * s, int(T * 1.28)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(out)
+    cx = out.width / 2
+    d.polygon([(cx - T * 0.2, T * 0.86), (cx + T * 0.2, T * 0.86), (cx, T * 1.25)], fill=AMARILLO + (255,))
+    d.ellipse((4 * s, 0, 4 * s + T, T), fill=AMARILLO + (255,))
+    if ruta is not None:
+        im = Image.open(ruta).convert("RGBA")
+        bb = im.getchannel("A").getbbox() or (0, 0, im.width, im.height)
+        ancho = bb[2] - bb[0]
+        lado = int(ancho * 0.30)                       # la cabeza de una figura de cuerpo entero
+        cxh = bb[0] + ancho * 0.5
+        top = bb[1]
+        cab = im.crop((int(cxh - lado / 2), top, int(cxh + lado / 2), top + lado))
+        fondo = Image.new("RGBA", cab.size, (34, 44, 72, 255))
+        fondo.alpha_composite(cab)
+        ti = T - 14 * s
+        cara = fondo.resize((ti, ti), Image.LANCZOS)
+        m = Image.new("L", (ti, ti), 0)
+        ImageDraw.Draw(m).ellipse((0, 0, ti - 1, ti - 1), fill=255)
+        out.paste(cara, (int(4 * s + 7 * s), 7 * s), m)
+    return out.resize((out.width // s, out.height // s), Image.LANCZOS)
+
+
+def _camino(e, t):
+    """18-dic-2026 (Short de oro de Grada 47, «el buen camino de la ética»; v2 tras el visto bueno del usuario a la
+    idea: «me gusta más, pero ¿se puede mejorar?»). La carretera ocupa el panel y la cámara la recorre: el protagonista
+    (su cara en un marcador) conduce de parada en parada, llega cuando la voz la nombra, cae el mazo rojo y entra su
+    cartel grande. Al final la cámara se aleja y se ve el camino entero, con todas las paradas en una línea.
+    {"tipo": "camino", "desde", "hasta", "rotulo", "fuente", "quien", "zoom_cuando",
+     "paradas": [{"ano", "texto", "corto", "detalle", "cuando"}…]}"""
+    P = _P()
+    W_, H_ = CAMINO_V
     pan = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
-    d0 = ImageDraw.Draw(pan)
-    d0.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 44, fill=NAVY + (240,), outline=AMARILLO + (255,), width=6)
     paradas, ts = e.get("paradas") or [], e.get("t_paradas") or []
-    capa = Image.new("RGBA", (W_ * SS, H_ * SS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(capa)
-    esc = lambda pts: [(x * SS, y * SS) for x, y in pts]
-    todo = [p_ for tr in e["tramos"] for p_ in tr]
-    _carretera(d, esc(todo), alfa=55)                 # el camino que queda, en tenue
-    hecho, cabeza = [], None
-    for k, tr in enumerate(e["tramos"]):
+    nodos, tramos = e["nodos"], e["tramos"]
+    n = len(nodos)
+    # dónde va el coche: sale al empezar la escena y llega a cada parada justo cuando se nombra
+    hecho, cabeza = [], INICIO_C
+    for k, tr in enumerate(tramos):
         tk = ts[k] if k < len(ts) else 1e9
-        u = _ease((t - tk) / 0.5) if t >= tk else 0.0
-        if u <= 0:
+        ini = e["t_inicio"] if k == 0 else max(ts[k - 1] + 0.8, tk - 1.3)   # conduce justo antes de llegar: mientras
+        ini = min(ini, tk - 0.45)                                               # se habla de una parada, se queda en ella
+        if t <= ini:
             break
-        m = max(2, int(len(tr) * u))
+        u = min(1.0, (t - ini) / max(0.3, tk - ini))
+        u = u * u * (3 - 2 * u)                       # arranca y frena, como un coche
+        m = max(2, int(round((len(tr) - 1) * u)) + 1)
         hecho += tr[:m]
         cabeza = tr[m - 1]
-    _carretera(d, esc(hecho))
-    for k, (nx, ny) in enumerate(e["nodos"]):          # mazo rojo en cada parada alcanzada
-        if k < len(ts) and t >= ts[k] + 0.5:
-            q = _muelle(min(1.0, (t - ts[k] - 0.5) / 0.35))
-            r = 40 * max(0.05, q) * SS
-            d.ellipse((nx * SS - r, ny * SS - r, nx * SS + r, ny * SS + r), fill=ROJO + (255,),
-                      outline=BLANCO + (255,), width=5 * SS)
-    if cabeza is not None and not (len(ts) and t >= ts[-1] + 0.5):   # el coche: punto amarillo en la punta
-        cx_, cy_ = cabeza[0] * SS, cabeza[1] * SS
-        r = 20 * SS
-        d.ellipse((cx_ - r, cy_ - r, cx_ + r, cy_ + r), fill=AMARILLO + (255,), outline=NAVY + (255,), width=4 * SS)
+        if u < 1:
+            break
+    # la cámara: sigue al coche y, al final, se aleja hasta ver el camino entero
+    tz = e.get("t_zoom")
+    z = _ease((t - tz) / 1.0) if tz is not None and t >= tz else 0.0
+    z = z * z * (3 - 2 * z) if z < 1 else 1.0
+    cam = min(cabeza[1], 150.0)                      # al salir, el coche entra desde abajo; luego la cámara lo sigue
+    s1, ox1, oy1 = 1.0, 0.0, H_ * CABEZA_C - cam
+    y_arr, y_ab = nodos[-1][1] - 170, 120            # arriba, sitio para el marcador en la cima
+    sf = min(0.5, (H_ - 175 - 40) / (y_ab - y_arr))
+    ox2, oy2 = 120 - 255 * sf, 175 - y_arr * sf
+    s = s1 + (sf - s1) * z
+    ox, oy = ox1 + (ox2 - ox1) * z, oy1 + (oy2 - oy1) * z
+    T = lambda p: (ox + p[0] * s, oy + p[1] * s)
+    capa = Image.new("RGBA", (W_ * SS, H_ * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    esc = lambda pts: [(T(p)[0] * SS, T(p)[1] * SS) for p in pts]
+    sigue = _bezier(nodos[-1], (X_C[n % 2], nodos[-1][1] - PASO_C))
+    resto = [INICIO_C] + [p_ for tr in tramos for p_ in tr] + sigue
+    _carretera(d, esc(resto), alfa=60, k=s)           # el camino que queda, en tenue (sigue más allá del final)
+    _carretera(d, esc([(INICIO_C[0], INICIO_C[1] + 600), INICIO_C] + hecho), k=s)
+    for k, nd in enumerate(nodos):                    # mazo rojo en cada parada alcanzada (rebota en el plano final)
+        if k < len(ts) and t >= ts[k]:
+            q = _muelle(min(1.0, (t - ts[k]) / 0.35))
+            tp = (tz + 1.0 + 0.16 * k) if tz is not None else None
+            pulso = 1 + 0.35 * math.sin(math.pi * min(1.0, (t - tp) / 0.3)) if tp is not None and tp <= t < tp + 0.3 else 1
+            r = 54 * max(0.05, q) * max(s, 0.62) * pulso * SS
+            X, Y = T(nd)
+            d.ellipse((X * SS - r, Y * SS - r, X * SS + r, Y * SS + r), fill=ROJO + (255,),
+                      outline=BLANCO + (255,), width=int(6 * max(s, 0.62) * SS))
     pan.alpha_composite(capa.resize((W_, H_), Image.LANCZOS))
     if "_mazo" not in e:
-        e["_mazo"] = icono("gavel", 44, color=BLANCO, grosor=2.4)
-    for k, (nx, ny) in enumerate(e["nodos"]):
-        if k < len(ts) and t >= ts[k] + 0.5 + 0.12:
-            _pon(pan, e["_mazo"], nx, ny)
-    actual = max([k for k, tk in enumerate(ts) if t >= tk + 0.3] or [-1])
-    for k, (nx, ny) in enumerate(e["nodos"]):          # carteles: entran deslizando desde la derecha
-        if k < len(ts) and t >= ts[k] + 0.3 and k < len(paradas):
-            q = _muelle(min(1.0, (t - ts[k] - 0.3) / 0.45))
-            et = _etiqueta_parada(paradas[k], k == actual)
-            pan.alpha_composite(et, (int(330 + 260 * (1 - q)), int(ny - et.height / 2)))
+        e["_mazo"] = icono("gavel", 60, color=BLANCO, grosor=2.4)
+    for k, nd in enumerate(nodos):
+        if k < len(ts) and t >= ts[k] + 0.1:
+            _pon(pan, e["_mazo"], *T(nd), k=max(s, 0.62))
+    actual = max([k for k, tk in enumerate(ts) if t >= tk] or [-1])
+    if z < 0.34:                                      # carteles grandes, al lado opuesto de la curva
+        if "_et" not in e:
+            e["_et"] = {}
+        for k, nd in enumerate(nodos):
+            if k < len(ts) and k < len(paradas) and t >= ts[k] + 0.15:
+                clave = (k, k == actual)
+                if clave not in e["_et"]:
+                    e["_et"][clave] = _etiqueta_parada(paradas[k], k == actual)
+                et = e["_et"][clave]
+                q = _muelle(min(1.0, (t - ts[k] - 0.15) / 0.45))
+                X, Y = T(nd)
+                im = et if k == actual else et.copy()
+                if k != actual:
+                    im.putalpha(im.getchannel("A").point(lambda v: int(v * 0.55)))
+                a = max(0.0, 1 - 3 * z)                 # se apartan enseguida para el plano general
+                if a < 1:
+                    im = im.copy()
+                    im.putalpha(im.getchannel("A").point(lambda v, a=a: int(v * a)))
+                pan.alpha_composite(im, (int(395 + 300 * (1 - q)), int(Y - 46)))
+    if z > 0:                                         # plano general: cada parada en una línea
+        if "_res" not in e:
+            e["_res"] = [_resumen_parada(x) for x in paradas]
+        for k, nd in enumerate(nodos):
+            if k < len(e["_res"]):
+                X, Y = T(nd)
+                _pon(pan, e["_res"][k], X + 60 + e["_res"][k].width / 2 + 40 * (1 - z), Y, alfa=z)
+    if "_av" not in e:
+        e["_av"] = _avatar(e.get("quien", ""))
+    av = e["_av"]
+    X, Y = T(cabeza)
+    bote = 4 * math.sin(t * 9) if hecho and (actual < len(ts) - 1 or t < ts[-1]) else 0
+    k_av = max(s, 0.6)
+    _pon(pan, av, X, Y - av.height * 0.55 * k_av + bote, k=k_av)
+    banda = Image.new("RGBA", (W_, 175), (0, 0, 0, 0))   # el camino pasa por debajo del rótulo, fundido
+    bd = ImageDraw.Draw(banda)
+    for y in range(175):
+        bd.line((0, y, W_, y), fill=NAVY + (int(250 * min(1.0, (175 - y) / 70)),))
+    pan.alpha_composite(banda)
+    m = Image.new("L", (W_, H_), 0)                   # nada se sale del marco
+    ImageDraw.Draw(m).rounded_rectangle((5, 5, W_ - 6, H_ - 6), 40, fill=255)
+    pan.putalpha(ImageChops.multiply(pan.getchannel("A"), m))
+    base = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    ImageDraw.Draw(base).rounded_rectangle((0, 0, W_ - 1, H_ - 1), 44, fill=NAVY + (240,))
+    base.alpha_composite(pan)
+    pan = base
+    ImageDraw.Draw(pan).rounded_rectangle((0, 0, W_ - 1, H_ - 1), 44, outline=AMARILLO + (255,), width=6)
     rot = (e.get("rotulo") or "").upper()             # el rótulo, encima de todo
     if rot:
         f = P.fuente("Inter-Black.ttf", 46)
@@ -563,9 +692,77 @@ def _camino(e, t):
         d1 = ImageDraw.Draw(pan)
         d1.rounded_rectangle(((W_ - w) // 2, 30, (W_ + w) // 2, 104), 20, fill=ROJO + (255,))
         d1.text((W_ / 2, 67), rot, font=f, fill=BLANCO + (255,), anchor="mm")
-    if e.get("fuente"):                               # bajo el rótulo (abajo pisaba el cartel de la primera parada)
-        ImageDraw.Draw(pan).text((W_ / 2, 124), f"Fuente: {e['fuente']}", font=P.fuente("Inter-SemiBold.ttf", 22),
+    if e.get("fuente"):
+        ImageDraw.Draw(pan).text((W_ / 2, 128), f"Fuente: {e['fuente']}", font=P.fuente("Inter-SemiBold.ttf", 23),
                                  fill=(150, 156, 178, 255), anchor="mm")
+    return pan
+
+
+def _reloj(e, t):
+    """18-dic-2026 (Short de oro de Grada 47, Endrick: «quiero tener minutos»): los minutos jugados contados en
+    partidos enteros. La cifra cuenta hasta el total y, a la vez, se llenan relojes de 90' uno tras otro; el último
+    se queda a medias y lo que le falta se enciende en rojo cuando entra el texto. {"tipo": "reloj", "desde", "hasta",
+    "rotulo", "minutos": 260, "por_partido": 90, "texto": "NI TRES PARTIDOS ENTEROS", "texto_cuando", "fuente"}"""
+    P = _P()
+    W_, H_ = CAMINO
+    pan = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(pan)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 44, fill=NAVY + (240,), outline=AMARILLO + (255,), width=6)
+    rot = (e.get("rotulo") or "").upper()
+    if rot:
+        f = P.fuente("Inter-Black.ttf", 48)
+        w = int(f.getlength(rot)) + 60
+        d.rounded_rectangle(((W_ - w) // 2, 30, (W_ + w) // 2, 108), 20, fill=ROJO + (255,))
+        d.text((W_ / 2, 69), rot, font=f, fill=BLANCO + (255,), anchor="mm")
+    total, pp = float(e.get("minutos", 0)), float(e.get("por_partido", 90))
+    dt = t - e["t0"] - 0.35
+    u = _ease(max(0.0, dt) / 3.2)
+    m = total * u
+    fc = P.fuente("Inter-Black.ttf", 150)
+    num = f"{int(round(m))}'"
+    lleg = dt - 3.2
+    k_n = 1 + 0.1 * math.sin(math.pi * lleg / 0.3) * (1 - lleg / 0.3) if 0 <= lleg < 0.3 else 1
+    capa_n = Image.new("RGBA", (W_, 190), (0, 0, 0, 0))
+    ImageDraw.Draw(capa_n).text((W_ / 2, 95), num, font=fc, fill=AMARILLO + (255,), anchor="mm")
+    _pon(pan, capa_n, W_ / 2, 215, k=k_n)
+    d.text((W_ / 2, 312), "MINUTOS JUGADOS", font=P.fuente("Inter-Black.ttf", 34), fill=(178, 185, 208, 255), anchor="mm")
+    n = max(1, math.ceil(total / pp))
+    r = min(108, int((W_ - 120) / n / 2) - 18)
+    cy = 452
+    tt = e.get("t_texto")
+    falta = tt is not None and t >= tt
+    capa = Image.new("RGBA", (W_ * SS, H_ * SS), (0, 0, 0, 0))
+    dc = ImageDraw.Draw(capa)
+    for i in range(n):
+        cx = W_ / 2 + (i - (n - 1) / 2) * (2 * r + 46)
+        lleno = min(1.0, max(0.0, (m - i * pp) / pp))
+        caja = ((cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS)
+        dc.ellipse(caja, fill=(34, 44, 72, 255), outline=(90, 98, 130, 255), width=4 * SS)
+        if lleno > 0:
+            dc.pieslice(caja, -90, -90 + 360 * lleno, fill=AMARILLO + (255,))
+        if falta and lleno < 1 and u >= 1:            # lo que le falta para el partido entero, en rojo
+            q = _ease((t - tt) / 0.3)
+            dc.pieslice(caja, -90 + 360 * lleno, -90 + 360 * lleno + 360 * (1 - lleno) * q, fill=ROJO + (255,))
+        dc.ellipse(caja, outline=BLANCO + (255,), width=5 * SS)
+    pan.alpha_composite(capa.resize((W_, H_), Image.LANCZOS))
+    fl = P.fuente("Inter-Black.ttf", 30)
+    for i in range(n):
+        cx = W_ / 2 + (i - (n - 1) / 2) * (2 * r + 46)
+        lleno = min(1.0, max(0.0, (m - i * pp) / pp))
+        if lleno >= 1:
+            d.text((cx, cy), f"{int(pp)}'", font=P.fuente("Inter-Black.ttf", 64), fill=NAVY + (255,), anchor="mm")
+        d.text((cx, cy + r + 26), f"PARTIDO {i + 1}", font=fl, fill=(178, 185, 208, 255), anchor="mm")
+        if falta and lleno < 1 and u >= 1:
+            ft_ = f"-{int(round(pp * (1 - lleno)))}'"
+            d.text((cx, cy), ft_, font=P.fuente("Inter-Black.ttf", 58), fill=NAVY + (255,), anchor="mm")
+    if falta and e.get("texto"):
+        q = min(1.0, (t - tt) / 0.16)
+        if "_tx" not in e:
+            e["_tx"] = _pastilla(e["texto"].upper(), 42, fondo=ROJO + (255,))
+        _pon(pan, e["_tx"], W_ / 2, 655, k=1.6 - 0.6 * _ease(q), alfa=min(1.0, q * 1.6))
+    if e.get("fuente"):
+        d.text((W_ / 2, H_ - 18), f"Fuente: {e['fuente']}", font=P.fuente("Inter-SemiBold.ttf", 22),
+               fill=(150, 156, 178, 255), anchor="mm")
     return pan
 
 
@@ -701,6 +898,8 @@ def panel(e, t):
         return _camino(e, t)
     if e["tipo"] == "verifica":
         return _verifica(e, t)
+    if e["tipo"] == "reloj":
+        return _reloj(e, t)
     pan = e["base"].copy()
     dt = t - e["t0"]
     W_, H_ = PANEL
@@ -775,8 +974,18 @@ def efectos(e):
     logros, la barra que cae, el contador, el aterrizaje de la cifra y el «ding» del +100 (o el golpe del bloqueado)."""
     out = []
     if e["tipo"] == "camino":                         # el coche arranca (soplo) y el mazo cae (golpe)
-        for tt in e.get("t_paradas") or []:
-            out += [(tt, "sfx:whoosh-medium-soft:0.3"), (tt + 0.5, "sfx:impact-medium-hard:0.45")]
+        ts = e.get("t_paradas") or []                 # v2: arranca tras cada parada, el mazo cae al llegar
+        for k, tt in enumerate(ts):
+            ini = e.get("t_inicio", tt) if k == 0 else max(ts[k - 1] + 0.8, tt - 1.3)
+            out += [(min(ini, tt - 0.45), "sfx:whoosh-medium-soft:0.25"), (tt, "sfx:impact-medium-hard:0.45")]
+        if e.get("t_zoom") is not None:               # la cámara se aleja y las paradas rebotan una a una
+            out.append((e["t_zoom"], "sfx:whoosh-medium-soft:0.35"))
+            out += [(e["t_zoom"] + 1.0 + 0.16 * k, "sfx:pop-medium-in:0.3") for k in range(len(ts))]
+        return out
+    if e["tipo"] == "reloj":                          # el contador corre y, al llegar, golpe; lo que falta, golpe seco
+        out = [(e["t0"] + 0.35, "sfx:data-countup-medium:0.35"), (e["t0"] + 3.55, "sfx:data-number-land:0.5")]
+        if e.get("t_texto") is not None:
+            out.append((e["t_texto"], "sfx:impact-heavy-hard:0.55"))
         return out
     if e["tipo"] == "verifica":                       # rotulador al tachar, golpe al caer la prueba, golpe del sello
         if e.get("t_obj") is not None and e.get("objetivo"):
