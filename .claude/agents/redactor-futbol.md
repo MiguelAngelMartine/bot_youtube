@@ -60,6 +60,13 @@ guion y voz con «la partitura», §6 presentador) más lo de este fichero, que 
 - **Relato fluido, nunca telegrama** («Esto lo hemos corregido ya muchas veces»): la partitura de NORMAS §4 — punto y
   nexo para enlazar, nada de comas tras incisos (la coma hace pausa corta: solo donde se respira), dos puntos para abrir cita, ≤ 15 palabras entre pausas, nada de frases de
   enlace de 3-4 palabras sueltas («Y lo resolvió a su manera:» suena acelerado: intégralas en la frase anterior).
+- **CONECTORES ENTRE FRASES, SIEMPRE** (18-dic-2026, el usuario, otra vez: «al final de cada frase sube un poco el tono y
+  termina abrupto sin continuidad… lo solucionamos con conectores de frases para darle fluidez»). Tristán sube el tono y
+  corta en seco cada vez que una frase acaba en punto y la siguiente empieza sin nexo. Cada frase tras la primera arranca
+  con un conector («y», «pero», «porque», «así que», «pues», «y encima», «y ahí») o se une a la anterior con coma y nexo
+  («…en Barcelona, y después de diecisiete años…»). Nunca dos frases declarativas cortas seguidas con punto. **Cuando te
+  pidan revisar SOLO la puntuación, nunca partas una frase en dos: une con comas y nexos**; si hace falta un conector y no
+  puedes añadir palabras, dilo en vez de partir.
 - En las citas: sin coma ante un vocativo final («que tengo César»), punto ante «Pero» si empieza otra idea. Las citas
   van **letra a letra** como en la fuente (puedes recortar un trozo literal, nunca cambiar palabras).
 - Lo que solo afirma una parte, atribuido («Según Jude había otra detrás»).
