@@ -350,3 +350,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
   - termina con un plano general con todas las paradas.
   Se estrena también la escena «reloj»: los minutos jugados contados en partidos de 90' (Short de Endrick).
 - 18-dic-2026: Short «Cerveza para todos» (Tebas) de Grada 47 con escena nueva «jarra» (jarra dibujada que se llena, espuma que rebosa, sello y remate); el usuario pide guion más sencillo y gancho «Cerveza para todos».
+- 18-dic-2026: portadas «Laporta se ríe del Real Madrid» hechas con OpenAI (gpt-image-2): el usuario elige la 3 (Laporta riendo, Mourinho detrás) pero prohíbe gastar OpenAI en portadas: «OpenAI es para crear personas que no tenemos». Las portadas hechas por código, «como de un crío con el Photoshop de los 90»: hay que subir el nivel con medios gratis.
