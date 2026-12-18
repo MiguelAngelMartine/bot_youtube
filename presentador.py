@@ -2858,10 +2858,10 @@ def _escenas(lista, tr):
         b = _busca(pal, c.get("hasta", ""), a[0]) if c.get("hasta") else None
         t0 = pal[a[0]][1] - 0.35
         t1 = (pal[b[1]][2] if b else pal[a[1]][2] + 2.5) + 0.35
-        if c.get("fin_extra") is not None and c.get("tipo") in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra"):    # 17-dic-2026: cuánto se queda
+        if c.get("fin_extra") is not None and c.get("tipo") in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra", "gato", "papel"):    # 17-dic-2026: cuánto se queda
             t1 = (pal[b[1]][2] if b else pal[a[1]][2]) + float(c["fin_extra"])          # tras «hasta» (0,35 por defecto)
         e = dict(c, t0=max(0.0, t0), t1=t1)
-        if c.get("tipo") in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra"):           # 17-dic-2026: escena_objeto.py
+        if c.get("tipo") in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra", "gato", "papel"):           # 17-dic-2026: escena_objeto.py
             import escena_objeto as EO
             e.update(EO.prepara(c, pal, _busca, TONO_FIG))
         elif c.get("tipo") == "cifra":
@@ -2922,7 +2922,7 @@ def escenas_validas(lista, fecha, avisa=True):
     for c in lista or []:
         # 17-dic-2026 (prueba «animaciones con la noticia»): ficha con icono o mapa, en escena_objeto.py; no cuentan en
         # el tope de 3 escenas de dato, pero la cifra del radio del mapa tiene que estar en las fuentes
-        if isinstance(c, dict) and c.get("tipo") in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra") and c.get("desde"):
+        if isinstance(c, dict) and c.get("tipo") in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra", "gato", "papel") and c.get("desde"):
             import escena_objeto as EO
             textos = " ".join(str(c.get(k, "")) for k in ("radio", "rotulo", "texto", "cifra", "detalle", "minutos")) + " " + \
                 " ".join(f"{x.get('ano', '')} {x.get('texto', '')} {x.get('detalle', '')}" for x in c.get("paradas") or []) + " " + \
@@ -3262,10 +3262,10 @@ def _dibuja_escena(fr, e, t, W, H):
                 dl_ = t - e["tiempos"][k_] - 0.55
                 if (it_.get("sello") or "").upper() == "CHECK" and 0 <= dl_ < 0.3:
                     y0 += int(12 * math.sin(dl_ * 55) * (1 - dl_ / 0.3))
-    elif e["tipo"] in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra"):             # 17-dic-2026: ficha con icono o mapa (escena_objeto.py), en la
+    elif e["tipo"] in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra", "gato", "papel"):             # 17-dic-2026: ficha con icono o mapa (escena_objeto.py), en la
         import escena_objeto as EO                    # misma tarjeta que la cifra y con la misma entrada
         pan = EO.panel(e, t)
-        if e["tipo"] in ("camino", "jarra") and vertical:   # 18-dic-2026 (camino v2, jarra): más alto, justo bajo el subtítulo
+        if e["tipo"] in ("camino", "jarra", "gato", "papel") and vertical:   # 18-dic-2026 (camino v2, jarra): más alto, justo bajo el subtítulo
             y0 = int(H * 0.39) + 6
     elif e["tipo"] == "cifra":
         pan = e["panel"].copy()
@@ -3446,6 +3446,12 @@ def short(fecha, n):
             fondos_tr[k_] = fondos_tr[k_ - 1]
         if g.get("fondo") and (IMG / "Fondos" / g["fondo"]).exists():   # 5-dic-2026: «fondos_tramos»
             fondos_tr[k_] = IMG / "Fondos" / g["fondo"]
+        # 18-dic-2026 (Laporta: el chiste del gato en la cena y su «no recuerdo» en el juzgado): «fondos_citas» =
+        # {principio de la cita: fondo}; la misma persona puede salir en un sitio distinto en cada cita
+        for c_, f_ in (S.get("fondos_citas") or {}).items():
+            if g["tipo"] == "Q" and _n(g.get("cita") or g.get("di", "")).startswith(_n(c_)[:40]) \
+                    and (IMG / "Fondos" / f_).exists():
+                fondos_tr[k_] = IMG / "Fondos" / f_
     esc = Escena(tr, total, env, 1080, 1920, fondos_tr, cargos, medios, vertical=True)
     # 4-dic-2026 (Deco salió como «ANDERSON LUÍS DE SOUZA»): quien es conocido por un apodo que no está en su nombre
     # completo («nombres_cortos»: Deco) sale con el apodo en el rótulo de la cita; los apellidos (Simeone) no cambian nada
@@ -3556,7 +3562,7 @@ def short(fecha, n):
         else:
             ef = [x for x in ef if x[1] not in ("sello", "emoji")]
         for e in escenas:                              # 17-dic-2026: icono que se traza, alfiler del mapa, sello
-            if e["tipo"] in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra"):
+            if e["tipo"] in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra", "gato", "papel"):
                 import escena_objeto as EO
                 ef += EO.efectos(e)
         efectos = sorted(ef)

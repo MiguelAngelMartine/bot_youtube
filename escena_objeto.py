@@ -28,7 +28,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).parent
 ICONOS = RAIZ / "Imagenes" / "Iconos"
-TIPOS = ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra")
+TIPOS = ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra", "gato", "papel")
 PANEL = (940, 720)                                    # el mismo tamaño que la tarjeta de cifra
 NAVY = (10, 14, 28)
 AMARILLO, ROJO, BLANCO = (255, 205, 0), (200, 16, 46), (255, 255, 255)
@@ -236,6 +236,22 @@ def prepara(c, pal, busca, tono=""):
 
     if c["tipo"] == "logro":
         return {}
+    if c["tipo"] == "papel":                          # 18-dic-2026: cuándo se escribe cada renglón y cuándo cae el sello
+        t0_ = pal[desde_k][1] if pal else 0
+        tl, ult = [], t0_ + 0.5
+        for x in c.get("lineas") or []:
+            tx = cuando(x.get("cuando", "")) if x.get("cuando") else None
+            ult = tx if tx is not None and tx >= ult else ult + 0.6
+            tl.append(ult)
+        e = {"t_lineas": tl}
+        if c.get("sello"):
+            e["t_sello"] = cuando(c["sello"].get("cuando", "")) or (tl[-1] + 0.8 if tl else t0_ + 1.5)
+            e["sello_img"] = _sello(c["sello"]["texto"].upper())
+        return e
+    if c["tipo"] == "gato":                           # 18-dic-2026: cuándo revienta (texto) y cuánto dura el engorde
+        t0_ = pal[desde_k][1] if pal else 0
+        tt = cuando(c.get("texto_cuando", "")) if c.get("texto") else None
+        return {"t_texto": tt, "t_lleno": (tt or t0_ + 4.0) - 0.3}
     if c["tipo"] == "jarra":                          # 18-dic-2026: cuándo cae el sello y cuándo entra el texto
         t0_ = pal[desde_k][1] if pal else 0
         ts = cuando((c.get("sello") or {}).get("cuando", ""))
@@ -878,6 +894,126 @@ def _jarra(e, t):
     return pan
 
 
+def _gato(e, t):
+    """18-dic-2026 (Short de Grada 47, el gato de Laporta y el «gato gordo» de Negreira): un gato que engorda mientras
+    corren los años y la cifra, respira, y al final tiembla a punto de reventar. {"tipo": "gato", "desde", "hasta",
+    "rotulo", "anios": [2001, 2018], "cifra": 7.3, "unidad": "M€", "texto": "VA A REVENTAR", "texto_cuando"}"""
+    P = _P()
+    W_, H_ = CAMINO
+    pan = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(pan)
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 44, fill=NAVY + (240,), outline=AMARILLO + (255,), width=6)
+    rot = (e.get("rotulo") or "").upper()
+    if rot:
+        f = P.fuente("Inter-Black.ttf", 48)
+        w = int(f.getlength(rot)) + 60
+        d.rounded_rectangle(((W_ - w) // 2, 30, (W_ + w) // 2, 108), 20, fill=ROJO + (255,))
+        d.text((W_ / 2, 69), rot, font=f, fill=BLANCO + (255,), anchor="mm")
+    dt = t - e["t0"] - 0.2
+    dur = max(1.0, e.get("t_lleno", e["t0"] + 4) - e["t0"] - 0.2)
+    u = _ease(max(0.0, dt) / dur)
+    tt = e.get("t_texto")
+    revienta = tt is not None and t >= tt
+    # 18-dic-2026 (el usuario: «tiene que ser la mascota real», «los iconos de gatos son muy cutres»): CAT, la mascota
+    # real del Barça (recorte de su foto oficial, futbol/imagenes/Personajes/CAT.png), que se ensancha con los años
+    if "_cat" not in e:
+        im0 = Image.open(RAIZ / "futbol" / "imagenes" / "Personajes" / "CAT.png").convert("RGBA")
+        k0 = 430 / im0.height
+        e["_cat"] = im0.resize((int(im0.width * k0), 430), Image.LANCZOS)
+        e["_sombra"] = e["_cat"].getchannel("A").point(lambda v: int(v * 0.55)).filter(ImageFilter.GaussianBlur(14))
+    q0 = _muelle(min(1.0, dt / 0.5))
+    resp = 1 + 0.025 * math.sin(dt * 6.0)
+    tb, hin = 0.0, 1.0
+    if revienta:
+        q = t - tt
+        hin = 1.08 + 0.05 * math.sin(q * 38)
+        tb = 10 * math.sin(q * 55)
+    sx = (0.85 + 0.75 * u) * resp * hin * max(0.05, q0)
+    sy = (1.0 + 0.06 * u) * (2 - resp) * max(0.05, q0)
+    cat = e["_cat"].resize((max(1, int(e["_cat"].width * sx)), max(1, int(e["_cat"].height * sy))), Image.LANCZOS)
+    som = e["_sombra"].resize(cat.size)
+    x0, y0 = int(W_ / 2 - cat.width / 2 + tb), int(640 - cat.height)
+    pan.paste((0, 0, 0), (x0 + 16, y0 + 18), som)
+    pan.alpha_composite(cat, (x0, y0))
+    # años y cifra que corren
+    a0, a1 = (e.get("anios") or [2001, 2018])[:2]
+    anio = int(round(a0 + (a1 - a0) * u))
+    fa = P.fuente("Inter-Black.ttf", 60)
+    d = ImageDraw.Draw(pan)
+    d.text((70, 160), str(anio), font=fa, fill=BLANCO + (255,), anchor="lm")
+    d.text((70, 212), f"{anio - a0} AÑO" + ("" if anio - a0 == 1 else "S"), font=P.fuente("Inter-Black.ttf", 30), fill=(178, 185, 208, 255), anchor="lm")
+    cifra = float(e.get("cifra", 0)) * u
+    txt = f"{cifra:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".") + " " + e.get("unidad", "M€")
+    fc = P.fuente("Inter-Black.ttf", 66)
+    d.text((W_ - 70, 160), txt, font=fc, fill=AMARILLO + (255,), anchor="rm")
+    d.text((W_ - 70, 212), "PAGADOS", font=P.fuente("Inter-Black.ttf", 30), fill=(178, 185, 208, 255), anchor="rm")
+    if revienta and e.get("texto"):
+        q = min(1.0, (t - tt) / 0.16)
+        if "_tx" not in e:
+            e["_tx"] = _pastilla(e["texto"].upper(), 56, fondo=ROJO + (255,))
+        _pon(pan, e["_tx"], W_ / 2 + tb * 0.5, 650, k=1.7 - 0.7 * _ease(q), alfa=min(1.0, q * 1.6))
+    return pan
+
+
+def _papel(e, t):
+    """18-dic-2026 (el usuario: «haz algo profesional»): un documento en papel (factura, auto judicial) que entra
+    deslizando; cada renglón se escribe a máquina al decirse y al final cae el sello. {"tipo": "papel", "desde",
+    "hasta", "cabecera": "FACTURA", "fecha": "30/11/2005", "lineas": [{"etiqueta": "CONCEPTO", "texto": "...",
+    "cuando": "..."}], "sello": {"texto", "cuando"}, "pie": "Fuente: ..."}"""
+    P = _P()
+    W_, H_ = CAMINO
+    pan = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    dt = t - e["t0"]
+    q = _ease(dt / 0.45)
+    pw, ph = 900, 660
+    if "_hoja" not in e:
+        hoja = Image.new("RGBA", (pw, ph), (247, 244, 236, 255))
+        d = ImageDraw.Draw(hoja)
+        for y in range(ph):                            # papel con un leve degradado
+            d.line([(0, y), (pw, y)], fill=(250 - y // 60, 247 - y // 60, 239 - y // 50, 255))
+        d.rectangle([0, 0, pw, 96], fill=(232, 226, 212, 255))
+        d.text((44, 50), e.get("cabecera", "DOCUMENTO"), font=P.fuente("CourierPrime-Bold.ttf", 54), fill=(30, 34, 48),
+               anchor="lm")
+        if e.get("fecha"):
+            d.text((pw - 44, 50), e["fecha"], font=P.fuente("CourierPrime-Regular.ttf", 34), fill=(90, 92, 104), anchor="rm")
+        d.line([(44, 118), (pw - 44, 118)], fill=(200, 194, 180), width=3)
+        e["_hoja"] = hoja
+    hoja = e["_hoja"].copy()
+    d = ImageDraw.Draw(hoja)
+    y = 150
+    for k, ln in enumerate(e.get("lineas") or []):
+        tk = (e.get("t_lineas") or [])[k] if k < len(e.get("t_lineas") or []) else None
+        if tk is None or t < tk:
+            y += 150
+            continue
+        d.text((44, y), ln.get("etiqueta", "").upper(), font=P.fuente("CourierPrime-Regular.ttf", 28), fill=(120, 120, 130))
+        txt = ln.get("texto", "")
+        n = max(1, int(len(txt) * min(1.0, (t - tk) / max(0.35, 0.045 * len(txt)))))   # a máquina
+        tam = int(ln.get("tam", 62))
+        f = P.fuente("CourierPrime-Bold.ttf", tam)
+        while f.getlength(txt) > pw - 88 and tam > 30:
+            tam -= 2
+            f = P.fuente("CourierPrime-Bold.ttf", tam)
+        col = (200, 16, 46) if ln.get("rojo") else (24, 28, 40)
+        d.text((44, y + 40), txt[:n], font=f, fill=col)
+        y += 70 + int(tam * 1.2)
+    if e.get("pie"):
+        d.text((pw / 2, ph - 26), e["pie"], font=P.fuente("Inter-SemiBold.ttf", 20), fill=(140, 140, 150), anchor="mm")
+    sombra = Image.new("RGBA", (pw + 80, ph + 80), (0, 0, 0, 0))
+    ImageDraw.Draw(sombra).rectangle([46, 52, pw + 40, ph + 46], fill=(0, 0, 0, 150))
+    sombra = sombra.filter(ImageFilter.GaussianBlur(18))
+    sombra.alpha_composite(hoja, (40, 40))
+    if e.get("t_sello") is not None and t >= e["t_sello"]:
+        qs = min(1.0, (t - e["t_sello"]) / 0.18)
+        dl = t - e["t_sello"] - 0.18
+        tb = 9 * math.sin(dl * 60) * (1 - dl / 0.3) if 0 <= dl < 0.3 else 0
+        _pon(sombra, e["sello_img"], sombra.width / 2 + 150 + tb, sombra.height - 170,
+             k=2.0 - 1.15 * _ease(qs), alfa=min(1.0, qs * 1.6))
+    hj = sombra.rotate(-3 + 3 * (1 - q), resample=Image.BICUBIC, expand=True)
+    _pon(pan, hj, W_ / 2 + (1 - q) * 500, H_ / 2, alfa=q)
+    return pan
+
+
 def _tokens_cita(cita):
     """«…con [educación] y…» → [(palabra, es_objetivo)] (los corchetes marcan las palabras que se verifican)."""
     out = []
@@ -1014,6 +1150,10 @@ def panel(e, t):
         return _reloj(e, t)
     if e["tipo"] == "jarra":
         return _jarra(e, t)
+    if e["tipo"] == "gato":
+        return _gato(e, t)
+    if e["tipo"] == "papel":
+        return _papel(e, t)
     pan = e["base"].copy()
     dt = t - e["t0"]
     W_, H_ = PANEL
@@ -1095,6 +1235,17 @@ def efectos(e):
         if e.get("t_zoom") is not None:               # la cámara se aleja y las paradas rebotan una a una
             out.append((e["t_zoom"], "sfx:whoosh-medium-soft:0.35"))
             out += [(e["t_zoom"] + 1.0 + 0.16 * k, "sfx:pop-medium-in:0.3") for k in range(len(ts))]
+        return out
+    if e["tipo"] == "papel":                          # entra el papel (soplo), cada renglón a máquina, golpe del sello
+        out = [(e["t0"], "sfx:whoosh-fast-soft:0.35")]
+        out += [(tl, "sfx:writing-marker-draw:0.3") for tl in e.get("t_lineas") or []]
+        if e.get("t_sello") is not None:
+            out.append((e["t_sello"] + 0.16, "sfx:impact-heavy-hard:0.6"))
+        return out
+    if e["tipo"] == "gato":                           # rotulador al trazarse, contador mientras engorda, golpe al reventar
+        out = [(e["t0"] + 0.2, "sfx:pop-large-in:0.35"), (e["t0"] + 0.5, "sfx:data-countup-medium:0.3")]
+        if e.get("t_texto") is not None:
+            out += [(e["t_texto"], "sfx:impact-heavy-hard:0.6"), (e["t_texto"] + 0.05, "sfx:cinematic-drum-big:0.4")]
         return out
     if e["tipo"] == "jarra":                          # se sirve (soplo), la espuma rebosa (pop), sello y remate
         out = [(e["t0"] + 0.35, "sfx:whoosh-medium-soft:0.3"), (e["t0"] + 1.6, "sfx:pop-large-in:0.35")]

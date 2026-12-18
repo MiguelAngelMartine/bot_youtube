@@ -92,6 +92,10 @@ def portada(fecha, n, fuente=None, salida=None):
     dia = RAIZ / "dia" / fecha
     carpeta = dia / "shorts"
     S = json.loads((carpeta / f"short_{n}.json").read_text(encoding="utf-8"))
+    if S.get("portada_fija") and (carpeta / S["portada_fija"]).exists():   # 18-dic-2026: portada elegida por el
+        out = Path(salida) if salida else carpeta / f"short_{n}_portada.png"   # usuario entre varias, ya hecha (1080×1920)
+        Image.open(carpeta / S["portada_fija"]).convert("RGB").resize((W, H), Image.LANCZOS).save(out)
+        return out
     lienzo = _fondo(S, carpeta, n)
     # oscurece arriba (texto) y abajo (rótulo) para que se lea sobre cualquier fondo
     g = Image.linear_gradient("L").resize((W, H))
