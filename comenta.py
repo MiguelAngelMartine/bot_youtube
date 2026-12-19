@@ -21,11 +21,15 @@ def main():
     for k in range(3):
         fecha = str(date.today() - timedelta(days=k))
         for dia in sorted((RAIZ / "dia").glob(f"{fecha}*")):
+            # 19-dic-2026 (auditoría): cada canal comenta SOLO en sus vídeos y con SU cuenta (antes El Hoyformativo
+            # comentaba con su cuenta en los Shorts de Grada 47): «comenta.py» = El Hoyformativo, «comenta.py futbol» = G47
+            if dia.name.endswith("-futbol") != bool(subir.CANAL):
+                continue
             reg, largo_f = dia / "shorts" / "youtube.json", dia / "youtube.json"
             if not reg.exists():
                 continue
-            if not largo_f.exists():                    # carpetas aparte (…-extra): el largo es el del día
-                largo_f = RAIZ / "dia" / fecha / "youtube.json"
+            if not largo_f.exists():                    # carpetas aparte (…-extra): el largo es el del día (de SU canal)
+                largo_f = RAIZ / "dia" / (f"{fecha}-futbol" if subir.CANAL else fecha) / "youtube.json"
             if not largo_f.exists():
                 continue
             largo = json.loads(largo_f.read_text(encoding="utf-8"))
@@ -63,3 +67,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+    if not subir.CANAL:                                  # 19-dic-2026: los dos canales en cada pasada del cron
+        import subprocess
+        import sys
+        subprocess.run([sys.executable, "-W", "ignore", str(RAIZ / "comenta.py"), "futbol"], cwd=RAIZ)

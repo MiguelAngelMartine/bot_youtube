@@ -782,7 +782,7 @@ class Jornada:
                         "pantalla y la cita la lee el presentador) pon {\"cita tal cual va entre «» en voz\": \"Nombre "
                         "Apellido de quien la dijo\"} para CADA cita «» de voz, comprobando en el material quién la "
                         "dijo; si no consta quién, esa cita fuera. En \"golpes\" (16-dic-2026, estilo Grada 47: salen en grande "
-                        "en pantalla con un golpe de bombo) pon 6-9 golpes REPARTIDOS por todo el Short (las pullas y las palabras clave, uno cada 4-5 s, "
+                        "en pantalla con un golpe de bombo) pon 3-5 golpes REPARTIDOS por todo el Short (las pullas y las palabras clave, uno cada 8-10 s; norma común con Grada 47 y el estándar de oro, 19-dic-2026; "
                         "nunca dentro de una cita «» ni de una escena de dato), en el orden en que se dicen, así: [{\"cuando\": \"reclutas\", \"texto\": \"RECLUTAS\"}, {\"cuando\": \"primos\", "
                         "\"texto\": \"PRIMOS\"}] («cuando» = la palabra tal cual se dice en voz, sin puntuación; «texto» = "
                         "1-3 palabras en mayúsculas, irónicas, sin insultos ni delitos sin sentencia). En \"escenas_dato\" (30-nov-2026, NORMAS.md §4 «Noticias sin personajes» y §6 "
@@ -799,6 +799,19 @@ class Jornada:
                         "va de citas y no hay cifra, []. ESTILO VISUAL GRADA 47 (16-dic-2026, el usuario: «quiero que se parezca más a G47»): en \"fondos_tramos\" parte la narración en 4-6 tramos y dale a cada uno el fondo del SITIO del que se habla en ese momento (sede del partido de quien habla, tribunal, Congreso, Moncloa...): [{\"desde\": \"palabras tal cual se dicen en voz al empezar el tramo\", \"fondo\": \"nombre EXACTO de un fichero de Imagenes/Fondos\"}] (solo ficheros que existan: " + ", ".join(sorted(p.name for p in (RAIZ / 'Imagenes' / 'Fondos').glob('*.png'))) + "); \"fondo_presentador\" = el fondo del primer tramo. \"portada\": la frase de más gancho, literal si va entre comillas, en MAYÚSCULAS, 3-7 palabras; \"portada_estilo\": \"cartel\"; \"portada_quien\": [\"Nombre Apellido\"] del protagonista (y de quien replica si es un cruce), con figura en Imagenes/Políticos; \"portada_rotulo\": el kicker en mayúsculas; \"portada_fuente\": \"Bangers-Regular.ttf\"; \"protagonista\": Nombre Apellido; \"fuentes\": las URLs del material; \"nota\": si el guion junta hechos que pueden leerse como insinuación contra alguien con nombre, una nota aclaratoria (estado real del caso, lo que no consta), si no, \"\" (NORMAS §3).",
                         j.relative_to(RAIZ), modelo="opus", motivo="el guion de los Shorts siempre lo escribe Opus")
         import shorts_guion as SG                          # 19-nov (usuario: «estás repitiendo partes»): control medible
+        for j in jsons:                                    # 19-dic-2026 (canales sincronizados): estándar de oro en el Short
+            try:
+                import estandar_oro
+                S_ = _json.loads(j.read_text(encoding="utf-8"))
+                fo = estandar_oro.faltas(S_, S_.get("voz", ""), RAIZ / "Imagenes" / "Fondos")
+                if fo:
+                    self.parte(f"{j.name}: estándar de oro ({'; '.join(fo)[:200]}), vuelve a Opus")
+                    self.claude("redactor", f"El Short {j.name} no llega al ESTÁNDAR DE ORO (NORMAS §6, el Short del gato de "
+                                f"Laporta): {'; '.join(fo)}. Arregla SOLO esos campos (escenas_dato, golpes, fondos_*); "
+                                "no toques «voz» ni las citas.", j.relative_to(RAIZ), modelo="opus",
+                                motivo="estándar de oro del Short")
+            except Exception as ex_:
+                self.parte(f"aviso: estándar de oro del Short sin comprobar ({type(ex_).__name__})")
         for j in jsons:                                    # 17-dic-2026: tres ganchos, el elegido abre la voz
             fg = GS.revisa(_json.loads(j.read_text(encoding="utf-8")))
             if fg:
@@ -900,6 +913,7 @@ class Jornada:
 
     def corre(self):
         self.parte("coordinador en Python (Gemini; Claude solo de respaldo) en marcha")
+        self.py("sincronia.py", "--aviso", log="recogida.log", timeout=120)   # 19-dic-2026: canales sincronizados
         # 27-nov-2026 (el usuario): las imágenes nuevas sin fondo transparente se recortan solas (si no, el montaje las
         # descartaba sin avisar)
         self.py("recorta_imagenes.py", log="recogida.log", timeout=1800)

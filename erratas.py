@@ -12,7 +12,7 @@ import gem
 
 RAIZ = Path(__file__).parent
 
-PROMPT = """Eres la fe de erratas de un informativo de política española que promete que todo lo que cuenta es real.
+PROMPT = """Eres la fe de erratas de un canal informativo de YouTube (política o fútbol) que promete que todo lo que cuenta es real.
 Abajo están las frases que dijimos en el episodio anterior y las noticias de hoy (con fragmentos de artículos).
 Busca SOLO contradicciones reales e importantes: una cifra que cambió de forma relevante porque era errónea, un hecho
 desmentido por la parte afectada o por una fuente oficial, una cita mal atribuida, o una versión importante que no
@@ -90,8 +90,11 @@ def _se_sostiene(c, dia, dia_prev):
 
 def main(fecha):
     dia = RAIZ / "dia" / fecha
+    # 19-dic-2026 (canales sincronizados): también Grada 47 («AAAA-MM-DD-futbol» compara con su largo anterior)
+    suf = fecha[10:]
     previos = sorted(d for d in (RAIZ / "dia").iterdir()
-                     if d.is_dir() and d.name[:10] < fecha and len(d.name) == 10 and (d / "episodio.json").exists())
+                     if d.is_dir() and d.name[:10] < fecha[:10] and d.name[10:] == suf and len(d.name) == 10 + len(suf)
+                     and (d / "episodio.json").exists())
     if not previos:
         (dia / "correcciones.md").write_text("SIN CORRECCIONES\n", encoding="utf-8")
         print("sin episodio anterior: SIN CORRECCIONES")

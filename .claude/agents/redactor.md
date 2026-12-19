@@ -73,3 +73,8 @@ Responde con: número de palabras, duración estimada, escenas usadas y cualquie
 
 ## Nada se dice dos veces (19-nov-2026, el usuario: «estás repitiendo partes»; vale para el largo y los Shorts)
 Cada dato, cita, idea y muletilla sale UNA sola vez en el guion: si la entrada ya lo cuenta, el contexto no lo repite; si la réplica ya se ha dicho, no se anuncia otra vez; nada de «según él» dos veces ni la misma cita en dos piezas. Varía los enlaces (nunca la misma fórmula, como «Y la explicación es esta», todos los días). Lo mide `shorts_guion.repeticiones` y, si hay repeticiones, el guion vuelve al redactor.
+
+## Normas comunes con Grada 47 (19-dic-2026, el usuario: «los dos canales tienen que estar siempre sincronizados»)
+- **Última frase sin punto final** (estándar de oro, NORMAS §6): la voz no cae en seco al terminar.
+- **Citas de antes (NORMAS §6):** la noticia, siempre de hoy; para dar la otra versión puedes usar una cita anterior si la pones en `citas_de_contexto` [«cita tal cual»] y dices en la voz cuándo se dijo («ya respondió en septiembre»). Si el control te devuelve una cita antigua, NO la quites sin más: si es la otra parte de la conversación, féchala y márcala.
+- **`menciones`**: [«Nombre Apellido»] de los que se NOMBRAN sin hablar; salen en pantalla mientras el presentador habla de ellos (igual que en Grada 47).

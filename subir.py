@@ -222,6 +222,14 @@ def subir(dia_txt):
     dia = RAIZ / "dia" / dia_txt
     md = (dia / "publicacion.md").read_text(encoding="utf-8")
     titulo = bloque(md, "Título")[:100]
+    try:                                                 # 19-dic-2026: título apto para anuncios, los dos canales
+        import apto_anuncios as AA
+        if not AA.limpio(titulo):
+            titulo = AA.elige(titulo, "Las polémicas del día de Madrid y Barça" if CANAL else
+                              "Los cruces de la política española de hoy")
+            print(f"  título con un taco o insulto: se cambia por «{titulo}» (anuncios)")
+    except Exception as e:
+        print(f"(control de anuncios del título sin hacer: {type(e).__name__})")
     descripcion = bloque(md, "Descripción")
     hashtags = bloque(md, "Hashtags")
     if hashtags:
@@ -410,6 +418,14 @@ def subir_shorts(dia_txt, solo=None):
                 titulo = nuevo
         except Exception as e:
             print(f"(control de título sin hacer: {type(e).__name__})")
+        try:                                             # 19-dic-2026 (canales sincronizados): título apto para anuncios
+            import apto_anuncios as AA                   # en los dos canales (antes solo el largo de El Hoyformativo)
+            if not AA.limpio(titulo):
+                prota = S.get("protagonista") or S.get("quien") or ""
+                titulo = AA.elige(S.get("portada", "").capitalize(), f"{prota}: la polémica del día".strip(": "))
+                print(f"  título con un taco o insulto: se cambia por «{titulo}» (anuncios)")
+        except Exception as e:
+            print(f"(control de anuncios del título sin hacer: {type(e).__name__})")
         if "#shorts" not in titulo.lower():
             titulo = f"{titulo} #Shorts"
         cita = f"«{S['cita'].strip().rstrip('.')}», {(S.get('quien_citas') or {}).get(S['cita'], S['quien'])}"   # 30-nov: quien la dice

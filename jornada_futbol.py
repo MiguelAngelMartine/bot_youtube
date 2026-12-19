@@ -148,6 +148,34 @@ class JornadaFutbol:
         except subprocess.TimeoutExpired:
             self.parte("  Opus no terminó a tiempo")
 
+    def mesa(self, texto, que):
+        """19-dic-2026 (canales sincronizados): la MISMA mesa de límites y cumplimiento que El Hoyformativo (los agentes
+        defensor-neutralidad y asesor-cumplimiento, con sus instrucciones), con Gemini o los modelos gratuitos. Devuelve la
+        lista de cambios que piden (vacía si APTO o si no responde: no bloquea)."""
+        import gem
+        pedidos = []
+        for agente in ("defensor-neutralidad", "asesor-cumplimiento"):
+            try:
+                reglas = (RAIZ / ".claude" / "agents" / f"{agente}.md").read_text(encoding="utf-8").split("---", 2)[-1]
+                r = gem.pide(f"{reglas}\n\nCanal: Grada 47 (fútbol; NO neutral: pullas fuertes permitidas, NORMAS §3). "
+                             f"Revisa este guion de {que}. Responde SOLO JSON {{\"veredicto\": \"APTO\"|\"CORREGIR\", "
+                             f"\"problemas\": [{{\"frase\": \"frase exacta\", \"cambio\": \"qué cambiar\"}}]}}.\n\n"
+                             f"GUION:\n{texto}", como_json=True) or {}
+            except Exception:
+                continue
+            if isinstance(r, dict) and r.get("veredicto") == "CORREGIR":
+                pedidos += [f"{agente}: «{x.get('frase', '')[:120]}» → {x.get('cambio', '')[:160]}"
+                            for x in r.get("problemas") or [] if isinstance(x, dict)]
+        if pedidos:
+            self.parte(f"mesa ({que}): {'; '.join(pedidos)[:250]}")
+        return pedidos
+
+    def claude(self, puesto, encargo, salida, modelo="opus", motivo=""):
+        """19-dic-2026 (canales sincronizados): para usar los MISMOS pasos que El Hoyformativo (jornada.Jornada), que
+        llaman a self.claude: en Grada 47 lo hace siempre el guionista del canal (redactor-futbol, Opus)."""
+        self.opus(f"{encargo} Escribe {salida}.", motivo or puesto)
+        return (RAIZ / salida).exists() if not str(salida).startswith("/") else Path(salida).exists()
+
     def json(self, f):
         try:
             return json.loads(Path(f).read_text(encoding="utf-8"))
@@ -458,7 +486,26 @@ class JornadaFutbol:
                 fallos += ["menciona El Hoyformativo"] if "hoyformativo" in _n(json.dumps(S, ensure_ascii=False)) else []
                 import ganchos_short as GS                 # 17-dic-2026: tres ganchos, el elegido abre la voz
                 fallos += GS.revisa(S)
+                if intento == 0:                           # 19-dic-2026 (canales sincronizados): coletillas como en EH
+                    try:
+                        import coletillas as COL
+                        fallos += [f"coletilla: {c}" for c in COL.problemas(voz, excluir_fecha=self.f)]
+                    except Exception:
+                        pass
+                    try:                                   # 19-dic-2026: estándar de oro también en el Short (los dos canales)
+                        import estandar_oro
+                        fallos += [f"estándar de oro: {x}" for x in estandar_oro.faltas(S, voz, CATALOGO / "Fondos")]
+                    except Exception:
+                        pass
+                    if not fallos:                         # la mesa, con el guion ya limpio (como en EH, tras el prechequeo)
+                        fallos += [f"mesa de control: {x}" for x in self.mesa(voz, f"el Short {n}")]
             if not fallos:
+                try:                                       # registro común: mañana ningún canal la repite
+                    import coletillas as COL
+                    COL.registra(self.f, S.get("voz", ""))
+                    COL.escribe_evitar(RAIZ / "archivo" / "coletillas_evitar.txt")
+                except Exception:
+                    pass
                 for g in S.get("golpes") or []:          # «cuando» = la palabra tal cual, sin puntuación
                     g["cuando"] = re.sub(r"[^\w\sáéíóúñü]", "", g.get("cuando", ""), flags=re.I).strip()
                 S["golpes"] = [g for g in S.get("golpes") or [] if g["cuando"] and _n(g["cuando"]) in _n(S["voz"])]
@@ -714,6 +761,9 @@ class JornadaFutbol:
                           "deje el pie a la siguiente; enlaces por personaje, consecuencia o contraste, nunca fórmulas como «Y "
                           "de los despachos al césped»; una cifra por pieza, nada de números de artículo; mejor 3 piezas bien "
                           "contadas que 4 apretadas"
+                          + ". FE DE ERRATAS (norma común con El Hoyformativo): si dia/" + self.f + "/correcciones.md trae "
+                          "correcciones (no «SIN CORRECCIONES»), añade antes de la despedida una sección «Corrección» que "
+                          "empiece «Antes de terminar, una corrección.» y diga la propuesta tal cual, sin pulla"
                           + ". Las citas, letra a letra como en los artículos o en redes.md. Si no hay al menos 2 polémicas "
                           "con citas literales comprobadas, no escribas nada.", "guion del vídeo largo")
             E = self.json(sal)
@@ -759,11 +809,24 @@ class JornadaFutbol:
                               "(mejor 3 bien contadas que 4 apretadas); nunca las citas ni los conectores")
             elif palabras < 200:
                 suaves.append(f"el largo tiene solo {palabras} palabras (270-300 con la despedida)")
+            try:                                       # 19-dic-2026 (canales sincronizados): coletillas como en EH
+                import coletillas as COL
+                suaves += [f"coletilla: {c}" for c in COL.problemas(texto, excluir_fecha=self.f)]
+            except Exception:
+                pass
+            if intento == 0 and not fallos:            # la mesa de límites y cumplimiento, como en EH
+                suaves += [f"mesa de control: {x}" for x in self.mesa(texto, "el vídeo largo")]
             if intento == 0:
                 fallos += suaves
             elif suaves:
                 self.parte(f"largo: AVISO, {suaves[0][:120]}")
             if not fallos:
+                try:
+                    import coletillas as COL
+                    COL.registra(self.f, texto)
+                    COL.escribe_evitar(RAIZ / "archivo" / "coletillas_evitar.txt")
+                except Exception:
+                    pass
                 self.parte(f"largo: guion listo ({palabras} palabras, {len(E['secciones']) - 2} polémicas)")
                 return True
             self.parte(f"largo: {'; '.join(fallos)[:300]}")
@@ -782,6 +845,12 @@ class JornadaFutbol:
         self.figuras(0, S={"quien_citas": {it.get("cita", ""): it["nombre"] for it in fichas},
                            "cargos": {it["nombre"]: it.get("cargo", "") for it in fichas}}, pieza="largo")
         mp4 = self.dia / "episodio.mp4"
+        try:                                            # 19-dic-2026 (canales sincronizados): el MISMO control de voz
+            import jornada as _J                        # del largo que El Hoyformativo (misma función, no una copia)
+            if not mp4.exists():
+                _J.Jornada.control_voz_largo(self)
+        except Exception as ex:
+            self.parte(f"control de voz del largo sin hacer ({type(ex).__name__})")
         if self.py("presentador.py", self.f, "largo", log="render.log", env=ENV_MONTAJE, timeout=5400) != 0 or not mp4.exists():
             self.parte("largo: FALLO al montar (mira render.log)")
             return False
@@ -833,11 +902,16 @@ class JornadaFutbol:
     # ------------------------------------------------------------
     def corre(self):
         self.parte(f"jornada de Grada 47 en marcha ({self.num} Short(s) y el largo)")
+        self.py("sincronia.py", "--aviso", log="jornada_py.log", timeout=120)   # 19-dic-2026: canales sincronizados
         for fase in (self.recogida, self.candidatos, self.articulos):
             if not fase():
                 self.parte(f"FALLO en {fase.__name__}")
                 self.aviso(f"⚽ Grada 47: la jornada de hoy se paró en «{fase.__name__}».")
                 return 1
+        try:                                             # 19-dic-2026 (canales sincronizados): fe de erratas como EH
+            self.py("erratas.py", self.f, log="jornada_py.log", timeout=900)
+        except Exception as ex:
+            self.parte(f"fe de erratas sin hacer ({type(ex).__name__})")
         hechos = self.guiones()
         hay_largo = self.guion_largo()                   # 2-dic-2026: 1 Short y 1 largo al día
         if not hechos and not hay_largo:
