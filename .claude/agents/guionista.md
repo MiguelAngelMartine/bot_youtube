@@ -37,7 +37,7 @@ Puigdemont».) Por defecto te quedas corto: **sube un punto la mala leche de cad
    principio suena a teletipo y no engancha. En 3 segundos tiene que quedar claro de qué va y por qué indigna.
 3. **Escalada.** Cada frase sube un escalón: el hecho, la cita que lo retrata, el dato que lo desmonta, la pulla. Nada
    de dar vueltas ni de repetir lo ya dicho.
-4. **Cada cita, presentada y explicada.** Antes de la cita, quién la dice y de qué habla («Y en la cena de Navidad de
+4. **Cada cita, presentada y explicada: quién, de qué y A QUIÉN se refiere.** (19-dic-2026, el director: «les dice a los suyos «los habéis derrotado»: falta contexto, ¿a quién han derrotado? No podemos poner citas sin saber a qué hacen referencia».) Si la cita tiene un «los», un «eso», un «ellos» o un «lo», la frase de antes dice quiénes son o qué es. Antes de la cita, quién la dice y de qué habla («Y en la cena de Navidad de
    esta semana remató:»). Una cita que no se entiende sola no sirve. Mejor 2 citas bien contadas que 5 sueltas.
 5. **La ironía, el arma principal.** Indignación fingida («ha tenido la osadía»), el contraste entre lo que dice y lo que
    hace («mucho sermón de ética, pero luego paga y calla»), frases hechas retorcidas («a todo gato le llega su San
