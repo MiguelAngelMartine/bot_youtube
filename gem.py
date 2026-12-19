@@ -106,14 +106,20 @@ VISION_LIBRE = ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free
                 "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"]
 
 
-def _clave_openrouter():
-    """La clave que el usuario dio de alta en freellmpool (19-dic-2026); se lee sin mostrarla."""
+# (servicio, dirección, nombre de la clave, modelos): 19-dic-2026, NVIDIA con su propio cupo gratuito
+VISION_SERVICIOS = [("openrouter", "https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY", VISION_LIBRE),
+                    ("nvidia", "https://integrate.api.nvidia.com/v1/chat/completions", "NVIDIA_API_KEY",
+                     ["nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"])]
+
+
+def _clave_openrouter(nombre="OPENROUTER_API_KEY"):
+    """Las claves que el usuario dio de alta en freellmpool (19-dic-2026); se leen sin mostrarlas."""
     import os
     import re
-    if os.environ.get("OPENROUTER_API_KEY"):
-        return os.environ["OPENROUTER_API_KEY"]
+    if os.environ.get(nombre):
+        return os.environ[nombre]
     try:
-        m = re.search(r'^OPENROUTER_API_KEY\s*=\s*"([^"]+)"', (Path.home() / ".config" / "freellmpool" / "config.toml")
+        m = re.search(rf'^{nombre}\s*=\s*"([^"]+)"', (Path.home() / ".config" / "freellmpool" / "config.toml")
                       .read_text(encoding="utf-8"), re.M)
         return m.group(1) if m else None
     except OSError:
@@ -124,9 +130,6 @@ def _vision_libre(partes, como_json):
     """19-dic-2026 (auditoría: sin Gemini, la revisión de fotogramas se quedaba sin hacer): las mismas partes (texto e
     imágenes) a los modelos de visión gratuitos de OpenRouter, uno tras otro. None si ninguno responde."""
     import re
-    k = _clave_openrouter()
-    if not k:
-        return None
     cont = []
     for p in partes:
         if "text" in p:
@@ -134,11 +137,14 @@ def _vision_libre(partes, como_json):
         elif "inline_data" in p:
             d = p["inline_data"]
             cont.append({"type": "image_url", "image_url": {"url": f"data:{d['mime_type']};base64,{d['data']}"}})
+    rutas = [(url, k, m) for _, url, nombre, mods in VISION_SERVICIOS if (k := _clave_openrouter(nombre)) for m in mods]
+    if not rutas:
+        return None
     for vuelta in range(2):
-        for modelo in VISION_LIBRE:
+        for url, k, modelo in rutas:
             try:
-                r = requests.post("https://openrouter.ai/api/v1/chat/completions", headers={"Authorization": f"Bearer {k}"},
-                                  json={"model": modelo, "messages": [{"role": "user", "content": cont}]}, timeout=180)
+                r = requests.post(url, headers={"Authorization": f"Bearer {k}"}, timeout=180,
+                                  json={"model": modelo, "max_tokens": 2000, "messages": [{"role": "user", "content": cont}]})
                 txt = ((r.json().get("choices") or [{}])[0].get("message") or {}).get("content") or ""
             except (requests.RequestException, ValueError):
                 continue
