@@ -110,9 +110,8 @@ VISION_LIBRE = ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free
 VISION_SERVICIOS = [("openrouter", "https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY", VISION_LIBRE),
                     ("nvidia", "https://integrate.api.nvidia.com/v1/chat/completions", "NVIDIA_API_KEY",
                      ["nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"]),
-                    # Mistral: entra solo cuando la cuenta tenga activado el plan gratuito «Experiment» (si no, da 402)
-                    ("mistral", "https://api.mistral.ai/v1/chat/completions", "MISTRAL_API_KEY",
-                     ["mistral-medium-latest", "ministral-14b-latest"])]
+                    # Mistral descartado (19-dic-2026): ya no tiene API gratuita (402 sin pago) y todo tiene que ser gratis
+                    ]
 
 
 def _clave_openrouter(nombre="OPENROUTER_API_KEY"):
