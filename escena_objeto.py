@@ -683,7 +683,18 @@ def _camino(e, t):
                 if a < 1:
                     im = im.copy()
                     im.putalpha(im.getchannel("A").point(lambda v, a=a: int(v * a)))
-                pan.alpha_composite(im, (int(395 + 300 * (1 - q)), int(Y - 46)))
+                # 19-dic-2026 (Short de Puigdemont: el cartel de 2018 se cortaba por la derecha y el de 2017 se salía
+                # por abajo): el cartel cabe siempre en el panel; el de una parada anterior que ya no cabe, no sale
+                x_ = int(min(395, W_ - im.width - 24))       # entra con fundido, sin deslizar (no asoma cortado),
+                if q < 1:                                                         # sin asomar cortado por el borde
+                    im = im.copy()
+                    im.putalpha(im.getchannel("A").point(lambda v, f_=max(0.0, min(1.0, q * 1.6)): int(v * f_)))
+                y_ = int(Y - 46)
+                if y_ + im.height > H_ - 20:
+                    if k != actual:
+                        continue
+                    y_ = H_ - 20 - im.height
+                pan.alpha_composite(im, (x_, max(140, y_)))
     if z > 0:                                         # plano general: cada parada en una línea
         if "_res" not in e:
             e["_res"] = [_resumen_parada(x) for x in paradas]
