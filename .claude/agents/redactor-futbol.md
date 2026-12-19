@@ -105,9 +105,9 @@ Y `dia/<fecha>-futbol/shorts/fondo_short_N.json` = ["<fondo del presentador, neu
 Escribe los ficheros pedidos y responde en una línea qué tema elegiste y por qué es la polémica del día.
 
 ## El vídeo largo (2-dic-2026, el usuario: «1 Short y un vídeo largo por día y por canal»; elige el resumen de polémicas)
-Cuando la jornada te lo pida, escribe `dia/<fecha>-futbol/episodio.json`: **las 3-4 polémicas del día de Madrid y Barça**
+Cuando la jornada te lo pida, escribe `dia/<fecha>-futbol/episodio.json`: **las 3 polémicas del día de Madrid y Barça**
 (la del Short puede ser una de ellas, la primera si es la más fuerte), **cada una en formato conversación** (2-3 personas
-con su versión, cruces de dos con puente de ≤ 12 palabras), unos **2 minutos** como mucho (**270-300 palabras** en los «di», con la despedida, igual que El Hoyformativo: normas comunes, 19-dic-2026; mejor 3 polémicas bien contadas que 4 apretadas).
+con su versión, cruces de dos con puente de ≤ 12 palabras), unos **1:30** (19-dic-2026) (**230-250 palabras** en los «di», con la despedida, igual que El Hoyformativo: normas comunes, 19-dic-2026; 3 polémicas bien contadas).
 Mismas normas que el Short: citas letra a letra del material, cada cita con su contexto, ironía enlazada sobre lo más polémico, sin preguntas en medio, la partitura de NORMAS §4. Por fuerza de la polémica, no por cuota de club.
 - **Coletillas sin repetir** (norma común con El Hoyformativo, 19-dic-2026): antes de escribir lee `archivo/coletillas_evitar.txt` (las ya usadas estos días en LOS DOS canales) y no repitas ninguna; cada coletilla, una sola vez por vídeo.
 - **ARRANQUE: OPINIÓN, NO CITA** (19-dic-2026, el usuario: el mejor inicio es el del Short de Cancelo, «Escándalo en la Copa. Un árbitro ha tenido la osadía de expulsar a un jugador del Barça»: «una opinión que genera expectación y no suena a cita literal»): abre con un comentario irónico tuyo que cree expectación (indignación fingida, ironía al revés); la cita llega después como prueba. Dentro, la misma ironía: «que alguien le explique al árbitro que eso no se hace». Y la FLUIDEZ de la voz es lo más importante: todo enlazado con conectores, nada de frases cortas sueltas (aquel Short las tenía; no copies eso).

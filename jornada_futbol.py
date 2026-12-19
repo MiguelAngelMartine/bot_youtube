@@ -728,7 +728,7 @@ class JornadaFutbol:
 
     # ------------------------------------------------------------ el vídeo largo (2-dic-2026)
     # El usuario: «a partir de ahora cambio de estrategia, hacemos 1 Short y un vídeo largo por día y por canal»; elige el
-    # resumen de las 3-4 polémicas del día de Madrid y Barça, cada una en formato conversación, unos 2 minutos.
+    # resumen de las 3 polémicas del día de Madrid y Barça, cada una en formato conversación, 1:30 (19-dic-2026).
     def citas_largo(self, E):
         """[(cita, quien)] de cada «di» del largo, con quien la dice según los items de su paso."""
         out = []
@@ -750,8 +750,8 @@ class JornadaFutbol:
             if not sal.exists():
                 hecho = self.json(self.dia / "shorts" / "short_1.json") or {}
                 self.opus(f"Lee dia/{self.f}/material.md, candidatos.json, redes.md y los artículos, y la sección «El vídeo "
-                          f"largo» de tu fichero. Escribe dia/{self.f}/episodio.json: el resumen de las 3-4 polémicas del "
-                          f"día de Madrid y Barça, cada una en formato conversación, unos 2 minutos"
+                          f"largo» de tu fichero. Escribe dia/{self.f}/episodio.json: el resumen de las 3 polémicas del "
+                          f"día de Madrid y Barça, cada una en formato conversación, 1:30 aproximadamente"
                           + (f" (el Short de hoy cuenta «{hecho.get('titulo', '')}»: puede ser una de ellas)" if hecho else "")
                           + ". ESTÁNDAR DE ORO (NORMAS §6, el Short del gato de Laporta): cada pieza, un Short de oro, con su "
                           "escena a medida en «escenas_dato» (oficina/CONTRATOS.md, «Escenas a medida»), 2-3 «golpes», "
@@ -801,15 +801,15 @@ class JornadaFutbol:
             if oro and intento == 0:                  # se pide corregir; si en la 2.ª vuelta falta, se monta igual
                 fallos += oro
             palabras = len(texto.split())
-            # 19-dic-2026 (auditoría; normas comunes a los dos canales): el largo dura 2:00 como mucho, 270-300 palabras
+            # 19-dic-2026 (auditoría; normas comunes a los dos canales): el largo dura 1:30 aproximadamente, 230-250 palabras
             # con la despedida, igual que en El Hoyformativo (salía con 353-380 y muy cargado de datos)
             suaves = []                               # se piden en la 1.ª vuelta; en la 2.ª no descartan el largo
-            if palabras > 315:
-                suaves.append(f"el largo tiene {palabras} palabras y debe tener 270-300 con la despedida (2:00 como "
-                              "mucho): quita datos secundarios, cifras de más y, si hace falta, la polémica menos fuerte "
-                              "(mejor 3 bien contadas que 4 apretadas); nunca las citas ni los conectores")
-            elif palabras < 200:
-                suaves.append(f"el largo tiene solo {palabras} palabras (270-300 con la despedida)")
+            if palabras > 260:
+                suaves.append(f"el largo tiene {palabras} palabras y debe tener 230-250 con la despedida (1:30 "
+                              "aproximadamente): quita datos secundarios, cifras de más y, si hace falta, la polémica menos fuerte "
+                              "(3 bien contadas); nunca las citas ni los conectores")
+            elif palabras < 180:
+                suaves.append(f"el largo tiene solo {palabras} palabras (230-250 con la despedida)")
             try:                                       # 19-dic-2026 (canales sincronizados): coletillas como en EH
                 import coletillas as COL
                 suaves += [f"coletilla: {c}" for c in COL.problemas(texto, excluir_fecha=self.f)]

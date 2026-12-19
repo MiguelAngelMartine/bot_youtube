@@ -60,7 +60,7 @@ Es UN relato, no piezas pegadas. Busca lo que une las noticias del día y ábrel
 anuncien. Cada pieza: quién y qué pasó (en llano), la cita, la réplica o el dato, el remate que da pie a la siguiente.
 Se enlaza por el personaje, la consecuencia o el contraste, nunca con etiquetas («En el PP:») ni fórmulas de plantilla
 («Y de los despachos al césped»). Sencillo para que se entienda a la primera; mejor 3 piezas bien contadas que 4
-apretadas. 270-300 palabras con la despedida.
+apretadas. 230-250 palabras con la despedida.
 
 ## Límites (NORMAS §3; no se negocian)
 - Pullas todo lo fuertes que quieras, pero **los hechos, exactos**: procesado no es condenado, investigado no es

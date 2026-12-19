@@ -145,7 +145,7 @@ class Jornada:
             return ""
         return (f" ENCARGO DEL DIRECTOR (dia/{self.f}/encargo.json → monografico, manda sobre la línea editorial habitual): "
                 f"HOY EL VÍDEO ES MONOGRÁFICO: TODOS los bloques tratan SOLO de «{m['tema']}»; ningún otro tema del día "
-                f"entra. {m.get('instrucciones', '')} Mismo formato «2 minutos» (4 bloques, 2:00 como mucho) y breves vacío. El campo "
+                f"entra. {m.get('instrucciones', '')} Mismo formato del largo (3 bloques, 1:30 aproximadamente) y breves vacío. El campo "
                 "\"id\" de cada bloque tiene que ser el nombre de un dossier que exista en dossier/ (varios bloques pueden "
                 "compartir dossier). Pulla fuerte a cada protagonista que sale, sin cuota de equilibrio (NORMAS §3, 16-dic-2026).")
 
@@ -458,12 +458,12 @@ class Jornada:
         if ok:
             E = self.normaliza(self.json("episodio.json"))
             pal = sum(len(p["di"].split()) for s in E["secciones"] if not any((p.get("ve") or {}).get("tipo") == "sumario" for p in s.get("pasos", [])) for p in s["pasos"])
-            # 23-nov-2026 (formato «2 minutos»): 270-300 palabras con la despedida (2,6 palabras/s con pausas y relevos)
-            if not 250 <= pal <= 315:
-                largo_ = pal > 315
-                self.parte(f"episodio de {pal} palabras (~{pal / 2.6 / 60:.1f} min): se {'recorta' if largo_ else 'amplía'} a 2:00")
-                self.puesto("editor-de-cierre", f"El episodio tiene {pal} palabras (~{pal / 2.6 / 60:.1f} min) y debe durar 2:00 como "
-                            "mucho (270-300 palabras con la despedida, formato «2 minutos»): "
+            # 23-nov-2026 (formato «2 minutos»): 230-250 palabras con la despedida (2,6 palabras/s con pausas y relevos)
+            if not 210 <= pal <= 260:
+                largo_ = pal > 260
+                self.parte(f"episodio de {pal} palabras (~{pal / 2.6 / 60:.1f} min): se {'recorta' if largo_ else 'amplía'} a 1:30")
+                self.puesto("editor-de-cierre", f"El episodio tiene {pal} palabras (~{pal / 2.6 / 60:.1f} min) y debe durar 1:30 "
+                            "aproximadamente (230-250 palabras con la despedida, 19-dic-2026): "
                             + ("recorta contexto y datos secundarios de las piezas, sin tocar las citas ni las réplicas; si sigue "
                                "largo, quita la pieza menos impactante (nunca la primera)." if largo_ else
                                "amplía un poco las piezas con datos de sus dossieres, sin inventar nada y sin tocar las citas.")
