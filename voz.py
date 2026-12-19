@@ -367,7 +367,10 @@ def expresiva(ssml):
     """13-dic-2026 (el usuario elige la prueba V3 del Short de Tebas, estándar de los dos canales): ritmo rápido (+16 %),
     temperatura 1,5 y las cifras con su unidad un 12 % más lentas para que pesen. SIN pausas añadidas: las pausas
     automáticas antes de cada frase corta cortaban el ritmo y dejaban entonaciones raras («le falta ritmo tiktok»)."""
-    return _CIFRA.sub(lambda m: f"<prosody rate='-12%'>{m.group(0)}</prosody>", ssml)
+    # 19-dic-2026: no tocar lo que va dentro de alias='...' (un <prosody> dentro de un atributo da 400 en Azure)
+    partes = re.split(r"(alias='[^']*')", ssml)
+    return "".join(x if x.startswith("alias='") else
+                   _CIFRA.sub(lambda m: f"<prosody rate='-12%'>{m.group(0)}</prosody>", x) for x in partes)
 
 
 def _azure_mp3(texto, mp3, vel=None, temp=None):
