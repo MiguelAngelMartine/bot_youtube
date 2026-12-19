@@ -30,7 +30,7 @@ RAIZ = Path(__file__).parent
 AZURE_VOZ = "es-ES-Tristan:DragonHDLatestNeural"    # muestra D, elegida el 2-nov-2026
 AZURE_VEL = "+16%"                                 # 13-dic-2026 (el usuario elige la prueba V3: «a partir de ahora
 #                                                    este ritmo y este tono en todos los vídeos»); antes +8 % (22-nov)                                  # 22-nov-2026 (el usuario): «un punto más de velocidad»; el cierre, sin tocar
-AZURE_TEMP = "1.5"                                 # 13-dic-2026 (el usuario elige la prueba C): más expresivo, con sorna
+AZURE_TEMP = "1.0"                                 # 19-dic-2026: estándar de oro (Short del gato, el usuario elige la prueba C a 1,0)
 AZURE_TEMP_ANTES = "1.2"                                 # 21-nov-2026: el usuario elige la muestra «A3» (1,2: más regular, menos
 #                                                    variación entre lecturas) con el ritmo corregido por trozos y filtro «radio».
 #                                                    Antes, 1,6 (14-nov, energética) y 1,0 («A», apagada).

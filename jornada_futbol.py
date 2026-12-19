@@ -702,6 +702,9 @@ class JornadaFutbol:
                           f"largo» de tu fichero. Escribe dia/{self.f}/episodio.json: el resumen de las 3-4 polémicas del "
                           f"día de Madrid y Barça, cada una en formato conversación, unos 2 minutos"
                           + (f" (el Short de hoy cuenta «{hecho.get('titulo', '')}»: puede ser una de ellas)" if hecho else "")
+                          + ". ESTÁNDAR DE ORO (NORMAS §6, el Short del gato de Laporta): cada pieza, un Short de oro, con su "
+                          "escena a medida en «escenas_dato» (oficina/CONTRATOS.md, «Escenas a medida»), 2-3 «golpes», "
+                          "«fondos_quien», y «fondos_citas»/«fondos_tramos» donde toque"
                           + ". Las citas, letra a letra como en los artículos o en redes.md. Si no hay al menos 2 polémicas "
                           "con citas literales comprobadas, no escribas nada.", "guion del vídeo largo")
             E = self.json(sal)
@@ -728,6 +731,15 @@ class JornadaFutbol:
                                                                   *([s["fondo_presentador"]] if s.get("fondo_presentador") else [])]
                            if not (CATALOGO / "Fondos" / f).exists()]
             fallos += ["menciona El Hoyformativo"] if "hoyformativo" in _n(json.dumps(E, ensure_ascii=False)) else []
+            import estandar_oro                       # 19-dic-2026: estándar de oro en cada pieza (NORMAS §6)
+            oro = []
+            for s in E["secciones"]:
+                if not s.get("titulo", "").startswith(("0", "1")):       # las piezas «01 / …»; sin sumario ni despedida
+                    continue
+                oro += [f"{s['titulo']}: {x}" for x in estandar_oro.faltas(
+                    s, " ".join(p.get("di", "") for p in s.get("pasos") or []), CATALOGO / "Fondos")]
+            if oro and intento == 0:                  # se pide corregir; si en la 2.ª vuelta falta, se monta igual
+                fallos += oro
             palabras = len(texto.split())
             if not fallos:
                 self.parte(f"largo: guion listo ({palabras} palabras, {len(E['secciones']) - 2} polémicas)")

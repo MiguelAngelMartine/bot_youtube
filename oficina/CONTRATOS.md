@@ -132,3 +132,28 @@ Canarias, Ceuta y Melilla quedan fuera del mapa dibujado: en esos casos se usa `
   por persona con 2-3 frases suyas literales: `shorts_guion.mejores_frases`, campo `frases` en `short_N.json`).
 - Día monográfico (20-nov-2026): `"monografico": {"tema", "claves": [...], "instrucciones"}` → `jornada.py` investiga solo
   los temas que casan con `claves` y el jefe de edición hace todos los bloques de ese tema (NORMAS.md §5).
+
+## Anexo: escenas a medida (`escenas_dato`), Shorts y largos de los dos canales (19-dic-2026, estándar de oro)
+En el Short van en `escenas_dato` del `short_N.json`; en el largo, en `escenas_dato` de cada sección de `episodio.json`
+(o del bloque, en El Hoyformativo). `desde`/`hasta` y todos los `cuando` son palabras TAL CUAL se dicen en la voz. Todo
+dato, real y con su fuente; lo recreado lleva «Recreación» al pie. Entre dos escenas, siempre una frase del presentador.
+Elige la que CUENTE la historia (el gato que engorda con los años del pago; la factura que se escribe a máquina), no
+una tarjeta genérica.
+- `cifra` — número que cuenta y golpea: {"tipo","desde","hasta","cifra","unidad","rotulo","detalle","fuente"}
+- `documento` — texto literal subrayado mientras se lee: {"tipo","desde","lee","hasta","titulo","articulo","texto","fuente"}
+- `barras` / `columnas` / `duelo` — 2-3 cifras comparadas; columnas de menos a más con `destaca`; duelo de dos columnas gigantes
+- `lista` — renglones que salen al nombrarse con sello («VENDIDO»); `"estilo": "logros"` con checks
+- `ficha` — icono de Tabler (`Imagenes/Iconos/`) que se traza, rótulo, texto y sello: {"tipo","desde","hasta","rotulo","icono","rec","texto","texto_cuando","sello":{"texto","cuando"}}
+- `mapa` — radio de alejamiento: {"tipo","desde","hasta","rotulo","radio","centro","fuera","fuera_cuando"}
+- `logro` — «logro desbloqueado» a pantalla completa: {"tipo","desde","hasta","n","total","cifra","texto","detalle","fuente","bloqueado"}
+- `cuenta` — cuenta atrás que va cayendo (20 denuncias → 1 sanción): {"tipo","desde","hasta","rotulo","pasos":[{"cifra","texto","cuando"}],"sello","fuente"}
+- `camino` — carretera con paradas y la cara del protagonista: {"tipo","desde","hasta","rotulo","fuente","quien","zoom_cuando","paradas":[{"ano","texto","corto","detalle","cuando"}]}
+- `verifica` — la frase literal con las palabras de las que presume tachadas por el dato: {"tipo","desde","hasta","rotulo","cita":"«…[ética]…»","tachadas","objetivo":{"palabra","cuando","cifra","texto","fuente"},"sello"}
+- `reloj` — minutos jugados en relojes de 90': {"tipo","desde","hasta","rotulo","minutos","por_partido","texto","texto_cuando","fuente"}
+- `jarra` — jarra de cerveza que se llena y rebosa: {"tipo","desde","hasta","fin_extra","rotulo","sello","texto","texto_cuando"}
+- `gato` — CAT, la mascota real del Barça, que engorda con los años y la cifra: {"tipo","desde","hasta","rotulo","anios":[2001,2018],"cifra":7.3,"unidad":"M€","texto","texto_cuando"}
+- `papel` — documento en papel (factura, auto) que se escribe a máquina con sello: {"tipo","desde","hasta","cabecera","fecha","lineas":[{"etiqueta","texto","cuando","rojo"}],"sello":{"texto","cuando"},"pie"}
+Si la historia pide un objeto que no está (como pasó con la jarra o el gato), se dibuja por código en `escena_objeto.py`
+con el grafismo del canal, nunca con IA ni con iconos de pegatina.
+- En el largo, cada escena y cada golpe van sobre la narración del PRESENTADOR (sus `desde`/`cuando`, palabras suyas, no
+  de una cita): sobre una cita taparían el globo y no salen.

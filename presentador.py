@@ -1960,6 +1960,7 @@ def _empujon(fr, dt):
 
 
 def _golpe_en(fr, im, g0, g1, t, y_top):
+    cx = fr.width // 2                                         # 19-dic-2026: también en el largo (1920)
     """12-dic-2026 (el usuario, tras la prueba B: «me gusta cómo entran las palabras gancho, hace que resalten»): el golpe
     cae desde grande y girado con efecto muelle, tiembla al llegar, se queda algo torcido con su halo rojo; en el tachado
     la raya se dibuja de izquierda a derecha y el del corazón late."""
@@ -1998,7 +1999,7 @@ def _golpe_en(fr, im, g0, g1, t, y_top):
             cj = c.resize((max(1, int(c.width * scj)), max(1, int(c.height * scj))), Image.BICUBIC)
             cj = cj.rotate(-rotj, resample=Image.BICUBIC, expand=True)
             capa = Image.new("RGBA", fr.size, (0, 0, 0, 0))
-            capa.paste(cj, (540 - cj.width // 2 + tx, cy - cj.height // 2))
+            capa.paste(cj, (cx - cj.width // 2 + tx, cy - cj.height // 2))
             arr = np.asarray(capa).astype(np.float32)
             arr[..., :3] *= arr[..., 3:] / 255                 # premultiplicado: el promedio no oscurece los bordes
             acu = arr if acu is None else acu + arr
@@ -2007,7 +2008,7 @@ def _golpe_en(fr, im, g0, g1, t, y_top):
         rgb_ = np.where(acu[..., 3:] > 0, acu[..., :3] / np.maximum(acu[..., 3:], 1e-3) * 255, 0)
         fr.alpha_composite(Image.fromarray(np.concatenate([np.clip(rgb_, 0, 255), al_], 2).astype(np.uint8), "RGBA"))
         return
-    fr.alpha_composite(c2, (540 - c2.width // 2 + tx, cy - c2.height // 2))
+    fr.alpha_composite(c2, (cx - c2.width // 2 + tx, cy - c2.height // 2))
 
 
 def _golpes(lista, tr):
@@ -3306,6 +3307,80 @@ def _dibuja_escena(fr, e, t, W, H):
     fr.alpha_composite(pan, (x, y0))
 
 
+def _encaja_golpes(golpes, escenas):
+    """Los golpes nunca encima de una escena (recorte, cifra, objeto); común al Short y al largo (19-dic-2026)."""
+    def _encaja(g):
+        a, b, im = g
+        for e in escenas:
+            if e["tipo"] == "mencion":           # 12-dic-2026: el golpe cae encima del personaje nombrado
+                continue                         # (los dos a la vez: Adeyemi no desaparecía por «PISCINAZO»)
+            if a >= e["t1"] or b <= e["t0"] - 0.05:
+                continue
+            if a >= e["t1"] - 1.0:               # 13-dic-2026 (fallo real: «CORREO VACÍO» empezaba justo cuando
+                a = e["t1"] + 0.02                # se iba la escena y desaparecía): espera a que acabe y se queda
+                b = max(b, a + 1.0)               # al menos 1 s en pantalla
+                continue
+            if a < e["t0"] - 0.7:
+                b = e["t0"] - 0.05
+            else:
+                return None
+        return (a, b, im)
+    return [x for x in map(_encaja, golpes) if x]
+
+
+def _efectos(esc, tr, escenas, golpes, emojis=(), sfx_reales=True):
+    """19-dic-2026 (el usuario: «las normas son para todos los vídeos de todos los canales»): los efectos de sonido
+    del Short del gato (estándar de oro), comunes al Short y al largo."""
+    # 28-nov (el usuario: «puedes añadir efectos de sonido»): barrido suave al entrar cada figura, burbuja al
+    # salir cada globo, golpe grave con cada palabra del remate
+    ef = [(w[2] + (0.05 if (i, "in") in esc.duro else 0.1), "entrada") for i, w in enumerate(esc.V) if w[2] > 0.3]
+    ef += [(max(0.0, g["t0"] - 0.25), "pop") for g in tr if g["tipo"] == "Q"]
+    ef += [(g0, "golpe") for g0, _, _ in golpes]
+    ef += [(e["t0"] + (CUENTA if e["tipo"] == "cifra" else 0.0), "golpe" if e["tipo"] == "cifra" else "entrada")
+           for e in escenas]
+    # 12-dic-2026 (contador animado): tic-tic mientras la cifra cuenta, hasta el golpe
+    ef += [(e["t0"] + 0.08 * j, "clic") for e in escenas if e["tipo"] == "cifra"
+           and re.search(r"\d", str(e.get("cifra", ""))) for j in range(int(CUENTA / 0.08))]
+    # 5-dic-2026: en la gráfica de columnas, golpe de bombo cuando llega la columna destacada
+    ef += [(e["tiempos"][k] + 0.45, "golpe") for e in escenas if e["tipo"] in ("columnas", "duelo")
+           for k, col in enumerate(e.get("columnas") or e.get("lados") or []) if col.get("destaca")]
+    # 12-dic-2026: pareja («pop» al salir el corazón), sellos de las listas y emojis
+    ef += [(e["t0"] + 0.3, "pop") for e in escenas if e["tipo"] == "pareja" and e.get("corazon") is not None]
+    ef += [(e["tiempos"][k] + 0.53, "sello") for e in escenas if e["tipo"] == "lista"
+           for k, it in enumerate(e.get("items") or []) if it.get("sello") and it["sello"].upper() != "CHECK"]
+    ef += [(e["tiempos"][k] + 0.42, "sfx:tone-ding-high:0.35") for e in escenas if e["tipo"] == "lista"   # 17-dic-2026
+           for k, it in enumerate(e.get("items") or []) if (it.get("sello") or "").upper() == "CHECK"]
+    ef += [(m[0] + 0.35, "emoji") for m in emojis]
+    if SFX_REALES or sfx_reales:   # 12-dic-2026: sonidos reales por defecto (el usuario)
+        ef = _sfx_reales(ef, escenas, golpes)
+    else:
+        ef = [x for x in ef if x[1] not in ("sello", "emoji")]
+    for e in escenas:                              # 17-dic-2026: icono que se traza, alfiler del mapa, sello
+        if e["tipo"] in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra", "gato", "papel"):
+            import escena_objeto as EO
+            ef += EO.efectos(e)
+    return sorted(ef)
+
+
+def _fondos_tramos(tr, lista):
+    """5-dic-2026: «fondos_tramos» = [{"desde", "fondo", "sin_presentador"}] (Short y, desde el 19-dic-2026, largo)."""
+    for ft in lista or []:
+        for i, g in enumerate(tr):
+            k_ = g["di"].find(ft["desde"]) if g["tipo"] == "P" else -1
+            if k_ < 0:
+                continue
+            nuevo = {"tipo": "P", "di": g["di"][k_:].strip(), "fondo": ft["fondo"],
+                     "sin_presentador": bool(ft.get("sin_presentador"))}
+            if k_ == 0:
+                g.update(nuevo)
+            else:
+                g["di"] = g["di"][:k_].strip()
+                tr.insert(i + 1, nuevo)
+            break
+        else:
+            print(f"AVISO: fondos_tramos: no encuentro «{ft['desde'][:50]}» en la narración")
+
+
 def short(fecha, n):
     import musica
     import short as SH
@@ -3381,21 +3456,7 @@ def short(fecha, n):
     # 5-dic-2026 (el usuario: «mientras compara el Camp Nou con el Bernabéu, mitad fondo Bernabéu y mitad luces»):
     # «fondos_tramos» = [{"desde": frase, "fondo": ruta en Fondos/, "sin_presentador": bool}]: la narración se parte donde
     # empieza esa frase y ese trozo va sobre su fondo (el presentador se aparta si se pide, para que se vea entero)
-    for ft in S.get("fondos_tramos") or []:
-        for i, g in enumerate(tr):
-            k_ = g["di"].find(ft["desde"]) if g["tipo"] == "P" else -1
-            if k_ < 0:
-                continue
-            nuevo = {"tipo": "P", "di": g["di"][k_:].strip(), "fondo": ft["fondo"],
-                     "sin_presentador": bool(ft.get("sin_presentador"))}
-            if k_ == 0:
-                g.update(nuevo)
-            else:
-                g["di"] = g["di"][:k_].strip()
-                tr.insert(i + 1, nuevo)
-            break
-        else:
-            print(f"AVISO: fondos_tramos: no encuentro «{ft['desde'][:50]}» en la narración")
+    _fondos_tramos(tr, S.get("fondos_tramos"))
     if cierre:
         tr.append({"tipo": "P", "di": cierre, "cierre": True})
     siluetas_para(tr, S)                               # 1-dic-2026: partes sin cara -> personajes de rol con camiseta
@@ -3520,52 +3581,8 @@ def short(fecha, n):
         # 5-dic-2026 (fallo real: «ESCANDALOSO» y «SIGUE FUNCIONANDO» desaparecían por rozar la gráfica): si el golpe
         # empieza antes de la escena, se recorta hasta ella; si empieza justo al irse la escena, vale; solo se quita
         # si cae encima
-        def _encaja(g):
-            a, b, im = g
-            for e in escenas:
-                if e["tipo"] == "mencion":           # 12-dic-2026: el golpe cae encima del personaje nombrado
-                    continue                         # (los dos a la vez: Adeyemi no desaparecía por «PISCINAZO»)
-                if a >= e["t1"] or b <= e["t0"] - 0.05:
-                    continue
-                if a >= e["t1"] - 1.0:               # 13-dic-2026 (fallo real: «CORREO VACÍO» empezaba justo cuando
-                    a = e["t1"] + 0.02                # se iba la escena y desaparecía): espera a que acabe y se queda
-                    b = max(b, a + 1.0)               # al menos 1 s en pantalla
-                    continue
-                if a < e["t0"] - 0.7:
-                    b = e["t0"] - 0.05
-                else:
-                    return None
-            return (a, b, im)
-        golpes = [x for x in map(_encaja, golpes) if x]
-        # 28-nov (el usuario: «puedes añadir efectos de sonido»): barrido suave al entrar cada figura, burbuja al
-        # salir cada globo, golpe grave con cada palabra del remate
-        ef = [(w[2] + (0.05 if (i, "in") in esc.duro else 0.1), "entrada") for i, w in enumerate(esc.V) if w[2] > 0.3]
-        ef += [(max(0.0, g["t0"] - 0.25), "pop") for g in tr if g["tipo"] == "Q"]
-        ef += [(g0, "golpe") for g0, _, _ in golpes]
-        ef += [(e["t0"] + (CUENTA if e["tipo"] == "cifra" else 0.0), "golpe" if e["tipo"] == "cifra" else "entrada")
-               for e in escenas]
-        # 12-dic-2026 (contador animado): tic-tic mientras la cifra cuenta, hasta el golpe
-        ef += [(e["t0"] + 0.08 * j, "clic") for e in escenas if e["tipo"] == "cifra"
-               and re.search(r"\d", str(e.get("cifra", ""))) for j in range(int(CUENTA / 0.08))]
-        # 5-dic-2026: en la gráfica de columnas, golpe de bombo cuando llega la columna destacada
-        ef += [(e["tiempos"][k] + 0.45, "golpe") for e in escenas if e["tipo"] in ("columnas", "duelo")
-               for k, col in enumerate(e.get("columnas") or e.get("lados") or []) if col.get("destaca")]
-        # 12-dic-2026: pareja («pop» al salir el corazón), sellos de las listas y emojis
-        ef += [(e["t0"] + 0.3, "pop") for e in escenas if e["tipo"] == "pareja" and e.get("corazon") is not None]
-        ef += [(e["tiempos"][k] + 0.53, "sello") for e in escenas if e["tipo"] == "lista"
-               for k, it in enumerate(e.get("items") or []) if it.get("sello") and it["sello"].upper() != "CHECK"]
-        ef += [(e["tiempos"][k] + 0.42, "sfx:tone-ding-high:0.35") for e in escenas if e["tipo"] == "lista"   # 17-dic-2026
-               for k, it in enumerate(e.get("items") or []) if (it.get("sello") or "").upper() == "CHECK"]
-        ef += [(m[0] + 0.35, "emoji") for m in emojis]
-        if SFX_REALES or S.get("sfx_reales", True):   # 12-dic-2026: sonidos reales por defecto (el usuario)
-            ef = _sfx_reales(ef, escenas, golpes)
-        else:
-            ef = [x for x in ef if x[1] not in ("sello", "emoji")]
-        for e in escenas:                              # 17-dic-2026: icono que se traza, alfiler del mapa, sello
-            if e["tipo"] in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra", "gato", "papel"):
-                import escena_objeto as EO
-                ef += EO.efectos(e)
-        efectos = sorted(ef)
+        golpes = _encaja_golpes(golpes, escenas)
+        efectos = _efectos(esc, tr, escenas, golpes, emojis, S.get("sfx_reales", True))
     estallidos = _estallidos(escenas) if VISUAL and os.environ.get("EH_ESTALLIDO", "1") == "1" else []
     if estallidos:
         efectos = sorted(list(efectos) + [(tl, "sfx:cinematic-drum-big:0.5") for tl, *_ in estallidos])
@@ -3681,8 +3698,28 @@ def largo(fecha):
     import musica
     dia = RAIZ / "dia" / fecha
     G = json.loads((dia / "episodio.json").read_text(encoding="utf-8"))
+    # 19-dic-2026 (el usuario: «los vídeos largos son muy aburridos… todos los vídeos tienen que seguir ese estándar»,
+    # el Short del gato): el largo usa lo mismo que el Short de oro — voz a su temperatura, fondos por tramo y por cita,
+    # escenas a medida, golpes, menciones y efectos de sonido —, cada pieza con sus propios campos en su sección
+    import voz
+    if G.get("voz_temperatura"):
+        voz.AZURE_TEMP = str(G["voz_temperatura"])
+    if G.get("voz_sin_comas"):
+        voz.SIN_COMAS = True
     fx = _fuente_x(dia)
     secs = [s for s in G["secciones"] if not any((p.get("ve") or {}).get("tipo") == "sumario" for p in s.get("pasos", []))]
+    # 19-dic-2026: lo del estándar de oro que el redactor puso en su bloque y el editor de cierre no copió a la sección
+    # (El Hoyformativo: bloques/ → episodio.json) se toma del bloque con el mismo título
+    for f_b in sorted((dia / "bloques").glob("*.json")) if (dia / "bloques").exists() else []:
+        try:
+            b_ = json.loads(f_b.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        for b in (b_ if isinstance(b_, list) else [b_]):
+            s_ = next((x for x in secs if isinstance(b, dict) and _n(x.get("titulo", "")) == _n(b.get("titulo", ""))), None)
+            for clave in ("golpes", "fondos_tramos", "fondos_citas", "fondos_quien", "nombres_cortos"):
+                if s_ is not None and not s_.get(clave) and b.get(clave):
+                    s_[clave] = b[clave]
     tmp = dia / "tmp_presentador"
     tmp.mkdir(exist_ok=True)
     cargos, conocidas = _cargos()
@@ -3712,6 +3749,7 @@ def largo(fecha):
         # 20-nov-2026 (fallo real: «Es un dolor…» de Sánchez salió con el rótulo de Feijóo, el protagonista de la pieza):
         # en el largo NUNCA se atribuye una cita por defecto; si no consta quién la dice, no sale nadie.
         trs = tramos_de(texto, "", conocidas, quien_de=quien_de)
+        _fondos_tramos(trs, s.get("fondos_tramos"))     # 19-dic-2026: el presentador en el sitio de la pulla
         for g in trs:
             if g["tipo"] == "Q":
                 it = next((x for x in fichas if _n(x["cita"]) and (_n(g["cita"]) in _n(x["cita"]) or _n(x["cita"]) in _n(g["cita"]))), {})
@@ -3757,7 +3795,14 @@ def largo(fecha):
     for k_, g in enumerate(tr):                        # el puente de un cruce («Y Mourinho le contesta:»): los dos siguen
         if k_ and g.get("puente"):                     # en pantalla, así que el fondo no vuelve al del presentador
             f_tr[k_] = f_tr[k_ - 1]
+        if g.get("fondo") and (IMG / "Fondos" / g["fondo"]).exists():   # 19-dic-2026: «fondos_tramos» de la sección
+            f_tr[k_] = IMG / "Fondos" / g["fondo"]
+        for c_, f_ in (secs[sec_de[k_]].get("fondos_citas") or {}).items():   # 19-dic-2026: «fondos_citas»
+            if g["tipo"] == "Q" and _n(g.get("cita") or g.get("di", "")).startswith(_n(c_)[:40]) \
+                    and (IMG / "Fondos" / f_).exists():
+                f_tr[k_] = IMG / "Fondos" / f_
     esc = Escena(tr, total, env, 1920, 1080, f_tr, cargos, {}, vertical=False)
+    esc.rotulos = {q: c for s_ in secs for q, c in (s_.get("nombres_cortos") or {}).items() if c and _n(c) not in _n(q)}
     # 30-nov-2026: escenas de dato de cada pieza (la cifra o el documento en el sitio del presentador). Vienen en la
     # sección de episodio.json o, si el editor de cierre no las copió, en el bloque del redactor con el mismo título.
     bloques = {}
@@ -3775,7 +3820,27 @@ def largo(fecha):
         if lista:
             escenas += _escenas(escenas_validas(lista, fecha), [g for g, kk in zip(tr, sec_de) if kk == k])
     escenas = _junta_escenas(escenas + periodicos(tr))      # 30-nov-2026: la cita de un medio, en su recorte de periódico
-    esc.ocultos = [(e["t0"], e["t1"]) for e in escenas]
+    # 19-dic-2026 (prueba del largo de oro: el «papel» tapaba el globo de Endrick): en el largo las escenas van sobre la
+    # narración del presentador; si llega una cita, la escena se va antes y, si empieza dentro de una cita, no sale
+    citas_t = [(g["t0"], g["t1"]) for g in tr if g["tipo"] == "Q"]
+    limpias = []
+    for e in escenas:
+        if e["tipo"] == "periodico" or any(a <= e["t0"] < b for a, b in citas_t):
+            limpias.append(e) if e["tipo"] == "periodico" else print(f"AVISO: escena «{e['tipo']}» cae en una cita; no sale")
+            continue
+        sig = min([a for a, b in citas_t if a > e["t0"]] or [e["t1"]])
+        if sig < e["t1"]:
+            if sig - e["t0"] < 2.0:
+                print(f"AVISO: escena «{e['tipo']}» se queda en {sig - e['t0']:.1f} s antes de una cita; no sale")
+                continue
+            e["t1"] = sig - 0.1
+        limpias.append(e)
+    escenas = limpias
+    escenas = _junta_escenas(escenas + menciones(tr, escenas, esc.alto, esc._escala_video()))   # 19-dic-2026
+    print("ESCENAS:", " | ".join(f"{e['tipo']} {e['t0']:.2f}-{e['t1']:.2f}" for e in escenas))
+    esc.ocultos = [(e["t0"], e["t1"]) for e in escenas] + \
+        [(g["t0"] - 0.32, _fin_oculto(tr, i)) for i, g in enumerate(tr) if g.get("sin_presentador")]
+    golpes = _encaja_golpes(_golpes([c for s_ in secs for c in (s_.get("golpes") or [])], tr), escenas)
     # 2-dic-2026: en el largo el panel de barras tapaba los subtítulos (nada se solapa, NUNCA): mientras está, sin ellos
     esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "barras")]
     (dia / "personajes_presentador.json").write_text(json.dumps(sorted(q for q, f in esc.figs.items() if f is not None),
@@ -3784,9 +3849,8 @@ def largo(fecha):
     for g, k in zip(tr, sec_de):
         t_sec.setdefault(k, g["t0"])
     cortes = [t_sec[k] for k in sorted(t_sec)[1:]] + [g["t0"] - 0.3 for g in tr if g["tipo"] == "Q"]
-    musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.0, [],   # sin efectos al entrar/salir; sí con la cifra
-                  efectos=sorted((e["t0"] + (0.55 if e["tipo"] == "cifra" else 0.0),
-                                  "golpe" if e["tipo"] == "cifra" else "entrada") for e in escenas),
+    musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.0, [],   # 19-dic-2026: los efectos del Short de oro
+                  efectos=_efectos(esc, tr, escenas, golpes, (), G.get("sfx_reales", True)),
                   con_sintonia=True)
     fl, ft = fuente("Inter-Black.ttf", 34), fuente("Inter-Black.ttf", 30)
     marca = "GRADA 47" if PERSONAJES == "Personajes" else "EL HOYFORMATIVO"   # 2-dic-2026: largo de Grada 47
@@ -3796,6 +3860,9 @@ def largo(fecha):
         for e in escenas:                               # 30-nov: escena de dato (cifra o documento)
             if e["t0"] <= t <= e["t1"]:
                 _dibuja_escena(fr, e, t, 1920, 1080)
+        for g0, g1, im in golpes:                       # 19-dic-2026: los golpes del Short de oro, también en el largo
+            if g0 <= t <= g1:
+                _golpe_en(fr, im, g0, g1, t, 300)
         d = ImageDraw.Draw(fr)
         d.rounded_rectangle((1920 - lw - 76, 36, 1920 - 40, 96), 14, fill=ROJO + (235,))
         d.text((1920 - lw - 58, 44), marca, font=fl, fill="white")

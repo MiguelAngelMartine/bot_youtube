@@ -47,3 +47,4 @@ El vídeo va en tono fluido y desenfadado (`NORMAS.md`): el **sumario** abre con
 
 ## Nada se dice dos veces (19-nov-2026, el usuario: «estás repitiendo partes»; vale para el largo y los Shorts)
 Cada dato, cita, idea y muletilla sale UNA sola vez en el guion: si la entrada ya lo cuenta, el contexto no lo repite; si la réplica ya se ha dicho, no se anuncia otra vez; nada de «según él» dos veces ni la misma cita en dos piezas. Varía los enlaces (nunca la misma fórmula, como «Y la explicación es esta», todos los días). Lo mide `shorts_guion.repeticiones` y, si hay repeticiones, el guion vuelve al redactor.
+- **Estándar de oro (19-dic-2026, NORMAS §6):** copia a cada sección de `episodio.json` los campos de su bloque `escenas_dato`, `golpes`, `fondos_quien`, `fondos_citas` y `fondos_tramos` tal cual (sin ellos el largo sale plano). La última frase de la despedida, sin punto final.

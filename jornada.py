@@ -252,6 +252,12 @@ class Jornada:
                 fallos.append(f"repite partes ({'; '.join(reps[:8])}): cada dato, cita, idea y muletilla UNA sola vez")
         except Exception:
             pass
+        if not b.get("breve") and "breve" not in json.dumps(pasos, ensure_ascii=False)[:2000]:
+            try:                                           # 19-dic-2026: estándar de oro en cada pieza del largo (NORMAS §6)
+                import estandar_oro
+                fallos += estandar_oro.faltas(b, " ".join(p.get("di", "") for p in pasos), RAIZ / "Imagenes" / "Fondos")
+            except Exception as ex_:
+                print(f"(estándar de oro sin comprobar: {type(ex_).__name__})")
         if segundos:
             pal = sum(len(p.get("di", "").split()) for p in pasos)
             if pal < segundos * 2.75 * 0.75:

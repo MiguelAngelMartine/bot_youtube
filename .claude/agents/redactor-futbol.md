@@ -108,6 +108,7 @@ Cuando la jornada te lo pida, escribe `dia/<fecha>-futbol/episodio.json`: **las 
 (la del Short puede ser una de ellas, la primera si es la más fuerte), **cada una en formato conversación** (2-3 personas
 con su versión, cruces de dos con puente de ≤ 12 palabras), unos **2 minutos** en total (300-340 palabras en los «di»).
 Mismas normas que el Short: citas letra a letra del material, cada cita con su contexto, ironía enlazada sobre lo más polémico, sin preguntas en medio, la partitura de NORMAS §4. Por fuerza de la polémica, no por cuota de club.
+- **ESTÁNDAR DE ORO TAMBIÉN EN EL LARGO** (19-dic-2026, el usuario: «los vídeos largos son muy aburridos… todo lo que se haga tiene que tener de referencia ese vídeo», el Short del gato de Laporta, NORMAS §6): **cada pieza es un Short de oro**. Un concepto con pulla por pieza (no un resumen de declaraciones), frases enlazadas con conectores, y algo nuevo cada 5-7 s. En cada sección, además de `fondos_quien`: **`escenas_dato` con al menos UNA escena a medida** que cuente la historia (catálogo en `oficina/CONTRATOS.md`, «Escenas a medida»: cuenta, reloj, papel, verifica, camino, gato, jarra, cifra…), **`golpes` con 2-3 palabras** de sus pullas, `fondos_citas` {principio de la cita: fondo} si una persona habla en sitios distintos y `fondos_tramos` [{"desde", "fondo"}] para poner al presentador en el lugar de la pulla (el juzgado, el palco…). Fondos, solo de `futbol/imagenes/Fondos/`. La última frase de la despedida, sin punto final.
 ```json
 {"fecha": "Miércoles, 2 de diciembre de 2026",
  "titulo_video": "«frase literal de gancho»: Quien la dice y de qué va (≤ 70 caracteres, sin el nombre del canal)",
@@ -122,6 +123,10 @@ Mismas normas que el Short: citas letra a letra del material, cada cita con su c
   {"titulo": "01 / Mourinho contra el VAR", "tono": "normal", "fuentes": ["Marca", "AS"],
    "fondos_quien": {"José Mourinho": "Sala de prensa del Real Madrid.png", "Jorge Figueroa Vázquez": "Sala de Control VAR Futbolística.png"},
    "fondo_presentador": "A pie de campo con el césped verde.png",
+   "fondos_citas": {"principio de una cita": "otro fondo de futbol/imagenes/Fondos"},
+   "fondos_tramos": [{"desde": "frase tal cual del di", "fondo": "fondo del lugar de la pulla"}],
+   "escenas_dato": [{"tipo": "reloj", "desde": "palabras tal cual", "hasta": "palabras tal cual", "rotulo": "MINUTOS ESTA TEMPORADA", "minutos": 260, "por_partido": 90, "texto": "NI TRES PARTIDOS ENTEROS", "texto_cuando": "ni tres", "fuente": "Transfermarkt"}],
+   "golpes": [{"cuando": "palabra tal cual", "texto": "MAYÚSCULAS"}],
    "contexto": "2-3 frases para la descripción de YouTube, con sus fuentes (es PÚBLICO)",
    "pasos": [{"di": "texto que lee el presentador con las citas entre «»",
               "ve": {"tipo": "citas", "items": [{"nombre": "José Mourinho", "cargo": "Entrenador del Real Madrid",
