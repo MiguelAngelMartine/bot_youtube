@@ -126,14 +126,31 @@ def busca_fotos(nombre, n=2, contexto=""):
         if len(buenas) >= n:
             break
     if len(buenas) < n:                                  # 29-nov-2026: Bing a veces devuelve basura; foto libre de Wikipedia
+        urls = []
         for lang in ("es", "en"):
             try:
                 j = requests.get(f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{nombre.replace(' ', '_')}",
                                  headers={"User-Agent": "GradaBot/1.0 (canal de noticias)"}, timeout=20).json()
-                url = (j.get("originalimage") or {}).get("source")
-                if not url or url in vistos:
+                urls.append((j.get("originalimage") or {}).get("source"))
+            except Exception:
+                continue
+        # 19-dic-2026 (auditoría): desde el servidor Bing devuelve resultados basura y DuckDuckGo lo bloquea; Wikimedia
+        # Commons (fotos libres, búsqueda por nombre) rescata a periodistas y políticos que antes fallaban
+        try:
+            j = requests.get("https://commons.wikimedia.org/w/api.php", params={
+                "action": "query", "format": "json", "generator": "search", "gsrsearch": f'"{nombre}"',
+                "gsrnamespace": 6, "gsrlimit": 10, "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 1600},
+                headers={"User-Agent": "GradaBot/1.0 (canal de noticias)"}, timeout=20).json()
+            for pg in sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda x: x.get("index", 99)):
+                if ape in _n(pg.get("title", "")) and pg.get("imageinfo"):
+                    urls.append(pg["imageinfo"][0].get("thumburl") or pg["imageinfo"][0].get("url"))
+        except Exception:
+            pass
+        for url in urls:
+            try:
+                if not url or url.split("?")[0] in vistos:
                     continue
-                vistos.add(url)
+                vistos.add(url.split("?")[0])
                 im = Image.open(io.BytesIO(requests.get(url, headers={"User-Agent": "GradaBot/1.0"}, timeout=30).content)).convert("RGB")
                 c = _cara(im)
                 if c:
@@ -184,6 +201,12 @@ def crea(nombre, cat=None, fecha=None, contexto="", ropa=None):
     nombre = " ".join(nombre.split())
     if len(nombre.split()) < 2:
         return None                                     # apellido suelto: podría ser otra persona
+    # 19-dic-2026 (auditoría): «Fiscalía Provincial de Barcelona», «Consejo Superior de Deportes» o «PP y Vox» no son
+    # personas: se intentaba hacerles una cara. Instituciones, partidos y medios van con su rol o con el presentador.
+    if re.search(r"^(fiscal[ií]a|consejo|federaci[oó]n|club|ministerio|gobierno|tribunal|juzgado|audiencia|partido|"
+                 r"comit[eé]|liga|asociaci[oó]n|sindicato|fuentes|portavoz|el |la |los |las )|\by\b|\bde (barcelona|madrid|"
+                 r"espa[nñ]a|deportes)\b", nombre.lower()):
+        return None
     reg = _registro()
     hoy = time.strftime("%Y-%m-%d")
     previo = reg.get(nombre, {})

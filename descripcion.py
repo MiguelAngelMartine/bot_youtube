@@ -34,7 +34,7 @@ def escribe(fecha, forzar=False):
     if cj_.exists():
         try:
             caps = json.loads(cj_.read_text(encoding="utf-8"))
-            cap = ["0:00 Inicio"] + [f"{int(c['t'] // 60)}:{int(c['t'] % 60):02d} {c['titulo']}" for c in caps if c["t"] >= 10]
+            cap = ["0:00 Inicio"] + [f"{int(c['t'] // 60)}:{int(c['t'] % 60):02d} {c['titulo']}" for c in caps if c["t"] >= 10 and c["titulo"]]
         except (ValueError, KeyError, TypeError):
             pass
     fuentes = sorted({x for s in secs for x in s.get("fuentes", []) if x})

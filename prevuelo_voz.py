@@ -184,8 +184,8 @@ def _paleta():
 
 def _fuera_de_citas(texto, palabra):
     """True si la palabra/expresión aparece en el guion FUERA de una cita «...» (si solo sale dentro, no se toca)."""
-    sin_citas = re.sub(r"«[^»]*»", " ", texto)
-    return (palabra or "").strip().lower() in sin_citas.lower()
+    import voz_calidad as VC                               # 19-dic-2026: mismo criterio (sin signos) que voz_calidad
+    return not VC._en_cita(texto, palabra or "")
 
 
 def _whisper_citas(wf, texto):

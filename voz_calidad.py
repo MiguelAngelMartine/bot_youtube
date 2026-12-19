@@ -34,6 +34,7 @@ PLANO_ST = 1.6          # desviación del tono (semitonos) por debajo de la cual
 SILABAS_MAX = 8.2       # sílabas por segundo: más, atropellado (Tristán va a ~6,5-7)
 SILABAS_MIN = 3.2       # menos, arrastrado
 PAUSA_RARA = 0.75       # pausa a mitad de frase (sin signo) más larga que esto
+INCERTIDUMBRE_S = 0.12  # error típico (s) al medir el principio y el final de un tramo (Whisper + silencios)
 CAMBIO_RITMO = 0.18     # un tramo (también una coletilla corta) un 18 % más rápido o lento que la mediana de la pieza
 
 # Sonidos que, para este control, valen lo mismo (alófonos del español y diferencias que no se oyen como error).
@@ -74,7 +75,8 @@ def _sin_tildes(s):
 def _palabras(texto):
     """Palabras del guion con su marca de «dentro de cita» y de «fin de frase/coma» (para saber dónde ya hay pausa)."""
     out, dentro = [], False
-    for m in re.finditer(r"«|»|[\wÁÉÍÓÚÜÑáéíóúüñ'’-]+|[.,;:!?…]", texto):
+    # 30-nov-2026: «9.000» y «0,99» son UNA palabra (antes salían «9» + «000» y el control esperaba oír «cero cero cero»)
+    for m in re.finditer(r"«|»|\d+(?:[.,]\d+)+|[\wÁÉÍÓÚÜÑáéíóúüñ'’-]+|[.,;:!?…]", texto):
         t = m.group(0)
         if t == "«":
             dentro = True
@@ -181,7 +183,7 @@ def pronunciacion(y, pals):
     out = []
     for k, p in enumerate(pals):
         idx = [i for i, d in enumerate(dueno) if d == k]
-        if len(idx) < MIN_FONEMAS:
+        if len(idx) < MIN_FONEMAS or re.search(r"\d", p["w"]):   # 30-nov: los números no se juzgan (falsos avisos)
             continue
         err = sum(res[i][0] for i in idx) + sum(extra[i + 1] for i in idx[:-1])
         per = err / len(idx)
@@ -195,7 +197,16 @@ def pronunciacion(y, pals):
 
 
 def _silabas(w):
-    return max(1, len(re.findall(r"[aeiouáéíóúü]+", w.lower())))
+    """Sílabas de una palabra. 30-nov-2026: con hiatos (dos vocales fuertes, o débil con tilde: «le-o», «re-al», «dí-a»),
+    que antes contaban como una y, en una frase corta, falseaban la velocidad un 15 %."""
+    n = 0
+    for g in re.findall(r"[aeiouáéíóúü]+", w.lower()):
+        n += 1
+        for a, b in zip(g, g[1:]):
+            fa, fb = a in "aeoáéó", b in "aeoáéó"
+            if (fa and fb) or (a in "íú" and fb) or (b in "íú" and fa):   # «a-quí», «cui-da» no son hiato
+                n += 1
+    return max(1, n)
 
 
 def _tono(y):
@@ -260,7 +271,10 @@ def ritmo(y, texto, pals):
     if len(validos) >= 3:
         mediana = float(np.median(validos))
         for m, tr in zip(medidas, tramos):
-            if m["pal"] >= 3 and abs(m["silabas_s"] / mediana - 1) > CAMBIO_RITMO:
+            # 30-nov-2026: en un tramo corto, una décima de error al medir dónde empieza y acaba cambia la velocidad un
+            # 15-20 % (casi todos los avisos eran frases de 3-4 palabras: «Te leo aquí abajo.»): el margen crece con
+            # esa incertidumbre (≈0,12 s / duración). En una frase de 3 s apenas cambia; en una de 0,7 s, sí.
+            if m["pal"] >= 3 and abs(m["silabas_s"] / mediana - 1) > CAMBIO_RITMO + INCERTIDUMBRE_S / m["dur"]:
                 problemas.append({"tipo": "cambio de ritmo", "texto": m["texto"], "t": m["t"],
                                   "detalle": f"{m['silabas_s']:.1f} sílabas por segundo frente a {mediana:.1f} del resto "
                                              f"({'más rápido' if m['silabas_s'] > mediana else 'más lento'})",
@@ -418,6 +432,11 @@ def _norm_pal(t):
     return [w for w in _sin_tildes(re.sub(r"[^\w\s]", " ", t.lower())).split() if w]
 
 
+_NUM_PAL = re.compile(r"(cero|uno?|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|"
+                      r"dieci\w+|veint\w*|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\w+cient[oa]s|"
+                      r"quinient[oa]s|mil|millon|millones|y|coma|por|punto)")
+
+
 def _diferencias(texto, oido):
     """Palabras del guion (≥ 5 letras, no números) que Whisper oye CLARAMENTE distintas."""
     import difflib
@@ -427,6 +446,8 @@ def _diferencias(texto, oido):
         if op not in ("replace", "delete"):
             continue
         oyo = " ".join(b[j1:j2])
+        if re.search(r"\d", oyo) and all(_NUM_PAL.fullmatch(w) for w in a[i1:i2]):
+            continue                                   # 30-nov: número en letra que Whisper escribe en cifras
         for w in a[i1:i2]:
             if len(w) >= 5 and not w.isdigit() and w not in oyo.replace(" ", "") and \
                     difflib.SequenceMatcher(None, w, oyo.replace(" ", "")).ratio() < 0.75 and \
@@ -442,9 +463,20 @@ def _mezcla(texto, frag):
     return any(w in fuera and w not in dentro and len(w) >= 4 for w in _norm_pal(frag))
 
 
+def _llano(s):
+    return " ".join(re.sub(r"[^\w]", " ", _sin_tildes((s or "").lower())).split())
+
+
 def _en_cita(texto, frag):
-    sin = re.sub(r"«[^»]*»", " ", texto).lower()
-    return _sin_tildes(frag.lower().strip(" .,…")) not in _sin_tildes(sin)
+    """19-dic-2026 (auditoría): antes, todo lo que NO se encontraba tal cual fuera de las citas se daba por «dentro de una
+    cita», y Whisper escribe distinto («180. .713» por «180.713»): problemas arreglables acababan como avisos de cita.
+    Ahora es cita solo si el fragmento (sin signos) está DENTRO de una «…» y no fuera."""
+    f = _llano(frag)
+    if not f:
+        return False
+    dentro = " | ".join(_llano(c) for c in re.findall(r"«([^»]*)»", texto))
+    fuera = _llano(re.sub(r"«[^»]*»", " | ", texto))
+    return f in dentro and f not in fuera
 
 
 def analiza(wav, texto):
