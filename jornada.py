@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -380,6 +381,46 @@ class Jornada:
         E.setdefault("titulo_video", e.get("titulo_video", ""))
         return E
 
+    @staticmethod
+    def _citas(E):
+        return {c.strip() for s in E.get("secciones", []) for p in s.get("pasos", [])
+                for c in re.findall(r"«([^»]+)»", p.get("di", ""))}
+
+    def hilo(self, E):
+        """19-dic-2026 (el usuario: «los largos no tienen un hilo conductor entre noticias y citas, es como todo muy mecánico…
+        tiene que ser más sencillo»; NORMAS §5): las piezas se escriben en paralelo, así que el guionista relee el largo ENTERO
+        y reescribe SOLO la narración para que sea un relato con hilo. Si toca una cita «» o rompe el JSON, se deshace."""
+        ruta = self.dia / "episodio.json"
+        antes = ruta.read_text(encoding="utf-8")
+        citas = self._citas(E)
+        try:
+            self.claude("redactor", "Paso «hilo» del vídeo largo (NORMAS §5, «HILO CONDUCTOR Y SENCILLEZ EN EL LARGO»): relee "
+                        f"{ruta.relative_to(RAIZ)} ENTERO como un solo relato y reescribe SOLO el texto «di» de los pasos de las "
+                        "piezas para que tenga hilo y se entienda a la primera: abre la primera pieza con 1-2 frases de opinión "
+                        "irónica del presentador que anuncien lo que une las noticias de hoy (no con una cita); en cada pieza, "
+                        "quién es (nombre y cargo) y qué pasó en una frase sencilla ANTES de su cita, luego la cita, la réplica y "
+                        "un remate que deje el pie a la siguiente; enlaza por el personaje, la consecuencia o el contraste, nunca "
+                        "con «En el PP:» o similares ni fórmulas de plantilla, y no empieces todas las frases por «Y»; una cifra "
+                        "como mucho por pieza, sin siglas sin explicar ni nombres de pila sueltos. NO cambies ni una letra de las "
+                        "citas entre «», ni los hechos, ni los demás campos (ve, escenas_dato, golpes, fondos…), ni el sumario ni "
+                        "la despedida; si un «cuando» de golpes o un «desde» de escenas/fondos deja de estar en la voz, ajústalo a "
+                        "las palabras nuevas. La misma duración (±15 palabras), tono Vikingo y la última frase sin punto final.",
+                        ruta.relative_to(RAIZ), modelo="opus", motivo="hilo conductor del largo")
+            N = self.normaliza(self.json("episodio.json"))
+            perdidas = citas - self._citas(N)
+            nuevas = self._citas(N) - citas
+            if not isinstance(N, dict) or len(N.get("secciones", [])) != len(E.get("secciones", [])) or perdidas or nuevas:
+                self.parte(f"hilo: deshecho (citas cambiadas: {', '.join(list(perdidas | nuevas)[:3])[:200]})")
+                ruta.write_text(antes, encoding="utf-8")
+                return E
+            ruta.write_text(json.dumps(N, ensure_ascii=False, indent=1), encoding="utf-8")
+            self.parte("hilo: el largo reescrito como un solo relato")
+            return N
+        except Exception as ex:
+            ruta.write_text(antes, encoding="utf-8")
+            self.parte(f"aviso: paso «hilo» no aplicado ({type(ex).__name__})")
+            return E
+
     def cierre(self):
         if self.json("episodio.json"):
             return True
@@ -403,6 +444,7 @@ class Jornada:
                             self.dia / "episodio.json", valida=lambda r: isinstance(r, dict) and len(r.get("secciones", [])) >= 3)
                 E = self.normaliza(self.json("episodio.json"))
             (self.dia / "episodio.json").write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding="utf-8")
+            E = self.hilo(E)
             # 17-nov-2026 (usuario: «se mascaba el pescao» salió dos veces en el largo): las piezas se escriben en paralelo,
             # así que el episodio ENTERO se revisa aquí: cada coletilla, una sola vez y no usada en los últimos días.
             try:
