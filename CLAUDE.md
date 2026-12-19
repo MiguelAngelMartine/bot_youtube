@@ -41,7 +41,7 @@
   `prevuelo_voz.py` + `voz_calidad.py` (control de calidad de voz y guion, local y gratis). LLM: `gem.py` (Gemini, dos claves) → freellmpool (`~/.local/bin/freellmpool`) → Claude.
 - **Voz:** `voz.py` (Azure Tristán HD, caché en `cache/voz`, Whisper para tiempos; Orus de Gemini solo para pruebas con `EH_VOZ_GEMINI=1`). Clave con `clave_azure.py`.
 - **Montaje (formato «presentador», SIEMPRE desde el 20-nov-2026):** `presentador.py <fecha> largo|N` con SOLO las imágenes
-  de `Imagenes/` (`Fondos`, `Presentador`, `Políticos`; las amplía el usuario; `presentador.py catalogo` las lista; el
+  de `Imagenes/` (`Fondos`, `Presentador`, `Políticos`; las amplía el usuario; `presentador.py catalogo` las lista; la
   biblioteca COMÚN a los dos canales desde el 19-dic-2026: el fondo que falte se genera gratis con Gemini/FLUX,
   `imagen_fondo.fondo_catalogo`, y el personaje que no esté en ninguna de las dos, con OpenAI solo en Grada 47, `figura_ia`) y
   `musica.py`. Descartado hasta nueva orden: `render_ambiente.py`, `ia_vinetas.py`, `motion_comic.py`,
