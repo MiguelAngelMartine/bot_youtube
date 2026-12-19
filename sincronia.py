@@ -48,6 +48,9 @@ def diferencias():
         if eh != g:
             out.append(f"norma «{k}»: está en {'redactor' if eh else 'redactor-futbol'} y no en "
                        f"{'redactor-futbol' if eh else 'redactor'}")
+    for f in ("redactor.md", "redactor-futbol.md"):     # 19-dic-2026: el oficio, en la guía única del guionista
+        if "guionista.md" not in (RAIZ / ".claude/agents" / f).read_text(encoding="utf-8"):
+            out.append(f"{f} no remite a la guía única guionista.md")
     # bibliotecas: los fondos son UNA carpeta (futbol/Fondos -> Imagenes/Fondos)
     f1, f2 = (RAIZ / "Imagenes" / "Fondos").resolve(), (RAIZ / "futbol" / "imagenes" / "Fondos").resolve()
     if f1 != f2:

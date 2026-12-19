@@ -138,7 +138,8 @@ class JornadaFutbol:
 
     def opus(self, encargo, motivo):
         self.parte(f"redactor-futbol (Opus): {motivo}")
-        prompt = (f"Eres el agente «redactor-futbol» de Grada 47: lee y sigue .claude/agents/redactor-futbol.md y NORMAS.md. "
+        prompt = (f"Eres el guionista de Grada 47: lee y sigue .claude/agents/guionista.md (oficio, manda en estilo) y "
+                  f".claude/agents/redactor-futbol.md (formato del canal). "
                   f"Fecha {self.fecha}; carpeta dia/{self.f}/. {encargo} Responde en una línea.")
         try:
             r = subprocess.run(["claude", "-p", prompt, "--model", "opus", "--permission-mode", "auto"], cwd=RAIZ,

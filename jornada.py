@@ -51,7 +51,8 @@ class Jornada:
     def claude(self, puesto, encargo, salida, modelo="sonnet", motivo="Gemini no responde"):
         """Respaldo: el agente de Claude de siempre, solo para este puesto."""
         self.parte(f"{puesto}: {motivo}, lo hace Claude")
-        prompt = (f"Eres el agente «{puesto}» de El Hoyformativo: lee y sigue .claude/agents/{puesto}.md. Fecha {self.f}. "
+        guia = " y .claude/agents/guionista.md (oficio del guionista, manda en estilo)" if puesto == "redactor" else ""
+        prompt = (f"Eres el agente «{puesto}» de El Hoyformativo: lee y sigue .claude/agents/{puesto}.md{guia}. Fecha {self.f}. "
                   f"{encargo} Escribe {salida}. Responde en una línea.")
         try:
             subprocess.run(["claude", "-p", prompt, "--model", modelo, "--permission-mode", "auto"], cwd=RAIZ,
@@ -759,23 +760,7 @@ class Jornada:
                      "literales «», en ese orden, cada una con su contexto breve, sin declarar ganador ni valorar quién "
                      "estuvo mejor (NORMAS.md §3).") if mf else ""
             self.claude("redactor", extra.strip() + f" Reescribe SOLO los campos \"ganchos\", \"gancho_elegido\", \"voz\", \"ambiente\", \"quien_citas\", \"golpes\", \"escenas_dato\", \"fondos_tramos\", \"fondo_presentador\", \"portada\", \"portada_estilo\", \"portada_quien\", \"portada_rotulo\", \"portada_fuente\", \"protagonista\", \"nota\" y \"fuentes\" de {j.name} (un Short vertical de "
-                        "25-40 s). Tono Vikingo ácido y desenfadado con coletillas y frases hechas (lee tu agente y "
-                        "NORMAS.md (§4)). Usa SOLO el tema de ESTE Short (su gancho, cita, contexto y réplica); "
-                        "PROHIBIDO colar material de otros Shorts o bloques (bleed). Escribe para el formato PRESENTADOR "
-                        "(NORMAS.md §4 «Escribir para el presentador»: cada cita literal sola, con quién la dice JUSTO antes, "
-                        "y una frase del presentador entre cita y cita). Si tiene réplica, sigue «El Short de cruce modelo» "
-                        "(NORMAS.md §4): frase que lo desata, puente de ≤ 12 palabras, réplica; contexto del presentador "
-                        "entre cruces; remate con pulla fuerte e irónica a quien sale (NORMAS §3, 16-dic-2026); pregunta corta con el nombre; ≤ 45 s (unas 105 palabras con el cierre; 23-nov-2026: la retención cae a la mitad pasados los 45 s). Abre con el gancho literal, sin "
-                        "preguntas en el cuerpo. El gancho se dice UNA SOLA VEZ: ni la entrada ni la cita que viene "
-                        "después lo repiten (si la cita empieza por el gancho, tras él va solo el RESTO de la cita). NADA SE "
-                        "DICE DOS VECES: cada dato, cada cita y cada idea, una sola vez; si la entrada ya lo cuenta, el "
-                        "contexto no lo vuelve a contar, y si la réplica ya está, no se anuncia otra vez. Tampoco repitas "
-                        "muletillas («según él», «lo suyo», «y claro»...) ni uses fórmulas fijas como «Y la explicación es "
-                        "esta»: varía los enlaces. Al terminar, relee el guion entero buscando repeticiones. Nada de «.:» ni «?:», y TERMINA en el remate, que enlaza con la frase del "
-                        "principio y la portada para que al repetirse el Short el final lleve a la primera frase (4-dic-2026: "
-                        "SIN pregunta ni «Te leo en comentarios» en la voz; la pregunta, en el campo «pregunta», va a la "
-                        "descripción). " + GS.REGLA + " ELIGE Y ABRE CON LA FRASE DE MÁS GANCHO: "
-                        "expresión coloquial, metáfora, insulto político o sorpresa (NORMAS.md §4). CONTEXTO EN LOS CRUCES (23-nov-2026, el usuario: «hay frases buenas que, sin contexto, no parecen tener conexión con lo que se está contando»): cada cita tiene que entenderse SOLA para quien no sabe nada de la noticia. Justo antes o justo después, una frase corta dice DE QUÉ habla (el tema concreto: «sobre su voto en blanco», «sobre la censura en Pinto») y, si hace falta, a qué responde. El puente de un cruce puede llevar el tema («Sobre el voto en blanco, Bono le pide:») sin pasar de 12 palabras. Mejor 2-3 citas bien explicadas que 5 sueltas (45 s como mucho); si una frase buena necesita demasiado contexto, cámbiala por otra. Antes de terminar, relee el guion como alguien que no sabe nada: si alguna cita no se entiende, añádele su contexto o quítala. En «ambiente», SOLO sitios relacionados con la política (Senado, Congreso, "
+                        "25-40 s). ESTILO Y OFICIO (19-dic-2026, un solo guionista para los dos canales): sigue .claude/agents/guionista.md (concepto con pulla, arranque con OPINIÓN del presentador y no con una cita, cada cita presentada y explicada, ironía incisiva, remate sin punto final y la autocrítica antes de entregar). Usa SOLO el tema de ESTE Short (prohibido colar material de otros Shorts o bloques); cada cita literal con quién la dice JUSTO antes (formato presentador); nada se dice dos veces; 45 s como mucho (unas 105 palabras). " + GS.REGLA + " En «ambiente», SOLO sitios relacionados con la política (Senado, Congreso, "
                         "Moncloa, palacios de congresos, sedes de partidos, parlamentos, ayuntamientos, ministerios, salas de "
                         "prensa) o paisajes urbanos sobrios; nunca playas, puertos, terrazas ni calles turísticas. No toques "
                         "las citas «» ni los demás campos. En \"quien_citas\" (28-nov-2026: sin él, el político no sale en "
