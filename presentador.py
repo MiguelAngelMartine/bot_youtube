@@ -3018,6 +3018,11 @@ APELLIDOS_COMUNES = APELLIDOS_AMBIGUOS | {"hernandez", "sanchez", "gomez", "diaz
 MENCION_MIN, MENCION_MAX, MENCION_REPITE = 2.5, 4.5, 6.0
 
 
+PALABRAS_COMUNES = {"partido", "gobierno", "junta", "fiscalia", "consejo", "tribunal", "club", "liga", "federacion",
+                    "ministerio", "comite", "audiencia", "policia", "guardia", "ayuntamiento", "congreso", "senado",
+                    "union", "grupo", "equipo", "seleccion", "real", "fuentes", "sede", "presidente", "portavoz"}
+
+
 def _indice_menciones():
     """[(claves, ruta, nombre)]: cómo se nombra en la voz a cada persona con figura. Nombre y apellido siempre; el apellido
     solo si no es común; el nombre de pila solo si es raro («Lamine», «Fermín», «Yeremay»)."""
@@ -3033,7 +3038,9 @@ def _indice_menciones():
             claves = [tuple(toks)] if len(toks) >= 2 else []
             if toks[-1] not in APELLIDOS_COMUNES and len(toks[-1]) >= 4:
                 claves.append((toks[-1],))
-            if len(toks) >= 2 and toks[0] not in NOMBRES_COMUNES and len(toks[0]) >= 4:
+            # 19-dic-2026: «Partido Popular», «Fiscalía General»… no son nombres de pila: con «partido» como clave, cada
+            # vez que la voz decía «partido» salía la figura del PP (y con la biblioteca común, también en Grada 47)
+            if len(toks) >= 2 and toks[0] not in NOMBRES_COMUNES and len(toks[0]) >= 4 and toks[0] not in PALABRAS_COMUNES:
                 claves.append((toks[0],))
             if len(toks) >= 3:
                 claves.append(tuple(toks[-2:]))
