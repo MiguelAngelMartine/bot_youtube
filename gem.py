@@ -109,7 +109,10 @@ VISION_LIBRE = ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free
 # (servicio, dirección, nombre de la clave, modelos): 19-dic-2026, NVIDIA con su propio cupo gratuito
 VISION_SERVICIOS = [("openrouter", "https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY", VISION_LIBRE),
                     ("nvidia", "https://integrate.api.nvidia.com/v1/chat/completions", "NVIDIA_API_KEY",
-                     ["nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"])]
+                     ["nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"]),
+                    # Mistral: entra solo cuando la cuenta tenga activado el plan gratuito «Experiment» (si no, da 402)
+                    ("mistral", "https://api.mistral.ai/v1/chat/completions", "MISTRAL_API_KEY",
+                     ["mistral-medium-latest", "ministral-14b-latest"])]
 
 
 def _clave_openrouter(nombre="OPENROUTER_API_KEY"):
@@ -137,14 +140,17 @@ def _vision_libre(partes, como_json):
         elif "inline_data" in p:
             d = p["inline_data"]
             cont.append({"type": "image_url", "image_url": {"url": f"data:{d['mime_type']};base64,{d['data']}"}})
-    rutas = [(url, k, m) for _, url, nombre, mods in VISION_SERVICIOS if (k := _clave_openrouter(nombre)) for m in mods]
+    rutas = [(s, url, k, m) for s, url, nombre, mods in VISION_SERVICIOS if (k := _clave_openrouter(nombre)) for m in mods]
     if not rutas:
         return None
+    # Mistral quiere la imagen como texto («image_url»: "data:…"), los demás como objeto {"url": …}
+    cont_m = [dict(c, image_url=c["image_url"]["url"]) if c["type"] == "image_url" else c for c in cont]
     for vuelta in range(2):
-        for url, k, modelo in rutas:
+        for serv, url, k, modelo in rutas:
             try:
                 r = requests.post(url, headers={"Authorization": f"Bearer {k}"}, timeout=180,
-                                  json={"model": modelo, "max_tokens": 2000, "messages": [{"role": "user", "content": cont}]})
+                                  json={"model": modelo, "max_tokens": 2000, "messages": [
+                                      {"role": "user", "content": cont_m if serv == "mistral" else cont}]})
                 txt = ((r.json().get("choices") or [{}])[0].get("message") or {}).get("content") or ""
             except (requests.RequestException, ValueError):
                 continue
