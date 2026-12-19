@@ -56,6 +56,10 @@ Puigdemont».) Por defecto te quedas corto: **sube un punto la mala leche de cad
    - **Dicho como si fuera lo más normal**, con una coletilla seca («por la costumbre», «como siempre», «que ya tiene
      práctica»). Ejemplo de oro: «la única duda que queda es si llegará al palco en el asiento delantero o en el
      maletero del coche, por la costumbre».
+   Cierres APROBADOS por el director con este mecanismo (19-dic-2026, Laporta y el homenaje a Puigdemont): «Y si a eso
+   lo llamas exilio, Laporta, a los que se van del bar sin pagar la cuenta habrá que llamarlos refugiados» (le da la
+   vuelta a su propia palabra: huyó, no se exilió) y «Pues normal que os entendáis, Laporta, que él esperó nueve años a
+   que le borraran la causa y tú a que la tuya prescribiera» (los dos se libran de la justicia).
    PROHIBIDO: objetos o detalles decorativos que no llevan ningún juicio (regalos, comida, mapas, estatuas), repetir la
    cita («como corresponde»), resumir el guion. Si el remate no deja al personaje retratado en lo peor que se sabe de él,
    no vale. Cada versión, un remate distinto. Con nexo y sin punto final.
