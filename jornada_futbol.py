@@ -529,7 +529,10 @@ class JornadaFutbol:
         pieza = pieza or f"short_{n}"
         # 30-nov-2026: también los que solo se nombran («menciones»: salen en pantalla cuando el presentador habla de ellos)
         nombres = sorted({*S.get("quien_citas", {}).values(), *(S.get("menciones") or [])})
-        hay = {_n(p.stem) for p in (CATALOGO / "Personajes").rglob("*.png")}
+        # 19-dic-2026 (el usuario: «la biblioteca tiene que ser común para ambos canales»; Puigdemont se creó con IA y ya
+        # estaba en Imagenes/Políticos): antes de gastar OpenAI se mira también la biblioteca de El Hoyformativo
+        hay = {_n(p.stem) for d in (CATALOGO / "Personajes", RAIZ / "Imagenes" / "Políticos") for p in d.rglob("*.png")
+               if "_originales" not in p.parts}
         for q in nombres:
             if len(q.split()) < 2:                     # un club o LaLiga: sin figura (lo lee el presentador)
                 continue

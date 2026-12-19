@@ -182,6 +182,26 @@ def catalogo():
         if toks and len(toks) <= 4:
             pols.setdefault(toks[-1], []).append(p)    # clave = apellido (última palabra del nombre)
             _NOMBRE[p] = toks
+    # 19-dic-2026 (el usuario: «la biblioteca de imágenes tiene que ser común para ambos canales»; en el Short de
+    # Puigdemont se creó con IA una figura que ya estaba en Imagenes/Políticos): si una persona no está en la biblioteca
+    # del canal, se busca en la del otro (sin roles, siluetas ni instituciones, que son de cada canal)
+    for otra in (RAIZ / "Imagenes" / "Políticos", RAIZ / "futbol" / "imagenes" / "Personajes"):
+        if otra.resolve() == (IMG / PERSONAJES).resolve() or not otra.exists():
+            continue
+        for p in sorted(otra.rglob("*.png")):
+            partes = p.relative_to(otra).parts
+            if {"poses", "_originales", "Roles", "Instituciones", "Siluetas"} & set(partes):
+                continue
+            toks = _nombre_archivo(p)
+            if not toks or len(toks) > 4 or any(_NOMBRE.get(r) == toks for r in pols.get(toks[-1], [])):
+                continue                               # el canal ya tiene a esa misma persona: manda la suya
+            try:
+                if not _alfa(Image.open(p)):
+                    continue
+            except Exception:
+                continue
+            pols.setdefault(toks[-1], []).append(p)
+            _NOMBRE[p] = toks
     return fondos, pres, pols
 
 

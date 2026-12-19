@@ -42,7 +42,8 @@
 - **Voz:** `voz.py` (Azure Tristán HD, caché en `cache/voz`, Whisper para tiempos; Orus de Gemini solo para pruebas con `EH_VOZ_GEMINI=1`). Clave con `clave_azure.py`.
 - **Montaje (formato «presentador», SIEMPRE desde el 20-nov-2026):** `presentador.py <fecha> largo|N` con SOLO las imágenes
   de `Imagenes/` (`Fondos`, `Presentador`, `Políticos`; las amplía el usuario; `presentador.py catalogo` las lista; el
-  fondo o el personaje que falte se genera con OpenAI y se guarda ahí, en los dos canales: `imagen_fondo.fondo_catalogo`, `figura_ia`) y
+  biblioteca COMÚN a los dos canales desde el 19-dic-2026: el fondo que falte se genera gratis con Gemini/FLUX,
+  `imagen_fondo.fondo_catalogo`, y el personaje que no esté en ninguna de las dos, con OpenAI solo en Grada 47, `figura_ia`) y
   `musica.py`. Descartado hasta nueva orden: `render_ambiente.py`, `ia_vinetas.py`, `motion_comic.py`,
   `biblioteca_ambiente.py`, `fotos.py`, `biblioteca_fotos.py` (siguen en el repo, sin usarse). Miniatura: `miniatura_auto.py`, `imagen_fondo.py`, `miniatura.py`, `director_arte.py`.
 - **Grada 47 (canal de fútbol, independiente):** cron → `jornada_futbol.sh --si-hora 07` (7:30 Madrid, antes de la jornada de

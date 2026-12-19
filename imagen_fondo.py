@@ -35,6 +35,10 @@ def clave_openai():
 
 
 def _openai(prompt, destino, size="1536x1024"):
+    # 19-dic-2026 (el usuario: «los fondos con medios gratuitos para todos los canales; OpenAI solo se usa en G47 para
+    # crear los personajes que no tengan imagen en la biblioteca»): fondos y miniaturas NUNCA gastan OpenAI (sigue en
+    # Gemini/FLUX). Las figuras las genera figura_ia.genera, que no pasa por aquí.
+    return False
     import base64
     key = clave_openai()                               # 12-dic-2026: solo Grada 47
     if not key:
@@ -56,6 +60,7 @@ def miniatura_openai(gancho, contexto, destino, hueco=False):
     import io
 
     from PIL import Image, ImageOps
+    return False                                       # 18/19-dic-2026: miniaturas sin OpenAI (ver _openai)
     key = clave_openai()                               # 12-dic-2026: solo Grada 47
     if not key:
         return False
