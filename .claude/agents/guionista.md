@@ -60,6 +60,9 @@ Puigdemont».) Por defecto te quedas corto: **sube un punto la mala leche de cad
    lo llamas exilio, Laporta, a los que se van del bar sin pagar la cuenta habrá que llamarlos refugiados» (le da la
    vuelta a su propia palabra: huyó, no se exilió) y «Pues normal que os entendáis, Laporta, que él esperó nueve años a
    que le borraran la causa y tú a que la tuya prescribiera» (los dos se libran de la justicia).
+   Otro aprobado (19-dic-2026, «¿Es el Barça un club político?»): «Así que el Barça cambia de presidente pero nunca de
+   partido, y lo del palco no es un homenaje, Laporta, es un mitin con césped, solo que esta vez la campaña te la pagan
+   los socios» (el juicio: usa el club para su política con el dinero de otros).
    PROHIBIDO: objetos o detalles decorativos que no llevan ningún juicio (regalos, comida, mapas, estatuas), repetir la
    cita («como corresponde»), resumir el guion. Si el remate no deja al personaje retratado en lo peor que se sabe de él,
    no vale. Cada versión, un remate distinto. Con nexo y sin punto final.
