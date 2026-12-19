@@ -102,12 +102,70 @@ def pide(partes, como_json=False, temperatura=0.2, pensar="low", limite_s=None, 
 POOL = Path.home() / ".local" / "bin" / "freellmpool"
 
 
+VISION_LIBRE = ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-26b-a4b-it:free",
+                "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"]
+
+
+def _clave_openrouter():
+    """La clave que el usuario dio de alta en freellmpool (19-dic-2026); se lee sin mostrarla."""
+    import os
+    import re
+    if os.environ.get("OPENROUTER_API_KEY"):
+        return os.environ["OPENROUTER_API_KEY"]
+    try:
+        m = re.search(r'^OPENROUTER_API_KEY\s*=\s*"([^"]+)"', (Path.home() / ".config" / "freellmpool" / "config.toml")
+                      .read_text(encoding="utf-8"), re.M)
+        return m.group(1) if m else None
+    except OSError:
+        return None
+
+
+def _vision_libre(partes, como_json):
+    """19-dic-2026 (auditoría: sin Gemini, la revisión de fotogramas se quedaba sin hacer): las mismas partes (texto e
+    imágenes) a los modelos de visión gratuitos de OpenRouter, uno tras otro. None si ninguno responde."""
+    import re
+    k = _clave_openrouter()
+    if not k:
+        return None
+    cont = []
+    for p in partes:
+        if "text" in p:
+            cont.append({"type": "text", "text": p["text"] + ("\n\nResponde SOLO con JSON válido." if como_json else "")})
+        elif "inline_data" in p:
+            d = p["inline_data"]
+            cont.append({"type": "image_url", "image_url": {"url": f"data:{d['mime_type']};base64,{d['data']}"}})
+    for vuelta in range(2):
+        for modelo in VISION_LIBRE:
+            try:
+                r = requests.post("https://openrouter.ai/api/v1/chat/completions", headers={"Authorization": f"Bearer {k}"},
+                                  json={"model": modelo, "messages": [{"role": "user", "content": cont}]}, timeout=180)
+                txt = ((r.json().get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+            except (requests.RequestException, ValueError):
+                continue
+            if not txt.strip():
+                continue
+            print(f"  (visión gratuita: {modelo})", file=sys.stderr)
+            if not como_json:
+                return txt.strip()
+            m = re.search(r"[\[{].*[\]}]", txt, re.S)
+            try:
+                return json.loads(m.group(0)) if m else None
+            except ValueError:
+                continue
+        time.sleep(20)
+    return None
+
+
 def _pool(partes, como_json, temperatura):
     """10-nov-2026 (petición del usuario: ahorrar créditos de Claude): si Gemini no responde, el trabajo de texto pasa
     a freellmpool (proveedores gratuitos con relevo automático, routing «quality»; instalado con `uv tool install`
     porque pide Python ≥ 3.11). Solo texto: con imágenes no (sus modelos gratuitos no las ven bien). Si tampoco
     responde, None y lo hace el agente de Claude, como antes. El material es público (noticias), sin secretos."""
     import subprocess
+    if any("text" not in p for p in partes):         # 19-dic-2026: con imágenes, modelos de visión gratuitos de OpenRouter
+        r = _vision_libre(partes, como_json)
+        if r is not None:
+            return r
     if not POOL.exists() or any("text" not in p for p in partes):
         print("  (Gemini saturado: se pasa el trabajo a Claude)", file=sys.stderr)
         return None
