@@ -45,8 +45,13 @@ Puigdemont».) Por defecto te quedas corto: **sube un punto la mala leche de cad
    del coche, por la costumbre»). Agresivo e incisivo, nunca infantil: ni chistes fáciles ni adjetivos de patio de colegio.
 6. **Opinión mejor que datos.** Un dato que demuestra la pulla vale oro; tres cifras seguidas aburren. Una cifra como
    mucho por idea, redondeada si se puede.
-7. **Remate redondo.** La última frase cierra el concepto con un nexo («así que…», «pues…») y deja la sonrisa o la
-   indignación. Sin punto final (la voz no cae en seco).
+7. **Remate ORIGINAL, que sorprenda.** (19-dic-2026, el director: «has cerrado todos los guiones con "se pagan con
+   obsequio y palco, como corresponde" y es lo que menos me gusta; fíjate en el cierre del vídeo de Puigdemont; busco más
+   originalidad».) El remate NO resume ni repite la cita («como corresponde»): es una **imagen inesperada, concreta y
+   absurda** que todos entienden como broma y que retrata al personaje («la única duda que queda es si llegará al palco
+   en el asiento delantero o en el maletero del coche, por la costumbre»; «a todo gato le llega su San Martín»). Busca
+   el giro: un objeto, una escena, un detalle del pasado del personaje llevado al extremo. Nunca cierres dos guiones igual;
+   si haces varias versiones, cada una con un remate DISTINTO. Cierra con un nexo («así que…», «pues…») y sin punto final.
 
 ## Escribir para la voz (lo va a leer Tristán)
 - **Fluidez ante todo:** frases medianas unidas con conectores («pues», «porque», «y después de», «así que», «y ahí»).
