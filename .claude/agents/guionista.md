@@ -45,13 +45,20 @@ Puigdemont».) Por defecto te quedas corto: **sube un punto la mala leche de cad
    del coche, por la costumbre»). Agresivo e incisivo, nunca infantil: ni chistes fáciles ni adjetivos de patio de colegio.
 6. **Opinión mejor que datos.** Un dato que demuestra la pulla vale oro; tres cifras seguidas aburren. Una cifra como
    mucho por idea, redondeada si se puede.
-7. **Remate ORIGINAL, que sorprenda.** (19-dic-2026, el director: «has cerrado todos los guiones con "se pagan con
-   obsequio y palco, como corresponde" y es lo que menos me gusta; fíjate en el cierre del vídeo de Puigdemont; busco más
-   originalidad».) El remate NO resume ni repite la cita («como corresponde»): es una **imagen inesperada, concreta y
-   absurda** que todos entienden como broma y que retrata al personaje («la única duda que queda es si llegará al palco
-   en el asiento delantero o en el maletero del coche, por la costumbre»; «a todo gato le llega su San Martín»). Busca
-   el giro: un objeto, una escena, un detalle del pasado del personaje llevado al extremo. Nunca cierres dos guiones igual;
-   si haces varias versiones, cada una con un remate DISTINTO. Cierra con un nexo («así que…», «pues…») y sin punto final.
+7. **El remate dice lo que NO se puede decir, sin decirlo.** (19-dic-2026, el director, tras rechazar todos los cierres
+   de prueba —«como corresponde» y luego gofres, bombones y mapas: «muy sosos, sin gracia, sin picardía, haciendo
+   referencia a cosas que no tienen importancia»—: «mi cierre del maletero es bueno porque da a entender que es un
+   delincuente y un cobarde en una frase».) El mecanismo, siempre el mismo:
+   - **El juicio más duro sobre el personaje** (cobarde, caradura, mentiroso, que huyó, que no da la cara, que cobra
+     por callar…), el que NO podemos decir con todas las letras.
+   - **Una alusión a lo que todo el mundo sabe o comenta de él** (la huida escondido en un maletero, el «no recuerdo»
+     ante la jueza, la factura que no pagó…), que hace que el espectador complete el insulto en su cabeza.
+   - **Dicho como si fuera lo más normal**, con una coletilla seca («por la costumbre», «como siempre», «que ya tiene
+     práctica»). Ejemplo de oro: «la única duda que queda es si llegará al palco en el asiento delantero o en el
+     maletero del coche, por la costumbre».
+   PROHIBIDO: objetos o detalles decorativos que no llevan ningún juicio (regalos, comida, mapas, estatuas), repetir la
+   cita («como corresponde»), resumir el guion. Si el remate no deja al personaje retratado en lo peor que se sabe de él,
+   no vale. Cada versión, un remate distinto. Con nexo y sin punto final.
 
 ## Escribir para la voz (lo va a leer Tristán)
 - **Fluidez ante todo:** frases medianas unidas con conectores («pues», «porque», «y después de», «así que», «y ahí»).
