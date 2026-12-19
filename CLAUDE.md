@@ -5,6 +5,8 @@
   monetización, derechos y proceso. Léela antes de trabajar en guiones, imágenes o vídeos. La siguen igual Claude, los agentes
   de `.claude/agents/` (cada uno lo dice en su cabecera), Gemini/freellmpool (`agente_gemini.COMUNES`, `jornada.comunes`) y
   los scripts. Si algo la contradice, manda `NORMAS.md`.
+- **Todo cambio es para TODOS los canales salvo que el usuario diga lo contrario** (19-dic-2026): se aplica a la vez en El
+  Hoyformativo y Grada 47 (`jornada.py` y `jornada_futbol.py`, `redactor` y `redactor-futbol`).
 - **Cada decisión nueva del usuario se escribe en `NORMAS.md` en el mismo cambio** (y su fecha de «Última actualización»),
   sustituyendo lo que quede viejo, y se revisa que ningún agente ni prompt diga lo contrario. Si conviene dejar constancia del
   porqué, una línea con la fecha en `oficina/HISTORIAL_DECISIONES.md` (historia, no normas). Nunca se vuelven a crear guías

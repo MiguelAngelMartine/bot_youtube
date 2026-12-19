@@ -750,6 +750,19 @@ class JornadaFutbol:
             if oro and intento == 0:                  # se pide corregir; si en la 2.ª vuelta falta, se monta igual
                 fallos += oro
             palabras = len(texto.split())
+            # 19-dic-2026 (auditoría; normas comunes a los dos canales): el largo dura 2:00 como mucho, 270-300 palabras
+            # con la despedida, igual que en El Hoyformativo (salía con 353-380 y muy cargado de datos)
+            suaves = []                               # se piden en la 1.ª vuelta; en la 2.ª no descartan el largo
+            if palabras > 315:
+                suaves.append(f"el largo tiene {palabras} palabras y debe tener 270-300 con la despedida (2:00 como "
+                              "mucho): quita datos secundarios, cifras de más y, si hace falta, la polémica menos fuerte "
+                              "(mejor 3 bien contadas que 4 apretadas); nunca las citas ni los conectores")
+            elif palabras < 200:
+                suaves.append(f"el largo tiene solo {palabras} palabras (270-300 con la despedida)")
+            if intento == 0:
+                fallos += suaves
+            elif suaves:
+                self.parte(f"largo: AVISO, {suaves[0][:120]}")
             if not fallos:
                 self.parte(f"largo: guion listo ({palabras} palabras, {len(E['secciones']) - 2} polémicas)")
                 return True

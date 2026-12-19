@@ -92,10 +92,55 @@ def _cara(im):
     return grandes[0][2] / bgr.shape[1]
 
 
-def busca_fotos(nombre, n=2, contexto=""):
+def _fotos_noticias(nombre, fecha, maximo=6):
+    """19-dic-2026 (auditoría: Bing ya no da fotos útiles desde el servidor): la imagen principal (og:image) de las
+    noticias del día que nombran a la persona; en una noticia sobre alguien suele ser su cara. Los dos canales."""
+    if not fecha:
+        return []
+    ape = _n(nombre.split()[-1])
+    urls = []
+    for f in sorted((RAIZ / "dia").glob(f"{fecha}*/articulos/*.txt")):
+        try:
+            txt = f.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        m = re.search(r"^ENLACE:\s*(\S+)", txt, re.M)
+        tit = re.search(r"^TITULAR:\s*(.+)$", txt, re.M)
+        # SOLO si sale en el TITULAR: en una noticia sobre otro, la foto principal sería la cara del otro
+        if m and tit and ape in _n(tit.group(1)).split():
+            urls.append(m.group(1))
+    fotos = []
+    for u in list(dict.fromkeys(urls))[:maximo * 2]:
+        try:
+            h = requests.get(u, headers=UA, timeout=20).text
+            m = re.search(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)', h) or \
+                re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image', h)
+            if m:
+                fotos.append(html.unescape(m.group(1)))
+        except requests.RequestException:
+            continue
+        if len(fotos) >= maximo:
+            break
+    return fotos
+
+
+def busca_fotos(nombre, n=2, contexto="", fecha=None):
     """Fotos reales de la persona (PIL), las de cara más grande primero."""
     ape = _n(nombre.split()[-1])
     vistos, buenas = set(), []
+    for url in _fotos_noticias(nombre, fecha):           # 19-dic-2026: primero, las fotos de las noticias del día
+        if url in vistos:
+            continue
+        vistos.add(url)
+        try:
+            im = Image.open(io.BytesIO(requests.get(url, headers=UA, timeout=20).content)).convert("RGB")
+        except Exception:
+            continue
+        c = _cara(im) if min(im.size) >= 300 else None
+        if c and c >= 0.04:                             # una sola cara clara (si salen varias, no vale: ¿cuál es?)
+            buenas.append((c, url, im))
+        if len(buenas) >= n:
+            break
     # 29-nov-2026: Bing devuelve poco con una sola consulta (Soto Grado, Figueroa, José Ángel Sánchez): varias consultas
     partes = nombre.split()
     qs = [nombre, f"{nombre} {contexto}".strip(), f"{' '.join(partes[1:])} {contexto}".strip(), f"{nombre} foto"]
@@ -218,7 +263,7 @@ def crea(nombre, cat=None, fecha=None, contexto="", ropa=None):
         return destino
     entrada = {"fecha": hoy, "catalogo": str(cat.relative_to(RAIZ)) if cat.is_relative_to(RAIZ) else str(cat)}
     try:
-        fotos = busca_fotos(nombre, 2, contexto)
+        fotos = busca_fotos(nombre, 2, contexto, fecha=fecha or hoy)
         entrada["fotos"] = [u for u, _ in fotos]
         if not fotos:
             raise RuntimeError("no encuentro fotos con su cara clara")

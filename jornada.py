@@ -285,6 +285,20 @@ class Jornada:
                 self.claude("redactor", f"Corrige {que} en {sal.name}: {problemas}",
                             sal.relative_to(RAIZ), modelo="opus", motivo=f"corrección de calidad del guion (bloque {nn}, Opus)")
 
+    def _citas_literales(self, nombres):
+        """Citas «» de los bloques que están LETRA A LETRA en las noticias del día (comprobación del programa)."""
+        try:
+            import prechequeo as PQ
+            base = PQ._fuentes(self.f)
+            out = []
+            for n in nombres:
+                b = self.json(self.dia / "bloques" / f"{n}.json") or {}
+                txt = " ".join(p.get("di", "") for p in b.get("pasos", []))
+                out += [c for c in re.findall(r"«([^»]{8,})»", txt) if PQ._n(c) in base]
+            return list(dict.fromkeys(out))
+        except Exception:
+            return []
+
     def mesa(self):
         if (self.dia / "revision" / "mesa_hecha").exists():
             return True
@@ -304,10 +318,15 @@ class Jornada:
         for vuelta in (1, 2):
             from concurrent.futures import ThreadPoolExecutor
 
+            literales = self._citas_literales(pendientes)
+
             def revisa(item, vuelta=vuelta, pendientes=pendientes):
                 puesto, nom = item
                 self.puesto(puesto, f"Revisa los bloques {', '.join(pendientes)} (vuelta {vuelta}). Una sección por bloque "
-                            f"«## Bloque NN» con APTO o CORREGIR, y cada problema con la frase exacta y el cambio.",
+                            f"«## Bloque NN» con APTO o CORREGIR, y cada problema con la frase exacta y el cambio."
+                            + (f" Estas citas ya las ha comprobado el programa LETRA A LETRA en las noticias (un trozo "
+                               f"exacto de una frase más larga también es literal): NO las marques por literalidad: "
+                               f"{' | '.join(literales)[:3000]}" if literales else ""),
                             [self.dia / "bloques" / f"{n}.json" for n in pendientes] + dossieres + verif +
                             [self.dia / "escaleta.json", *self.comunes()],
                             self.dia / "revision" / nom, "md")
@@ -322,20 +341,28 @@ class Jornada:
                         corregir.append(n)
                         break
             self.parte(f"mesa vuelta {vuelta}: CORREGIR en {', '.join(corregir) or 'ninguno'}")
-            for n in corregir:                          # el redactor aplica lo que piden las revisiones
+            # 19-dic-2026 (auditoría): las correcciones las aplica el guionista (Opus, NORMAS: el guion lo escribe SIEMPRE
+            # Opus), los bloques a la vez. Antes las aplicaba Gemini, no las cerraba y el bloque volvía a CORREGIR.
+            def aplica(n, revisores=tuple(revs.values())):
                 sal = self.dia / "bloques" / f"{n}.json"
-                b = next((x for x in e["bloques"] if f"{x['n']:02d}" == n), None)
-                self.puesto("redactor", f"Bloque {n}: aplica las correcciones de las revisiones (solo lo que piden).",
-                            [sal, *[self.dia / "revision" / v for v in revs.values()], *(self._dossier(b["id"]) if b else []),
-                             *self.comunes()], sal, valida=lambda r: isinstance(r, dict) and r.get("pasos"))
+                self.claude("redactor", f"Bloque {n}: aplica SOLO las correcciones que piden las revisiones de su sección "
+                            f"«Bloque {n}» en dia/{self.f}/revision/ ({', '.join(revisores)}), con su dossier en "
+                            f"dia/{self.f}/dossier/; sin aplanar el tono (NORMAS §3) y con las citas «» letra a letra como en "
+                            "las noticias (si una cita no se puede dejar literal, quítala y reescribe el puente).",
+                            sal.relative_to(RAIZ), modelo="opus", motivo=f"correcciones de la mesa, bloque {n}")
+            if corregir and vuelta == 1:
+                with ThreadPoolExecutor(3) as ex:
+                    list(ex.map(aplica, corregir))
             if not corregir:
                 break
-            if vuelta == 2:                             # 10-nov (calidad): lo que Gemini no ha cerrado, Claude
-                for n in corregir:
+            if vuelta == 2:                             # 10-nov (calidad): lo que no se ha cerrado, Claude; 19-dic: a la vez
+                def cierra(n):
                     self.claude("verificador", f"Bloque {n}: revísalo contra su dossier y las noticias y, si hay errores, "
                                 f"corrígelos tú directamente en bloques/{n}.json (también los de revision/).",
                                 (self.dia / "bloques" / f"{n}.json").relative_to(RAIZ),
                                 motivo=f"bloque {n} sigue en CORREGIR tras dos vueltas")
+                with ThreadPoolExecutor(3) as ex:
+                    list(ex.map(cierra, corregir))
             pendientes = corregir
         (self.dia / "revision" / "mesa_hecha").touch()
         return True
@@ -608,7 +635,8 @@ class Jornada:
                    "escenas vacías o negras, un personaje o el presentador con la cabeza cortada por el borde de arriba o pisando el "
                    "rótulo superior (o cortado por un lateral más allá del brazo), letras inventadas en las ilustraciones, una foto que claramente no corresponde al "
                    "nombre que la acompaña (p. ej., una multitud o un objeto en un retrato), subtítulos ilegibles. Responde JSON: "
-                   "{\"veredicto\": \"APTO\"|\"CORREGIR\", \"problemas\": [\"hoja N: ...\"]}"}]
+                   "{\"veredicto\": \"APTO\"|\"CORREGIR\", \"problemas\": [\"hoja N: ...\"]}. Los recuadros GRISES con «FIN» "
+                   "son relleno de la hoja, no escenas: no cuentan."}]
         for h in hojas:
             partes += [{"text": h.name}, gem.imagen(Image.open(h), 1600)]
         r = gem.pide(partes, como_json=True) or {}

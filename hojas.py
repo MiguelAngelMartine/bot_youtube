@@ -26,7 +26,11 @@ def hojas(fecha, cada=12, por_hoja=9, ancho=480):
     fps = cap.get(cv2.CAP_PROP_FPS) or 30
     dur = (cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0) / fps
     alto = int(ancho * 9 / 16)
-    tiempos = [t for t in range(3, int(dur), cada)]
+    # 19-dic-2026 (auditoría): los huecos de la última fila se rellenaban de NEGRO y Gemini veía «escenas negras»: CORREGIR
+    # falso casi a diario, con control de calidad y montador de Claude y a veces otro render. Ahora los fotogramas se
+    # reparten por igual en filas completas (múltiplo de 3) y, si sobra hueco, va gris con «FIN».
+    n_ = max(3, -(-len(range(3, int(dur), cada)) // 3) * 3)
+    tiempos = [3 + k * (max(dur - 4, 1)) / max(n_ - 1, 1) for k in range(n_)]
     fr = []
     for t in tiempos:
         cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
@@ -36,7 +40,9 @@ def hojas(fecha, cada=12, por_hoja=9, ancho=480):
     n = 0
     for i in range(0, len(fr), por_hoja):
         grupo = fr[i:i + por_hoja]
-        filas = [np.hstack(grupo[j:j + 3] + [np.zeros_like(grupo[0])] * (3 - len(grupo[j:j + 3])))
+        relleno = np.full_like(grupo[0], 128)
+        cv2.putText(relleno, "FIN", (ancho // 2 - 40, alto // 2 + 15), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (200, 200, 200), 3)
+        filas = [np.hstack(grupo[j:j + 3] + [relleno] * (3 - len(grupo[j:j + 3])))
                  for j in range(0, len(grupo), 3)]
         n += 1
         cv2.imwrite(str(cal / f"hoja_{n:02d}.png"), np.vstack(filas))

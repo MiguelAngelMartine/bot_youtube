@@ -22,8 +22,11 @@ REGLA = (
     "TRES GANCHOS (17-dic-2026, NORMAS §4 «Tres ganchos por Short»; retención real: en el gancho se va 4,3 puntos/s y en "
     "las citas 0,9). Antes de escribir la voz, escribe en \"ganchos\" TRES aperturas DISTINTAS para los primeros 3 s: "
     "[{\"texto\": \"la primera frase tal cual se dirá (como mucho 18 palabras hasta el primer punto)\", \"tipo\": "
-    "\"cita|choque|cifra\", \"por_que\": \"por qué retiene, en 6-12 palabras\"}]. Cada una dice el CHOQUE y deja claro de "
-    "qué va sin explicarlo todo: «cita» = la frase literal más fuerte seguida, en la MISMA frase, de quién la dice y "
+    "\"opinion|choque|cifra|cita\", \"por_que\": \"por qué retiene, en 6-12 palabras\"}]. Cada una dice el CHOQUE y deja "
+    "claro de qué va sin explicarlo todo. LA MEJOR APERTURA (19-dic-2026, el usuario, Short de Cancelo: «una opinión que "
+    "genera expectación y no suena a cita literal»): «opinion» = un comentario irónico del presentador que anuncia el "
+    "choque y crea expectación («Ocho campeones del mundo no merecieron un homenaje en el Camp Nou. Puigdemont, sí»); "
+    "al menos UNO de los tres es «opinion» y es el que se elige salvo que otro sea claramente más fuerte. «cita» = la frase literal más fuerte seguida, en la MISMA frase, de quién la dice y "
     "contra qué/quién («…», le suelta Rufián a Sánchez en pleno Congreso); «choque» = el contraste en una frase "
     "(promesa contra realidad, lo que dijo antes contra lo de hoy); «cifra» = el dato que escandaliza con su "
     "protagonista. PROHIBIDO: una cita sin saber de qué va (críptica), empezar explicando el contexto, empezar por un "
@@ -57,12 +60,14 @@ def revisa(S: dict) -> list[str]:
     textos = [_n(x["texto"]) for x in g]
     if len(set(textos)) < 3:
         fallos.append("los tres ganchos no son distintos")
-    for i, x in enumerate(g):
-        pal = len(_n(_primera_frase(x["texto"])).split())
-        if pal > MAX_PALABRAS:
-            fallos.append(f"el gancho {i} tiene {pal} palabras hasta el primer punto (como mucho {MAX_PALABRAS}: ~3 s)")
-        if "?" in x["texto"] or "¿" in x["texto"]:
-            fallos.append(f"el gancho {i} es una pregunta")
+    # 19-dic-2026 (auditoría): solo el ELEGIDO abre el vídeo; si fallaba uno descartado se repetía el paso entero (Opus)
+    x = g[k]
+    pal = len(_n(_primera_frase(x["texto"])).split())
+    if pal > MAX_PALABRAS:
+        fallos.append(f"el gancho elegido ({k}) tiene {pal} palabras hasta el primer punto (como mucho {MAX_PALABRAS}: "
+                      f"~3 s): «{x['texto'][:120]}»; acórtalo o pon un punto antes")
+    if "?" in x["texto"] or "¿" in x["texto"]:
+        fallos.append(f"el gancho elegido ({k}) es una pregunta")
     voz = _n(S.get("voz", ""))
     if textos[k] and not voz.startswith(textos[k]):
         fallos.append(f"la «voz» no abre LETRA A LETRA con el gancho elegido ({k}): «{g[k]['texto'][:80]}»")
