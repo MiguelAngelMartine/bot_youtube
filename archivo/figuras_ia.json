@@ -266,5 +266,879 @@
   ],
   "estado": "hecha",
   "figura": "futbol/imagenes/Personajes/IA/EduardoIturraldeGonzález.png"
+ },
+ "Antonio Garamendi": {
+  "fecha": "2026-12-02",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://publica.fundacioncontemporanea.com/wp-content/uploads/2025/12/Antonio_Garamendi_1080x1080.png",
+   "https://a1.elespanol.com/cronicaglobal/2015/03/28/business/business_21507990_375512_1024x576.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/AntonioGaramendi.png"
+ },
+ "Carlos Quero": {
+  "fecha": "2026-12-02",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Sergio Gutiérrez": {
+  "fecha": "2026-12-02",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://palabrasclaras.mx/wp-content/uploads/2022/06/Sergio-Gutierrez1.jpg",
+   "https://www.puntoporpunto.com/web/wp-content/uploads/2022/06/SERGIO-GUTIERREZ.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/SergioGutiérrez.png"
+ },
+ "María Chivite": {
+  "fecha": "2026-12-02",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://sta.articulo14.es/main-files/uploads/2025/09/maria-chivite.jpg",
+   "https://image.ondacero.es/clipping/cmsimages01/2024/12/30/4CD7675A-7628-4514-ACAF-00C8B370FEF7/chivite_69.jpg?crop=7329,4123,x0,y337&width=1280&height=720&optimize=low&format=jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/MaríaChivite.png"
+ },
+ "Eneko Andueza": {
+  "fecha": "2026-12-02",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://www.socialistasvascos.com/imagenes/noticias/eneko_andueza.jpg",
+   "https://www.socialistasvascos.com/imagenes/noticias/Imagen-de-WhatsApp-2023-12-31-a-las-16.11.56_3ae36f89.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/EnekoAndueza.png"
+ },
+ "Emiliano García-Page": {
+  "fecha": "2026-12-02",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://static.grupojoly.com/clip/01373f5c-a626-48d3-82d8-fbc48971cfad_source-aspect-ratio_1600w_0.jpg",
+   "https://objetos-xlk.estaticos-marca.com/uploads/2026/05/16/6a08838524b83.jpeg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/EmilianoGarcíaPage.png"
+ },
+ "La Galerna": {
+  "fecha": "2026-12-02",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Diego Pablo Simeone": {
+  "fecha": "2026-12-03",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/9/9b/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Diego_Simeone_-_240422_192621-2_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/9/9b/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Diego_Simeone_-_240422_192621-2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/DiegoPabloSimeone.png"
+ },
+ "Fernando Grande-Marlaska": {
+  "fecha": "2026-12-03",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/46/Fernando_Grande-Marlaska_2023_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/4/46/Fernando_Grande-Marlaska_2023_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/FernandoGrandeMarlaska.png"
+ },
+ "Partido Popular": {
+  "fecha": "2026-12-03",
+  "estado": "borrada",
+  "motivo": "no es una persona (19/20-dic-2026, el usuario: un club sale con su escudo; nunca personajes inventados)"
+ },
+ "Quique Sánchez Flores": {
+  "fecha": "2026-12-04",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://s3.ppllstatics.com/lagacetadesalamanca/www/multimedia/gente-estilo/2026/12/01/quique-k0CH-U40651841282qcC-1200x840@Gaceta Salamanca.jpg",
+   "https://s1.abcstatics.com/abc/www/multimedia/deportes/futbol/2026/11/29/VIDEO-quique-snchez-flores-ltimo.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/QuiqueSánchezFlores.png"
+ },
+ "Óscar López": {
+  "fecha": "2026-12-17",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Juan Lobato": {
+  "fecha": "2026-12-04",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a4/Juan_Lobato_2022_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Juan_Lobato_Gandarias.jpg/3840px-Juan_Lobato_Gandarias.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/JuanLobato.png"
+ },
+ "Sílvia Orriols": {
+  "fecha": "2026-12-04",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://images.ecestaticos.com/YPprayzr4gdMQEm38ydfu-GL_p8=/0x0:2272x1515/1440x1080/filters:fill(white):format(jpg)/f.elconfidencial.com%2Foriginal%2F355%2F5bd%2F394%2F3555bd3940d171a4772c5e3bebfa2a55.jpg",
+   "https://estaticos-cdn.prensaiberica.es/clip/dddd598c-f283-4994-9e2c-567f4642432a_16-9-discover-aspect-ratio_default_0.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/SílviaOrriols.png"
+ },
+ "Anderson Luís de Souza": {
+  "fecha": "2026-12-04",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/fa/Deco_com_o_Fluminense_em_2013_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/AndersonLuísDeSouza.png"
+ },
+ "Claudio Giráldez": {
+  "fecha": "2026-12-05",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Carlos del Cerro Grande": {
+  "fecha": "2026-12-06",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/e/e9/2020-03-10_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League_Achtelfinale%2C_RB_Leipzig_-_Tottenham_Hotspur_1DX_3658_by_Stepro.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/CarlosDelCerroGrande.png"
+ },
+ "Gabriel Jesus": {
+  "fecha": "2026-12-06",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://assets.goal.com/images/v3/getty-2192877542/crop/MM5DENRUGA5DCNBYGU5G433XMU5DSNJVHIYTSNY=/GettyImages-2192877542.jpg?auto=webp&format=pjpg&width=3840&quality=60",
+   "https://www.planetsport.com/image-library/og/1600/a/arsenals-gabriel-jesus-october-2022.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/GabrielJesus.png"
+ },
+ "Karim Adeyemi": {
+  "fecha": "2026-12-06",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://c8.alamy.com/comp/2Y88RE2/dortmund-germany-1-october-2024-karim-adeyemi-of-borussia-dortmund-during-the-champions-league-md2-game-between-borussia-dortmund-vs-celtic-at-signal-luna-park-dortmund-germany-credit-ulrik-pedersenalamy-2Y88RE2.jpg",
+   "https://c8.alamy.com/comp/2RWJ17G/paris-france-september-19-karim-adeyemi-borussia-dortmund-looks-on-during-the-uefa-champions-league-20232024-group-f-match-of-paris-saint-ger-2RWJ17G.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/KarimAdeyemi.png"
+ },
+ "Marcos Alonso": {
+  "fecha": "2026-12-06",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Sebastián Cáceres": {
+  "fecha": "2026-12-06",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Francina Armengol": {
+  "fecha": "2026-12-06",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://www.mallorcadiario.com/wp-content/uploads/2026/12/francina-armengol-fondo-rojo.jpg",
+   "https://fotografias.antena3.com/clipping/cmsimages02/2026/11/28/76AAB086-BFA1-47D5-8F4E-A41710B4ADB5/177.jpg?crop=3719"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/FrancinaArmengol.png"
+ },
+ "Gobierno en funciones": {
+  "fecha": "2026-12-06",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Marta Varela": {
+  "fecha": "2026-12-06",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Víctor García Verdura": {
+  "fecha": "2026-12-07",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://lagrada.org/wp-content/uploads/2025/10/arbitro-atletic-lleida-espanyol-victor-garcia-verdura.jpg",
+   "https://esportiumaresme.cat/wp-content/uploads/2023/12/esportiu_maresme_desembre_2023-9.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Tomás Roncero": {
+  "fecha": "2026-12-07",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/f6/Tom%C3%A1s_Roncero_2015_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f6/Tom%C3%A1s_Roncero_2015_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Sabrina Moh": {
+  "fecha": "2026-12-07",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://www.democrata.es/uploads/s1/36/56/68/2/fotonoticia-20261204140012-1920_26_1200x900.jpeg",
+   "https://melillahoy.es/wp-content/uploads/2018/06/melillahoy.cibeles.net_fotos_2105_sab.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Ignacio de Hoces": {
+  "fecha": "2026-12-07",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Maribel Vaquero": {
+  "fecha": "2026-12-07",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/aa/Mar%C3%ADa_Isabel_Vaquero_Montero.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "David Jorquera": {
+  "fecha": "2026-12-08",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Miguel Ángel Galán": {
+  "fecha": "2026-12-08",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Jordi Sevilla": {
+  "fecha": "2026-12-08",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://estaticosgn-cdn.deia.eus/clip/712815bd-b1a6-4179-bf00-82c03784b2b7_16-9-aspect-ratio_default_0.jpg",
+   "https://estaticosgn-cdn.deia.eus/clip/390665af-983e-4414-ba34-8165dbf163aa_16-9-discover-aspect-ratio_default_0.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Fuentes de Moncloa": {
+  "fecha": "2026-12-15",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Antonio Romero": {
+  "fecha": "2026-12-09",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Jesús Manuel Villegas": {
+  "fecha": "2026-12-09",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://porunajustacausa.es/wp-content/uploads/jmvillegas-photo.webp",
+   "https://oiryver.com/wp-content/uploads/2025/01/El-Editorial-de-Tiempo-de-Ley_Jesus-Manuel-Villegas.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Ibón Domínguez": {
+  "fecha": "2026-12-09",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Alberto Nadal": {
+  "fecha": "2026-12-09",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://pbs.twimg.com/profile_images/1968682231284559872/rB74P15R_400x400.jpg",
+   "https://img.europapress.es/fotoweb/fotonoticia_20260323080747_690.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Riduan Moh": {
+  "fecha": "2026-12-09",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://elfarodemelilla.es/wp-content/uploads/2026/12/d96fc021897f3d5fa69df866acffd6db7b8df7faw-e1796303380153-elfaro.jpg",
+   "https://agrupacionespsoe.es/melilla/wp-content/uploads/sites/120/2025/04/08_04_2025_RMoh_1-scaled.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Ainhoa García": {
+  "fecha": "2026-12-14",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Jon Uriarte": {
+  "fecha": "2026-12-10",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/64/Volleyball_Iran-Australia_%28May_2014%29-7.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/6/64/Volleyball_Iran-Australia_%28May_2014%29-7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Roberto Morales": {
+  "fecha": "2026-12-10",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Susana Guasch": {
+  "fecha": "2026-12-10",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Thibaut Courtois": {
+  "fecha": "2026-12-10",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://fotografias-2.larazon.es/clipping/cmsimages02/2026/11/11/729EF560-9DF5-4D07-8041-3CB65BD05776/98.jpg?crop=4000,2251,x0,y208&width=1900&height=1069&optimize=low&format=webply",
+   "https://d26m4ikkajfmz.cloudfront.net/wp-content/uploads/2026/03/Courtois-696x406.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Elma Saiz": {
+  "fecha": "2026-12-10",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://objetos-xlk.estaticos-marca.com/uploads/2026/12/06/6b15a74cce68b.jpeg",
+   "https://img.europapress.es/fotoweb/fotonoticia_20261130171418_690.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Emilio Delgado": {
+  "fecha": "2026-12-10",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://ntvb.tmsimg.com/assets/assets/136854_v9_ba.jpg",
+   "https://m.media-amazon.com/images/M/MV5BN2U2ODM5ZmQtZjRlYS00YWFlLTliOGUtMjM0YTM0ZDFmZTcyXkEyXkFqcGc@._V1_CR120,1,249,373_FMjpg_UX1000_.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Santiago Pedraz": {
+  "fecha": "2026-12-11",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://i.headtopics.com/images/2026/12/10/eldiarioes/el-juez-santiago-pedraz-defiende-el-informe-de-la--el-juez-santiago-pedraz-defiende-el-informe-de-la--78EE4A4D11A10BB27E3BB1E08EEEEF94.webp",
+   "https://imagenes.esdiario.com/files/og_thumbnail/files/fp/uploads/2026/12/10/6b1aa35570222.r_d.880-767-6997.jpeg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Juan Carlos Girauta": {
+  "fecha": "2026-12-11",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Acto_con_Jorge_Buxad%C3%A9_y_Juan_Carlos_Girauta_en_Alcorc%C3%B3n_20%C2%B705%C2%B72024.jpg/3840px-Acto_con_Jorge_Buxad%C3%A9_y_Juan_Carlos_Girauta_en_Alcorc%C3%B3n_20%C2%B705%C2%B72024.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Nicolás González Casares": {
+  "fecha": "2026-12-11",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Siegfried Muresan": {
+  "fecha": "2026-12-11",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Iratxe García": {
+  "fecha": "2026-12-11",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Enrique Santiago": {
+  "fecha": "2026-12-11",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://estaticos-cdn.prensaiberica.es/clip/a1639d22-4413-4c63-99a2-851f6d0baefb_16-9-discover-aspect-ratio_default_1533886.jpg",
+   "https://www.democrata.es/uploads/s1/36/27/03/7/fotonoticia-20261130161741-1920_26_1200x900.jpeg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Kozo Tashima": {
+  "fecha": "2026-12-12",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://objetos-xlk.estaticos-marca.com/uploads/2026/12/11/6b1bd4dae6b8c.jpeg",
+   "https://s.yimg.com/lo/mysterio/api/7ade03822b3a16160ac9758afc189bc2ae8611deac7a080ff644ba8e27bb4b38/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https://media.zenfs.com/es/animal_pol_tico_619/17e08d1ab4d9fbf27922e7f51e0ad68e.jpg_up.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "OpenAI no la genera: HTTP 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+ },
+ "Josep Maria Bartomeu": {
+  "fecha": "2026-12-12",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://cdn.medcom.id/dynamic/content/2020/10/28/1203877/zvIeqhZjnx.jpg?w=1024",
+   "https://www.fcbarcelona.com/fcbarcelona/photo/2018/09/26/68b17dc8-88cd-4bac-bfa4-f163dd302862/Josep-Maria-Bartomeu.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/JosepMariaBartomeu.png"
+ },
+ "Sandro Rosell": {
+  "fecha": "2026-12-12",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "/tmp/claude-1000/-home-miguel-bot-youtube/db00d4de-f0fa-429f-9b5b-20fff40ce85c/scratchpad/fotos_pres/R_SandroRosell001jpg.jpg",
+   "/tmp/claude-1000/-home-miguel-bot-youtube/db00d4de-f0fa-429f-9b5b-20fff40ce85c/scratchpad/fotos_pres/SandroRosell_w.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/SandroRosell.png"
+ },
+ "Joan Gaspart": {
+  "fecha": "2026-12-12",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "/tmp/claude-1000/-home-miguel-bot-youtube/db00d4de-f0fa-429f-9b5b-20fff40ce85c/scratchpad/fotos_pres/G_2.jpg",
+   "/tmp/claude-1000/-home-miguel-bot-youtube/db00d4de-f0fa-429f-9b5b-20fff40ce85c/scratchpad/fotos_pres/G_5c.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/JoanGaspart.png"
+ },
+ "Lucas Piccinato": {
+  "fecha": "2026-12-13",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Victoriano Sánchez Arminio": {
+  "fecha": "2026-12-13",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Borja Sémper": {
+  "fecha": "2026-12-13",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://img.europapress.es/fotoweb/fotonoticia_20250208221405_690.jpg",
+   "https://img.europapress.es/fotoweb/fotonoticia_20240127135151_1200.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "sin clave de OpenAI"
+ },
+ "Ignacio Garriga": {
+  "fecha": "2026-12-13",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Dirección del PP": {
+  "fecha": "2026-12-13",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Jordi Hereu": {
+  "fecha": "2026-12-13",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Jon Moncayola": {
+  "fecha": "2026-12-14",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/fb/Moncayola1.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/f/fb/Moncayola1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/JonMoncayola.png"
+ },
+ "Kaja Kallas": {
+  "fecha": "2026-12-14",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://estonianworld.com/wp-content/uploads/2022/03/Kaja-Kallas-at-the-European-Parliament-in-March-2022.-Photo-by-Stenbock-House..jpg",
+   "https://tv8.md/resources/2023/08/27/3d128fe7-39c2-43ff-8cb8-06581e5ae333_Kaja-Kallas-in-Brussels-20-October-2022.-Photo-by-Stenbock-House.-scaled.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "sin clave de OpenAI"
+ },
+ "Joseba Larrañaga": {
+  "fecha": "2026-12-15",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Rafa Alkorta": {
+  "fecha": "2026-12-15",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/f6/Rafael_Alkorta.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/RafaAlkorta.png"
+ },
+ "Santi Cañizares": {
+  "fecha": "2026-12-15",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/41/Santiago_Ca%C3%B1izares_24sept2006_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/SantiCañizares.png"
+ },
+ "Fuentes de Génova": {
+  "fecha": "2026-12-18",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "João Cancelo": {
+  "fecha": "2026-12-16",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/2/28/Jo%C3%A3o_Cancelo_USMNT_v_Portugal_Mar_31_2026-30_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/9/90/Joao_Cancelo_Croatia_v_Portugal_2_July_2026-220.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/JoãoCancelo.png"
+ },
+ "Rebeca Torró": {
+  "fecha": "2026-12-17",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://fotografias-2.larazon.es/clipping/cmsimages01/2026/06/19/000FFF92-88FC-4C87-9DCF-AD5BC00AC2E1/secretaria-organziacion-psoe-rebeca-torro-rueda-prensa_98.jpg?crop%3D1920%2C1080%2Cx0%2Cy0%26width%3D1900%26height%3D1069%26optimize%3Dlow%26format%3Dwebply",
+   "https://estaticos-cdn.prensaiberica.es/clip/912e6bbd-ce8b-4450-b65b-ca46608d98f0_16-9-aspect-ratio_default_0_x948y386.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "sin clave de OpenAI"
+ },
+ "Fuentes del PP": {
+  "fecha": "2026-12-16",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Delcy Rodríguez": {
+  "fecha": "2026-12-16",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-09/260923-delcy-rodriguez-vsb-2027-85eded.jpg",
+   "https://www.lisanews.org/wp-content/uploads/2026/01/Delcy-Rodriguez-1024x576.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "sin clave de OpenAI"
+ },
+ "Alma Ezcurra": {
+  "fecha": "2026-12-16",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/46/1718798396804_20240618_EZCURRA_ALMANSA_Alma_ES_007.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/4/46/1718798396804_20240618_EZCURRA_ALMANSA_Alma_ES_007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "fallida",
+  "motivo": "sin clave de OpenAI"
+ },
+ "Sergio Busquets": {
+  "fecha": "2026-12-16",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/4/40/Sergio_Busquets_NYCFC_Miami_24_Sep_2025-020_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/7/71/Sergio_Busquets_NE_Revolution_Inter_Miami_7.9.25-028_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/SergioBusquets.png"
+ },
+ "Dani Alves": {
+  "fecha": "2026-12-16",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://cdn.diariodeavisos.com/wp-content/uploads/2025/05/Dani-Alves-1024x597.jpg",
+   "https://img.rtve.es/imagenes/tribunal-supremo-confirma-absolucion-dani-alves-agresion-sexual/01796827331694.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/DaniAlves.png"
+ },
+ "Pepe Lima": {
+  "fecha": "2026-12-16",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/5/55/Pepe_2018.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/PepeLima.png"
+ },
+ "Jorge Herrando": {
+  "fecha": "2026-12-16",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Luis Rubiales": {
+  "fecha": "2026-12-16",
+  "catalogo": "futbol/imagenes/Personajes/IA",
+  "fotos": [
+   "https://s1.staticld.com/2025/11/13/1200/675/luis-rubiales-rfef-juicio-beso.jpg",
+   "https://cdn2.ondavasca.com/6ffe213b-a6ff-4c5d-989d-b8a5e88e35cf_16-9-discover_1200x675.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/LuisRubiales.png"
+ },
+ "Vito Quiles": {
+  "fecha": "2026-12-16",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/5/57/14-6-2025_XXI_Edición_de_los_Premios_Hazte_Oír_-_Vito_Quiles_%28cropped%29.jpg",
+   "https://theobjective.com/wp-content/uploads/2025/09/VITO_7-copia-1200x675.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/VitoQuiles.png"
+ },
+ "Sarah Santaolalla": {
+  "fecha": "2026-12-16",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://c8.alamy.com/comp/2YMJ7CE/madrid-spain-21st-nov-2024-sarah-perez-santaolalla-attended-heretic-photocall-at-the-kinepolis-cinema-on-november-21-2024-in-madrid-spain-credit-albumalamy-live-news-2YMJ7CE.jpg",
+   "https://c8.alamy.com/comp/2YMJ7BB/madrid-spain-21st-nov-2024-sarah-perez-santaolalla-attended-heretic-photocall-at-the-kinepolis-cinema-on-november-21-2024-in-madrid-spain-credit-albumalamy-live-news-2YMJ7BB.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "Imagenes/Políticos/IA/SarahSantaolalla.png"
+ },
+ "Frederico Pena": {
+  "fecha": "2026-12-17",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/b/bc/Federico_pena.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/FredericoPena.png"
+ },
+ "Manel Menéndez": {
+  "fecha": "2026-12-17",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Isabel Pérez Moñino": {
+  "fecha": "2026-12-17",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Con_Isabel_P%C3%A9rez_en_Oviedo_26%C2%B703%C2%B72026.jpg/3840px-Con_Isabel_P%C3%A9rez_en_Oviedo_26%C2%B703%C2%B72026.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  ],
+  "estado": "fallida",
+  "motivo": "sin clave de OpenAI"
+ },
+ "Teresa Ribera": {
+  "fecha": "2026-12-17",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ribera_EC_Portrait_2024_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/9/98/Ribera_EC_Portrait_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/TeresaRibera.png"
+ },
+ "Endrick Felipe": {
+  "fecha": "2026-12-18",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/a/a1/Endrick-Palmeiras-Liverpool-abr24.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/d/d6/Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_%28Endrick%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/Endrick.png"
+ },
+ "Consejo Superior de Deportes": {
+  "fecha": "2026-12-18",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Manolo Lama": {
+  "fecha": "2026-12-18",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://estaticos-cdn.prensaiberica.es/clip/7b0b94af-8b57-4a64-91f6-c35d2af6f998_16-9-discover-aspect-ratio_default_0.jpg",
+   "https://alchetron.com/cdn/manolo-lama-a45707a4-8aa2-4122-9381-dbac23e3acd-resize-750.jpeg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/ManoloLama.png"
+ },
+ "Marián Mouriño": {
+  "fecha": "2026-12-18",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Salvador Illa": {
+  "fecha": "2026-12-18",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://content.semana.es/medio/2026/11/25/salvador-illa_f37bf9a7_261125193425_800x1200.webp",
+   "https://s1.abcstatics.com/abc/www/multimedia/espana/2026/12/14/ganh-k1OH-RM96HttYnvwmTjMlfDIagSL-1200x840@diario_abc.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "sin clave de OpenAI"
+ },
+ "PP y Vox": {
+  "fecha": "2026-12-18",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://okdiario.com/img/2025/03/28/vox-sube-la-cuota-interior.jpg",
+   "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2023/07/13/16892492027004.jpg"
+  ],
+  "estado": "fallida",
+  "motivo": "sin clave de OpenAI"
+ },
+ "Gonzalo Sanz": {
+  "fecha": "2026-12-18",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Juan Vivas": {
+  "fecha": "2026-12-18",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Aina Calvo": {
+  "fecha": "2026-12-19",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://upload.wikimedia.org/wikipedia/commons/3/3d/Aina_Calvo_2018_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "https://upload.wikimedia.org/wikipedia/commons/3/3d/Aina_Calvo_2018_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  ],
+  "estado": "fallida",
+  "motivo": "sin clave de OpenAI"
+ },
+ "Aritz Gabilondo": {
+  "fecha": "2026-12-19",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Fiscalía Provincial de Barcelona": {
+  "fecha": "2026-12-19",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Juanjo Arencibia": {
+  "fecha": "2026-12-19",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://s1.ppllstatics.com/canarias7/www/multimedia/2023/08/28/arencibia-keJE-U21027683098JtF-1200x840@Canarias7.jpg",
+   "https://estaticos-cdn.prensaiberica.es/clip/0709ad92-51e4-43cd-95c1-834d943967a4_16-9-aspect-ratio_default_0.jpg"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/JuanjoArencibia.png"
+ },
+ "Manuel Jabois": {
+  "fecha": "2026-12-19",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Carles Puigdemont": {
+  "fecha": "2026-12-19",
+  "catalogo": "futbol/imagenes/Personajes",
+  "fotos": [
+   "https://media.perfil.com/prod/images/hero/020e72d7303b-carles-puigdemont-01312018.jpg",
+   "https://mundour.com/wp-content/uploads/2026/12/Carles-Puigdemont.webp"
+  ],
+  "estado": "hecha",
+  "figura": "futbol/imagenes/Personajes/IA/CarlesPuigdemont.png"
+ },
+ "Alvise Pérez": {
+  "fecha": "2026-12-19",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [
+   "https://album.mediaset.es/eimg/2025/10/14/el-tribunal-supremo-pide-un-segundo-suplicatorio-para-poder-imputar-a-alvise-por-delitos-de-financia_da39-3.jpg",
+   "https://fotografias-2.larazon.es/clipping/cmsimages02/2026/06/25/60B145A2-E555-41F5-B60E-56518540B538/eurodiputado-lider-acabo-fiesta-salf-luis-alvise-perez_98.jpg?crop%3D1920%2C1080%2Cx0%2Cy0%26width%3D1900%26height%3D1069%26optimize%3Dlow%26format%3Dwebply"
+  ],
+  "estado": "fallida",
+  "motivo": "sin clave de OpenAI"
+ },
+ "Marta Castro": {
+  "fecha": "2026-12-19",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "Fuentes del PSOE": {
+  "fecha": "2026-12-19",
+  "catalogo": "Imagenes/Políticos",
+  "fotos": [],
+  "estado": "fallida",
+  "motivo": "no encuentro fotos con su cara clara"
+ },
+ "FC Barcelona": {
+  "fecha": "2026-12-20",
+  "estado": "borrada",
+  "motivo": "no es una persona (19/20-dic-2026, el usuario: un club sale con su escudo; nunca personajes inventados)"
  }
 }

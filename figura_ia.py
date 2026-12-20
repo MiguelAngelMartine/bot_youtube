@@ -249,7 +249,7 @@ def crea(nombre, cat=None, fecha=None, contexto="", ropa=None):
     # 19-dic-2026 (auditoría): «Fiscalía Provincial de Barcelona», «Consejo Superior de Deportes» o «PP y Vox» no son
     # personas: se intentaba hacerles una cara. Instituciones, partidos y medios van con su rol o con el presentador.
     if re.search(r"^(fiscal[ií]a|consejo|federaci[oó]n|club|ministerio|gobierno|tribunal|juzgado|audiencia|partido|"
-                 r"comit[eé]|liga|asociaci[oó]n|sindicato|fuentes|portavoz|el |la |los |las )|\by\b|\bde (barcelona|madrid|"
+                 r"comit[eé]|liga|asociaci[oó]n|sindicato|fuentes|portavoz|el |la |los |las |fc |cf |cd |ud |sd |rcd |real madrid|atl[eé]tico|athletic|partido )|\by\b|\bde (barcelona|madrid|"
                  r"espa[nñ]a|deportes)\b", nombre.lower()):
         return None
     reg = _registro()

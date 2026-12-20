@@ -296,8 +296,24 @@ def siluetas_para(tramos, S=None):
         print("ROLES con camiseta:", ", ".join(f"{q} ({camis.get(_n(q)) or q})" for q in elegidos))
 
 
+# 20-dic-2026 (el usuario): un club que habla o al que se cita como institución sale con su ESCUDO, nunca con una persona
+# (antes «FC Barcelona» se convirtió en una figura IA con la cara de Flick). Clave: nombre normalizado → fichero de Escudos.
+CLUBES_ESCUDO = {"fc barcelona": "Barcelona", "barca": "Barcelona", "el barca": "Barcelona", "futbol club barcelona": "Barcelona",
+          "club barcelona": "Barcelona", "real madrid": "RealMadrid", "real madrid cf": "RealMadrid",
+          "el real madrid": "RealMadrid", "bayern": "Bayern", "inter": "Inter", "psg": "PSG",
+          "paris saint germain": "PSG", "sunderland": "Sunderland"}
+
+
+def escudo_de(nombre):
+    f = CLUBES_ESCUDO.get(_n(nombre))
+    ruta = ESCUDOS / f"{f}.png" if f else None
+    return ruta if ruta and ruta.exists() else None
+
+
 def figura_de(nombre, pols, uso):
     """Imagen del político (por apellido, sin tildes); si hay varias, va rotando para dar variedad."""
+    if escudo_de(nombre):
+        return escudo_de(nombre)
     if _n(nombre) == _n(PRES_CRUCE):                    # 5-dic-2026: el presentador como parte de un cruce
         poses = catalogo()[1]
         return poses[0] if poses else None
@@ -905,6 +921,16 @@ def envuelve(txt, f, ancho):
 
 def recorte(im, alto, corte=0.66):
     """Figura sin fondo, de la cabeza a medio muslo (plano americano), escalada a `alto`."""
+    if not isinstance(im, Image.Image) and Path(str(im)).parent.name == "Escudos":
+        # 20-dic-2026 (el usuario: «cuando hablas de un club en general la figura tiene que ser el escudo del equipo»):
+        # el escudo entero (sin cortarlo por abajo), a media altura, en el sitio de la figura
+        esc = Image.open(im).convert("RGBA")
+        esc = esc.crop(esc.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox())
+        h = int(alto * 0.55)
+        esc = esc.resize((max(1, int(esc.width * h / esc.height)), h), Image.LANCZOS)
+        lienzo = Image.new("RGBA", (esc.width, alto), (0, 0, 0, 0))
+        lienzo.alpha_composite(esc, (0, int(alto * 0.14)))
+        return lienzo
     im = im.convert("RGBA") if isinstance(im, Image.Image) else Image.open(im).convert("RGBA")
     im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox())
     im = im.crop((0, 0, im.width, int(im.height * corte)))
