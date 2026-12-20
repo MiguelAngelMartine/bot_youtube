@@ -164,9 +164,18 @@ def ritmo(S):
     return av
 
 
+def citas_cortas(S):
+    """20-dic-2026 (el usuario: «imágenes que no son fluidas cuando las citas son cortas y entra el personaje»): una cita
+    de 4-5 palabras con personaje dura menos de 2 s en pantalla y parpadea; las de 1-3 ya las lee el presentador."""
+    return [f"cita corta «{c}» ({len(c.split())} palabras): el personaje entra y sale en menos de 2 s; alárgala (6+ "
+            "palabras, entera y presentada) o quítale las comillas para que la cuente el presentador"
+            for c in re.findall(r"«([^»]+)»", S.get("voz", "")) if 4 <= len(c.split()) <= 5
+            and (len(c.split()) == 5 or c in (S.get("quien_citas") or {}))]   # las de 4 sin autor ya las lee el presentador
+
+
 def revisa(fecha, n, con_voz=True):
     S = json.loads((RAIZ / "dia" / fecha / "shorts" / f"short_{n}.json").read_text(encoding="utf-8"))
-    out = {"escenas": escenas(S, fecha) + anclas(S) + huecos(S), "guion": frases_largas(S)}
+    out = {"escenas": escenas(S, fecha) + anclas(S) + huecos(S), "guion": frases_largas(S) + citas_cortas(S)}
     if con_voz:
         out["voz"] = ritmo(S)
     return out

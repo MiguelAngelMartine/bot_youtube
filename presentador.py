@@ -38,6 +38,7 @@ FUENTES = RAIZ / "fuentes"
 FPS = 30
 ROJO, AMARILLO = (200, 16, 46), (255, 205, 0)
 MIN_PAL_CITA = 5          # citas más cortas («vivienda», «que es el PP») se quedan en la narración
+MIN_PAL_CITA_SIEMPRE = 4  # 20-dic-2026: por debajo, la cita la lee el presentador aunque el guion diga quién la dice
 PAUSA = {"P>Q": 0.55, "Q>puente": 0.25, "puente>Q": 0.3, "Q>Q": 0.4, "Q>P": 0.6, "seccion": 0.5}
 TRANS = 0.4               # duración de entradas y salidas
 # 28-nov-2026: ESTÁNDAR VISUAL (el usuario, tras las pruebas 1-3c: «aplica estas mejoras para que los vídeos a partir de
@@ -531,6 +532,12 @@ def tramos_de(texto, defecto="", conocidas=(), quien_de=None):
         cita = m.group(1)
         explicita = quien_de(cita) if quien_de else None     # 23-nov-2026: si el guion dice quién la dice, vale aunque
         if len(cita.split()) < MIN_PAL_CITA and not explicita:  # sea corta («Educación socialista»)
+            continue
+        # 20-dic-2026 (el usuario: «hay imágenes que no son fluidas, sobre todo cuando las citas son cortas y entra el
+        # personaje»; NORMAS: «Citas de menos de 4 palabras se quedan en la narración» y 9-dic: una cita corta hace saltar
+        # del presentador al personaje y vuelta): AUNQUE el guion diga quién la dice, con menos de 4 palabras la lee el
+        # presentador («Voy con España» entraba y salía Laporta en 0,6 s)
+        if len(cita.split()) < MIN_PAL_CITA_SIEMPRE:
             continue
         # 22-nov-2026 (fallo real: «Vamos a seguir votando al PSOE», de 8 veteranos, salió con Sánchez; y la ironía de
         # Urtasun «con Rufián» salió con Rufián): si la cita la introduce una frase («X firman:», «Y Fulano ironiza…:»)

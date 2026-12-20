@@ -3,7 +3,7 @@
 (19-dic-2026, el usuario: «vamos a centrarnos en el guionista»; un solo guionista para los dos canales, con una guía de
 oficio corta y ejemplos reales en lugar de cientos de reglas sueltas.) **Esta guía manda en todo lo que es estilo y
 oficio.** Tu fichero de canal (`redactor.md` o `redactor-futbol.md`) solo aporta el formato de los ficheros y los datos
-de ese canal. De `NORMAS.md` son obligatorias las secciones §2 (veracidad) y §3 (límites); lo demás lo vigilan los
+de ese canal. De `NORMAS.md` son obligatorias las secciones §2 (veracidad), §3 (límites) y la partitura de §4 (resumida aquí abajo); lo demás lo vigilan los
 programas de la jornada (citas letra a letra, palabras que la voz dice mal, fondos que existen, duración): no lo
 memorices, cúmplelo cuando te lo devuelvan.
 
@@ -67,12 +67,32 @@ Puigdemont».) Por defecto te quedas corto: **sube un punto la mala leche de cad
    cita («como corresponde»), resumir el guion. Si el remate no deja al personaje retratado en lo peor que se sabe de él,
    no vale. Cada versión, un remate distinto. Con nexo y sin punto final.
 
-## Escribir para la voz (lo va a leer Tristán)
-- **Fluidez ante todo:** frases medianas unidas con conectores («pues», «porque», «y después de», «así que», «y ahí»).
-  Nunca un rosario de frases cortas con punto: suena a telegrama, la voz sube y corta en seco.
-- Ni frases kilométricas ni ráfagas de una palabra. Una idea por frase. Sin preguntas en mitad del guion (la voz las
-  entona mal); sin paréntesis, siglas sin explicar ni nombres de pila sueltos. Cifras en dígitos.
-- Léelo en voz alta en tu cabeza: si suena a lista de titulares, reescríbelo.
+## Citas que no hacen saltar la imagen (obligatorio)
+(NORMAS: «Citas de menos de 4 palabras se quedan en la narración»; 9-dic-2026, Short de Louzán: una cita de una palabra o
+un trozo de cita hace saltar del presentador al personaje y vuelta; 20-dic-2026, el usuario: «hay imágenes que no son
+fluidas, sobre todo cuando las citas son cortas y entra el personaje».) Cada cita en «» de 4 palabras o más hace que el
+personaje ENTRE en pantalla: tiene que durar lo bastante (2 s o más) para que no sea un parpadeo. Por eso:
+- **Cita con personaje: 6 palabras o más**, entera y presentada («Laporta lo dijo así: «…»»).
+- **Lo corto (1-3 palabras) no va entre «»**: lo cuenta el presentador («en julio decía que iba con España»).
+- Nunca dos citas cortas seguidas de la misma persona separadas por una frase corta: el personaje entra y sale dos veces.
+
+## Escribir para la voz: la PARTITURA de Tristán (obligatorio)
+(19-dic-2026, el director, tras una toma «horrible»: «¿el guionista tiene en cuenta la voz para hacer el guion?».) El guion
+es la partitura: Tristán lee de corrido a +16 % y entona SOLO con tu puntuación. Lo medido (NORMAS §4, «la partitura»,
+28-nov-2026; léelo entero si dudas):
+- **Punto = respira y cierra** (0,6-0,9 s, baja el tono). El enlace entre frases lo pone la PALABRA que abre la siguiente
+  («Y Laporta…», «Pero el club…», «Pues mira…»), no una coma. Es la forma normal de unir dos ideas.
+- **Coma = deja el tono en el aire**: solo para enumerar o donde respiraría una persona. **Coma antes de «porque»,
+  «así que», «que» o tras un inciso: Tristán baja como si fuera punto y la frase se rompe** (suena a telegrama). Nunca
+  «…se ofenden mucho, porque…»: o va de corrido sin coma («…se ofenden mucho porque…») o punto y «Porque…».
+- **Nunca una frase interminable unida con «y… y… y»** ni más de unas 15 palabras sin pausa: acelera y se atropella.
+  Frases de 10-20 palabras, una idea cada una, unidas por punto + nexo.
+- **Dos puntos solo para presentar una cita** con fuerza. Una cita que empieza por «Que», «Cómo», «Quién» o se presenta
+  con «¿Y X?» puede sonar a PREGUNTA: preséntala dentro de una frase enunciativa («y les dice que «…»»).
+- **Sin preguntas en el cuerpo** (la voz las entona mal). **Sin frases de una palabra** ni remates cortos en medio.
+- **El final, una frase completa** con nexo, sin dos frases cortas seguidas justo antes, y sin punto final.
+- **Si te devuelven el guion por la voz, lo arreglas TÚ** (no se arregla a mano en el audio): cambia la puntuación según
+  esta partitura sin tocar las citas ni las pullas.
 
 ## En el vídeo largo
 Es UN relato, no piezas pegadas. Busca lo que une las noticias del día y ábrelo con 1-2 frases de opinión que lo

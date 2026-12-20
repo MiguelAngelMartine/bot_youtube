@@ -562,7 +562,7 @@ y no se usa hasta nueva orden del usuario.**
   que dice.
 - **Cita literal de un personaje:** el presentador **sale y entra el personaje con un corte seco** (estándar visual,
   28-nov-2026, abajo) (QUIETO en pantalla: sin balanceo ni «respiración») con su frase literal en un bocadillo (karaoke: la palabra que suena en amarillo) y su rótulo rojo con nombre,
-  cargo real y «según [medio]». Citas de menos de 4 palabras se quedan en la narración.
+  cargo real y «según [medio]». Citas de menos de 4 palabras se quedan en la narración **aunque el guion diga quién las dice** (20-dic-2026, el usuario: «hay imágenes que no son fluidas, sobre todo cuando las citas son cortas y entra el personaje»: «Voy con España» metía a Laporta 0,6 s; ahora lo impone `presentador.tramos_de`), y el control previo avisa de las de 4-5 palabras con personaje, que parpadean: el guionista escribe citas con personaje de 6+ palabras (guionista.md).
 - **Cruce de declaraciones:** el que ataca **se queda a la izquierda** y **el que replica entra por la DERECHA** con su
   réplica. Los dos bocadillos se ajustan al hueco entre ellos sin taparse ni tapar a nadie (en el largo, el del ataque arriba
   y la réplica abajo; en los Shorts, los dos encima de los personajes). Al acabar sus citas **salen y vuelve el presentador**
