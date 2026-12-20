@@ -1339,7 +1339,14 @@ class Escena:
         return (0.14 if lado == "izq" else 0.86) * W
 
     def fondo_en(self, t):
-        i = max([k for k, g in enumerate(self.tr) if g["t0"] - 0.3 <= t] or [0])
+        def ini(k, g):
+            a = g["t0"] - 0.3
+            # 20-dic-2026 (fluidez): tras una cita con un hueco corto, el fondo nuevo entra al acabar la cita, a la vez que
+            # lo que tapa el hueco (antes Laporta entraba y el fondo cambiaba debajo de él 0,6 s después)
+            if k and self.tr[k - 1].get("tipo") == "Q" and 0 < g["t0"] - self.tr[k - 1]["t1"] < HUECO_MIN:
+                a = min(a, self.tr[k - 1]["t1"])
+            return a
+        i = max([k for k, g in enumerate(self.tr) if ini(k, g) <= t] or [0])
         return i
 
     def cuadro(self, t):
