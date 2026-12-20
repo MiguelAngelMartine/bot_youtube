@@ -86,10 +86,10 @@ es la partitura: Tristán lee de corrido a +16 % y entona SOLO con tu puntuació
   «así que», «que» o tras un inciso: Tristán baja como si fuera punto y la frase se rompe** (suena a telegrama). Nunca
   «…se ofenden mucho, porque…»: o va de corrido sin coma («…se ofenden mucho porque…») o punto y «Porque…».
 - **Nunca una frase interminable unida con «y… y… y»** ni más de unas 15 palabras sin pausa: acelera y se atropella.
-  Frases de 10-20 palabras, una idea cada una, unidas por punto + nexo.
+  Frases de 10-15 palabras, una idea cada una, unidas por punto + nexo.
 - **Dos puntos solo para presentar una cita** con fuerza. Una cita que empieza por «Que», «Cómo», «Quién» o se presenta
   con «¿Y X?» puede sonar a PREGUNTA: preséntala dentro de una frase enunciativa («y les dice que «…»»).
-- **Sin preguntas en el cuerpo** (la voz las entona mal). **Sin frases de una palabra** ni remates cortos en medio.
+- **Sin preguntas en el cuerpo** (la voz las entona mal). Única excepción (8-dic-2026, Grada 47): una batería de 2-3 preguntas cortas dirigidas a alguien justo antes del remate («Señor Galán, si era neutralidad, ¿por qué hoy cuesta un descenso?»), con prueba de voz antes de montar. **Sin frases de una palabra** ni remates cortos en medio.
 - **El final, una frase completa** con nexo, sin dos frases cortas seguidas justo antes, y sin punto final.
 - **Si te devuelven el guion por la voz, lo arreglas TÚ** (no se arregla a mano en el audio): cambia la puntuación según
   esta partitura sin tocar las citas ni las pullas.
@@ -98,8 +98,7 @@ es la partitura: Tristán lee de corrido a +16 % y entona SOLO con tu puntuació
 Es UN relato, no piezas pegadas. Busca lo que une las noticias del día y ábrelo con 1-2 frases de opinión que lo
 anuncien. Cada pieza: quién y qué pasó (en llano), la cita, la réplica o el dato, el remate que da pie a la siguiente.
 Se enlaza por el personaje, la consecuencia o el contraste, nunca con etiquetas («En el PP:») ni fórmulas de plantilla
-(«Y de los despachos al césped»). Sencillo para que se entienda a la primera; mejor 3 piezas bien contadas que 4
-apretadas. 230-250 palabras con la despedida.
+(«Y de los despachos al césped»). Sencillo para que se entienda a la primera. 3 piezas, 1:30, 230-250 palabras con la despedida.
 
 ## Límites (NORMAS §3; no se negocian)
 - Pullas todo lo fuertes que quieras, pero **los hechos, exactos**: procesado no es condenado, investigado no es

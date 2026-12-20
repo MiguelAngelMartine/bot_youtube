@@ -458,7 +458,7 @@ class Jornada:
         if ok:
             E = self.normaliza(self.json("episodio.json"))
             pal = sum(len(p["di"].split()) for s in E["secciones"] if not any((p.get("ve") or {}).get("tipo") == "sumario" for p in s.get("pasos", [])) for p in s["pasos"])
-            # 23-nov-2026 (formato «2 minutos»): 230-250 palabras con la despedida (2,6 palabras/s con pausas y relevos)
+            # 19-dic-2026 (largo de 1:30): 230-250 palabras con la despedida (2,7 palabras/s con pausas y relevos)
             if not 210 <= pal <= 260:
                 largo_ = pal > 260
                 self.parte(f"episodio de {pal} palabras (~{pal / 2.6 / 60:.1f} min): se {'recorta' if largo_ else 'amplía'} a 1:30")

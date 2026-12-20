@@ -24,6 +24,9 @@
   `.env` de `../kraken-futures-bot`; solo `notifica.py` las lee.
 - **Informar sin que pregunte:** en las tareas largas (renders, jornadas), avisar al terminar, también si falla. Por Telegram
   (`notifica.py`), en lenguaje llano.
+- **Tras una corrección de un vídeo, responder y ESPERAR** (20-dic-2026): no se vuelve a montar ni a grabar sin la orden del
+  usuario, que puede querer dar normas nuevas.
+- **La última norma manda y la anterior se BORRA** (20-dic-2026): nunca dos normas que choquen.
 - **Revisar antes de entregar:** mirar los fotogramas de cada escena antes de mandar un vídeo; no darlo por bueno sin verlo.
 - **Publicación automática** (27-nov-2026, sustituye al OK previo del 21-nov): la jornada sube sola el largo y los
   Shorts, privados y programados en sus franjas (NORMAS.md), y avisa por Telegram; el usuario puede pedir que se pare
