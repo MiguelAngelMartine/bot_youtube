@@ -2901,6 +2901,26 @@ def _junta_escenas(escenas):
     return escenas
 
 
+HUECO_MIN = 1.0   # 20-dic-2026: menos de esto de presentador entre dos cosas es un parpadeo
+
+
+def _sin_huecos_cortos(escenas, tr):
+    """20-dic-2026 (el usuario: «hay imágenes que no son fluidas»; se veía al presentador 0,6 s entre una escena y una cita
+    y 0,3 s entre una cita y la entrada de alguien al nombrarle). Si entre dos cosas que tapan al presentador (una escena
+    o una cita con su personaje) queda menos de HUECO_MIN de presentador, no sale: la escena anterior se alarga hasta la
+    siguiente, o la escena siguiente empieza al acabar la cita. Los dos canales, Short y largo."""
+    tapan = [(e["t0"], e["t1"], e) for e in escenas] + [(g["t0"], g["t1"], None) for g in tr if g.get("tipo") == "Q"]
+    tapan.sort(key=lambda x: x[0])
+    for (a0, a1, ea), (b0, b1, eb) in zip(tapan, tapan[1:]):
+        hueco = b0 - a1
+        if 0 < hueco < HUECO_MIN:
+            if ea is not None:
+                ea["t1"] = b0
+            elif eb is not None:
+                eb["t0"] = a1
+    return escenas
+
+
 def _escenas(lista, tr):
     """Prepara las escenas de dato: [{tipo, t0, t1, ...}] con sus imágenes y, en el documento, los tiempos de cada
     palabra leída (para el subrayado)."""
@@ -3585,6 +3605,7 @@ def short(fecha, n):
     escenas = _junta_escenas(escenas + parejas(S.get("parejas"), tr, esc.alto, esc._escala_video()))   # 12-dic-2026
     # 30-nov-2026 (TikTok): quien se nombra sale en pantalla, y el primer segundo y medio, el protagonista con el titular
     escenas = _junta_escenas(escenas + menciones(tr, escenas, esc.alto, esc._escala_video()))
+    escenas = _sin_huecos_cortos(escenas, tr)                  # 20-dic-2026: sin parpadeos
     escenas = gancho(tr, escenas, esc.alto, esc._escala_video(), S.get("protagonista") or quien,
                      S.get("kicker") or S.get("titulo", ""))
     # 12-dic-2026: el golpe y la «mencion» conviven (el golpe sale encima del personaje); antes la mención se recortaba
@@ -3899,6 +3920,7 @@ def largo(fecha):
         limpias.append(e)
     escenas = limpias
     escenas = _junta_escenas(escenas + menciones(tr, escenas, esc.alto, esc._escala_video()))   # 19-dic-2026
+    escenas = _sin_huecos_cortos(escenas, tr)                  # 20-dic-2026: sin parpadeos
     print("ESCENAS:", " | ".join(f"{e['tipo']} {e['t0']:.2f}-{e['t1']:.2f}" for e in escenas))
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas] + \
         [(g["t0"] - 0.32, _fin_oculto(tr, i)) for i, g in enumerate(tr) if g.get("sin_presentador")]

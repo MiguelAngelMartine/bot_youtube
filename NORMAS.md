@@ -678,7 +678,7 @@ y no se usa hasta nueva orden del usuario.**
 - **Estándar visual** (28-nov-2026, el usuario, tras las pruebas 1-3c con el Short Sánchez–Ayuso, nota 8,7: «aplica estas
   mejoras para que los vídeos a partir de ahora sigan estos cambios y tengan esta calidad»). Vale para los Shorts, el largo y
   el canal de fútbol (`presentador.VISUAL`; `EH_VISUAL_CLASICO=1` vuelve al montaje anterior solo para comparar):
-  (1) **relevos con corte seco**: presentador ↔ personaje cambian en el mismo fotograma que el fondo y el globo, como un
+  (0) **nunca menos de 1 s de presentador entre dos cosas** (20-dic-2026, el usuario: «haz todos los cambios necesarios para que el vídeo quede profesional y fluido»; se veía al presentador 0,3-0,6 s entre una escena y una cita o antes de una mención): la escena anterior se alarga o la siguiente se adelanta (`presentador._sin_huecos_cortos`); (1) **relevos con corte seco**: presentador ↔ personaje cambian en el mismo fotograma que el fondo y el globo, como un
   cambio de cámara (el fundido dejaba 0,4 s el escenario medio vacío); (2) **subtítulos por frases** sobre una franja oscura
   redondeada, 7 palabras por trozo como mucho, cortando en la puntuación o antes de un nexo, con karaoke: la palabra que suena
   en una pastilla amarilla fija, sin saltos (12-dic-2026; el karaoke con muelle de Remotion se descartó: «a la larga es
