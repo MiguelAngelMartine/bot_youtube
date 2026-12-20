@@ -2276,7 +2276,9 @@ def _lista_en(e, t):
         if "_tam" not in e:                            # 17-dic-2026: todos los renglones al MISMO tamaño (el del que
             tams = []                                  # menos cabe), para que la lista se lea como una lista
             for it_ in e.get("items") or []:
-                hueco = 170 if (it_.get("sello") or "").upper() == "CHECK" else 400   # el check ocupa menos
+                st_ = (it_.get("sello") or "").upper()
+                # 20-dic-2026: el hueco es el ancho REAL del sello (antes 400 fijos: «EN EL MUNDIAL» pisaba el texto)
+                hueco = 170 if st_ == "CHECK" else (_sello(st_, ROJO).width + 50 if st_ else 60)
                 tx_, tm_ = str(it_.get("texto", "")).upper(), 60
                 while fuente("Inter-Black.ttf", tm_).getlength(tx_) > W_ - 60 - hueco and tm_ > 30:   # nunca pisa el sello
                     tm_ -= 2
