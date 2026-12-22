@@ -221,7 +221,8 @@ def subir(dia_txt):
     from googleapiclient.http import MediaFileUpload
     dia = RAIZ / "dia" / dia_txt
     md = (dia / "publicacion.md").read_text(encoding="utf-8")
-    titulo = bloque(md, "Título")[:100]
+    # 22-dic-2026 (fallo real: «… agreden a Mazón (66 car.)»): fuera el recuento de caracteres que deja el redactor
+    titulo = re.sub(r"\s*\(\s*\d+\s*(car|caracteres|chars?)\.?\s*\)\s*$", "", bloque(md, "Título"), flags=re.I)[:100]
     try:                                                 # 19-dic-2026: título apto para anuncios, los dos canales
         import apto_anuncios as AA
         if not AA.limpio(titulo):
