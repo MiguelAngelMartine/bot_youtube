@@ -2839,21 +2839,27 @@ def _duelo_en(e, t):
         if e.get("remate") and t >= tl + 0.1:
             fr_ = min(1.0, (t - tl - 0.1) / 0.18)
             if "_sello_d" not in e:
-                f = fuente("Inter-Black.ttf", 120)
                 txt = e["remate"].upper()
-                w, h = int(f.getlength(txt)) + 70, 170
+                tam_ = 120                               # 22-dic-2026: un remate largo encoge para caber en el panel
+                while tam_ > 44 and fuente("Inter-Black.ttf", tam_).getlength(txt) + 70 > pan.width * 0.82:
+                    tam_ -= 4
+                f = fuente("Inter-Black.ttf", tam_)
+                w, h = int(f.getlength(txt)) + 70, int(tam_ * 1.42)
                 im = Image.new("RGBA", (w + 24, h + 24), (0, 0, 0, 0))
                 di = ImageDraw.Draw(im)
                 di.rounded_rectangle((12, 12, w + 12, h + 12), 22, fill=AMARILLO + (255,), outline=(20, 20, 20, 255),
                                      width=8)
                 di.text((12 + w / 2, 12 + h / 2), txt, font=f, fill=(20, 20, 20, 255), anchor="mm")
-                e["_sello_d"] = im.rotate(-9, resample=Image.BICUBIC, expand=True)
+                e["_sello_d"] = im.rotate(-9 if tam_ >= 100 else -5, resample=Image.BICUBIC, expand=True)
             se = e["_sello_d"]
             sc = 2.0 - ease(fr_)
             im2 = se.resize((max(1, int(se.width * sc)), max(1, int(se.height * sc))), Image.LANCZOS)
             if fr_ < 1:
                 im2.putalpha(im2.getchannel("A").point(lambda v_, f_=fr_: int(v_ * f_)))
-            pan.alpha_composite(im2, (int(centros[0] - im2.width / 2), int(225 - im2.height / 2)))
+            largo_r = se.width > pan.width * 0.5        # el largo, centrado y sobre las columnas (no tapa las cifras)
+            cx_r = pan.width / 2 if largo_r else centros[0]
+            cy_r = pan.height * 0.6 if largo_r else 225
+            pan.alpha_composite(im2, (int(cx_r - im2.width / 2), int(cy_r - im2.height / 2)))
     return pan
 
 
@@ -4354,7 +4360,7 @@ def largo(fecha):
     for k_, dd in enumerate(datos):
         t0_ = dd[0]
         topes = [t0_ + 8.0] + [x[0] - 0.05 for x in datos[k_ + 1:k_ + 2]]
-        topes += [g["t0"] - 0.15 for g in tr if g["tipo"] == "Q" and g["t0"] > t0_][:1]
+        topes += [g["t0"] - 0.65 for g in tr if g["tipo"] == "Q" and g["t0"] > t0_][:1]   # se ha ido antes de que entre la cita
         topes += [e["t0"] - 0.1 for e in escenas if e["t0"] > t0_][:1]
         topes += [f_ for f_ in fin_sec if f_ > t0_][:1]
         dd[1] = min(topes)
@@ -4390,7 +4396,7 @@ def largo(fecha):
         except OSError:
             portada = None
     # 2-dic-2026: en el largo el panel de barras tapaba los subtítulos (nada se solapa, NUNCA): mientras está, sin ellos
-    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "barras")]
+    esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "barras", "duelo", "columnas")]
     (dia / "personajes_presentador.json").write_text(json.dumps(sorted(q for q, f in esc.figs.items() if f is not None),
                                                                 ensure_ascii=False), encoding="utf-8")
     t_sec = {}
@@ -4432,13 +4438,17 @@ def largo(fecha):
                 if a_ < 1:
                     im_.putalpha(im.getchannel("A").point(lambda v, a=a_: int(v * a)))
                 fr.alpha_composite(im_, (980 + int((1 - a_) * 60), 250))
-                if ico:                                 # su animación Lottie, en la esquina del panel
+                if ico:                                 # su animación Lottie, en la esquina del panel, sobre un círculo
                     import lottie_anim as LA
-                    li = LA.fotograma(ico, t - d0 - 0.1, 150)
+                    li = LA.fotograma(ico, t - d0 - 0.1, 170)
                     if li is not None:
+                        disco = Image.new("RGBA", (220, 220), (0, 0, 0, 0))
+                        dd = ImageDraw.Draw(disco)
+                        dd.ellipse((4, 4, 215, 215), fill=(255, 255, 255, 245), outline=AMARILLO + (255,), width=7)
+                        disco.alpha_composite(li, (25, 25))
                         if a_ < 1:
-                            li = li.copy(); li.putalpha(li.getchannel("A").point(lambda v, a=a_: int(v * a)))
-                        fr.alpha_composite(li, (905 + int((1 - a_) * 60), 180))
+                            disco.putalpha(disco.getchannel("A").point(lambda v, a=a_: int(v * a)))
+                        fr.alpha_composite(disco, (880 + int((1 - a_) * 60), 160))
         for g0, g1, im in golpes:                       # 19-dic-2026: los golpes del Short de oro, también en el largo
             if g0 <= t <= g1:
                 _golpe_en(fr, im, g0, g1, t, 70, cx=1420)   # 22-dic-2026: arriba a la derecha, sin pisar al presentador
