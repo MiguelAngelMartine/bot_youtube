@@ -144,7 +144,7 @@ TRAS_LARGO_MIN = 60
 PROGRAMAR = "--sin-programar" not in sys.argv
 # 1-dic-2026 (el usuario: «sube programado para mañana a las 12h»): hora pedida a mano, «--hora=AAAA-MM-DDTHH:MM» (Madrid)
 HORA = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--hora=")), None)
-ARGS = [a for a in sys.argv if not a.startswith("--hora=")]
+ARGS = [a for a in sys.argv if not a.startswith("--")]   # 22-dic-2026: «--sin-programar» se tomaba por el número de Short
 
 
 def hora_pedida(tipo):
