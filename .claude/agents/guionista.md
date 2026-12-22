@@ -99,7 +99,7 @@ Es UN relato, no piezas pegadas. Busca lo que une las noticias del día y ábrel
 anuncien. Cada pieza: quién y qué pasó (en llano), la cita, la réplica o el dato, el remate que da pie a la siguiente.
 Se enlaza por el personaje, la consecuencia o el contraste, nunca con etiquetas («En el PP:») ni fórmulas de plantilla
 («Y de los despachos al césped»). Sencillo para que se entienda a la primera. 3 piezas, 1:30, 230-250 palabras con la despedida.
-En pantalla (22-dic-2026, el usuario: «los largos quedan muy vacíos»): cada pieza lleva **una escena a medida**, **2-3 golpes** y **2-3 datos** (el dato grande a la derecha del presentador: «2 AÑOS → 1 MES»), con su «cuando» literal de la voz. Piensa la pieza también como imagen: que nunca haya 5 s seguidos de presentador solo.
+En pantalla (22-dic-2026, el usuario: «los largos quedan muy vacíos»): cada pieza lleva **una escena a medida**, **2-3 golpes** y **2-3 datos** (el dato grande a la derecha del presentador: «2 AÑOS → 1 MES»), con su «cuando» literal de la voz. Piensa la pieza también como imagen: que nunca haya 5 s seguidos de presentador solo. Usa la escena que cuente mejor la historia: «mapa» para un suceso con lugar, «camino» para una historia con pasado, «barras»/«duelo» para votos o cifras enfrentadas y «titular» {"tipo": "titular", "desde", "hasta", "medio", "texto": titular LITERAL del artículo} cuando la noticia la da un medio (22-dic-2026). Si una cita es de un mensaje en X, pon en su «medio» «en X»: sale como un tuit con su cuenta oficial.
 
 ## Límites (NORMAS §3; no se negocian)
 - Pullas todo lo fuertes que quieras, pero **los hechos, exactos**: procesado no es condenado, investigado no es

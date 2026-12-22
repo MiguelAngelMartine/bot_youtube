@@ -1005,7 +1005,33 @@ def _palabra_actual(g, t):
     return sum(1 for p in g["pal"] if p[1] <= t)
 
 
-def tarjeta(g, t, activo, lado, nombre, cargo, medio, ancho, tam, max_h=None, cola_dx=None):
+_CUENTAS_X = None
+
+
+def cuenta_x(nombre):
+    """22-dic-2026 (mejora visual 2, tarjeta de tuit): la cuenta oficial de X de la persona, de las listas cerradas de los
+    dos canales (x_oficiales.CUENTAS y futbol/fuentes.X), leídas sin importar los módulos."""
+    global _CUENTAS_X
+    if _CUENTAS_X is None:
+        import ast
+        _CUENTAS_X = {}
+        for f, var in ((RAIZ / "x_oficiales.py", "CUENTAS"), (RAIZ / "futbol" / "fuentes.py", "X")):
+            try:
+                for nodo in ast.parse(f.read_text(encoding="utf-8")).body:
+                    if isinstance(nodo, ast.Assign) and any(getattr(x, "id", "") == var for x in nodo.targets):
+                        v = ast.literal_eval(nodo.value)
+                        for k, h in v.items():
+                            if isinstance(h, dict):
+                                _CUENTAS_X.update({_n(a): b for a, b in h.items()})
+                            else:
+                                _CUENTAS_X[_n(k)] = h
+            except (OSError, ValueError, SyntaxError):
+                pass
+    n = _n(nombre)
+    return _CUENTAS_X.get(n) or next((h for k, h in _CUENTAS_X.items() if n and (n in k or k in n) and len(n) > 4), None)
+
+
+def tarjeta(g, t, activo, lado, nombre, cargo, medio, ancho, tam, max_h=None, cola_dx=None, tuit=None):
     """cola_dx (23-nov-2026): con lado «abajo», dónde va la flecha: (px desde la izquierda) o (-px desde la derecha), para
     que apunte al personaje que habla (antes iba siempre a la izquierda y el globo de la derecha señalaba al otro)."""
     txt = pantalla(g["di"])
@@ -1029,21 +1055,42 @@ def tarjeta(g, t, activo, lado, nombre, cargo, medio, ancho, tam, max_h=None, co
             break
         tam -= 2
     pie = int(tam * 1.85)
+    cab = int(tam * 1.9) if tuit else 0                # 22-dic-2026: tarjeta de tuit, cabecera arriba y sin pie rojo
+    if tuit:
+        alto += cab - pie + int(tam * 0.9)
     c = Image.new("RGBA", (ancho + 80, alto), (0, 0, 0, 0))
     d = ImageDraw.Draw(c)
     d.rounded_rectangle((0, 0, c.width - 1, alto - 1), 28, fill=(255, 255, 255, 240))
-    d.rounded_rectangle((0, alto - pie, c.width - 1, alto - 1), 28, fill=ROJO + (255,))
-    d.rectangle((0, alto - pie, c.width - 1, alto - pie + 24), fill=ROJO + (255,))
-    fn, fc = fuente("Inter-Black.ttf", int(tam * 0.68)), fuente("Inter-SemiBold.ttf", int(tam * 0.52))
-    d.text((40, alto - pie + int(tam * 0.18)), nombre.upper(), font=fn, fill="white")
     medio = re.sub(r"^\s*según\s+", "", medio or "", flags=re.I)     # el guion del Short ya trae «según»: no repetirlo
-    sub = " · ".join(x for x in (cargo, f"según {medio}" if medio else "") if x)
-    tc = int(tam * 0.52)
-    while tc > 18 and fc.getlength(sub) > c.width - 80:   # 5-dic: el rótulo se encoge para caber entero (antes se cortaba a 80)
-        tc -= 1; fc = fuente("Inter-SemiBold.ttf", tc)
-    d.text((40, alto - pie + int(tam * 0.98)), sub, font=fc, fill=(255, 225, 225))
+    if tuit:
+        r_ = int(tam * 0.62)
+        d.ellipse((36, 24, 36 + 2 * r_, 24 + 2 * r_), fill=(15, 20, 25))
+        fx_ = fuente("Inter-Black.ttf", int(r_ * 1.15))
+        d.text((36 + r_ - fx_.getlength("X") / 2, 24 + r_ - int(r_ * 0.62)), "X", font=fx_, fill="white")
+        fn = fuente("Inter-Black.ttf", int(tam * 0.62))
+        xn = 36 + 2 * r_ + 22
+        d.text((xn, 22), nombre, font=fn, fill=(15, 20, 25))
+        xv = xn + fn.getlength(nombre) + 12                # insignia de cuenta verificada
+        d.ellipse((xv, 26, xv + int(tam * 0.5), 26 + int(tam * 0.5)), fill=(29, 155, 240))
+        fh = fuente("Inter-SemiBold.ttf", int(tam * 0.48))
+        d.text((xn, 22 + int(tam * 0.72)), f"@{tuit}", font=fh, fill=(83, 100, 113))
+        fpie = fuente("Inter-SemiBold.ttf", int(tam * 0.42))
+        fecha_ = time.strftime("%d/%m/%Y")
+        d.text((40, alto - int(tam * 0.95)), " · ".join(x for x in (cargo, f"según {medio}" if medio and not
+                                                                     re.search(r"\b(x|twitter)\b", medio, re.I) else "", fecha_) if x),
+               font=fpie, fill=(83, 100, 113))
+    else:
+        d.rounded_rectangle((0, alto - pie, c.width - 1, alto - 1), 28, fill=ROJO + (255,))
+        d.rectangle((0, alto - pie, c.width - 1, alto - pie + 24), fill=ROJO + (255,))
+        fn, fc = fuente("Inter-Black.ttf", int(tam * 0.68)), fuente("Inter-SemiBold.ttf", int(tam * 0.52))
+        d.text((40, alto - pie + int(tam * 0.18)), nombre.upper(), font=fn, fill="white")
+        sub = " · ".join(x for x in (cargo, f"según {medio}" if medio else "") if x)
+        tc = int(tam * 0.52)
+        while tc > 18 and fc.getlength(sub) > c.width - 80:   # 5-dic: el rótulo se encoge para caber entero (antes se cortaba a 80)
+            tc -= 1; fc = fuente("Inter-SemiBold.ttf", tc)
+        d.text((40, alto - pie + int(tam * 0.98)), sub, font=fc, fill=(255, 225, 225))
     k = _palabra_actual(g, t)
-    y, iw = 24, off
+    y, iw = 24 + cab, off
     for ln in lineas:
         x = 40
         for w in ln.split():
@@ -1488,6 +1535,13 @@ class Escena:
                 p_ = self._pose_frase(round(max(0.0, ini), 2))
                 if p_ is not None:
                     pose = p_
+                # 22-dic-2026 (mejora visual 1): mientras está un dato a su lado, el presentador lo señala
+                if any(d0 <= t <= d1 for d0, d1 in getattr(self, "datos_t", ())):
+                    nombres = getattr(self, "nombres_poses", [])
+                    for n_ in ("señala_panel", "explica", "manos_abiertas"):
+                        if n_ in nombres:
+                            pose = nombres.index(n_)
+                            break
             if clave != "P" and clave in self.figs_mas:   # la pose de la cita suya que va (o la última que dijo)
                 pose = max(0, sum(1 for g in self.tr if g["tipo"] == "Q" and g["quien"] == clave and g["t0"] - 0.45 <= t) - 1)
             fig = self._fig(clave, pose)
@@ -1649,27 +1703,30 @@ class Escena:
             nombre, cargo, medio = g["quien"], self.cargos.get(g["quien"], ""), g.get("medio") or self.medios.get(g["quien"], "")
             nombre = getattr(self, "rotulos", {}).get(nombre, nombre)   # 4-dic-2026: Deco, no «Anderson Luís de Souza»
             sin_fig = self.figs.get(g["quien"]) is None
+            # 22-dic-2026 (mejora visual 2): si la cita es de un mensaje en X, la tarjeta es un tuit con su cuenta oficial
+            tuit = cuenta_x(g["quien"]) if re.search(r"\b(en x|en twitter|tuit|publicó en x|mensaje en x)\b",
+                                                    f"{medio} {cargo} {g.get('medio', '')}".lower()) else None
             if self.vertical:
                 if cruce:
                     fx_ = self._pos(g["quien"], g["lado"], True)           # centro del personaje que habla
                     cola = fx_ - 40 if g["lado"] == "izq" else -(W - 40 - fx_)
-                    c = tarjeta(g, t, activo, "abajo", nombre, cargo, medio, W - 200, 46, max_h=int(H * 0.165), cola_dx=cola)
+                    c = tarjeta(g, t, activo, "abajo", nombre, cargo, medio, W - 200, 46, max_h=int(H * 0.165), cola_dx=cola, tuit=tuit)
                     x, y = (40, int(H * 0.125)) if g["lado"] == "izq" else (W - 40 - c.width, int(H * 0.125) + int(H * 0.175))
                 else:
-                    c = tarjeta(g, t, activo, "abajo", nombre, cargo, medio, W - 180, 56, max_h=int(H * 0.27))
+                    c = tarjeta(g, t, activo, "abajo", nombre, cargo, medio, W - 180, 56, max_h=int(H * 0.27), tuit=tuit)
                     x, y = (W - c.width) // 2, int(H * 0.40) - c.height
             else:
                 if cruce:
                     lados = {x["lado"]: x["quien"] for x in self.grupos[g["grupo"]]}
                     hx0 = int(W * 0.14) + self.figs[lados["izq"]].width // 2 + 10
                     hx1 = int(W * 0.86) - self.figs[lados["der"]].width // 2 - 10
-                    c = tarjeta(g, t, activo, g["lado"], nombre, cargo, medio, hx1 - hx0 - 130, 46, max_h=(H - 210) // 2)
+                    c = tarjeta(g, t, activo, g["lado"], nombre, cargo, medio, hx1 - hx0 - 130, 46, max_h=(H - 210) // 2, tuit=tuit)
                     # 25-nov-2026: el globo izquierdo empieza bajo el rótulo de la sección (antes, a 50 px, lo pisaba)
                     x, y = (hx0, 108) if g["lado"] == "izq" else (hx1 - c.width, H - c.height - 50)
                 else:
                     # 22-dic-2026 (el usuario: «los largos quedan muy vacíos»): la cita, GRANDE, en la mitad derecha
                     c = tarjeta(g, t, activo, "izq", nombre, cargo, medio, 1060 if sin_fig else 940, 64,
-                                max_h=int(H * 0.70))
+                                max_h=int(H * 0.70), tuit=tuit)
                     x, y = int(W * 0.47) if not sin_fig else int(W * 0.40), (H - c.height) // 2 - 40
             if a < 1:
                 c = c.copy(); c.putalpha(c.getchannel("A").point(lambda v, a=a: int(v * a)))
@@ -3078,6 +3135,12 @@ def _escenas(lista, tr):
                     tiempos.append(pal[h[0]][1])
                     j = h[1] + 1
             e["tiempos"] = tiempos
+        elif c.get("tipo") == "titular":
+            # 22-dic-2026 (mejora visual 3): el TITULAR del medio en su recorte de periódico, subrayado mientras se habla
+            e["tipo"], e["medio"] = "periodico", c["medio"]
+            e["hoja"], e["cajas"], e["palabras"], e["fb"] = _hoja_periodico(c["medio"], c["texto"])
+            n_ = max(1, len(e["palabras"]))
+            e["tiempos"] = [e["t0"] + 0.5 + k * max(0.12, (e["t1"] - e["t0"] - 1.2) / n_) for k in range(n_)]
         elif c.get("tipo") == "documento":
             e["hoja"], e["cajas"], e["palabras"], e["fb"] = _hoja_documento(c)
             l0 = _busca(pal, c["lee"], a[0]) if c.get("lee") else a
@@ -3133,6 +3196,12 @@ def escenas_validas(lista, fecha, avisa=True):
                              f"{'sin icono ' + ', '.join(map(str, faltan)) if faltan else ''}")
             else:
                 objetos.append(c)
+            continue
+        if isinstance(c, dict) and c.get("tipo") == "titular" and c.get("desde"):   # 22-dic-2026 (mejora visual 3)
+            if not c.get("medio") or len(P._n(c.get("texto", "")).split()) < 3 or P._n(c.get("texto", "")) not in base:
+                fuera.append(f"titular «{str(c.get('texto', ''))[:60]}»: no está literal en las fuentes o falta el medio")
+                continue
+            buenas.append(c)
             continue
         if not isinstance(c, dict) or c.get("tipo") not in ("cifra", "documento", "barras", "columnas", "lista", "duelo") or not c.get("desde"):
             fuera.append(f"{c}: formato")
@@ -3417,7 +3486,19 @@ def _dibuja_figura_escena(fr, e, t, W, H):
     fr.alpha_composite(fig, (cx - fig.width // 2, y))
     r = e["rotulo"]
     if r is not None:
-        fr.alpha_composite(r, (cx - r.width // 2, int(H * (0.765 if ZONAS_SEGURAS else 0.84))))
+        # 22-dic-2026 (mejora visual 4): el rótulo entra deslizándose con una barra del color de su partido o club
+        q_ = ease(min(1.0, max(0.0, (dt - 0.12) / 0.3)))
+        yr = int(H * (0.765 if ZONAS_SEGURAS else 0.84))
+        xr = cx - r.width // 2
+        if q_ > 0:
+            col = _color_de(e.get("nombre", ""), e.get("colores") or {}) or AMARILLO
+            col = col[0] if isinstance(col, tuple) and col and isinstance(col[0], tuple) else col
+            col = col if isinstance(col, tuple) and len(col) >= 3 else AMARILLO
+            d_ = ImageDraw.Draw(fr)
+            wb = int((r.width + 16) * q_)
+            d_.rounded_rectangle((xr - 8, yr + r.height - 4, xr - 8 + max(8, wb), yr + r.height + 6), 4, fill=tuple(col[:3]) + (255,))
+            rr = r if q_ >= 1 else r.crop((0, 0, max(1, int(r.width * q_)), r.height))
+            fr.alpha_composite(rr, (xr, yr))
     if e["tipo"] == "gancho":
         tit = e["titular"]
         fr.alpha_composite(tit, ((W - tit.width) // 2, int(H * 0.36)))
@@ -4021,6 +4102,39 @@ def _panel_dato(d):
 
 ARRANQUE = 1.3        # 22-dic-2026: segundos de miniatura al empezar el largo
 
+_MADRID = r"\b(real madrid|madrid|madridismo|florentino|bernab[eé]u|mbapp[eé]|vin[ií]cius|xabi|bellingham|endrick|valverde)\b"
+_BARCA = r"\b(bar[cç]a|barcelona|laporta|flick|lamine|negreira|camp nou|pedri|gavi|raphinha|lewandowski)\b"
+
+
+def marcador_semana(fecha):
+    """22-dic-2026 (mejora visual 6, Grada 47): polémicas de los últimos 7 días (piezas de los largos y Shorts) de cada
+    club, contadas por sus títulos: (madrid, barça)."""
+    from datetime import date, timedelta
+    try:
+        hoy = date.fromisoformat(fecha[:10])
+    except ValueError:
+        return None
+    m = b = 0
+    for k in range(7):
+        d = RAIZ / "dia" / f"{(hoy - timedelta(days=k)).isoformat()}-futbol"
+        tits = []
+        try:
+            tits += [s.get("titulo", "") for s in json.loads((d / "episodio.json").read_text(encoding="utf-8")).get("secciones", [])
+                     if not any((p_.get("ve") or {}).get("tipo") == "sumario" for p_ in s.get("pasos", []))]
+        except (OSError, ValueError):
+            pass
+        for j in sorted((d / "shorts").glob("short_*.json")) if (d / "shorts").exists() else []:
+            if re.fullmatch(r"short_\d+", j.stem):
+                try:
+                    tits.append(json.loads(j.read_text(encoding="utf-8")).get("titulo", ""))
+                except (OSError, ValueError):
+                    pass
+        for x in tits:
+            x = x.lower()
+            m += bool(re.search(_MADRID, x))
+            b += bool(re.search(_BARCA, x))
+    return (m, b) if m + b else None
+
 
 def _cortinilla(fr, n, total, titulo, a):
     """22-dic-2026: 1 s entre piezas, «02 / 03» y el titular de la pieza a pantalla completa."""
@@ -4221,8 +4335,10 @@ def largo(fecha):
         dd[1] = min(topes)
     datos = [d_ for d_ in datos if d_[1] - d_[0] >= 1.5
              and not any(e["t0"] <= d_[0] <= e["t1"] for e in escenas)]
+    esc.datos_t = [(d_[0], d_[1]) for d_ in datos]
     intro = bool(secs) and re.search(r"m[aá]s importante|sumario|titulares", secs[0].get("titulo", ""), re.I)
-    piezas = list(range(1 if intro else 0, len(secs)))
+    piezas = [k_ for k_ in range(1 if intro else 0, len(secs))
+              if not re.search(r"despedida|^cierre$", _tit(secs[k_].get("titulo", "")))]   # la despedida no es pieza
     # 22-dic-2026 (el usuario: arranque que enganche y que cumpla lo que promete la miniatura): el primer segundo y
     # pico, la MINIATURA a pantalla completa (se hace antes del montaje) y un acercamiento al quitarla
     portada = None
@@ -4250,6 +4366,7 @@ def largo(fecha):
     fl, ft = fuente("Inter-Black.ttf", 34), fuente("Inter-Black.ttf", 30)
     marca = "GRADA 47" if PERSONAJES == "Personajes" else "EL HOYFORMATIVO"   # 2-dic-2026: largo de Grada 47
     lw = int(fl.getlength(marca))
+    marc = marcador_semana(fecha) if PERSONAJES == "Personajes" else None   # 22-dic-2026: marcador de Grada 47
 
     def encabezado(fr, t):
         if portada is not None and t < ARRANQUE:      # 22-dic-2026: el arranque, la miniatura
@@ -4283,6 +4400,15 @@ def largo(fecha):
         d = ImageDraw.Draw(fr)
         d.rounded_rectangle((1920 - lw - 76, 36, 1920 - 40, 96), 14, fill=ROJO + (235,))
         d.text((1920 - lw - 58, 44), marca, font=fl, fill="white")
+        if marc and not any(g0 <= t <= g1 for g0, g1, _ in golpes) \
+                and not any(c0 <= t <= c1 + 0.1 for c0, c1 in [(t_sec[k_] - 0.05, t_sec[k_] + 1.0) for k_ in piezas if k_ in t_sec and k_ != min(t_sec)]):
+            # 22-dic-2026: marcador de polémicas de la semana (Grada 47); se aparta mientras hay un golpe o una cortinilla
+            fm1, fm2 = fuente("Inter-Black.ttf", 20), fuente("Inter-Black.ttf", 30)
+            txt_ = f"MADRID {marc[0]}  ·  BARÇA {marc[1]}"
+            wm = int(max(fm2.getlength(txt_), fm1.getlength("POLÉMICAS DE LA SEMANA"))) + 40
+            d.rounded_rectangle((1920 - 40 - wm, 104, 1920 - 40, 184), 12, fill=(10, 14, 28, 225))
+            d.text((1920 - 40 - wm + 20, 112), "POLÉMICAS DE LA SEMANA", font=fm1, fill=AMARILLO)
+            d.text((1920 - 40 - wm + 20, 140), txt_, font=fm2, fill="white")
         k = max([s for s, t0 in t_sec.items() if t0 - 0.3 <= t] or [0])
         tit = (secs[k].get("titulo") or "").upper()[:48]
         if tit:
