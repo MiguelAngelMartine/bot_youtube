@@ -163,15 +163,21 @@ def _poses(ruta):
     return [im.crop((x0, 0, x1, im.height)) for x0, x1 in segs]
 
 
+NOMBRES_POSES = []      # 22-dic-2026: el nombre de cada pose (p. ej. «brazos_cruzados»), en el orden de catalogo()
+
+
 def catalogo():
     fondos = sorted(p for p in (IMG / "Fondos").glob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
     pres, laminas = [], []
+    nom, nom_l = [], []
     for p in sorted((IMG / "Presentador").glob("*.png")):
         im = Image.open(p)
         if _alfa(im):
             ps = _poses(p)
             (pres if len(ps) == 1 else laminas).extend(ps)   # las sueltas (más resolución) primero
+            (nom if len(ps) == 1 else nom_l).extend([re.sub(r"^Presentador\d+_?", "", p.stem).lower()] * len(ps))
     pres += laminas
+    NOMBRES_POSES[:] = nom + nom_l
     pols = {}
     for p in sorted((IMG / PERSONAJES).rglob("*.png")):   # también subcarpetas (p. ej., «Nuevas»)
         if "poses" in p.relative_to(IMG / PERSONAJES).parts or "_originales" in p.parts:
@@ -644,8 +650,13 @@ def sin_imagen(tr):
             g["quien"] = canon[g["pid"]]
         g.pop("puente", None)
     for i, g in enumerate(tr):                           # puentes otra vez, con las citas que quedan
+        # 22-dic-2026 (el usuario: cara a cara en las réplicas): si la narración presenta una RÉPLICA de otra persona
+        # («…responde que», «le contesta»), hasta 25 palabras siguen siendo puente y los dos quedan cara a cara
+        replica = bool(re.search(r"\b(respond|contest|replic|le dice|le suelta|le recuerda|le afea)", g.get("di", "").lower()))
         if g["tipo"] == "P" and 0 < i < len(tr) - 1 and tr[i - 1]["tipo"] == "Q" and tr[i + 1]["tipo"] == "Q" \
-                and len(g["di"].split()) <= 12 and not tr[i - 1].get("seccion_fin") and not g.get("seccion_fin"):
+                and (len(g["di"].split()) <= 12 or (replica and len(g["di"].split()) <= 25
+                                                    and tr[i - 1].get("quien") != tr[i + 1].get("quien"))) \
+                and not tr[i - 1].get("seccion_fin") and not g.get("seccion_fin"):
             g["puente"] = True                           # nunca de una noticia a otra
     return sorted(set(faltan))
 
@@ -1179,7 +1190,9 @@ class Escena:
         if VISUAL:
             for q, f0 in list(self.figs.items()):
                 if _n(q) == _n(PRES_CRUCE):            # 5-dic-2026: en el cruce, el presentador cambia de pose
-                    self.figs_mas[q] = [recorte(p_, alto, CORTE_PRES) for p_ in poses[:4]]
+                    neutras = [i for i, n in enumerate(NOMBRES_POSES) if n in ("manos_abiertas", "brazos_cruzados",
+                                                                             "manos_juntas", "señala")] or [0, 1, 2, 3]
+                    self.figs_mas[q] = [recorte(poses[i], alto, CORTE_PRES) for i in neutras if i < len(poses)]
                     continue
                 r = figura_de(q, pols, {}) if f0 is not None else None
                 if r:
@@ -1189,6 +1202,7 @@ class Escena:
                         self.figs_mas[q] = [f0] + [recorte(e, alto) for e in extra]
         # el presentador cambia de pose cada vez que vuelve (variedad), en orden
         self.poses = [recorte(p, alto, CORTE_PRES) for p in poses]
+        self.nombres_poses = list(NOMBRES_POSES)
         self.sombras = {}
         # fondos (uno por tramo, con fundido al cambiar)
         self.fondos = {}
@@ -1314,6 +1328,51 @@ class Escena:
             print("VISUAL cortes del presentador:", [round(c, 1) for c in self.cortes_p])
         self.grupos = grupos
 
+    # 22-dic-2026 (el usuario: «que la pose acompañe a la frase»): la pose del presentador según lo que dice
+    GESTOS = [
+        (r"\?", ["encoge_hombros", "manos_abiertas"]),
+        (r"\b(escándalo|vergüenza|descaro|indign|tela|increíble|en serio)", ["brazos_en_jarra", "mira_al_cielo"]),
+        (r"\b(enhorabuena|bravo|felicit|premio|aplau|campeones)", ["aplauso_ironico"]),
+        (r"\b(lotería|chiste|gracia|broma|risa)", ["se_rie"]),
+        (r"\b(otra vez|de nuevo|como siempre|madre mía|cómo no)", ["mira_al_cielo", "brazos_en_jarra"]),
+        (r"\b(pero|en cambio|sin embargo|ojo|cuidado|alto)\b", ["mano_alto", "mano_barbilla"]),
+        (r"\b(tú|te|usted|señor|señora)\b", ["señala"]),
+        (r"\b(\d+|primero|segundo|tercero|dos|tres|cuatro|cinco)\b", ["cuenta_con_los_dedos"]),
+    ]
+    REMATE = ["brazos_cruzados", "mano_barbilla", "brazos_en_jarra"]
+    NEUTRAS = ["explica", "manos_abiertas", "manos_juntas"]
+
+    def _pose_frase(self, t0):
+        """Índice de pose para el trozo del presentador que empieza en t0 (la frase que dice ahí)."""
+        if not hasattr(self, "_pf"):
+            self._pf, self._pf_ult = {}, None
+        if t0 in self._pf:
+            return self._pf[t0]
+        nombres = getattr(self, "nombres_poses", []) or []
+        g = next((g for g in self.tr if g["tipo"] == "P" and g["t0"] - 0.4 <= t0 + 0.3 <= g["t1"] + 0.4), None)
+        idx = None
+        if g is not None and nombres:
+            pal = g.get("pal") or []
+            k0 = next((k for k, (w, a, b) in enumerate(pal) if a >= t0 - 0.05), 0)
+            frase = []
+            for w, a, b in pal[k0:]:
+                frase.append(w)
+                if w[-1:] in ".?!:":
+                    break
+            txt = " ".join(frase).lower()
+            ultima = g.get("seccion_fin") and not any(w[-1:] in ".?!" for w, a, b in pal[k0 + len(frase):-1])
+            cands = next((c for r, c in self.GESTOS if re.search(r, txt)), None)
+            if cands is None:
+                cands = self.REMATE if ultima else self.NEUTRAS
+            libres = [nombres.index(c) for c in cands if c in nombres]
+            libres = [i for i in libres if i != self._pf_ult] or libres
+            if libres:
+                idx = libres[len(self._pf) % len(libres)]
+        self._pf[t0] = idx
+        if idx is not None:
+            self._pf_ult = idx
+        return idx
+
     def _fig(self, clave, pose):
         if clave != "P" and clave in self.figs_mas:
             return self.figs_mas[clave][pose % len(self.figs_mas[clave])]
@@ -1424,6 +1483,11 @@ class Escena:
             if clave == "P" and self.cortes_p:
                 kc = sum(1 for c in self.cortes_p if t_in < c <= t)
                 pose, plano = pose + kc * 2, (1.25 if kc % 2 else 1.0)
+            if clave == "P":                              # 22-dic-2026: la pose, la de la frase que empieza
+                ini = max([t_in] + [c for c in self.cortes_p if t_in < c <= t])
+                p_ = self._pose_frase(round(max(0.0, ini), 2))
+                if p_ is not None:
+                    pose = p_
             if clave != "P" and clave in self.figs_mas:   # la pose de la cita suya que va (o la última que dijo)
                 pose = max(0, sum(1 for g in self.tr if g["tipo"] == "Q" and g["quien"] == clave and g["t0"] - 0.45 <= t) - 1)
             fig = self._fig(clave, pose)
@@ -3955,6 +4019,9 @@ def _panel_dato(d):
     return im
 
 
+ARRANQUE = 1.3        # 22-dic-2026: segundos de miniatura al empezar el largo
+
+
 def _cortinilla(fr, n, total, titulo, a):
     """22-dic-2026: 1 s entre piezas, «02 / 03» y el titular de la pieza a pantalla completa."""
     W_, H_ = fr.size
@@ -4156,6 +4223,14 @@ def largo(fecha):
              and not any(e["t0"] <= d_[0] <= e["t1"] for e in escenas)]
     intro = bool(secs) and re.search(r"m[aá]s importante|sumario|titulares", secs[0].get("titulo", ""), re.I)
     piezas = list(range(1 if intro else 0, len(secs)))
+    # 22-dic-2026 (el usuario: arranque que enganche y que cumpla lo que promete la miniatura): el primer segundo y
+    # pico, la MINIATURA a pantalla completa (se hace antes del montaje) y un acercamiento al quitarla
+    portada = None
+    if (dia / "miniatura.png").exists():
+        try:
+            portada = Image.open(dia / "miniatura.png").convert("RGBA").resize((1920, 1080), Image.LANCZOS)
+        except OSError:
+            portada = None
     # 2-dic-2026: en el largo el panel de barras tapaba los subtítulos (nada se solapa, NUNCA): mientras está, sin ellos
     esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "barras")]
     (dia / "personajes_presentador.json").write_text(json.dumps(sorted(q for q, f in esc.figs.items() if f is not None),
@@ -4164,14 +4239,30 @@ def largo(fecha):
     for g, k in zip(tr, sec_de):
         t_sec.setdefault(k, g["t0"])
     cortes = [t_sec[k] for k in sorted(t_sec)[1:]] + [g["t0"] - 0.3 for g in tr if g["tipo"] == "Q"]
+    ef_l = _efectos(esc, tr, escenas, golpes, (), G.get("sfx_reales", True))
+    # 22-dic-2026: golpe suave al entrar un dato, barrido en cada cortinilla y en el arranque
+    ef_l += [(d_[0] + 0.05, "sfx:data-number-land:0.45") for d_ in datos]
+    ef_l += [(t_sec[k_] - 0.02, "sfx:whoosh-medium-soft:0.5") for k_ in piezas if k_ in t_sec and k_ != min(t_sec)]
+    if portada is not None:
+        ef_l += [(0.0, "sfx:impact-medium-hard:0.5"), (ARRANQUE - 0.15, "sfx:whoosh-fast-soft:0.45")]
     musica.mezcla(tmp / "voz.wav", tmp / "audio.wav", 0.0, 1.0, [],   # 19-dic-2026: los efectos del Short de oro
-                  efectos=_efectos(esc, tr, escenas, golpes, (), G.get("sfx_reales", True)),
-                  con_sintonia=True)
+                  efectos=ef_l, con_sintonia=True)
     fl, ft = fuente("Inter-Black.ttf", 34), fuente("Inter-Black.ttf", 30)
     marca = "GRADA 47" if PERSONAJES == "Personajes" else "EL HOYFORMATIVO"   # 2-dic-2026: largo de Grada 47
     lw = int(fl.getlength(marca))
 
     def encabezado(fr, t):
+        if portada is not None and t < ARRANQUE:      # 22-dic-2026: el arranque, la miniatura
+            a_ = min(1.0, (ARRANQUE - t) / 0.2)
+            k_ = 1.0 + 0.04 * (t / ARRANQUE)
+            im_ = portada.resize((int(1920 * k_), int(1080 * k_)), Image.BILINEAR)
+            im_ = im_.crop(((im_.width - 1920) // 2, (im_.height - 1080) // 2,
+                            (im_.width - 1920) // 2 + 1920, (im_.height - 1080) // 2 + 1080))
+            if a_ < 1:
+                im_.putalpha(int(255 * a_))
+            fr.alpha_composite(im_)
+            if a_ >= 1:
+                return
         for e in escenas:                               # 30-nov: escena de dato (cifra o documento)
             if e["t0"] <= t <= e["t1"]:
                 _dibuja_escena(fr, e, t, 1920, 1080)
@@ -4198,6 +4289,19 @@ def largo(fecha):
             w = int(ft.getlength(tit))
             d.rounded_rectangle((40, 40, 40 + w + 40, 92), 12, fill=(10, 14, 28, 210))
             d.text((60, 47), tit, font=ft, fill=AMARILLO)
+        if piezas:                                      # 22-dic-2026: barra de progreso de las piezas
+            fb = fuente("Inter-Black.ttf", 22)
+            x0, y0, wseg, gap = 40, 104, 150, 10
+            fin_ = total - 0.5
+            for j_, k_ in enumerate(piezas):
+                a0 = t_sec.get(k_, 0.0)
+                a1 = t_sec.get(piezas[j_ + 1], fin_) if j_ + 1 < len(piezas) else fin_
+                q = 0.0 if t < a0 else 1.0 if t >= a1 else (t - a0) / max(0.1, a1 - a0)
+                xs = x0 + j_ * (wseg + gap)
+                d.rounded_rectangle((xs, y0, xs + wseg, y0 + 12), 6, fill=(255, 255, 255, 90))
+                if q > 0:
+                    d.rounded_rectangle((xs, y0, xs + max(12, int(wseg * q)), y0 + 12), 6, fill=AMARILLO + (255,))
+                d.text((xs, y0 + 18), f"{j_ + 1:02d}", font=fb, fill=(255, 255, 255) if t >= a0 else (170, 176, 195))
 
     # tiempos de cada sección (capítulos de la descripción)
     (dia / "capitulos.json").write_text(json.dumps([{"t": round(t_sec[k], 1), "titulo": secs[k].get("titulo", "")}

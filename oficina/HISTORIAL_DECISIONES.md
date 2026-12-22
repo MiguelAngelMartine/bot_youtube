@@ -376,3 +376,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 22-dic-2026: Shorts de Grada 47 a demanda (el usuario elige tema y momento); la jornada automática de G47 solo hace el largo. Antes: 1 Short y 1 largo al día (2-dic).
 - 22-dic-2026: vuelve el OK previo: nada se sube sin mandarlo antes por Telegram y el OK del usuario (sustituye a la publicación automática del 27-nov).
 - 22-dic-2026: el largo cambia de imagen: plano medio y misma escala para todos, panel de datos, citas grandes, escenas y golpes en cada pieza, cortinilla entre piezas.
+- 22-dic-2026: largo con arranque de miniatura, barra de progreso, poses según la frase (4 poses nuevas con la cabeza original; las de cara generada se descartaron), cara a cara en réplicas, sonidos, recorte a 1:30 y retención de largos en el informe semanal.

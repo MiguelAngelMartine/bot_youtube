@@ -597,7 +597,39 @@ class Jornada:
         self.parte("montaje hecho y fotogramas de control sacados")
         return self.control_visual()
 
+    def recorta_largo(self, maximo=255):
+        """22-dic-2026 (el usuario: «1:30 de verdad»; el largo del 22 duró 1:41): si la narración pasa de `maximo`
+        palabras (sin el sumario), Opus la recorta a 235-250 sin tocar citas ni hechos; si rompe una cita, se deshace."""
+        ep = self.dia / "episodio.json"
+        try:
+            G = json.loads(ep.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return
+        secs = [s_ for s_ in G.get("secciones", []) if not any((p.get("ve") or {}).get("tipo") == "sumario"
+                                                               for p in s_.get("pasos", []))]
+        n = sum(len(p.get("di", "").split()) for s_ in secs for p in s_.get("pasos", []))
+        if n <= maximo:
+            return
+        antes, citas = ep.read_text(encoding="utf-8"), Jornada._citas(G)
+        self.claude("redactor", f"El vídeo largo ({ep.relative_to(RAIZ)}) tiene {n} palabras y tiene que durar 1:30: "
+                    "recórtalo a 235-250 palabras (con la despedida) quitando lo que menos aporta (una frase de relleno, "
+                    "un dato repetido, un enlace largo), nunca la pulla ni el remate de cada pieza. Las citas «» letra a "
+                    "letra, los hechos igual, y si quitas o cambias las palabras de un «cuando», «desde» o «hasta» de "
+                    "golpes, datos, escenas_dato o fondos_tramos, ajusta esa marca. No cambies nada más.",
+                    ep.relative_to(RAIZ), modelo="opus", motivo="recortar el largo a 1:30")
+        try:
+            G2 = json.loads(ep.read_text(encoding="utf-8"))
+            n2 = sum(len(p.get("di", "").split()) for s_ in G2.get("secciones", []) for p in s_.get("pasos", [])
+                     if (p.get("ve") or {}).get("tipo") != "sumario")
+            if citas - Jornada._citas(G2):
+                raise ValueError("citas cambiadas")
+            self.parte(f"largo recortado a 1:30: {n} → {n2} palabras")
+        except (OSError, ValueError) as ex:
+            ep.write_text(antes, encoding="utf-8")
+            self.parte(f"recorte del largo deshecho ({ex}); se queda con {n} palabras")
+
     def control_voz_largo(self):
+        Jornada.recorta_largo(self)                        # 22-dic-2026: primero, 1:30 (también desde Grada 47)
         import re as _re
         ep = self.dia / "episodio.json"
         try:
@@ -930,8 +962,9 @@ class Jornada:
             COL.escribe_evitar(RAIZ / "archivo" / "coletillas_evitar.txt")
         except Exception:
             pass
+        # 22-dic-2026: la miniatura ANTES del montaje: el largo arranca con ella (lo que promete, en el primer segundo)
         for fase in (self.recogida, self.escaleta, self.redaccion, self.mesa, self.cierre, self.shorts, self.grafica,
-                     self.montaje, self.miniatura, self.publicacion):
+                     self.miniatura, self.montaje, self.publicacion):
             ok = fase()
             # 22-dic-2026 (fallo real del 21-dic: el límite semanal de Claude se agotó, el redactor no escribió nada y el
             # largo lo improvisó Gemini con «Breves» y una corrección falsa): el guion es SIEMPRE de Opus (NORMAS §4);

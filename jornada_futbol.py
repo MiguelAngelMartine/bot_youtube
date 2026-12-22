@@ -859,6 +859,9 @@ class JornadaFutbol:
                   for it in ((p.get("ve") or {}).get("items") or []) if isinstance(it, dict) and it.get("nombre")]
         self.figuras(0, S={"quien_citas": {it.get("cita", ""): it["nombre"] for it in fichas},
                            "cargos": {it["nombre"]: it.get("cargo", "") for it in fichas}}, pieza="largo")
+        # 22-dic-2026: la miniatura antes del montaje: el largo arranca con ella
+        if not (self.dia / "miniatura.png").exists():
+            self.py("miniatura_auto.py", self.f, log="miniatura.log", env=ENV_MONTAJE, timeout=1800)
         mp4 = self.dia / "episodio.mp4"
         try:                                            # 19-dic-2026 (canales sincronizados): el MISMO control de voz
             import jornada as _J                        # del largo que El Hoyformativo (misma función, no una copia)
