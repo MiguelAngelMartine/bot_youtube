@@ -104,7 +104,7 @@ Y `dia/<fecha>-futbol/shorts/fondo_short_N.json` = ["<fondo del presentador, neu
 ## Responde
 Escribe los ficheros pedidos y responde en una línea qué tema elegiste y por qué es la polémica del día.
 
-## El vídeo largo (2-dic-2026, el usuario: «1 Short y un vídeo largo por día y por canal»; elige el resumen de polémicas)
+## El vídeo largo (2-dic-2026, el usuario elige el resumen de polémicas; desde el 22-dic-2026 la jornada solo hace el largo y los Shorts son a demanda, con el tema que da el usuario)
 Cuando la jornada te lo pida, escribe `dia/<fecha>-futbol/episodio.json`: **las 3 polémicas del día de Madrid y Barça**
 (la del Short puede ser una de ellas, la primera si es la más fuerte), **cada una en formato conversación** (2-3 personas
 con su versión, cruces de dos con puente de ≤ 12 palabras), unos **1:30** (19-dic-2026) (**230-250 palabras** en los «di», con la despedida, igual que El Hoyformativo: normas comunes, 19-dic-2026; 3 polémicas bien contadas).

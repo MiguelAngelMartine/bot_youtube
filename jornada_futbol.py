@@ -908,7 +908,7 @@ class JornadaFutbol:
 
     # ------------------------------------------------------------
     def corre(self):
-        self.parte(f"jornada de Grada 47 en marcha ({self.num} Short(s) y el largo)")
+        self.parte(f"jornada de Grada 47 en marcha (el largo" + (f" y {self.num} Short(s))" if self.num else "; Shorts a demanda)"))
         self.py("sincronia.py", "--aviso", log="jornada_py.log", timeout=120)   # 19-dic-2026: canales sincronizados
         for fase in (self.recogida, self.candidatos, self.articulos):
             if not fase():
@@ -950,5 +950,5 @@ class JornadaFutbol:
 if __name__ == "__main__":
     a = sys.argv[1:]
     fecha = a[0] if a and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a[0]) else time.strftime("%Y-%m-%d")
-    num = int(a[1]) if len(a) > 1 else (int(a[0]) if a and a[0].isdigit() else 1)
+    num = int(a[1]) if len(a) > 1 else (int(a[0]) if a and a[0].isdigit() else 0)   # 22-dic-2026: Shorts a demanda
     sys.exit(JornadaFutbol(fecha, num).corre())

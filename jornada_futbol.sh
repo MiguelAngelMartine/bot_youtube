@@ -12,7 +12,7 @@ SI_HORA=""
 if [ "${1:-}" = "--si-hora" ]; then SI_HORA="$2"; shift 2; fi
 if [ -n "$SI_HORA" ] && [ "$(date +%H)" != "$SI_HORA" ]; then exit 0; fi
 FECHA="${1:-$(date +%F)}"
-NUM="${2:-1}"   # 2-dic-2026 (el usuario): 1 Short y 1 largo al día por canal
+NUM="${2:-0}"   # 22-dic-2026 (el usuario): los Shorts de Grada 47, a demanda; la jornada solo hace el largo
 DIA="dia/$FECHA-futbol"
 mkdir -p "$DIA"
 LOG="$DIA/jornada.log"

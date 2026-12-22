@@ -30,7 +30,7 @@ COLETILLAS_RE = [re.compile(x, re.I) for x in COLETILLAS]
 
 def _n(t):
     import unicodedata
-    t = unicodedata.normalize("NFKC", t or "").lower()
+    t = unicodedata.normalize("NFKC", "" if t is None else str(t)).lower()   # 22-dic-2026: una «cifra» numérica tumbó el largo
     t = re.sub(r"[«»“”\"'‘’]", " ", t)
     return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", t)).strip()
 
