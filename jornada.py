@@ -191,9 +191,40 @@ class Jornada:
             nb = f"{len(e['bloques']) + 1:02d}"
             piezas.append((nb, f"los breves (van todos en bloques/{nb}.json)",
                            sum((self._dossier(b.get("id", "")) for b in e["breves"]), []) + [self.dia / "temas.json"]))
-        from concurrent.futures import ThreadPoolExecutor
-        with ThreadPoolExecutor(3) as ex:                # 3 a la vez, como los redactores en paralelo de Claude
-            list(ex.map(lambda pz: self._redacta(*pz), piezas))
+        # 22-dic-2026 (el usuario aprueba gastar menos Claude y un relato más unido): el guionista escribe el largo
+        # ENTERO en UNA llamada (un fichero por pieza), como en Grada 47; los controles van después pieza a pieza y las
+        # correcciones, todas en una sola llamada. Si alguna pieza no sale, se escribe sola como antes.
+        faltan = [pz for pz in piezas if not (self.dia / "bloques" / f"{pz[0]}.json").exists()]
+        if len(faltan) > 1:
+            lista = "; ".join(f"{q} → bloques/{nn}.json" for nn, q, _ in faltan)
+            self.claude("redactor", f"Escribe el vídeo largo ENTERO de una vez, como UN SOLO RELATO (NORMAS §5, hilo "
+                        f"conductor; guía del guionista, «En el vídeo largo»): {lista}. Lee escaleta.json y el dossier de "
+                        "cada tema. Un fichero por pieza con el formato de tu bloque (pasos, escenas_dato, golpes, datos, "
+                        "fondos…); la primera pieza abre con 1-2 frases de opinión que anuncien lo que une las noticias de "
+                        "hoy y cada pieza deja el pie a la siguiente. Entre todas, 230-250 palabras con la despedida.",
+                        (self.dia / "bloques").relative_to(RAIZ), modelo="opus", motivo="el largo entero, de una vez")
+            if all((self.dia / "bloques" / f"{nn}.json").exists() for nn, _, _ in faltan):
+                (self.dia / "bloques" / "un_relato").touch()
+        for nn, q, dos in piezas:                        # la que no haya salido, sola (como antes)
+            if not (self.dia / "bloques" / f"{nn}.json").exists():
+                self._redacta(nn, q, dos)
+        e = self.json("escaleta.json") or {}
+        for intento in range(2):                         # controles pieza a pieza; correcciones, en UNA llamada
+            problemas = []
+            for nn, q, _ in piezas:
+                sal = self.dia / "bloques" / f"{nn}.json"
+                r = subprocess.run([PY, "prechequeo.py", self.f, nn], cwd=RAIZ, capture_output=True, text=True)
+                pre = "" if (r.stdout.strip().splitlines() or [""])[-1].startswith("OK") else r.stdout[-1500:]
+                seg = next((b.get("segundos") for b in e.get("bloques", []) if f"{b['n']:02d}" == nn), None)
+                cal = self.calidad_bloque(sal, seg) if sal.exists() else ["no existe"]
+                if pre or cal:
+                    problemas.append(f"## bloques/{nn}.json\n" + (pre + "\n" + "\n".join("- " + c for c in cal)).strip())
+            if not problemas:
+                break
+            self.claude("redactor", "Corrige SOLO estos problemas en sus bloques (las citas «» letra a letra, sin aplanar "
+                        "el tono, y ajusta las marcas «cuando/desde/hasta» si cambias sus palabras):\n\n"
+                        + "\n\n".join(problemas)[:6000], (self.dia / "bloques").relative_to(RAIZ), modelo="opus",
+                        motivo="correcciones de calidad del largo (una llamada)")
         self.parte(f"redacción: {len(piezas)} piezas escritas y prechequeadas")
         return True
 
@@ -356,9 +387,13 @@ class Jornada:
                             f"dia/{self.f}/dossier/; sin aplanar el tono (NORMAS §3) y con las citas «» letra a letra como en "
                             "las noticias (si una cita no se puede dejar literal, quítala y reescribe el puente).",
                             sal.relative_to(RAIZ), modelo="opus", motivo=f"correcciones de la mesa, bloque {n}")
-            if corregir and vuelta == 1:
-                with ThreadPoolExecutor(3) as ex:
-                    list(ex.map(aplica, corregir))
+            if corregir and vuelta == 1:                 # 22-dic-2026: todas las correcciones en UNA llamada
+                self.claude("redactor", f"Bloques {', '.join(corregir)}: aplica SOLO las correcciones que piden las "
+                            f"revisiones de la sección «Bloque NN» de cada uno en dia/{self.f}/revision/ "
+                            f"({', '.join(revs.values())}), con sus dossieres en dia/{self.f}/dossier/; sin aplanar el tono "
+                            "(NORMAS §3), las citas «» letra a letra como en las noticias (si una no se puede dejar literal, "
+                            "quítala y reescribe el puente) y ajusta las marcas «cuando/desde/hasta» si cambias sus palabras.",
+                            (self.dia / "bloques").relative_to(RAIZ), modelo="opus", motivo="correcciones de la mesa (una llamada)")
             if not corregir:
                 break
             if vuelta == 2:                             # 10-nov (calidad): lo que no se ha cerrado, Claude; 19-dic: a la vez
@@ -367,8 +402,10 @@ class Jornada:
                                 f"corrígelos tú directamente en bloques/{n}.json (también los de revision/).",
                                 (self.dia / "bloques" / f"{n}.json").relative_to(RAIZ),
                                 motivo=f"bloque {n} sigue en CORREGIR tras dos vueltas")
-                with ThreadPoolExecutor(3) as ex:
-                    list(ex.map(cierra, corregir))
+                self.claude("verificador", f"Bloques {', '.join(corregir)}: revísalos contra sus dossieres y las "
+                            f"noticias y, si hay errores, corrígelos tú directamente en bloques/NN.json (también los de "
+                            f"revision/).", (self.dia / "bloques").relative_to(RAIZ),
+                            motivo="bloques en CORREGIR tras dos vueltas (una llamada)")
             pendientes = corregir
         (self.dia / "revision" / "mesa_hecha").touch()
         return True
@@ -492,7 +529,8 @@ class Jornada:
                             self.dia / "episodio.json", valida=lambda r: isinstance(r, dict) and len(r.get("secciones", [])) >= 3)
                 E = self.normaliza(self.json("episodio.json"))
             (self.dia / "episodio.json").write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding="utf-8")
-            E = self.hilo(E)
+            if not (self.dia / "bloques" / "un_relato").exists():   # 22-dic-2026: escrito de una vez, ya tiene hilo
+                E = self.hilo(E)
             # 17-nov-2026 (usuario: «se mascaba el pescao» salió dos veces en el largo): las piezas se escriben en paralelo,
             # así que el episodio ENTERO se revisa aquí: cada coletilla, una sola vez y no usada en los últimos días.
             try:
