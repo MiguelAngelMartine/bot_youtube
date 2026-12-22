@@ -53,7 +53,29 @@ def aviso_subida(info):
     envia(api, "sendMessage", data={"chat_id": chat, "text": txt[:4000]}, timeout=30)
 
 
+def _copia_tg(v):
+    """22-dic-2026 (el Short del palmarés pesaba 93 MB y no llegó): copia comprimida que entra en Telegram (< 50 MB)."""
+    import subprocess
+
+    import imageio_ffmpeg
+    out = v.with_name(v.stem + "_tg.mp4")
+    if out.exists() and out.stat().st_mtime >= v.stat().st_mtime and out.stat().st_size < MAX_TG:
+        return out
+    for crf in (26, 30, 34):
+        subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-i", str(v), "-vf",
+                        "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'", "-c:v", "libx264", "-preset", "veryfast",
+                        "-crf", str(crf), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out)], check=True)
+        if out.stat().st_size < MAX_TG:
+            return out
+    return None
+
+
 def manda_video(api, chat, v, texto):
+    if v.stat().st_size >= MAX_TG:
+        try:
+            v = _copia_tg(v) or v
+        except Exception:
+            pass
     if v.stat().st_size < MAX_TG:
         with open(v, "rb") as fh:
             envia(api, "sendVideo", data={"chat_id": chat, "caption": texto, "supports_streaming": "true"},
