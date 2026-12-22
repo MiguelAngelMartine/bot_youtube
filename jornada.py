@@ -20,6 +20,8 @@ from pathlib import Path
 import agente_gemini as AG
 
 RAIZ = Path(__file__).parent
+# 22-dic-2026: los mensajes de Claude Code cuando se agota la cuota del plan
+SIN_CUOTA = re.compile(r"hit your (weekly|daily|usage)? ?limit|out of usage credits|usage limit reached|rate limit", re.I)
 # 16-dic-2026 (el usuario: «que se parezca más a G47, que tiene más calidad»): letreros de los fondos difuminados, como en G47
 os.environ.setdefault("EH_VELO", "1")
 PY = str(RAIZ / ".venv" / "bin" / "python")
@@ -55,8 +57,11 @@ class Jornada:
         prompt = (f"Eres el agente «{puesto}» de El Hoyformativo: lee y sigue .claude/agents/{puesto}.md{guia}. Fecha {self.f}. "
                   f"{encargo} Escribe {salida}. Responde en una línea.")
         try:
-            subprocess.run(["claude", "-p", prompt, "--model", modelo, "--permission-mode", "auto"], cwd=RAIZ,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=CLAUDE_MIN)
+            r = subprocess.run(["claude", "-p", prompt, "--model", modelo, "--permission-mode", "auto"], cwd=RAIZ,
+                               capture_output=True, text=True, timeout=CLAUDE_MIN)
+            if SIN_CUOTA.search((r.stdout or "") + (r.stderr or "")):
+                self.sin_claude = True
+                self.parte("CLAUDE SIN CUOTA: el guion no se puede escribir con Opus")
         except subprocess.TimeoutExpired:
             pass
         return Path(RAIZ / salida).exists() if not str(salida).startswith("/") else Path(salida).exists()
@@ -404,6 +409,8 @@ class Jornada:
         ult = secs[-1]["pasos"] if secs else []
         if not any((p.get("ve") or {}).get("tipo") == "despedida" for p in ult):
             ult.append({"di": self.DESPEDIDA, "ve": {"tipo": "despedida"}})
+        # 22-dic-2026 (largo de 1:30, 3 piezas, NORMAS §5): sin sección de «Breves» (Gemini la seguía añadiendo)
+        secs = [s for s in secs if self._n(s.get("titulo", "")).strip() not in ("breves", "en breve", "otras noticias")]
         E["secciones"] = secs
         E.setdefault("fecha", e.get("fecha", self.f))
         E.setdefault("titulo_video", e.get("titulo_video", ""))
@@ -909,7 +916,17 @@ class Jornada:
             pass
         for fase in (self.recogida, self.escaleta, self.redaccion, self.mesa, self.cierre, self.shorts, self.grafica,
                      self.montaje, self.miniatura, self.publicacion):
-            if not fase():
+            ok = fase()
+            # 22-dic-2026 (fallo real del 21-dic: el límite semanal de Claude se agotó, el redactor no escribió nada y el
+            # largo lo improvisó Gemini con «Breves» y una corrección falsa): el guion es SIEMPRE de Opus (NORMAS §4);
+            # sin cuota de Claude, la jornada se para y avisa. Mejor ningún vídeo que uno malo.
+            if getattr(self, "sin_claude", False):
+                self.parte(f"PARADA: Claude sin cuota (fase «{fase.__name__}»); hoy no sale vídeo")
+                subprocess.run([PY, "notifica.py", self.f, "--error", "Claude no tiene cuota (límite semanal agotado): "
+                                "el guion no lo puede escribir Opus y hoy no sale vídeo de El Hoyformativo para no publicar "
+                                "uno malo. Vuelve a lanzar la jornada cuando se renueve el límite."], cwd=RAIZ)
+                return 1
+            if not ok:
                 self.parte(f"FALLO en {fase.__name__}")
                 subprocess.run([PY, "notifica.py", self.f, "--error", f"la jornada falló en la fase «{fase.__name__}»"], cwd=RAIZ)
                 return 1

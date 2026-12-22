@@ -146,6 +146,10 @@ class JornadaFutbol:
                                capture_output=True, text=True, timeout=CLAUDE_MIN)
             if r.stdout.strip():
                 self.parte(f"  {r.stdout.strip().splitlines()[-1][:220]}")
+            import jornada as _J                       # 22-dic-2026: sin cuota de Claude, no hay guion (NORMAS §4)
+            if _J.SIN_CUOTA.search((r.stdout or "") + (r.stderr or "")):
+                self.sin_claude = True
+                self.parte("CLAUDE SIN CUOTA: el guion no se puede escribir con Opus")
         except subprocess.TimeoutExpired:
             self.parte("  Opus no terminó a tiempo")
 
@@ -916,7 +920,11 @@ class JornadaFutbol:
         except Exception as ex:
             self.parte(f"fe de erratas sin hacer ({type(ex).__name__})")
         hechos = self.guiones()
-        hay_largo = self.guion_largo()                   # 2-dic-2026: 1 Short y 1 largo al día
+        hay_largo = self.guion_largo() if not getattr(self, "sin_claude", False) else False
+        if getattr(self, "sin_claude", False):         # 22-dic-2026: mejor ningún vídeo que uno sin Opus
+            self.aviso("⚽ Grada 47: Claude no tiene cuota (límite semanal agotado). Hoy no sale vídeo para no publicar "
+                       "uno escrito sin el guionista. Vuelve a lanzar la jornada cuando se renueve el límite.")
+            return 1                   # 2-dic-2026: 1 Short y 1 largo al día
         if not hechos and not hay_largo:
             self.aviso("⚽ Grada 47: hoy no hay ninguna polémica con citas literales comprobadas; no sale Short ni largo.")
             return 0
