@@ -928,10 +928,11 @@ def envuelve(txt, f, ancho):
 
 def recorte(im, alto, corte=0.66):
     """Figura sin fondo, de la cabeza a medio muslo (plano americano), escalada a `alto`."""
-    if not isinstance(im, Image.Image) and Path(str(im)).parent.name == "Escudos":
+    ruta_im = getattr(im, "filename", "") if isinstance(im, Image.Image) else str(im)   # 22-dic-2026: el gancho pasaba
+    if ruta_im and Path(ruta_im).parent.name == "Escudos":   # la imagen ya abierta y el escudo salía cortado y gigante
         # 20-dic-2026 (el usuario: «cuando hablas de un club en general la figura tiene que ser el escudo del equipo»):
         # el escudo entero (sin cortarlo por abajo), a media altura, en el sitio de la figura
-        esc = Image.open(im).convert("RGBA")
+        esc = Image.open(ruta_im).convert("RGBA")
         esc = esc.crop(esc.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox())
         h = int(alto * 0.55)
         esc = esc.resize((max(1, int(esc.width * h / esc.height)), h), Image.LANCZOS)
@@ -3284,7 +3285,8 @@ def _dibuja_figura_escena(fr, e, t, W, H):
     sc = 1.0 + (0.08 if e["tipo"] == "gancho" else 0.04) * (1 - ease(min(1.0, dt / 0.2)))
     if sc != 1.0:
         fig = fig.resize((int(fig.width * sc), int(fig.height * sc)), Image.LANCZOS)
-    cx = int(W * 0.5)
+    # 22-dic-2026: en el largo la mención va a la izquierda (como el presentador): el subtítulo, abajo a la derecha, no la pisa
+    cx = int(W * 0.5) if (H > W or e["tipo"] == "gancho") else int(W * 0.2)
     y = max(H - fig.height + 6, int(H * 0.46))
     sombra = fig.getchannel("A").filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.45))
     capa = Image.new("RGBA", fig.size, (0, 0, 0, 0))
@@ -3300,7 +3302,7 @@ def _dibuja_figura_escena(fr, e, t, W, H):
         fig = _con_luz(fig, TONO_FIG)
     fr.alpha_composite(fig, (cx - fig.width // 2, y))
     r = e["rotulo"]
-    fr.alpha_composite(r, ((W - r.width) // 2, int(H * (0.765 if ZONAS_SEGURAS else 0.84))))
+    fr.alpha_composite(r, (cx - r.width // 2, int(H * (0.765 if ZONAS_SEGURAS else 0.84))))
     if e["tipo"] == "gancho":
         tit = e["titular"]
         fr.alpha_composite(tit, ((W - tit.width) // 2, int(H * 0.36)))
