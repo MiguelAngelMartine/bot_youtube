@@ -200,7 +200,7 @@ class Jornada:
             self.claude("redactor", f"Escribe el vídeo largo ENTERO de una vez, como UN SOLO RELATO (NORMAS §5, hilo "
                         f"conductor; guía del guionista, «En el vídeo largo»): {lista}. Lee escaleta.json y el dossier de "
                         "cada tema. Un fichero por pieza con el formato de tu bloque (pasos, escenas_dato, golpes, datos, "
-                        "fondos…); la primera pieza abre con 1-2 frases de opinión que anuncien lo que une las noticias de "
+                        "fondos, y el PLANO VISUAL: poses y planos frase a frase…); la primera pieza abre con 1-2 frases de opinión que anuncien lo que une las noticias de "
                         "hoy y cada pieza deja el pie a la siguiente. Entre todas, 230-250 palabras con la despedida.",
                         (self.dia / "bloques").relative_to(RAIZ), modelo="opus", motivo="el largo entero, de una vez")
             if all((self.dia / "bloques" / f"{nn}.json").exists() for nn, _, _ in faltan):
@@ -458,7 +458,7 @@ class Jornada:
                 continue
             for b in (b_ if isinstance(b_, list) else [b_]):
                 s_ = next((x for x in secs if isinstance(b, dict) and tit(x.get("titulo")) == tit(b.get("titulo"))), None)
-                for k in ("escenas_dato", "golpes", "datos", "fondos_tramos", "fondos_citas", "fondos_quien", "nombres_cortos"):
+                for k in ("escenas_dato", "golpes", "datos", "fondos_tramos", "fondos_citas", "fondos_quien", "nombres_cortos", "poses", "planos"):
                     if s_ is not None and not s_.get(k) and b.get(k):
                         s_[k] = b[k]
         E["secciones"] = secs

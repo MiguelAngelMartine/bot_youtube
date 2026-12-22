@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 import time
+import zlib
 import unicodedata
 import wave
 import linecache
@@ -58,6 +59,7 @@ ALTO_COLUMNAS = 920 if ZONAS_SEGURAS else 1040
 # 13-dic-2026 (prueba «salto de calidad», todo gratis y en el servidor): fondo con profundidad real (la cámara se mece y
 # lo cercano se mueve más que lo lejano), personajes con la misma luz que el fondo y desenfoque de movimiento en los golpes
 CINE = os.environ.get("EH_CINE") == "1"
+PARALAJE = os.environ.get("EH_PARALAJE") == "1"   # 22-dic-2026: cámara con profundidad (largo() lo enciende)
 TONO_FIG = ""                                          # el tono de la historia, también para las figuras de las escenas
 
 
@@ -1267,7 +1269,7 @@ class Escena:
             self.fondos[f] = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
         self.fondo_tr = fondos_tr
         self.prof = {}
-        if CINE and VISUAL:                           # 13-dic-2026: profundidad (antes del reparto en procesos)
+        if (CINE or PARALAJE) and VISUAL:             # 13-dic-2026: profundidad (antes del reparto en procesos)
             import cv2
             import numpy as np
             for f, im in self.fondos.items():
@@ -1535,6 +1537,13 @@ class Escena:
                 p_ = self._pose_frase(round(max(0.0, ini), 2))
                 if p_ is not None:
                     pose = p_
+                # 22-dic-2026 (mejora 1, plano visual del guion): la pose y el plano que marcó el guionista mandan
+                mp = [(a_, i_) for a_, i_ in getattr(self, "marcas_pose", ()) if t_in - 0.05 <= a_ <= t]
+                if mp:
+                    pose = mp[-1][1]
+                ml = [(a_, f_) for a_, f_ in getattr(self, "marcas_plano", ()) if t_in - 0.05 <= a_ <= t]
+                if ml:
+                    plano = ml[-1][1]
                 # 22-dic-2026 (mejora visual 1): mientras está un dato a su lado, el presentador lo señala
                 if any(d0 <= t <= d1 for d0, d1 in getattr(self, "datos_t", ())):
                     nombres = getattr(self, "nombres_poses", [])
@@ -1670,8 +1679,10 @@ class Escena:
         tt = max(0.0, t - getattr(self, "_t_fondo", 0.0))
         z = 1.0 + min(0.05, 0.005 * tt)
         k = k0 / z
-        camx = 40.0 * math.sin(2 * math.pi * tt / 22.0)
-        camy = 8.0 * math.sin(2 * math.pi * tt / 31.0 + 0.7)
+        amp = 70.0 if PARALAJE and not CINE else 40.0     # 22-dic-2026: en el largo, la cámara se nota más
+        fase = (zlib.crc32(str(f).encode()) % 628) / 100.0   # cada fondo, un punto distinto (igual en todos los procesos)
+        camx = amp * math.sin(2 * math.pi * tt / 22.0 + fase)
+        camy = amp * 0.2 * math.sin(2 * math.pi * tt / 31.0 + 0.7 + fase)
         mx = cx + k * gx + camx * pg
         my = cy + k * gy + camy * pg
         out = cv2.remap(img, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
@@ -4054,7 +4065,12 @@ def _datos(lista, tr, fecha=None):
         if k_ is None:
             print(f"AVISO: dato «{d.get('grande')}»: no encuentro «{d.get('cuando')}» en la voz; no sale")
             continue
-        out.append([todas[k_][1] - 0.1, None, _panel_dato(d)])
+        try:                                           # 22-dic-2026 (mejora 2): su animación Lottie, por las palabras
+            import lottie_anim as LA
+            ico = LA.icono_para(f"{d.get('rotulo', '')} {d.get('grande', '')} {d.get('pie', '')}")
+        except Exception:
+            ico = None
+        out.append([todas[k_][1] - 0.1, None, _panel_dato(d), ico])
     out.sort(key=lambda x: x[0])
     return out
 
@@ -4136,7 +4152,7 @@ def marcador_semana(fecha):
     return (m, b) if m + b else None
 
 
-def _cortinilla(fr, n, total, titulo, a):
+def _cortinilla(fr, n, total, titulo, a, dt=0.0):
     """22-dic-2026: 1 s entre piezas, «02 / 03» y el titular de la pieza a pantalla completa."""
     W_, H_ = fr.size
     capa = Image.new("RGBA", (W_, H_), (10, 14, 28, 250))
@@ -4155,6 +4171,14 @@ def _cortinilla(fr, n, total, titulo, a):
     lineas.append(cur)
     for k, li in enumerate(lineas[:2]):
         d.text(((W_ - ft.getlength(li)) / 2, 540 + k * 105), li, font=ft, fill="white")
+    try:                                               # 22-dic-2026 (mejora 2): la animación del tema, sobre el número
+        import lottie_anim as LA
+        ico = LA.icono_para(titulo)
+        li_ = LA.fotograma(ico, dt, 190) if ico else None
+        if li_ is not None:
+            capa.alpha_composite(li_, ((W_ - 190) // 2, 70))
+    except Exception:
+        pass
     if a < 1:
         capa.putalpha(capa.getchannel("A").point(lambda v, a=a: int(v * a)))
     fr.alpha_composite(capa)
@@ -4162,8 +4186,9 @@ def _cortinilla(fr, n, total, titulo, a):
 
 def largo(fecha):
     import musica
-    global CORTE_FIG, CORTE_PRES, CARA_OBJ
+    global CORTE_FIG, CORTE_PRES, CARA_OBJ, PARALAJE
     CORTE_FIG, CORTE_PRES = 0.53, 0.50      # 22-dic-2026: plano medio, el mismo para todos
+    PARALAJE = True                         # 22-dic-2026 (mejora 3): fondos con profundidad y cámara que se mueve
     try:                                    # y la cara de cada personaje, del mismo alto que la del presentador
         _, poses_, _ = catalogo()
         p0 = (poses_[0] if isinstance(poses_[0], Image.Image) else Image.open(poses_[0])).convert("RGBA")
@@ -4195,12 +4220,12 @@ def largo(fecha):
             # 22-dic-2026 (fallo real: el bloque «01 / Ayuso…» no casaba con la sección «Ayuso…» y el largo salió sin
             # escenas ni golpes): el título se compara sin el «01 / » del principio
             s_ = next((x for x in secs if isinstance(b, dict) and _tit(x.get("titulo", "")) == _tit(b.get("titulo", ""))), None)
-            for clave in ("golpes", "fondos_tramos", "fondos_citas", "fondos_quien", "nombres_cortos", "datos", "escenas_dato"):
+            for clave in ("golpes", "fondos_tramos", "fondos_citas", "fondos_quien", "nombres_cortos", "datos", "escenas_dato", "poses", "planos"):
                 if s_ is not None and not s_.get(clave) and b.get(clave):
                     s_[clave] = b[clave]
     for s_ in secs:                                    # 22-dic-2026: las marcas, a la voz que de verdad se lee
         voz_s = " ".join(p.get("di", "") for p in s_["pasos"])
-        _reancla([s_.get(k) for k in ("golpes", "fondos_tramos", "datos", "escenas_dato")], voz_s)
+        _reancla([s_.get(k) for k in ("golpes", "fondos_tramos", "datos", "escenas_dato", "poses", "planos")], voz_s)
     tmp = dia / "tmp_presentador"
     tmp.mkdir(exist_ok=True)
     cargos, conocidas = _cargos()
@@ -4336,6 +4361,23 @@ def largo(fecha):
     datos = [d_ for d_ in datos if d_[1] - d_[0] >= 1.5
              and not any(e["t0"] <= d_[0] <= e["t1"] for e in escenas)]
     esc.datos_t = [(d_[0], d_[1]) for d_ in datos]
+    # 22-dic-2026 (mejora 1): el PLANO VISUAL del guion: «poses» [{"desde", "pose"}] y «planos» [{"desde", "plano":
+    # "cerca"|"medio"}] de cada sección; cambian en la palabra marcada (corte limpio, como un cambio de cámara)
+    pal_p = _palabras_p(tr)
+    esc.marcas_pose, esc.marcas_plano = [], []
+    for s_ in secs:
+        for m_ in s_.get("poses") or []:
+            h_ = _busca(pal_p, m_.get("desde", "")) if isinstance(m_, dict) else None
+            n_ = str((m_ or {}).get("pose", "")).lower().replace(" ", "_") if isinstance(m_, dict) else ""
+            if h_ is not None and n_ in esc.nombres_poses:
+                esc.marcas_pose.append((pal_p[h_[0]][1] - 0.15, esc.nombres_poses.index(n_)))
+            elif isinstance(m_, dict):
+                print(f"AVISO pose «{m_.get('pose')}» en «{m_.get('desde')}»: no la encuentro")
+        for m_ in s_.get("planos") or []:
+            h_ = _busca(pal_p, m_.get("desde", "")) if isinstance(m_, dict) else None
+            if h_ is not None:
+                esc.marcas_plano.append((pal_p[h_[0]][1] - 0.15, 1.25 if str(m_.get("plano")).lower() == "cerca" else 1.0))
+    esc.marcas_pose.sort(); esc.marcas_plano.sort()
     intro = bool(secs) and re.search(r"m[aá]s importante|sumario|titulares", secs[0].get("titulo", ""), re.I)
     piezas = [k_ for k_ in range(1 if intro else 0, len(secs))
               if not re.search(r"despedida|^cierre$", _tit(secs[k_].get("titulo", "")))]   # la despedida no es pieza
@@ -4383,20 +4425,27 @@ def largo(fecha):
         for e in escenas:                               # 30-nov: escena de dato (cifra o documento)
             if e["t0"] <= t <= e["t1"]:
                 _dibuja_escena(fr, e, t, 1920, 1080)
-        for d0, d1, im in datos:                        # 22-dic-2026: el dato de la frase, a la derecha
+        for d0, d1, im, ico in datos:                   # 22-dic-2026: el dato de la frase, a la derecha
             if d0 <= t <= d1:
                 a_ = min(1.0, (t - d0) / 0.25, max(0.0, (d1 - t) / 0.2))
                 im_ = im if a_ >= 1 else im.copy()
                 if a_ < 1:
                     im_.putalpha(im.getchannel("A").point(lambda v, a=a_: int(v * a)))
                 fr.alpha_composite(im_, (980 + int((1 - a_) * 60), 250))
+                if ico:                                 # su animación Lottie, en la esquina del panel
+                    import lottie_anim as LA
+                    li = LA.fotograma(ico, t - d0 - 0.1, 150)
+                    if li is not None:
+                        if a_ < 1:
+                            li = li.copy(); li.putalpha(li.getchannel("A").point(lambda v, a=a_: int(v * a)))
+                        fr.alpha_composite(li, (905 + int((1 - a_) * 60), 180))
         for g0, g1, im in golpes:                       # 19-dic-2026: los golpes del Short de oro, también en el largo
             if g0 <= t <= g1:
                 _golpe_en(fr, im, g0, g1, t, 70, cx=1420)   # 22-dic-2026: arriba a la derecha, sin pisar al presentador
         for k_ in piezas:                               # 22-dic-2026: cortinilla de 1 s al empezar cada pieza
             if k_ in t_sec and k_ != min(t_sec) and t_sec[k_] - 0.05 <= t <= t_sec[k_] + 1.0:
                 a_ = min(1.0, (t - t_sec[k_] + 0.05) / 0.12, (t_sec[k_] + 1.0 - t) / 0.15)
-                _cortinilla(fr, piezas.index(k_) + 1, len(piezas), secs[k_].get("titulo", ""), max(0.0, a_))
+                _cortinilla(fr, piezas.index(k_) + 1, len(piezas), secs[k_].get("titulo", ""), max(0.0, a_), t - t_sec[k_])
         d = ImageDraw.Draw(fr)
         d.rounded_rectangle((1920 - lw - 76, 36, 1920 - 40, 96), 14, fill=ROJO + (235,))
         d.text((1920 - lw - 58, 44), marca, font=fl, fill="white")

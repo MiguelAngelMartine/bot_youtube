@@ -1,0 +1,92 @@
+{
+ "alerta": {
+  "tema": "warning alert",
+  "nombre": "warning",
+  "url": "https://lottiefiles.com/animations/warning-cfZSaPObmP",
+  "json": "https://assets-v2.lottiefiles.com/a/ea089d52-2dea-11ef-83be-77ff94cebf2a/ClLFVppmmn.json"
+ },
+ "check": {
+  "tema": "checkmark",
+  "nombre": "checkmark",
+  "url": "https://lottiefiles.com/animations/untitled-file-C610eaS0Ms",
+  "json": "https://assets-v2.lottiefiles.com/a/ca1cd214-c7c3-4d45-9b13-61730769924e/C610eaS0Ms.json"
+ },
+ "cruz": {
+  "tema": "cross wrong",
+  "nombre": "error",
+  "url": "https://lottiefiles.com/animations/error-rSKqHzkaqm",
+  "json": "https://assets-v2.lottiefiles.com/a/fb7899dc-1182-11ee-8ffd-a30b5a526a6c/zGqLwNpMcx.json"
+ },
+ "dinero": {
+  "tema": "money",
+  "nombre": "money",
+  "url": "https://lottiefiles.com/animations/money-1IzVTfQuv8",
+  "json": "https://assets-v2.lottiefiles.com/a/b650e282-1188-11ee-ad76-7f157344bfc0/JEPaa4FV6j.json"
+ },
+ "documento": {
+  "tema": "document paper",
+  "nombre": "document",
+  "url": "https://lottiefiles.com/animations/document-G38ccLwN25",
+  "json": "https://assets-v2.lottiefiles.com/a/ffebed50-1161-11ee-bae5-5b21a3bee7e8/YVIbBTQ9Ch.json"
+ },
+ "fuego": {
+  "tema": "fire",
+  "nombre": "fire ",
+  "url": "https://lottiefiles.com/animations/fire-tEMmRFablG",
+  "json": "https://assets-v2.lottiefiles.com/a/91034760-6196-428f-bd54-dd8d2aa73c61/tEMmRFablG.json"
+ },
+ "martillo": {
+  "tema": "gavel",
+  "nombre": "Gavel",
+  "url": "https://lottiefiles.com/animations/gavel-zjjuIlGUWK",
+  "json": "https://assets-v2.lottiefiles.com/a/ce85f3be-1166-11ee-b6b4-b349a2db1d15/qupQyDgg32.json"
+ },
+ "megafono": {
+  "tema": "megaphone",
+  "nombre": "megaphone",
+  "url": "https://lottiefiles.com/animations/megaphone-rFQ4SMSv3E",
+  "json": "https://assets-v2.lottiefiles.com/a/46d6b510-1180-11ee-b648-2f311c8e0e15/mq04b3ajda.json"
+ },
+ "reloj": {
+  "tema": "clock",
+  "nombre": "clock",
+  "url": "https://lottiefiles.com/animations/235a7ghl3u-5oMsXhwRsu",
+  "json": "https://assets-v2.lottiefiles.com/a/a11dad2f-e31e-490a-ae93-fed9e375d2dc/5oMsXhwRsu.json"
+ },
+ "sirena": {
+  "tema": "warning alert",
+  "nombre": "warning",
+  "url": "https://lottiefiles.com/animations/warning-QJnnQeOUOt",
+  "json": "https://assets-v2.lottiefiles.com/a/18658b1a-c3d3-11ee-a315-cb24b90e3626/xhBNOchAVJ.json"
+ },
+ "sube": {
+  "tema": "chart up arrow",
+  "nombre": "graph",
+  "url": "https://lottiefiles.com/animations/graph-hYWC3sZHGd",
+  "json": "https://assets-v2.lottiefiles.com/a/0a5788b4-116f-11ee-9645-23f9a0c4f8c7/ZK3rfGEksX.json"
+ },
+ "baja": {
+  "tema": "chart down arrow",
+  "nombre": "down",
+  "url": "https://lottiefiles.com/animations/down-ZAZmUXXZSb",
+  "json": "https://assets-v2.lottiefiles.com/a/3150e463-01e2-413b-a419-38dda4ac350a/ZAZmUXXZSb.json"
+ },
+ "trofeo": {
+  "tema": "trophy",
+  "nombre": "trophy",
+  "url": "https://lottiefiles.com/animations/untitled-file-plwDsJ6CQF",
+  "json": "https://assets-v2.lottiefiles.com/a/e6e8f79d-2039-4848-8ff0-a9e8f08f7a83/plwDsJ6CQF.json"
+ },
+ "votos": {
+  "tema": "vote ballot",
+  "nombre": "Vote",
+  "url": "https://lottiefiles.com/animations/vote-9kmt5jnjs9",
+  "json": "https://assets-v2.lottiefiles.com/a/dcfd7172-98f4-11ee-aec6-73cede035d95/cdrGump7qA.json"
+ },
+ "balon": {
+  "tema": "soccer ball",
+  "nombre": "sport ball",
+  "url": "https://lottiefiles.com/animations/sport-ball-JKcN8UAKK6",
+  "json": "https://assets-v2.lottiefiles.com/a/7e078e70-1152-11ee-8763-2f13db110bde/mst0wwjIKJ.json"
+ }
+}
