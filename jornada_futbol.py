@@ -768,7 +768,7 @@ class JornadaFutbol:
                           f"día de Madrid y Barça, cada una en formato conversación, 1:30 aproximadamente"
                           + (f" (el Short de hoy cuenta «{hecho.get('titulo', '')}»: puede ser una de ellas)" if hecho else "")
                           + ". ESTÁNDAR DE ORO (NORMAS §6, el Short del gato de Laporta): cada pieza, un Short de oro, con su "
-                          "escena a medida en «escenas_dato» (oficina/CONTRATOS.md, «Escenas a medida»), 2-3 «golpes», "
+                          "escena a medida en «escenas_dato» (oficina/CONTRATOS.md, «Escenas a medida»), 2-3 «golpes», 2-3 «datos» (el dato grande a la derecha del presentador: {cuando, rotulo, grande, pie}; 22-dic-2026), "
                           "«fondos_quien», y «fondos_citas»/«fondos_tramos» donde toque"
                           + ". HILO CONDUCTOR Y SENCILLEZ (NORMAS §5, 19-dic-2026): un solo relato, no piezas pegadas; abre "
                           "con 1-2 frases de opinión irónica que anuncien lo que une las polémicas de hoy (no con una cita); "

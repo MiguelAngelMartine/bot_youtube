@@ -411,6 +411,19 @@ class Jornada:
             ult.append({"di": self.DESPEDIDA, "ve": {"tipo": "despedida"}})
         # 22-dic-2026 (largo de 1:30, 3 piezas, NORMAS §5): sin sección de «Breves» (Gemini la seguía añadiendo)
         secs = [s for s in secs if self._n(s.get("titulo", "")).strip() not in ("breves", "en breve", "otras noticias")]
+        # 22-dic-2026 (fallo real: el largo del 22 salió sin escenas ni golpes porque se quedaron en bloques/ y la voz se
+        # reescribió después): lo del guionista va DENTRO de su sección, así el hilo y el control de voz lo ajustan
+        tit = lambda x: self._n(re.sub(r"^\s*\d+\s*/\s*", "", x or "")).strip()   # noqa: E731
+        for f_b in sorted((self.dia / "bloques").glob("*.json")) if (self.dia / "bloques").exists() else []:
+            try:
+                b_ = json.loads(f_b.read_text(encoding="utf-8"))
+            except (ValueError, OSError):
+                continue
+            for b in (b_ if isinstance(b_, list) else [b_]):
+                s_ = next((x for x in secs if isinstance(b, dict) and tit(x.get("titulo")) == tit(b.get("titulo"))), None)
+                for k in ("escenas_dato", "golpes", "datos", "fondos_tramos", "fondos_citas", "fondos_quien", "nombres_cortos"):
+                    if s_ is not None and not s_.get(k) and b.get(k):
+                        s_[k] = b[k]
         E["secciones"] = secs
         E.setdefault("fecha", e.get("fecha", self.f))
         E.setdefault("titulo_video", e.get("titulo_video", ""))
@@ -617,7 +630,9 @@ class Jornada:
                         f"locución no suena natural en: {'; '.join(lista)}. Arregla CADA punto en el texto \"di\" de su "
                         "paso: cambia la palabra que la voz no dice bien por otra natural, o pon la pausa (coma, dos puntos "
                         "o punto y seguido) donde se indica, o parte la frase en dos. Las citas «» se quedan letra a letra. "
-                        "No cambies nada más del fichero.", ep.relative_to(RAIZ), modelo="opus",
+                        "Si cambias palabras que son el «cuando», «desde» o «hasta» de golpes, datos, escenas_dato o "
+                        "fondos_tramos de esa sección, pon en esa marca las palabras nuevas (22-dic-2026: si no, la escena "
+                        "no sale). No cambies nada más del fichero.", ep.relative_to(RAIZ), modelo="opus",
                         motivo="control de calidad de voz del largo")
             try:
                 ok = citas(ep.read_text(encoding="utf-8")) == citas(antes)

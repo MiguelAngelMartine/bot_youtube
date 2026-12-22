@@ -926,8 +926,39 @@ def envuelve(txt, f, ancho):
     return lineas + [cur]
 
 
-def recorte(im, alto, corte=0.66):
+# 22-dic-2026 (el usuario: «los largos quedan vacíos… y que el tamaño de los personajes sea el mismo en todos»): en el
+# largo, PLANO MEDIO (de la cabeza a la cintura) para el presentador y para TODOS los personajes, con el mismo corte;
+# largo() los cambia antes de montar. En el Short siguen como estaban.
+CORTE_FIG, CORTE_PRES = 0.66, 0.62
+CARA_OBJ = None        # 22-dic-2026: en el largo, alto de la CARA (px) igual para todos: el tamaño no depende del encuadre
+_CARAS = {}
+
+
+def _alto_cara(im):
+    """22-dic-2026: alto de la CABEZA (de la coronilla al cuello) por la silueta: la fila más estrecha bajo la cabeza,
+    antes de los hombros. Sirve para que todos salgan del mismo tamaño aunque la foto esté encuadrada distinto. None si
+    la silueta no tiene forma de cabeza clara (brazos cruzados a la altura de la cara…)."""
+    clave = (getattr(im, "filename", "") or id(im), im.size)
+    if clave not in _CARAS:
+        a = np.asarray(im.getchannel("A")) > 40
+        top = a[: max(10, int(a.shape[0] * 0.3))]
+        w = np.array([(np.nonzero(r)[0][-1] - np.nonzero(r)[0][0] + 1) if r.any() else 0 for r in top], float)
+        w = np.convolve(w, np.ones(9) / 9, mode="same")
+        n = len(w)
+        ih = int(np.argmax(w[: max(1, n // 2)]))
+        j, mejor = ih, ih
+        while j < n - 1 and w[j] < 1.8 * max(1.0, w[ih]):
+            if w[j] < w[mejor]:
+                mejor = j
+            j += 1
+        r_ = mejor / max(1, a.shape[0])
+        _CARAS[clave] = mejor if 0.09 <= r_ <= 0.2 else None
+    return _CARAS[clave]
+
+
+def recorte(im, alto, corte=None):
     """Figura sin fondo, de la cabeza a medio muslo (plano americano), escalada a `alto`."""
+    corte = CORTE_FIG if corte is None else corte
     ruta_im = getattr(im, "filename", "") if isinstance(im, Image.Image) else str(im)   # 22-dic-2026: el gancho pasaba
     if ruta_im and Path(ruta_im).parent.name == "Escudos":   # la imagen ya abierta y el escudo salía cortado y gigante
         # 20-dic-2026 (el usuario: «cuando hablas de un club en general la figura tiene que ser el escudo del equipo»):
@@ -941,6 +972,12 @@ def recorte(im, alto, corte=0.66):
         return lienzo
     im = im.convert("RGBA") if isinstance(im, Image.Image) else Image.open(im).convert("RGBA")
     im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox())
+    if CARA_OBJ:                                       # 22-dic-2026: misma cara para todos (largo)
+        hc = _alto_cara(im)
+        if hc:
+            k = CARA_OBJ / hc
+            im = im.crop((0, 0, im.width, min(im.height, int(alto / k))))
+            return im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
     im = im.crop((0, 0, im.width, int(im.height * corte)))
     k = alto / im.height
     return im.resize((max(1, int(im.width * k)), alto), Image.LANCZOS)
@@ -1135,14 +1172,14 @@ class Escena:
         for g in tramos:
             if g["tipo"] == "Q" and g["quien"] not in self.figs:
                 r = figura_de(g["quien"], pols, uso)
-                self.figs[g["quien"]] = recorte(r, alto, 0.62 if _n(g["quien"]) == _n(PRES_CRUCE) else 0.66) if r else None
+                self.figs[g["quien"]] = recorte(r, alto, CORTE_PRES if _n(g["quien"]) == _n(PRES_CRUCE) else CORTE_FIG) if r else None
         # VISUAL: poses extra de un personaje (<catálogo>/IA/poses/NombreApellido_poseN.png, la cabeza original
         # pegada sobre el cuerpo nuevo): cada cita suya cambia de pose con un corte limpio
         self.figs_mas = {}
         if VISUAL:
             for q, f0 in list(self.figs.items()):
                 if _n(q) == _n(PRES_CRUCE):            # 5-dic-2026: en el cruce, el presentador cambia de pose
-                    self.figs_mas[q] = [recorte(p_, alto, 0.62) for p_ in poses[:4]]
+                    self.figs_mas[q] = [recorte(p_, alto, CORTE_PRES) for p_ in poses[:4]]
                     continue
                 r = figura_de(q, pols, {}) if f0 is not None else None
                 if r:
@@ -1151,7 +1188,7 @@ class Escena:
                     if extra:
                         self.figs_mas[q] = [f0] + [recorte(e, alto) for e in extra]
         # el presentador cambia de pose cada vez que vuelve (variedad), en orden
-        self.poses = [recorte(p, alto, 0.62) for p in poses]
+        self.poses = [recorte(p, alto, CORTE_PRES) for p in poses]
         self.sombras = {}
         # fondos (uno por tramo, con fundido al cambiar)
         self.fondos = {}
@@ -1566,9 +1603,10 @@ class Escena:
                     # 25-nov-2026: el globo izquierdo empieza bajo el rótulo de la sección (antes, a 50 px, lo pisaba)
                     x, y = (hx0, 108) if g["lado"] == "izq" else (hx1 - c.width, H - c.height - 50)
                 else:
-                    c = tarjeta(g, t, activo, "izq", nombre, cargo, medio, 860 if sin_fig else 760, 50,
-                                max_h=int(H * 0.62))
-                    x, y = int(W * 0.345), (H - c.height) // 2 - 60
+                    # 22-dic-2026 (el usuario: «los largos quedan muy vacíos»): la cita, GRANDE, en la mitad derecha
+                    c = tarjeta(g, t, activo, "izq", nombre, cargo, medio, 1060 if sin_fig else 940, 64,
+                                max_h=int(H * 0.70))
+                    x, y = int(W * 0.47) if not sin_fig else int(W * 0.40), (H - c.height) // 2 - 40
             if a < 1:
                 c = c.copy(); c.putalpha(c.getchannel("A").point(lambda v, a=a: int(v * a)))
             dx = int((1 - a) * (-40 if g["lado"] == "izq" else 40))
@@ -1577,6 +1615,15 @@ class Escena:
 
 def _render(esc, total, salida, audio, encabezado=None, nproc=None):
     """Dibuja los fotogramas en paralelo (trozos) y une con el audio."""
+    solo = os.environ.get("EH_SOLO_FOTOGRAMAS")      # 22-dic-2026: prueba rápida, solo esos segundos en PNG (sin vídeo)
+    if solo:
+        for s_ in solo.split(","):
+            t_ = float(s_)
+            fr = esc.cuadro(t_)
+            if encabezado:
+                encabezado(fr, t_)
+            fr.convert("RGB").save(Path(salida).parent / f"prueba_{t_:05.1f}.jpg", quality=88)
+        raise SystemExit("fotogramas de prueba hechos")
     import imageio_ffmpeg
     import multiprocessing as mp
     FF = imageio_ffmpeg.get_ffmpeg_exe()
@@ -2020,8 +2067,8 @@ def _empujon(fr, dt):
     fr.paste(big.crop(((w2 - W) // 2, (h2 - H) // 2, (w2 - W) // 2 + W, (h2 - H) // 2 + H)), (0, 0))
 
 
-def _golpe_en(fr, im, g0, g1, t, y_top):
-    cx = fr.width // 2                                         # 19-dic-2026: también en el largo (1920)
+def _golpe_en(fr, im, g0, g1, t, y_top, cx=None):
+    cx = fr.width // 2 if cx is None else cx                                        # 19-dic-2026: también en el largo (1920)
     """12-dic-2026 (el usuario, tras la prueba B: «me gusta cómo entran las palabras gancho, hace que resalten»): el golpe
     cae desde grande y girado con efecto muelle, tiembla al llegar, se queda algo torcido con su halo rojo; en el tachado
     la raya se dibuja de izquierda a derecha y el del corazón late."""
@@ -3004,6 +3051,8 @@ def escenas_validas(lista, fecha, avisa=True):
                                                     for f in (dia / "dossier").glob("*.md")))
     buenas, fuera, objetos = [], [], []
     for c in lista or []:
+        if isinstance(c, dict) and isinstance(c.get("sello"), str):   # 22-dic-2026: «sello» escrito como texto suelto
+            c["sello"] = {"texto": c["sello"]}
         # 17-dic-2026 (prueba «animaciones con la noticia»): ficha con icono o mapa, en escena_objeto.py; no cuentan en
         # el tope de 3 escenas de dato, pero la cifra del radio del mapa tiene que estar en las fuentes
         if isinstance(c, dict) and c.get("tipo") in ("ficha", "mapa", "logro", "cuenta", "camino", "verifica", "reloj", "jarra", "gato", "papel") and c.get("desde"):
@@ -3012,7 +3061,7 @@ def escenas_validas(lista, fecha, avisa=True):
                 " ".join(f"{x.get('ano', '')} {x.get('texto', '')} {x.get('detalle', '')}" for x in c.get("paradas") or []) + " " + \
                 " ".join(str((c.get("objetivo") or {}).get(k, "")) for k in ("cifra", "texto")) + " " + \
                 " ".join(f"{x.get('cifra', '')} {x.get('texto', '')}" for x in c.get("pasos") or []) + " " + \
-                str((c.get("sello") or {}).get("texto", ""))
+                str((c.get("sello") if isinstance(c.get("sello"), dict) else {"texto": c.get("sello") or ""}).get("texto", ""))
             malos = [x for x in re.findall(r"\d+(?:[.,]\d+)?", textos) if f" {P._n(x)} " not in f" {base} "]
             faltan = [c.get("icono")] if c["tipo"] == "ficha" and not (EO.ICONOS / f"{c.get('icono')}.svg").exists() else []
             if malos or faltan:
@@ -3288,7 +3337,7 @@ def _dibuja_figura_escena(fr, e, t, W, H):
         fig = fig.resize((int(fig.width * sc), int(fig.height * sc)), Image.LANCZOS)
     # 22-dic-2026: en el largo la mención va a la izquierda (como el presentador): el subtítulo, abajo a la derecha, no la pisa
     cx = int(W * 0.5) if (H > W or e["tipo"] == "gancho") else int(W * 0.2)
-    y = max(H - fig.height + 6, int(H * 0.46))
+    y = max(H - fig.height + 6, int(H * 0.46)) if H > W else H - fig.height + 6   # 22-dic-2026: mismo tamaño en el largo
     sombra = fig.getchannel("A").filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.45))
     capa = Image.new("RGBA", fig.size, (0, 0, 0, 0))
     capa.putalpha(sombra)
@@ -3788,8 +3837,160 @@ def short(fecha, n):
 
 
 # ---------------------------------------------------------------- Largo (horizontal)
+def _reancla(obj, texto):
+    """22-dic-2026 (fallo real: tras el control de voz, Opus reescribe frases y las escenas, golpes y fondos del bloque
+    apuntaban a palabras que ya no estaban; el largo salió sin ninguna): cada «desde/hasta/cuando/lee» que no esté en la
+    voz se lleva al trozo de la voz que más se le parece (al menos 60 % de sus palabras, en el mismo orden aproximado)."""
+    pal = texto.split()
+    pn = [re.sub(r"[^\w]", "", _n(w)) for w in pal]
+    plano = " " + " ".join(pn) + " "
+
+    def arregla(c):
+        if not isinstance(c, str) or not c.strip():
+            return c
+        cn = [re.sub(r"[^\w]", "", w) for w in _n(c).split()]
+        cn = [w for w in cn if w]
+        if not cn or f" {' '.join(cn)} " in plano or len(cn) < 2:
+            return c
+        mejor, k_m = 0.0, None
+        for k in range(len(pn)):
+            v = pn[k:k + len(cn)]
+            s = sum(1 for a, b in zip(cn, v) if a == b) + 0.5 * len(set(cn) & set(v)) / 2
+            s /= len(cn)
+            if s > mejor:
+                mejor, k_m = s, k
+        if k_m is None or mejor < 0.6:
+            return c
+        return " ".join(pal[k_m:k_m + len(cn)])
+
+    def recorre(o):
+        if isinstance(o, dict):
+            for k_, v_ in o.items():
+                if k_ in ("desde", "hasta", "cuando", "lee", "zoom_cuando", "texto_cuando", "fuera_cuando") and isinstance(v_, str):
+                    o[k_] = arregla(v_)
+                else:
+                    recorre(v_)
+        elif isinstance(o, list):
+            for x in o:
+                recorre(x)
+    recorre(obj)
+    return obj
+
+
+def _tit(x):
+    return _n(re.sub(r"^\s*\d+\s*/\s*", "", x or ""))
+
+
+def _datos(lista, tr, fecha=None):
+    """22-dic-2026 (el usuario: «los largos quedan muy vacíos… todo muy vacío»): panel de DATOS a la derecha del
+    presentador. «datos»: [{"cuando": "inhabilitación", "rotulo": "INDULTO AL EX FISCAL", "grande": "2 AÑOS → 1 MES",
+    "pie": "Fuente: BOE"}]. Sale al decirse «cuando» y se queda hasta el siguiente dato (lo recorta luego largo())."""
+    todas = [(re.sub(r"[^\w]", "", _n(w)), a) for g in tr if g["tipo"] == "P" and not g.get("cierre")
+             for w, a, b in g.get("pal", [])]
+    out = []
+    base = ""
+    if fecha:                                          # NORMAS §2: la cifra del panel, en el material del día
+        import prechequeo as PQ
+        dia_ = RAIZ / "dia" / fecha
+        base = PQ._fuentes(fecha) + " " + PQ._n(" ".join(f.read_text(encoding="utf-8", errors="ignore")
+                                                          for f in (dia_ / "dossier").glob("*.md")))
+    for d in lista or []:
+        if not isinstance(d, dict) or not d.get("grande"):
+            continue
+        if base:
+            import prechequeo as PQ
+            malos = [x for x in re.findall(r"\d+(?:[.,]\d+)?", f"{d.get('grande', '')} {d.get('pie', '')}")
+                     if f" {PQ._n(x)} " not in f" {base} "]
+            if malos:
+                print(f"AVISO: dato «{d.get('grande')}»: cifras sin fuente ({', '.join(malos)}); no sale")
+                continue
+        clave = [re.sub(r"[^\w]", "", x) for x in _n(d.get("cuando", "")).split()]
+        k_ = next((k for k in range(len(todas)) if clave and [x[0] for x in todas[k:k + len(clave)]] == clave), None)
+        if k_ is None:
+            print(f"AVISO: dato «{d.get('grande')}»: no encuentro «{d.get('cuando')}» en la voz; no sale")
+            continue
+        out.append([todas[k_][1] - 0.1, None, _panel_dato(d)])
+    out.sort(key=lambda x: x[0])
+    return out
+
+
+def _panel_dato(d):
+    """El panel del dato: rótulo amarillo, el dato en grande (blanco; lo que va tras «→», en rojo) y el pie."""
+    Wp, Hp = 880, 520
+    im = Image.new("RGBA", (Wp, Hp), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle((0, 0, Wp - 1, Hp - 1), 34, fill=(10, 14, 28, 232), outline=AMARILLO + (255,), width=5)
+    rot = str(d.get("rotulo", "")).upper()
+    tam = 40
+    while tam > 26 and fuente("Inter-Black.ttf", tam).getlength(rot) > Wp - 80:
+        tam -= 2
+    fr_ = fuente("Inter-Black.ttf", tam)
+    dr.text(((Wp - fr_.getlength(rot)) / 2, 40), rot, font=fr_, fill=AMARILLO)
+    grande = str(d.get("grande", "")).upper()
+    partes = [x.strip() for x in grande.split("→")] if "→" in grande else [grande]
+    tam = 120
+    while tam > 40:
+        fg = fuente("Inter-Black.ttf", tam)
+        ancho = sum(fg.getlength(x) for x in partes) + (len(partes) - 1) * fg.getlength(" → ")
+        if ancho <= Wp - 80:
+            break
+        tam -= 4
+    lineas = [partes] if ancho <= Wp - 80 else [[x] for x in partes]   # si no cabe, una línea por parte
+    y = 150 if len(lineas) == 1 else 120
+    for li in lineas:
+        x = (Wp - (sum(fg.getlength(z) for z in li) + (len(li) - 1) * fg.getlength(" → "))) / 2
+        for i_, z in enumerate(li):
+            col = (255, 255, 255) if (len(partes) == 1 or z == partes[0]) else ROJO
+            dr.text((x, y), z, font=fg, fill=col)
+            x += fg.getlength(z)
+            if i_ < len(li) - 1:
+                dr.text((x, y), " → ", font=fg, fill=AMARILLO)
+                x += fg.getlength(" → ")
+        y += int(tam * 1.15)
+    pie = str(d.get("pie", ""))
+    if pie:
+        fp = fuente("Inter-Black.ttf", 28)
+        dr.line((50, Hp - 100, Wp - 50, Hp - 100), fill=(60, 66, 90), width=3)
+        dr.text(((Wp - fp.getlength(pie)) / 2, Hp - 75), pie, font=fp, fill=(160, 166, 185))
+    return im
+
+
+def _cortinilla(fr, n, total, titulo, a):
+    """22-dic-2026: 1 s entre piezas, «02 / 03» y el titular de la pieza a pantalla completa."""
+    W_, H_ = fr.size
+    capa = Image.new("RGBA", (W_, H_), (10, 14, 28, 250))
+    d = ImageDraw.Draw(capa)
+    fn, ft = fuente("Inter-Black.ttf", 150), fuente("Inter-Black.ttf", 84)
+    num = f"{n:02d} / {total:02d}"
+    d.text(((W_ - fn.getlength(num)) / 2, 270), num, font=fn, fill=AMARILLO)
+    d.rectangle((W_ // 2 - 200, 480, W_ // 2 + 200, 490), fill=ROJO)
+    palabras, lineas, cur = titulo.upper().split(), [], ""
+    for w_ in palabras:
+        if ft.getlength((cur + " " + w_).strip()) > W_ - 300 and cur:
+            lineas.append(cur)
+            cur = w_
+        else:
+            cur = (cur + " " + w_).strip()
+    lineas.append(cur)
+    for k, li in enumerate(lineas[:2]):
+        d.text(((W_ - ft.getlength(li)) / 2, 540 + k * 105), li, font=ft, fill="white")
+    if a < 1:
+        capa.putalpha(capa.getchannel("A").point(lambda v, a=a: int(v * a)))
+    fr.alpha_composite(capa)
+
+
 def largo(fecha):
     import musica
+    global CORTE_FIG, CORTE_PRES, CARA_OBJ
+    CORTE_FIG, CORTE_PRES = 0.53, 0.50      # 22-dic-2026: plano medio, el mismo para todos
+    try:                                    # y la cara de cada personaje, del mismo alto que la del presentador
+        _, poses_, _ = catalogo()
+        p0 = (poses_[0] if isinstance(poses_[0], Image.Image) else Image.open(poses_[0])).convert("RGBA")
+        p0 = p0.crop(p0.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox())
+        hc0 = _alto_cara(p0)
+        CARA_OBJ = hc0 * int(1080 * 0.86) / (p0.height * CORTE_PRES) if hc0 else None
+    except Exception as e:
+        print(f"(sin medida de cara: {type(e).__name__})")
     dia = RAIZ / "dia" / fecha
     G = json.loads((dia / "episodio.json").read_text(encoding="utf-8"))
     # 19-dic-2026 (el usuario: «los vídeos largos son muy aburridos… todos los vídeos tienen que seguir ese estándar»,
@@ -3810,10 +4011,15 @@ def largo(fecha):
         except (ValueError, OSError):
             continue
         for b in (b_ if isinstance(b_, list) else [b_]):
-            s_ = next((x for x in secs if isinstance(b, dict) and _n(x.get("titulo", "")) == _n(b.get("titulo", ""))), None)
-            for clave in ("golpes", "fondos_tramos", "fondos_citas", "fondos_quien", "nombres_cortos"):
+            # 22-dic-2026 (fallo real: el bloque «01 / Ayuso…» no casaba con la sección «Ayuso…» y el largo salió sin
+            # escenas ni golpes): el título se compara sin el «01 / » del principio
+            s_ = next((x for x in secs if isinstance(b, dict) and _tit(x.get("titulo", "")) == _tit(b.get("titulo", ""))), None)
+            for clave in ("golpes", "fondos_tramos", "fondos_citas", "fondos_quien", "nombres_cortos", "datos", "escenas_dato"):
                 if s_ is not None and not s_.get(clave) and b.get(clave):
                     s_[clave] = b[clave]
+    for s_ in secs:                                    # 22-dic-2026: las marcas, a la voz que de verdad se lee
+        voz_s = " ".join(p.get("di", "") for p in s_["pasos"])
+        _reancla([s_.get(k) for k in ("golpes", "fondos_tramos", "datos", "escenas_dato")], voz_s)
     tmp = dia / "tmp_presentador"
     tmp.mkdir(exist_ok=True)
     cargos, conocidas = _cargos()
@@ -3905,12 +4111,12 @@ def largo(fecha):
             b_ = json.loads(f.read_text(encoding="utf-8"))
             for b in (b_ if isinstance(b_, list) else [b_]):      # los breves son una lista de bloques
                 if isinstance(b, dict):
-                    bloques[_n(b.get("titulo", ""))] = b.get("escenas_dato") or []
+                    bloques[_tit(b.get("titulo", ""))] = b.get("escenas_dato") or []
         except (ValueError, OSError):
             pass
     escenas = []
     for k, s_ in enumerate(secs):
-        lista = s_.get("escenas_dato") or bloques.get(_n(s_.get("titulo", ""))) or []
+        lista = s_.get("escenas_dato") or bloques.get(_tit(s_.get("titulo", ""))) or []
         if lista:
             escenas += _escenas(escenas_validas(lista, fecha), [g for g, kk in zip(tr, sec_de) if kk == k])
     escenas = _junta_escenas(escenas + periodicos(tr))      # 30-nov-2026: la cita de un medio, en su recorte de periódico
@@ -3936,6 +4142,20 @@ def largo(fecha):
     esc.ocultos = [(e["t0"], e["t1"]) for e in escenas] + \
         [(g["t0"] - 0.32, _fin_oculto(tr, i)) for i, g in enumerate(tr) if g.get("sin_presentador")]
     golpes = _encaja_golpes(_golpes([c for s_ in secs for c in (s_.get("golpes") or [])], tr), escenas)
+    # 22-dic-2026: panel de datos a la derecha; se va al llegar otro dato, una cita, una escena o el fin de la pieza
+    datos = _datos([d_ for s_ in secs for d_ in (s_.get("datos") or [])], tr, fecha)
+    fin_sec = sorted(g["t1"] for g in tr if g.get("seccion_fin"))
+    for k_, dd in enumerate(datos):
+        t0_ = dd[0]
+        topes = [t0_ + 8.0] + [x[0] - 0.05 for x in datos[k_ + 1:k_ + 2]]
+        topes += [g["t0"] - 0.15 for g in tr if g["tipo"] == "Q" and g["t0"] > t0_][:1]
+        topes += [e["t0"] - 0.1 for e in escenas if e["t0"] > t0_][:1]
+        topes += [f_ for f_ in fin_sec if f_ > t0_][:1]
+        dd[1] = min(topes)
+    datos = [d_ for d_ in datos if d_[1] - d_[0] >= 1.5
+             and not any(e["t0"] <= d_[0] <= e["t1"] for e in escenas)]
+    intro = bool(secs) and re.search(r"m[aá]s importante|sumario|titulares", secs[0].get("titulo", ""), re.I)
+    piezas = list(range(1 if intro else 0, len(secs)))
     # 2-dic-2026: en el largo el panel de barras tapaba los subtítulos (nada se solapa, NUNCA): mientras está, sin ellos
     esc.sin_sub = [(e["t0"], e["t1"]) for e in escenas if e["tipo"] in ("documento", "periodico", "barras")]
     (dia / "personajes_presentador.json").write_text(json.dumps(sorted(q for q, f in esc.figs.items() if f is not None),
@@ -3955,9 +4175,20 @@ def largo(fecha):
         for e in escenas:                               # 30-nov: escena de dato (cifra o documento)
             if e["t0"] <= t <= e["t1"]:
                 _dibuja_escena(fr, e, t, 1920, 1080)
+        for d0, d1, im in datos:                        # 22-dic-2026: el dato de la frase, a la derecha
+            if d0 <= t <= d1:
+                a_ = min(1.0, (t - d0) / 0.25, max(0.0, (d1 - t) / 0.2))
+                im_ = im if a_ >= 1 else im.copy()
+                if a_ < 1:
+                    im_.putalpha(im.getchannel("A").point(lambda v, a=a_: int(v * a)))
+                fr.alpha_composite(im_, (980 + int((1 - a_) * 60), 250))
         for g0, g1, im in golpes:                       # 19-dic-2026: los golpes del Short de oro, también en el largo
             if g0 <= t <= g1:
-                _golpe_en(fr, im, g0, g1, t, 300)
+                _golpe_en(fr, im, g0, g1, t, 70, cx=1420)   # 22-dic-2026: arriba a la derecha, sin pisar al presentador
+        for k_ in piezas:                               # 22-dic-2026: cortinilla de 1 s al empezar cada pieza
+            if k_ in t_sec and k_ != min(t_sec) and t_sec[k_] - 0.05 <= t <= t_sec[k_] + 1.0:
+                a_ = min(1.0, (t - t_sec[k_] + 0.05) / 0.12, (t_sec[k_] + 1.0 - t) / 0.15)
+                _cortinilla(fr, piezas.index(k_) + 1, len(piezas), secs[k_].get("titulo", ""), max(0.0, a_))
         d = ImageDraw.Draw(fr)
         d.rounded_rectangle((1920 - lw - 76, 36, 1920 - 40, 96), 14, fill=ROJO + (235,))
         d.text((1920 - lw - 58, 44), marca, font=fl, fill="white")

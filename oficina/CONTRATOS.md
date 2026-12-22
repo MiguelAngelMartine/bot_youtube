@@ -142,6 +142,7 @@ una tarjeta genérica.
 - `cifra` — número que cuenta y golpea: {"tipo","desde","hasta","cifra","unidad","rotulo","detalle","fuente"}
 - `documento` — texto literal subrayado mientras se lee: {"tipo","desde","lee","hasta","titulo","articulo","texto","fuente"}
 - `barras` / `columnas` / `duelo` — 2-3 cifras comparadas; columnas de menos a más con `destaca`; duelo de dos columnas gigantes
+- `datos` (solo en el LARGO, 22-dic-2026): en cada sección, [{"cuando", "rotulo", "grande", "pie"}]; panel con el dato grande a la derecha del presentador (lo que va tras «→», en rojo); se va al llegar otro dato, una cita, una escena o el fin de la pieza; sus cifras, en las fuentes
 - `lista` — renglones que salen al nombrarse con sello («VENDIDO»); `"estilo": "logros"` con checks
 - `ficha` — icono de Tabler (`Imagenes/Iconos/`) que se traza, rótulo, texto y sello: {"tipo","desde","hasta","rotulo","icono","rec","texto","texto_cuando","sello":{"texto","cuando"}}
 - `mapa` — radio de alejamiento: {"tipo","desde","hasta","rotulo","radio","centro","fuera","fuera_cuando"}
