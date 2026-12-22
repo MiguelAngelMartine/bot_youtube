@@ -768,7 +768,7 @@ class JornadaFutbol:
                           f"día de Madrid y Barça, cada una en formato conversación, 1:30 aproximadamente"
                           + (f" (el Short de hoy cuenta «{hecho.get('titulo', '')}»: puede ser una de ellas)" if hecho else "")
                           + ". ESTÁNDAR DE ORO (NORMAS §6, el Short del gato de Laporta): cada pieza, un Short de oro, con su "
-                          "escena a medida en «escenas_dato» (oficina/CONTRATOS.md, «Escenas a medida»), 2-3 «golpes», 2-3 «datos» (el dato grande a la derecha del presentador: {cuando, rotulo, grande, pie}; 22-dic-2026), el PLANO VISUAL «poses» y «planos» (guía del guionista, «En el vídeo largo»), "
+                          "escena a medida en «escenas_dato» (oficina/CONTRATOS.md, «Escenas a medida»), UN «golpe», 1-2 «datos» que expliquen (el dato grande a la derecha del presentador: {cuando, rotulo, grande, pie}), un «tema» de 2-4 palabras (rótulo fijo), UNA cita y UNA réplica por pieza y 205-220 palabras (22-dic-2026: «muy atropellado»), el PLANO VISUAL «poses» y «planos» (guía del guionista, «En el vídeo largo»), "
                           "«fondos_quien», y «fondos_citas»/«fondos_tramos» donde toque"
                           + ". HILO CONDUCTOR Y SENCILLEZ (NORMAS §5, 19-dic-2026): un solo relato, no piezas pegadas; abre "
                           "con 1-2 frases de opinión irónica que anuncien lo que une las polémicas de hoy (no con una cita); "
@@ -815,15 +815,15 @@ class JornadaFutbol:
             if oro and intento == 0:                  # se pide corregir; si en la 2.ª vuelta falta, se monta igual
                 fallos += oro
             palabras = len(texto.split())
-            # 19-dic-2026 (auditoría; normas comunes a los dos canales): el largo dura 1:30 aproximadamente, 230-250 palabras
+            # 19-dic-2026 (auditoría; normas comunes a los dos canales): el largo dura 1:30 aproximadamente, 205-220 palabras (22-dic-2026)
             # con la despedida, igual que en El Hoyformativo (salía con 353-380 y muy cargado de datos)
             suaves = []                               # se piden en la 1.ª vuelta; en la 2.ª no descartan el largo
-            if palabras > 260:
-                suaves.append(f"el largo tiene {palabras} palabras y debe tener 230-250 con la despedida (1:30 "
+            if palabras > 230:
+                suaves.append(f"el largo tiene {palabras} palabras y debe tener 205-220 con la despedida (1:30 "
                               "aproximadamente): quita datos secundarios, cifras de más y, si hace falta, la polémica menos fuerte "
                               "(3 bien contadas); nunca las citas ni los conectores")
-            elif palabras < 180:
-                suaves.append(f"el largo tiene solo {palabras} palabras (230-250 con la despedida)")
+            elif palabras < 170:
+                suaves.append(f"el largo tiene solo {palabras} palabras (205-220 con la despedida)")
             try:                                       # 19-dic-2026 (canales sincronizados): coletillas como en EH
                 import coletillas as COL
                 suaves += [f"coletilla: {c}" for c in COL.problemas(texto, excluir_fecha=self.f)]
@@ -869,7 +869,7 @@ class JornadaFutbol:
                 _J.Jornada.control_voz_largo(self)
         except Exception as ex:
             self.parte(f"control de voz del largo sin hacer ({type(ex).__name__})")
-        if self.py("presentador.py", self.f, "largo", log="render.log", env=ENV_MONTAJE, timeout=5400) != 0 or not mp4.exists():
+        if _J.Jornada.presentador_largo(self, ENV_MONTAJE) != 0 or not mp4.exists():   # 22-dic-2026: con ensayo
             self.parte("largo: FALLO al montar (mira render.log)")
             return False
         ok, nota = self.revisa("largo", mp4, que="un vídeo horizontal de fútbol")

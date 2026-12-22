@@ -23,4 +23,3 @@ espeakng-loader  # espeak-ng sin apt (cómo debería sonar el guion)
 librosa          # tono (pyin) para la entonación
 yt-dlp
 num2words
-rlottie-python  # 22-dic-2026: animaciones Lottie (lottie_anim.py)

@@ -36,7 +36,7 @@ Escribe `dia/<fecha>/episodio.json` con:
 5. **`titulo_video`:** el de la escaleta, sin el nombre del canal ni la fecha (decisión del usuario del 4-nov-2026). **`fecha`:** «Domingo, 1 de noviembre de 2026».
 
 Comprueba:
-- el total de palabras **sin contar el sumario** (**230-250 con la despedida, 1:30 aproximadamente; largo de 1:30 desde el 19-dic-2026**). **Si pasa de 310 palabras, recorta tú las piezas más largas quitando datos secundarios y contexto** (nunca las citas ni la réplica) antes de cerrar. Las piezas se enlazan por el sentido (personaje, consecuencia, contraste), nunca con etiquetas «En el PP:» (HILO CONDUCTOR, NORMAS §5; luego el redactor hace el paso «hilo» sobre el episodio entero);
+- el total de palabras **sin contar el sumario** (**205-220 con la despedida, 1:30 aproximadamente; largo de 1:30 desde el 19-dic-2026**). **Si pasa de 310 palabras, recorta tú las piezas más largas quitando datos secundarios y contexto** (nunca las citas ni la réplica) antes de cerrar. Las piezas se enlazan por el sentido (personaje, consecuencia, contraste), nunca con etiquetas «En el PP:» (HILO CONDUCTOR, NORMAS §5; luego el redactor hace el paso «hilo» sobre el episodio entero);
 - que no se repitan datos entre bloques;
 - que todos los `cuando` estén literales en su texto.
 

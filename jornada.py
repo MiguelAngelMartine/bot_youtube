@@ -42,11 +42,11 @@ class Jornada:
             fh.write(f"{time.strftime('%H:%M')} {txt}\n")
         print(f"[{time.strftime('%H:%M')}] {txt}", flush=True)
 
-    def py(self, *args, log=None, timeout=3600):
+    def py(self, *args, log=None, timeout=3600, env=None):
         out = open(self.dia / log, "a") if log else subprocess.DEVNULL
         try:
             return subprocess.run([PY, "-u", *map(str, args)], cwd=RAIZ, stdout=out, stderr=subprocess.STDOUT,
-                                  timeout=timeout).returncode
+                                  timeout=timeout, env=env).returncode
         except subprocess.TimeoutExpired:
             return 124
 
@@ -201,7 +201,7 @@ class Jornada:
                         f"conductor; guía del guionista, «En el vídeo largo»): {lista}. Lee escaleta.json y el dossier de "
                         "cada tema. Un fichero por pieza con el formato de tu bloque (pasos, escenas_dato, golpes, datos, "
                         "fondos, y el PLANO VISUAL: poses y planos frase a frase…); la primera pieza abre con 1-2 frases de opinión que anuncien lo que une las noticias de "
-                        "hoy y cada pieza deja el pie a la siguiente. Entre todas, 230-250 palabras con la despedida.",
+                        "hoy y cada pieza deja el pie a la siguiente. Entre todas, 205-220 palabras con la despedida (22-dic-2026: con 250 salía atropellado). Cada pieza, UNA cita y UNA réplica como mucho, y en cada sección un «tema» de 2-4 palabras (el rótulo fijo de la pieza: «INDULTO AL FISCAL»).",
                         (self.dia / "bloques").relative_to(RAIZ), modelo="opus", motivo="el largo entero, de una vez")
             if all((self.dia / "bloques" / f"{nn}.json").exists() for nn, _, _ in faltan):
                 (self.dia / "bloques" / "un_relato").touch()
@@ -515,12 +515,12 @@ class Jornada:
         if ok:
             E = self.normaliza(self.json("episodio.json"))
             pal = sum(len(p["di"].split()) for s in E["secciones"] if not any((p.get("ve") or {}).get("tipo") == "sumario" for p in s.get("pasos", [])) for p in s["pasos"])
-            # 19-dic-2026 (largo de 1:30): 230-250 palabras con la despedida (2,7 palabras/s con pausas y relevos)
-            if not 210 <= pal <= 260:
-                largo_ = pal > 260
+            # 22-dic-2026 (largo de 1:30, sin atropellarse): 205-220 palabras con la despedida (2,7 palabras/s con pausas y relevos)
+            if not 190 <= pal <= 230:
+                largo_ = pal > 230
                 self.parte(f"episodio de {pal} palabras (~{pal / 2.6 / 60:.1f} min): se {'recorta' if largo_ else 'amplía'} a 1:30")
                 self.puesto("editor-de-cierre", f"El episodio tiene {pal} palabras (~{pal / 2.6 / 60:.1f} min) y debe durar 1:30 "
-                            "aproximadamente (230-250 palabras con la despedida, 19-dic-2026): "
+                            "aproximadamente (205-220 palabras con la despedida, 22-dic-2026): "
                             + ("recorta contexto y datos secundarios de las piezas, sin tocar las citas ni las réplicas; si sigue "
                                "largo, quita la pieza menos impactante (nunca la primera)." if largo_ else
                                "amplía un poco las piezas con datos de sus dossieres, sin inventar nada y sin tocar las citas.")
@@ -627,7 +627,7 @@ class Jornada:
                 (self.dia / "calidad" / "prevuelo_voz.md").exists():
             self.parte("control de voz del largo: tras corregir aún hay cosas a revisar (calidad/prevuelo_voz.md)")
         # 20-nov-2026 (el usuario): formato «presentador» SIEMPRE (presentador.py; NORMAS.md §6).
-        if self.py("presentador.py", self.f, "largo", log="render.log", timeout=7200) != 0:
+        if Jornada.presentador_largo(self) != 0:
             return False
         # presentador.py no deja escenas.json: las hojas de contacto para el control visual (Gemini) las saca hojas.py
         # muestreando el mp4.
@@ -635,9 +635,30 @@ class Jornada:
         self.parte("montaje hecho y fotogramas de control sacados")
         return self.control_visual()
 
-    def recorta_largo(self, maximo=255):
+    def presentador_largo(self, env=None):
+        """22-dic-2026 (el usuario: «alguien debería supervisar las escenas durante el montaje»): presentador.py hace un
+        ENSAYO (fotogramas clave revisados) antes del render; si sale con 3, el montador corrige episodio.json con ese
+        informe y se repite; a la segunda, se monta igual y se avisa. Común a los dos canales."""
+        import os as _os
+        base = dict(env or _os.environ)
+        for intento in range(3):
+            e_ = dict(base, EH_ENSAYO_SEGUIR="1") if intento == 2 else base
+            rc = self.py("presentador.py", self.f, "largo", log="render.log", timeout=7200, env=e_)
+            if rc != 3:
+                return rc
+            inf = self.dia / "ensayo_largo.json"
+            self.parte(f"ensayo del montaje: hay fallos ({inf.name}); los corrige el montador antes del render")
+            if intento < 2:
+                self.claude("montador", f"El ENSAYO del montaje del largo ha visto fallos en {inf.relative_to(RAIZ)} (hoja "
+                            f"de fotogramas en dia/{self.f}/ensayo_largo.jpg). Corrígelos en dia/{self.f}/episodio.json "
+                            "tocando SOLO lo visual (escenas_dato, datos, golpes, fondos_*, poses, planos: moverlos, "
+                            "acortarlos o quitarlos), nunca el texto «di» ni las citas.",
+                            (self.dia / "episodio.json").relative_to(RAIZ), motivo="ensayo del montaje con fallos")
+        return rc
+
+    def recorta_largo(self, maximo=230):
         """22-dic-2026 (el usuario: «1:30 de verdad»; el largo del 22 duró 1:41): si la narración pasa de `maximo`
-        palabras (sin el sumario), Opus la recorta a 235-250 sin tocar citas ni hechos; si rompe una cita, se deshace."""
+        palabras (sin el sumario), Opus la recorta a 205-220 sin tocar citas ni hechos; si rompe una cita, se deshace."""
         ep = self.dia / "episodio.json"
         try:
             G = json.loads(ep.read_text(encoding="utf-8"))
@@ -650,7 +671,7 @@ class Jornada:
             return
         antes, citas = ep.read_text(encoding="utf-8"), Jornada._citas(G)
         self.claude("redactor", f"El vídeo largo ({ep.relative_to(RAIZ)}) tiene {n} palabras y tiene que durar 1:30: "
-                    "recórtalo a 235-250 palabras (con la despedida) quitando lo que menos aporta (una frase de relleno, "
+                    "recórtalo a 205-220 palabras (con la despedida) quitando lo que menos aporta (una frase de relleno, "
                     "un dato repetido, un enlace largo), nunca la pulla ni el remate de cada pieza. Las citas «» letra a "
                     "letra, los hechos igual, y si quitas o cambias las palabras de un «cuando», «desde» o «hasta» de "
                     "golpes, datos, escenas_dato o fondos_tramos, ajusta esa marca. No cambies nada más.",

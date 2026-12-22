@@ -239,9 +239,10 @@ def prepara(c, pal, busca, tono=""):
     if c["tipo"] == "papel":                          # 18-dic-2026: cuándo se escribe cada renglón y cuándo cae el sello
         t0_ = pal[desde_k][1] if pal else 0
         tl, ult = [], t0_ + 0.5
-        for x in c.get("lineas") or []:
+        for i_, x in enumerate(c.get("lineas") or []):
             tx = cuando(x.get("cuando", "")) if x.get("cuando") else None
-            ult = tx if tx is not None and tx >= ult else ult + 0.6
+            # 22-dic-2026 (el ensayo lo vio: papel en blanco 2-3 s): el primer renglón, en cuanto entra el papel
+            ult = (t0_ + 0.25) if i_ == 0 else (tx if tx is not None and tx >= ult else ult + 0.6)
             tl.append(ult)
         e = {"t_lineas": tl}
         if c.get("sello"):
@@ -983,10 +984,15 @@ def _papel(e, t):
         for y in range(ph):                            # papel con un leve degradado
             d.line([(0, y), (pw, y)], fill=(250 - y // 60, 247 - y // 60, 239 - y // 50, 255))
         d.rectangle([0, 0, pw, 96], fill=(232, 226, 212, 255))
-        d.text((44, 50), e.get("cabecera", "DOCUMENTO"), font=P.fuente("CourierPrime-Bold.ttf", 54), fill=(30, 34, 48),
+        ff = P.fuente("CourierPrime-Regular.ttf", 34)
+        hueco = pw - 88 - (int(ff.getlength(e["fecha"])) + 30 if e.get("fecha") else 0)
+        tc = 54                                         # 22-dic-2026: la cabecera encoge para no pisar la fecha
+        while tc > 28 and P.fuente("CourierPrime-Bold.ttf", tc).getlength(e.get("cabecera", "DOCUMENTO")) > hueco:
+            tc -= 2
+        d.text((44, 50), e.get("cabecera", "DOCUMENTO"), font=P.fuente("CourierPrime-Bold.ttf", tc), fill=(30, 34, 48),
                anchor="lm")
-        if e.get("fecha"):
-            d.text((pw - 44, 50), e["fecha"], font=P.fuente("CourierPrime-Regular.ttf", 34), fill=(90, 92, 104), anchor="rm")
+        if e.get("fecha") and P.fuente("CourierPrime-Bold.ttf", tc).getlength(e.get("cabecera", "DOCUMENTO")) <= hueco:
+            d.text((pw - 44, 50), e["fecha"], font=ff, fill=(90, 92, 104), anchor="rm")   # si no cabe, sin fecha
         d.line([(44, 118), (pw - 44, 118)], fill=(200, 194, 180), width=3)
         e["_hoja"] = hoja
     hoja = e["_hoja"].copy()
@@ -1009,7 +1015,10 @@ def _papel(e, t):
         d.text((44, y + 40), txt[:n], font=f, fill=col)
         y += 70 + int(tam * 1.2)
     if e.get("pie"):
-        d.text((pw / 2, ph - 26), e["pie"], font=P.fuente("Inter-SemiBold.ttf", 20), fill=(140, 140, 150), anchor="mm")
+        if len(e.get("lineas") or []) >= 3 and e.get("sello"):   # 22-dic-2026: el sello va abajo; el pie, bajo la cabecera
+            d.text((pw - 44, 136), e["pie"], font=P.fuente("Inter-SemiBold.ttf", 18), fill=(140, 140, 150), anchor="rm")
+        else:
+            d.text((pw / 2, ph - 26), e["pie"], font=P.fuente("Inter-SemiBold.ttf", 20), fill=(140, 140, 150), anchor="mm")
     sombra = Image.new("RGBA", (pw + 80, ph + 80), (0, 0, 0, 0))
     ImageDraw.Draw(sombra).rectangle([46, 52, pw + 40, ph + 46], fill=(0, 0, 0, 150))
     sombra = sombra.filter(ImageFilter.GaussianBlur(18))
@@ -1018,8 +1027,11 @@ def _papel(e, t):
         qs = min(1.0, (t - e["t_sello"]) / 0.18)
         dl = t - e["t_sello"] - 0.18
         tb = 9 * math.sin(dl * 60) * (1 - dl / 0.3) if 0 <= dl < 0.3 else 0
-        _pon(sombra, e["sello_img"], sombra.width / 2 + 150 + tb, sombra.height - 170,
-             k=2.0 - 1.15 * _ease(qs), alfa=min(1.0, qs * 1.6))
+        n_l = len(e.get("lineas") or [])               # 22-dic-2026: con 3 renglones o más, el sello va en el borde de abajo
+        k_fin = min(0.85, 0.85 * (pw * 0.62) / max(1, e["sello_img"].width))   # 22-dic-2026: un sello largo no se sale
+        _pon(sombra, e["sello_img"], sombra.width / 2 + (150 if k_fin >= 0.85 else 60) + tb,
+             sombra.height - (75 if n_l >= 3 else 170),
+             k=k_fin + (2.0 - 0.85) * (1 - _ease(qs)), alfa=min(1.0, qs * 1.6))
     hj = sombra.rotate(-3 + 3 * (1 - q), resample=Image.BICUBIC, expand=True)
     _pon(pan, hj, W_ / 2 + (1 - q) * 500, H_ / 2, alfa=q)
     return pan
