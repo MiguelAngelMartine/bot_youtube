@@ -28,9 +28,8 @@
   usuario, que puede querer dar normas nuevas.
 - **La última norma manda y la anterior se BORRA** (20-dic-2026): nunca dos normas que choquen.
 - **Revisar antes de entregar:** mirar los fotogramas de cada escena antes de mandar un vídeo; no darlo por bueno sin verlo.
-- **Publicación automática** (27-nov-2026, sustituye al OK previo del 21-nov): la jornada sube sola el largo y los
-  Shorts, privados y programados en sus franjas (NORMAS.md), y avisa por Telegram; el usuario puede pedir que se pare
-  antes de la hora. Antes de rehacer algo, comprobar en YouTube si ya está
+- **Nada se sube sin pasar antes por Telegram** (22-dic-2026, sustituye a la publicación automática): la jornada manda
+  el largo y los Shorts por Telegram y espera; se suben (`subir.py`) solo con el OK del usuario, en los dos canales. Antes de rehacer algo, comprobar en YouTube si ya está
   publicado: lo publicado no se toca.
 - Las búsquedas web sencillas se pueden delegar en un ayudante barato; el diseño, el análisis y los cambios de código, nunca.
 - No proponer de nuevo lo que el usuario ya descartó (está en `oficina/HISTORIAL_DECISIONES.md`): ritmo «TikTok» de cortes

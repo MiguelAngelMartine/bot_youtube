@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 22-dic-2026 (los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
+**Última actualización: 22-dic-2026 (nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
 
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
@@ -794,11 +794,12 @@ y no se usa hasta nueva orden del usuario.**
 - **Antes de entregar cualquier vídeo se miran sus fotogramas.** El control de calidad marca CORREGIR si: el tono es plano;
   falta el karaoke o no es TikTok; una escena sale sin personaje (salvo las escenas de dato de §6) o con la cara equivocada; hay repeticiones; un fondo no es
   político; o se incumple cualquier punto de esta guía.
-- **Publicación automática** (27-nov-2026, el usuario: «quiero automatizar todo el proceso, no quiero tener que ocuparme
-  de nada del canal»; sustituye al OK previo por Telegram del 21-nov): la jornada sube SOLOS el largo (`subir.py FECHA`) y
-  los Shorts (`subir.py FECHA shorts`), privados y PROGRAMADOS en su franja, y avisa por Telegram con el enlace y la hora. El largo se manda además SIEMPRE por Telegram, en los dos canales (3-dic-2026, el usuario: «pásame también los largos por Telegram siempre»; `notifica.manda_largo`, desde `subir.py`; si pasa de 50 MB, copia comprimida `episodio_tg.mp4`).
-  Hasta esa hora el usuario puede pedir que se pare o se cambie. Antes de subir, el control de calidad y los fotogramas
-  se revisan igual. La versión anterior se borra después de subir la nueva, nunca antes.
+- **Nada se sube sin pasar antes por Telegram** (22-dic-2026, el usuario: «tienes que enviarlos siempre por Telegram
+  primero»; sustituye a la publicación automática del 27-nov). En los dos canales, la jornada termina mandando el largo
+  (con su miniatura) y los Shorts por Telegram (`notifica.pide_ok`, deja `revision.json`) y NO sube nada. Cuando el
+  usuario da el OK, se suben con `subir.py FECHA` (el largo, primero) y `subir.py FECHA shorts`, privados y programados en
+  su franja libre. Antes de mandarlos, el control de calidad y los fotogramas se revisan igual. La versión anterior se
+  borra después de subir la nueva, nunca antes.
 - **Títulos: quien dijo la frase, por el nombre con que se le conoce** (29-nov-2026: salió «…: Vázquez» por Jorge
   Figueroa Vázquez): si el título se rehace para nombrar a quien la dijo, conserva el resto del título; en el Short,
   `nombres_cortos` = {nombre completo: como se le conoce} («Figueroa», «Soto Grado») cuando no es el último apellido.
@@ -825,8 +826,8 @@ y no se usa hasta nueva orden del usuario.**
   Los temas graves (racismo, violencia, muertes, lesiones graves, sucesos) no van en Grada 47: no caben ironía ni sarcasmo con eso.
 - **El vídeo largo de Grada 47** (2-dic-2026, el usuario elige «la opción A»: resumen de polémicas; y el horario «largo 14:00, Short 20:00»). Cada día un largo de 1:30 con **las 3 polémicas del día de Madrid y Barça, cada una en formato conversación** (2-3 personas con su versión, cruces de dos), con las mismas normas que el Short (citas literales con su contexto, ironía enlazada que reparte, partitura §4, fondos de cada persona y presentador en un sitio de fútbol). Lo escribe `redactor-futbol` en `dia/<fecha>-futbol/episodio.json` (formato del largo de política: sumario solo para la miniatura, piezas «01 / …» con `fondos_quien` y `fondo_presentador`, despedida), lo controla `JornadaFutbol.guion_largo`, lo monta `presentador.py <fecha>-futbol largo` con la marca GRADA 47, `publicacion_largo` escribe `publicacion.md` y `subir.py <fecha>-futbol` lo sube a Grada 47 (Deportes), privado y programado a las **14:00**; los Shorts (a demanda), a las **20:00** con el enlace al largo. Para llegar, **la jornada de fútbol va a las 7:30** (cron), antes que la de política (10:30), que la espera si aún sigue.
 - **Jornada diaria de Grada 47** (29-nov-2026, el usuario: «monta el cron y deja todo bien montado para que empiecen a
-  generar vídeos a partir de mañana»): cada día a las 7:30 (Madrid) `jornada_futbol.sh`: **solo el largo**, privado y programado a las 14:00, con el vídeo y su
-  enlace por Telegram para pararlo si hace falta. Si no hay polémicas con citas literales del día, no sale.
+  generar vídeos a partir de mañana»): cada día a las 7:30 (Madrid) `jornada_futbol.sh`: **solo el largo**, que se manda por Telegram y se sube a las 14:00
+  (o a la franja libre) cuando el usuario da el OK. Si no hay polémicas con citas literales del día, no sale.
 - **Los Shorts de Grada 47, a demanda** (22-dic-2026, el usuario: «los shorts de g47 van a ser a demanda, yo elijo los temas y
   cuando se hacen, no se hacen en automático»): la jornada no escribe ni monta Shorts. Cada Short se hace cuando el usuario lo
   pide, con el tema que él da: guion de `redactor-futbol` → OK → voz (`voz_prueba.py`) → OK → montaje → Telegram → subida

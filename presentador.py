@@ -3268,7 +3268,8 @@ def gancho(tr, escenas, alto, escala, protagonista, texto, dur=1.4):
         if escala != 1.0:
             fig = fig.resize((int(fig.width * escala), int(fig.height * escala)), Image.LANCZOS)
     g = {"tipo": "gancho", "t0": 0.0, "t1": dur, "fig": fig, "titular": _golpe_img(texto.upper()),
-         "rotulo": _rotulo_nombre(protagonista)}
+         "rotulo": None if ruta and Path(str(ruta)).parent.name == "Escudos" else _rotulo_nombre(protagonista)}
+    # 22-dic-2026: el escudo ya dice qué club es; el rótulo con el nombre le tapaba las letras («FCB»)
     out = []
     for e in escenas:
         if e["t1"] <= dur + 0.3:
@@ -3302,7 +3303,8 @@ def _dibuja_figura_escena(fr, e, t, W, H):
         fig = _con_luz(fig, TONO_FIG)
     fr.alpha_composite(fig, (cx - fig.width // 2, y))
     r = e["rotulo"]
-    fr.alpha_composite(r, (cx - r.width // 2, int(H * (0.765 if ZONAS_SEGURAS else 0.84))))
+    if r is not None:
+        fr.alpha_composite(r, (cx - r.width // 2, int(H * (0.765 if ZONAS_SEGURAS else 0.84))))
     if e["tipo"] == "gancho":
         tit = e["titular"]
         fr.alpha_composite(tit, ((W - tit.width) // 2, int(H * 0.36)))

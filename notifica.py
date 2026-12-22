@@ -157,9 +157,10 @@ def pide_ok(dia_txt, cual="largo"):
     tok, chat = credenciales()
     api = f"https://api.telegram.org/bot{tok}"
     dia = RAIZ / "dia" / dia_txt
+    canal = "⚽ Grada 47" if dia_txt.endswith("-futbol") else "🗳️ El Hoyformativo"   # 22-dic-2026: los dos canales
     if cual == "largo":
         envia(api, "sendMessage", timeout=30, data={"chat_id": chat, "text":
-              f"🗳️ El Hoyformativo · {dia_txt}: vídeo largo listo para revisar. NO está en YouTube: se sube (privado) "
+              f"{canal} · {dia_txt}: vídeo largo listo para revisar. NO está en YouTube: se sube (privado) "
               f"cuando me des el OK."})
         if (dia / "miniatura.png").exists():
             with open(dia / "miniatura.png", "rb") as fh:
@@ -171,7 +172,7 @@ def pide_ok(dia_txt, cual="largo"):
         carpeta = dia / "shorts"
         mp4s = sorted(carpeta.glob("short_*.mp4"), key=lambda f: int("".join(c for c in f.stem if c.isdigit()) or 0))
         envia(api, "sendMessage", timeout=30, data={"chat_id": chat, "text":
-              f"📱 El Hoyformativo · {dia_txt}: {len(mp4s)} Shorts listos para revisar. NO están en YouTube: se suben "
+              f"📱 {canal} · {dia_txt}: {len(mp4s)} Shorts listos para revisar. NO están en YouTube: se suben "
               f"(privados) cuando me des el OK, de todos o de los que digas."})
         for v in mp4s:
             try:

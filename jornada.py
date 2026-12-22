@@ -692,18 +692,19 @@ class Jornada:
         self.py("descripcion.py", self.f, log="publicacion.log")
         if not (self.dia / "publicacion.md").exists() and self.py("plataforma.py", self.f, log="publicacion.log") != 0:
             self.claude("editor-plataforma", "Prepara publicacion.md.", self.dia.relative_to(RAIZ) / "publicacion.md")
-        # 27-nov-2026 (el usuario: «quiero automatizar todo el proceso, no quiero tener que ocuparme de nada del canal»):
-        # se sube SOLO, privado y PROGRAMADO en su franja (20:00); subir.py avisa por Telegram con el enlace y la hora, y
-        # hasta esa hora el usuario puede pedir que se pare. Sustituye al OK previo del 21-nov-2026.
-        if not (self.dia / "youtube.json").exists():
+        # 22-dic-2026 (el usuario: «tienes que enviarlos siempre por Telegram primero»): NADA se sube solo. El largo y los
+        # Shorts van por Telegram (notifica.pide_ok, marca revision.json) y se suben con subir.py cuando el usuario da el OK.
+        if not (self.dia / "youtube.json").exists() and not (self.dia / "revision.json").exists():
             self.py("control_calidad.py", self.f, "--ligero")
-            if self.py("subir.py", self.f, log="publicacion.log", timeout=3600) != 0 or \
-                    not (self.dia / "youtube.json").exists():
-                self.parte("NO SE PUDO SUBIR EL VÍDEO LARGO A YOUTUBE")
-                self.py("notifica.py", self.f, "--error", "no se pudo subir el vídeo largo a YouTube (mira publicacion.log)")
+            import notifica
+            try:
+                notifica.pide_ok(self.f, "largo")
+                if any((self.dia / "shorts").glob("short_*.mp4")):
+                    notifica.pide_ok(self.f, "shorts")
+            except Exception as ex:
+                self.parte(f"NO SE PUDO MANDAR EL VÍDEO POR TELEGRAM ({type(ex).__name__})")
                 return False
-            self.parte("vídeo largo subido a YouTube y programado (aviso por Telegram)")
-        self.sube_shorts()
+            self.parte("largo y Shorts enviados por Telegram; se suben cuando el usuario dé el OK")
         return True
 
     def sube_shorts(self):

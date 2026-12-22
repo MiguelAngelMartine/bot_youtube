@@ -135,7 +135,7 @@ vigila)
     fi
     # 19-dic-2026 (auditoría, canales sincronizados): el mismo aviso para Grada 47 (su largo sale a las 14:00)
     DIAF="$RAIZ/dia/${FECHA}-futbol"
-    if [ ! -f "$DIAF/youtube.json" ] && [ ! -f "$DIAF/descartado_episodio.json" ]; then
+    if [ ! -f "$DIAF/youtube.json" ] && [ ! -f "$DIAF/revision.json" ] && [ ! -f "$DIAF/descartado_episodio.json" ]; then
         ULTIMA="$(tail -n 1 "$DIAF/parte_del_dia.md" 2>/dev/null | cut -c1-200)"
         "$PY" notifica.py "${FECHA}-futbol" --error "Grada 47: son las $(date +%H:%M) y el vídeo largo de hoy aún no está subido. Última línea del parte: ${ULTIMA:-sin parte todavía}" >> "$LOG" 2>&1
     fi

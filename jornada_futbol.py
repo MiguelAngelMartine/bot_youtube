@@ -706,6 +706,14 @@ class JornadaFutbol:
 
     # ------------------------------------------------------------ 7. subida
     def subida(self, listos):
+        # 22-dic-2026 (el usuario: «tienes que enviarlos siempre por Telegram primero»): por Telegram y a esperar su OK
+        try:
+            import notifica
+            notifica.pide_ok(self.f, "shorts")
+            self.parte("Shorts enviados por Telegram; se suben cuando el usuario dé el OK")
+        except Exception as ex:
+            self.parte(f"NO SE PUDIERON MANDAR LOS SHORTS POR TELEGRAM ({type(ex).__name__})")
+        return
         # 1-dic-2026: si ya hay Shorts subidos a mano ese día (youtube.json), se suben solo los que faltan, de uno en uno
         ya = {x.get("short") for x in (self.json(self.dia / "shorts" / "youtube.json") or [])}
         if ya:
@@ -899,11 +907,16 @@ class JornadaFutbol:
         self.publicacion_largo()
         if not (self.dia / "miniatura.png").exists():
             self.py("miniatura_auto.py", self.f, log="miniatura.log", env=ENV_MONTAJE, timeout=1800)
-        if self.py("subir.py", self.f, log="publicacion.log", timeout=3600) != 0:
-            self.parte("NO SE PUDO SUBIR EL LARGO A GRADA 47 (mira publicacion.log)")
-            self.aviso("⚽ Grada 47: el vídeo largo de hoy está montado pero no se ha podido subir (mira publicacion.log).")
+        # 22-dic-2026 (el usuario: «tienes que enviarlos siempre por Telegram primero»): se sube solo con su OK
+        if (self.dia / "revision.json").exists():
+            return True
+        try:
+            import notifica
+            notifica.pide_ok(self.f, "largo")
+        except Exception as ex:
+            self.parte(f"NO SE PUDO MANDAR EL LARGO POR TELEGRAM ({type(ex).__name__})")
             return False
-        self.parte("largo subido a Grada 47, privado y programado")
+        self.parte("largo enviado por Telegram; se sube a Grada 47 cuando el usuario dé el OK")
         return True
 
     # ------------------------------------------------------------

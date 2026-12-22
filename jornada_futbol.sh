@@ -21,7 +21,7 @@ if ! flock -n 8; then echo "[$(date +%FT%T)] ya hay una jornada de fútbol en ma
 # 1-dic-2026: solo se salta si ya están subidos TODOS los Shorts del día (uno subido a mano no para la jornada)
 SUBIDOS=$("$RAIZ/.venv/bin/python" -c "import json,sys; print(len(json.load(open(sys.argv[1]))))" "$DIA/shorts/youtube.json" 2>/dev/null || echo 0)
 # 2-dic-2026: y el largo (dia/<fecha>-futbol/youtube.json)
-if [ "$SUBIDOS" -ge "$NUM" ] && [ -f "$DIA/youtube.json" ]; then echo "[$(date +%FT%T)] $FECHA ya tiene su largo y sus $SUBIDOS Shorts subidos; no se repite" >> "$LOG"; exit 0; fi
+if [ "$SUBIDOS" -ge "$NUM" ] && { [ -f "$DIA/youtube.json" ] || [ -f "$DIA/revision.json" ]; }; then echo "[$(date +%FT%T)] $FECHA ya tiene su largo y sus $SUBIDOS Shorts subidos; no se repite" >> "$LOG"; exit 0; fi
 # hasta 2 h esperando a que acabe la jornada de política
 exec 9>"$RAIZ/.jornada.lock"
 flock -w 7200 9 || echo "[$(date +%FT%T)] la jornada de política sigue; se empieza igualmente" >> "$LOG"
