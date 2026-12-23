@@ -834,6 +834,10 @@ class Jornada:
         import json as _json
         import time
         enc = self.dia / "encargo.json"
+        # 23-dic-2026 (fallo real: la jornada se reanudó tras caerse el montaje, repitió esta fase y shorts_guion.py BORRÓ
+        # el Short ya montado; a Telegram llegaron 0 Shorts): si ya hay un Short montado de un intento anterior, no se rehace.
+        if any(carpeta.glob("short_*.mp4")):
+            return True
         if (carpeta / "youtube.json").exists() or (carpeta / "revision.json").exists():
             # 22-nov-2026: si lo único hecho es el Short del encargo (shorts_hechos), la jornada hace los demás
             try:
