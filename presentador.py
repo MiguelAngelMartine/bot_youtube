@@ -1674,7 +1674,7 @@ class Escena:
             gx, gy = np.meshgrid(np.arange(W, dtype=np.float32) - W / 2, np.arange(H, dtype=np.float32) - H / 2)
             pg = cv2.remap(prof, (w / 2 + k0 * gx).astype(np.float32), (h / 2 + k0 * gy).astype(np.float32),
                            cv2.INTER_LINEAR)
-            self._rejilla = (f, gx, gy, pg - 0.4, k0, w / 2, h / 2)
+            self._rejilla = (f, gx, gy, (pg - 0.4).astype(np.float32), k0, w / 2, h / 2)
         _, gx, gy, pg, k0, cx, cy = self._rejilla
         tt = max(0.0, t - getattr(self, "_t_fondo", 0.0))
         z = 1.0 + min(0.05, 0.005 * tt)
@@ -1685,7 +1685,7 @@ class Escena:
         camy = amp * 0.2 * math.sin(2 * math.pi * tt / 31.0 + 0.7 + fase)
         mx = cx + k * gx + camx * pg
         my = cy + k * gy + camy * pg
-        out = cv2.remap(img, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+        out = cv2.remap(img, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
         return Image.fromarray(out)
 
     def _bocadillos(self, fr, t):
