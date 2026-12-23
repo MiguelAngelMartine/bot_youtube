@@ -33,6 +33,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 RAIZ = Path(__file__).parent
+# 23-dic-2026 (fallo real: un Short de Grada 47 montado a mano salió con la marca de El Hoyformativo): si la carpeta del día
+# es de Grada 47 (<fecha>-futbol), el entorno del canal se pone solo, igual que el ENV_MONTAJE de jornada_futbol.py
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1].endswith("-futbol"):
+    for _k, _v in {"EH_IMAGENES": "futbol/imagenes", "EH_SIN_MARCA": "1", "EH_VELO": "1", "EH_SIN_FIGURA_IA": "1"}.items():
+        os.environ.setdefault(_k, _v)
 IMG = Path(os.environ.get("EH_IMAGENES") or (RAIZ / "Imagenes"))   # 27-nov-2026: otra carpeta (canal de fútbol)
 PERSONAJES = "Políticos" if (IMG / "Políticos").exists() else "Personajes"
 FUENTES = RAIZ / "fuentes"
