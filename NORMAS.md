@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
+**Última actualización: 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
 
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
@@ -579,7 +579,10 @@ y no se usa hasta nueva orden del usuario.**
   rebote); la voz sigue narrando y al acabar vuelve el presentador:
   - **«cifra»**: panel oscuro con borde amarillo; arriba un rótulo rojo («SE CONSTITUYEN LAS CORTES»), el número enorme en
     amarillo, que **cuenta hasta su valor** y cae con un golpe de bombo, con su unidad en blanco («23 DIC», «5 DÍAS»),
-    un detalle («a las 10:00») y «Fuente: …». El subtítulo sigue arriba.
+    un detalle («a las 10:00») y «Fuente: …». El subtítulo sigue arriba. **Cifra negativa (pérdidas, caídas), todo en
+    rojo y con gráfica de bolsa** (23-dic-2026, el usuario: «los números negativos, acompañados de una gráfica tipo bolsa
+    cuando tiene una gran caída, todo en rojo»): borde y número en rojo y, debajo del número, una gráfica que se dibuja
+    subiendo y se desploma. Sale sola con «cifra» que empieza por «-» (o con `"bolsa": true`); el detalle, corto (una línea).
   - **«documento»**: hoja de papel algo girada, con el nombre del documento («CONSTITUCIÓN ESPAÑOLA»), el artículo o
     apartado en rojo y el **texto literal** en letra de imprenta, que se **subraya en amarillo palabra a palabra** mientras
     lo lee la voz; «(…)» si se corta. Mientras está la hoja no hay subtítulo (ya se lee en ella).

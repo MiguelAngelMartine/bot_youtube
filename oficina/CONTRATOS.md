@@ -139,7 +139,7 @@ En el Short van en `escenas_dato` del `short_N.json`; en el largo, en `escenas_d
 dato, real y con su fuente; lo recreado lleva «Recreación» al pie. Entre dos escenas, siempre una frase del presentador.
 Elige la que CUENTE la historia (el gato que engorda con los años del pago; la factura que se escribe a máquina), no
 una tarjeta genérica.
-- `cifra` — número que cuenta y golpea: {"tipo","desde","hasta","cifra","unidad","rotulo","detalle","fuente"}
+- `cifra` — número que cuenta y golpea: {"tipo","desde","hasta","cifra","unidad","rotulo","detalle","fuente"}; si la cifra empieza por «-» (o "bolsa": true), va en rojo con gráfica de bolsa que se desploma (23-dic-2026); detalle de una línea
 - `documento` — texto literal subrayado mientras se lee: {"tipo","desde","lee","hasta","titulo","articulo","texto","fuente"}
 - `barras` / `columnas` / `duelo` — 2-3 cifras comparadas; columnas de menos a más con `destaca`; duelo de dos columnas gigantes
 - `datos` (solo en el LARGO, 22-dic-2026): en cada sección, [{"cuando", "rotulo", "grande", "pie"}]; panel con el dato grande a la derecha del presentador (lo que va tras «→», en rojo); se va al llegar otro dato, una cita, una escena o el fin de la pieza; sus cifras, en las fuentes

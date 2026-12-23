@@ -2150,7 +2150,7 @@ def _estallidos(escenas):
             y0 = int(1920 * 0.39) + 6 if ZONAS_SEGURAS else int(1920 * 0.40)
             out.append((e["tiempos"][k_d] + 0.55, cx, y0 + 330, ROJO))
         elif e["tipo"] == "cifra" and re.search(r"\d", str(e.get("cifra", ""))):
-            out.append((e["t0"] + CUENTA, 540, int(1920 * 0.43) + 10 + 330, AMARILLO))
+            out.append((e["t0"] + CUENTA, 540, int(1920 * 0.43) + 10 + 330, ROJO_BOLSA if _negativa(e) else AMARILLO))
     return out
 
 
@@ -2316,12 +2316,58 @@ def _busca(pal, frase, desde=0):
     return None
 
 
+def _negativa(c):
+    """23-dic-2026 (el usuario: «los números negativos, acompañados de una gráfica tipo bolsa cuando tiene una gran
+    caída, todo en rojo»): una cifra negativa (o con "bolsa": true) lleva gráfica de desplome y va en rojo."""
+    return bool(c.get("bolsa")) or str(c.get("cifra", "")).strip().startswith(("-", "−"))
+
+
+ROJO_BOLSA = (235, 30, 50)
+
+
+def _bolsa_capa(w, h, frac, semilla=""):
+    """Gráfica de bolsa que se dibuja de izquierda a derecha: sube con ruido y luego se desploma (todo en rojo)."""
+    import random
+    import zlib
+    rnd = random.Random(zlib.crc32(str(semilla).encode()))
+    n = 46
+    ys, v = [], 0.30
+    for i in range(n):
+        q = i / (n - 1)
+        if q < 0.6:
+            v += rnd.uniform(-0.03, 0.06)
+        else:
+            v -= rnd.uniform(0.06, 0.2)
+        v = min(0.92, max(0.06, v)) if q < 0.58 else min(0.92, max(0.0, v))
+        ys.append(v)
+    ys[-1] = 0.0
+    capa = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa, "RGBA")
+    for k in range(1, 4):                              # rejilla tenue
+        d.line((0, int(h * k / 4), w, int(h * k / 4)), fill=(255, 255, 255, 26), width=2)
+    for k in range(1, 6):
+        d.line((int(w * k / 6), 0, int(w * k / 6), h), fill=(255, 255, 255, 16), width=2)
+    m = max(2, int(round(n * min(1.0, max(0.0, frac)))))
+    pts = [(int(w * i / (n - 1)), int(h - 12 - (h - 24) * ys[i])) for i in range(m)]
+    d.polygon(pts + [(pts[-1][0], h), (0, h)], fill=ROJO_BOLSA + (62,))
+    d.line(pts, fill=ROJO_BOLSA + (255,), width=8, joint="curve")
+    x, y = pts[-1]
+    d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=ROJO_BOLSA + (255,))
+    d.ellipse((x - 24, y - 24, x + 24, y + 24), outline=ROJO_BOLSA + (120,), width=4)
+    return capa
+
+
+BOLSA = 1.4                                            # lo que tarda en dibujarse la gráfica de desplome
+
+
 def _panel_cifra(c):
     """Panel sin el número (el número se dibuja en cada fotograma, contando)."""
-    W_, H_ = 940, 720
+    neg = _negativa(c)
+    W_, H_ = 940, (780 if neg else 720)                # 23-dic-2026: con bolsa, franja propia para la gráfica
     im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 40, fill=(10, 14, 28, 238), outline=AMARILLO + (255,), width=5)
+    borde = ROJO_BOLSA if neg else AMARILLO
+    d.rounded_rectangle((0, 0, W_ - 1, H_ - 1), 40, fill=(10, 14, 28, 238), outline=borde + (255,), width=5)
     rot = (c.get("rotulo") or "").upper()
     tam = 54
     f = fuente("Inter-Black.ttf", tam)
@@ -2334,14 +2380,15 @@ def _panel_cifra(c):
     if c.get("detalle"):
         # 30-nov-2026 (fallo real: «Vinícius: 61 %, según Defensa Central» se cortaba por los dos lados): encoge hasta
         # caber y, si ni así, va en dos líneas
-        tam_d, txt_d = 64, c["detalle"]
+        tam_d, txt_d = (48 if neg else 64), c["detalle"]
         fd = fuente("Inter-Bold.ttf", tam_d)
-        while fd.getlength(txt_d) > W_ - 80 and tam_d > 46:
+        while fd.getlength(txt_d) > W_ - 80 and tam_d > (34 if neg else 46):
             tam_d -= 2
             fd = fuente("Inter-Bold.ttf", tam_d)
         lineas_d = [txt_d] if fd.getlength(txt_d) <= W_ - 80 else envuelve(txt_d, fd, W_ - 80)[:2]
+        y_d = 668 if neg else 560
         for k_, l_ in enumerate(lineas_d):
-            d.text((W_ / 2, 560 + (k_ - (len(lineas_d) - 1) / 2) * tam_d * 1.15), l_, font=fd,
+            d.text((W_ / 2, y_d + (k_ - (len(lineas_d) - 1) / 2) * tam_d * 1.15), l_, font=fd,
                    fill=(255, 255, 255, 255), anchor="mm")
     if c.get("fuente"):
         # 17-dic-2026 (Short de Bruselas: «Fuente: Tribunal General de la UE (22-5-2019, asunto T-791/16)» se cortaba por
@@ -2351,7 +2398,7 @@ def _panel_cifra(c):
         while ff.getlength(txt_f) > W_ - 80 and tam_f > 22:
             tam_f -= 1
             ff = fuente("Inter-SemiBold.ttf", tam_f)
-        d.text((W_ / 2, H_ - 52), txt_f, font=ff, fill=(175, 182, 200, 255), anchor="mm")
+        d.text((W_ / 2, H_ - (40 if neg else 52)), txt_f, font=ff, fill=(175, 182, 200, 255), anchor="mm")
     return im
 
 
@@ -2956,7 +3003,11 @@ def _numero_cifra(c, frac):
     wn, wu = fn.getlength(str(c.get("cifra", ""))), (fu.getlength(unidad) + 30 if unidad else 0)
     im = Image.new("RGBA", (int(wn + wu) + 20, 360), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.text((wn, 300), txt, font=fn, fill=AMARILLO + (255,), anchor="rs")
+    if _negativa(c):                                   # 23-dic-2026: en rojo y con borde oscuro sobre la gráfica
+        d.text((wn, 300), txt, font=fn, fill=ROJO_BOLSA + (255,), anchor="rs", stroke_width=10,
+               stroke_fill=(10, 14, 28, 255))
+    else:
+        d.text((wn, 300), txt, font=fn, fill=AMARILLO + (255,), anchor="rs")
     if unidad:
         d.text((wn + 30, 300), unidad, font=fu, fill=(255, 255, 255, 255), anchor="ls")
     return im
@@ -3577,14 +3628,18 @@ def _dibuja_escena(fr, e, t, W, H):
         num = _numero_cifra(e, min(1.0, dt / CUENTA))
         if "_k" not in e:                             # 30-nov-2026 (fallo real: «116 ESCAÑOS» se salía del panel): la
             fin = _numero_cifra(e, 1.0)               # escala se fija con el número final y vale para toda la cuenta
-            e["_k"] = min(1.0, (pan.width - 80) / fin.width)
+            e["_k"] = min(1.0, (pan.width - 80) / fin.width, *((250 / fin.height,) if _negativa(e) else ()))
         k_ = e["_k"]
         dl_ = dt - CUENTA                             # 12-dic-2026: al llegar, el número rebota (crece y vuelve)
         if 0 <= dl_ < 0.3:
             k_ *= 1.0 + 0.09 * math.sin(math.pi * dl_ / 0.3) * (1 - dl_ / 0.3)
         if k_ != 1.0:
             num = num.resize((max(1, int(num.width * k_)), max(1, int(num.height * k_))), Image.LANCZOS)
-        pan.alpha_composite(num, ((pan.width - num.width) // 2 + 10, 150 + (360 - num.height) // 2))
+        if _negativa(e):                              # 23-dic-2026: número arriba y, debajo, la bolsa que se desploma
+            pan.alpha_composite(_bolsa_capa(pan.width - 80, 230, dt / BOLSA, e.get("rotulo", "")), (40, 400))
+            pan.alpha_composite(num, ((pan.width - num.width) // 2 + 10, 140 + (260 - num.height) // 2))
+        else:
+            pan.alpha_composite(num, ((pan.width - num.width) // 2 + 10, 150 + (360 - num.height) // 2))
     else:
         pan = e["hoja"].copy()
         d = ImageDraw.Draw(pan, "RGBA")

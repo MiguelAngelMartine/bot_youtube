@@ -378,3 +378,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 22-dic-2026: el largo cambia de imagen: plano medio y misma escala para todos, panel de datos, citas grandes, escenas y golpes en cada pieza, cortinilla entre piezas.
 - 22-dic-2026: largo con arranque de miniatura, barra de progreso, poses según la frase (4 poses nuevas con la cabeza original; las de cara generada se descartaron), cara a cara en réplicas, sonidos, recorte a 1:30 y retención de largos en el informe semanal.
 - 22-dic-2026: no se suben los vídeos atrasados (largos del 20 y 21-dic de EH, Shorts «Paga y calla» y homenaje de G47). Se quedan como están (no volver a proponer): la fe de erratas sin OK previo por Telegram y los comentarios de EH en 28 Shorts de G47. Se mantiene la norma de la partitura: sin coma antes de «porque».
+- 23-dic-2026: cifras negativas en rojo con gráfica de bolsa que se desploma (el usuario, Short de la palanca de Barça Studios).
