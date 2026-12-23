@@ -428,7 +428,14 @@ def _cuenta(e, t):
     tb = 10 * math.sin(dt * 60) * (1 - (dt - 0.16) / 0.3) if 0.16 <= dt < 0.46 else 0
     final = k == len(pasos) - 1
     col = ROJO if final else AMARILLO
-    fc = P.fuente("Inter-Black.ttf", 280)
+    # 23-dic-2026 (fallo real: «200 M€» se salía del panel por los dos lados): la cifra encoge hasta caber, con el
+    # tamaño de la cifra más ancha para que todos los pasos vayan igual
+    tam_c = 280
+    fc = P.fuente("Inter-Black.ttf", tam_c)
+    ancho_max = max([fc.getlength(str(x.get("cifra", ""))) for x in pasos] or [0])
+    if ancho_max > W_ - 110:
+        tam_c = max(120, int(tam_c * (W_ - 110) / ancho_max))
+        fc = P.fuente("Inter-Black.ttf", tam_c)
     num = Image.new("RGBA", (W_, 320), (0, 0, 0, 0))
     ImageDraw.Draw(num).text((W_ / 2, 160), str(paso.get("cifra", "")), font=fc, fill=col + (255,), anchor="mm")
     num = num.resize((int(W_ * esc), int(320 * esc)), Image.LANCZOS)
