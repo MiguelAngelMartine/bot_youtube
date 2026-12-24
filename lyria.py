@@ -85,9 +85,39 @@ def arregla(prompt, audio, salida):
     return ok
 
 
+def vertex(prompt, salida, modelo="lyria-3-pro-preview"):
+    """Lyria en Vertex AI (24-dic-2026): proyecto «elhoyformativo», pagado con el crédito gratuito de Google Cloud.
+    Clave VERTEX_API_KEY (ligada a la cuenta de servicio con el rol Usuario de Vertex AI). Solo texto (sin base)."""
+    kv = dict(l.split("=", 1) for l in (gem.RAIZ / ".env").read_text(encoding="utf-8").splitlines()
+              if "=" in l and not l.startswith("#"))
+    k, proy = kv["VERTEX_API_KEY"].strip(), kv["VERTEX_PROYECTO"].strip()
+    u = (f"https://aiplatform.googleapis.com/v1/projects/{proy}/locations/global/publishers/google/models/"
+         f"{modelo}:generateContent")
+    r = requests.post(u, params={"key": k}, timeout=900,
+                      json={"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                            "generationConfig": {"responseModalities": ["AUDIO", "TEXT"]}})
+    if not r.ok:
+        print("error:", r.status_code, r.text[:300])
+        return False
+    ok, textos = False, []
+    for c in r.json().get("candidates", []):
+        for pt in c.get("content", {}).get("parts", []):
+            if "inlineData" in pt:
+                Path(salida).write_bytes(base64.b64decode(pt["inlineData"]["data"]))
+                ok = True
+            elif "text" in pt:
+                textos.append(pt["text"])
+    if textos:
+        Path(salida).with_suffix(".txt").write_text("\n".join(textos), encoding="utf-8")
+    print("audio:" if ok else "sin audio:", salida)
+    return ok
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[0] == "arregla":                     # lyria.py arregla prompt.txt base.wav salida.mp3
+    if a[0] == "vertex":                      # lyria.py vertex prompt.txt salida.mp3
+        vertex(Path(a[1]).read_text(encoding="utf-8"), a[2])
+    elif a[0] == "arregla":                     # lyria.py arregla prompt.txt base.wav salida.mp3
         arregla(Path(a[1]).read_text(encoding="utf-8"), a[2], a[3])
     elif a[0] == "modelos":
         for m in modelos():
