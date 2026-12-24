@@ -79,13 +79,17 @@ def recita(cfg, salida, maximo=None):
     m, mel, seg = musica(cfg, 0.8)
     v_out = np.zeros(len(m))
     tmp = Path(tempfile.mkdtemp(prefix="recita_"))
+    tiempos = []
     for k, v in enumerate(cfg["versos"]):
         texto = v["silabas"].replace("-", "").replace("_", "")
         t0 = mel[v["desde"]][0] * seg
         s, d, _ = mel[v["hasta"] - 1]
         hueco = (s + d) * seg - t0
         mp3 = tmp / f"v{k}.mp3"
-        voz._azure_mp3(texto, mp3, vel="+0%")
+        import os
+        if os.environ.get("RECITA_EXCLAMA") == "1":          # más alegre: cada verso, exclamado (solo para la voz)
+            texto = "¡" + texto.strip(" ,.;") + "!"
+        voz._azure_mp3(texto, mp3, vel=os.environ.get("RECITA_VEL", "+16%"), temp=os.environ.get("RECITA_TEMP"))
         import imageio_ffmpeg
         wav = mp3.with_suffix(".wav")
         subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar",
@@ -100,6 +104,7 @@ def recita(cfg, salida, maximo=None):
         j = min(len(v_out), i + len(x))
         v_out[i:j] += x[: j - i]
         print(f"verso {k + 1}: frase {hueco:.1f} s, voz x{r:.2f}")
+        tiempos.append({"verso": texto.strip("¡!"), "t0": round(t0, 3), "dur": round(len(x) / SR, 3)})
     mm = m.mean(axis=1)
     # la música baja un poco mientras habla Tristán
     env = np.convolve((np.abs(v_out) > 0.01).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
@@ -108,6 +113,8 @@ def recita(cfg, salida, maximo=None):
         mezcla = mezcla[:int(maximo * SR)]
         mezcla[-int(0.4 * SR):] *= np.linspace(1, 0, int(0.4 * SR))
     sf.write(str(salida), mezcla / np.abs(mezcla).max() * 0.9, SR)
+    Path(salida).with_suffix(".tiempos.json").write_text(json.dumps({"bpm": cfg["bpm"], "versos": tiempos},
+                                                                    ensure_ascii=False, indent=1), encoding="utf-8")
     return salida
 
 
