@@ -64,6 +64,40 @@ ALTO_COLUMNAS = 920 if ZONAS_SEGURAS else 1040
 # 13-dic-2026 (prueba «salto de calidad», todo gratis y en el servidor): fondo con profundidad real (la cámara se mece y
 # lo cercano se mueve más que lo lejano), personajes con la misma luz que el fondo y desenfoque de movimiento en los golpes
 CINE = os.environ.get("EH_CINE") == "1"
+# 24-dic-2026 (prueba pedida por el usuario: ¿mejora un fondo en movimiento de Pexels/Pixabay?): EH_FONDO_VIDEO = ruta a
+# un JSON {"nombre del fondo.png": "ruta/clip.mp4"}; ese fondo se pinta con el clip (ya recortado a vertical y en bucle de
+# ida y vuelta, sin salto) en lugar de la imagen fija. Sin la variable, todo igual que siempre.
+try:
+    FONDO_VIDEO = json.loads(Path(os.environ["EH_FONDO_VIDEO"]).read_text(encoding="utf-8")) \
+        if os.environ.get("EH_FONDO_VIDEO") else {}
+except (OSError, ValueError):
+    FONDO_VIDEO = {}
+
+
+class _Clip:
+    """Lee un clip fotograma a fotograma (en orden, rápido; salta solo si hace falta) y lo repite en bucle."""
+    def __init__(self, ruta, W, H):
+        import cv2
+        self.cap, self.W, self.H = cv2.VideoCapture(str(ruta)), W, H
+        self.n = max(2, int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT)))
+        self.fps = self.cap.get(cv2.CAP_PROP_FPS) or 30.0
+        self.i, self.im = -1, None
+
+    def en(self, tt):
+        import cv2
+        k = int(max(0.0, tt) * self.fps) % (self.n - 1)
+        if not (self.i <= k <= self.i + 3):
+            self.cap.set(cv2.CAP_PROP_POS_FRAMES, k)
+            self.i = k - 1
+        while self.i < k:
+            ok, fr = self.cap.read()
+            if not ok:
+                break
+            self.i, self.im = self.i + 1, fr
+        if self.im is None:
+            return Image.new("RGB", (self.W, self.H))
+        im = Image.fromarray(cv2.cvtColor(self.im, cv2.COLOR_BGR2RGB))
+        return im if im.size == (self.W, self.H) else ImageOps.fit(im, (self.W, self.H), Image.BILINEAR)
 PARALAJE = os.environ.get("EH_PARALAJE") == "1"   # 22-dic-2026: cámara con profundidad (largo() lo enciende)
 TONO_FIG = ""                                          # el tono de la historia, también para las figuras de las escenas
 
@@ -1649,6 +1683,12 @@ class Escena:
         return fr
 
     def _vista(self, f, t):
+        if FONDO_VIDEO and Path(f).name in FONDO_VIDEO:      # 24-dic-2026: fondo en movimiento (prueba)
+            if not hasattr(self, "_clips"):
+                self._clips = {}
+            if f not in self._clips:
+                self._clips[f] = _Clip(FONDO_VIDEO[Path(f).name], self.W, self.H)
+            return self._clips[f].en(t - getattr(self, "_t_fondo", 0.0))
         im = self.fondos[f]
         W, H = self.W, self.H
         z = 1.0                    # 23-nov-2026 (el usuario): fondo ESTÁTICO, sin zoom (el lento acercamiento saltaba cada 20 s)
