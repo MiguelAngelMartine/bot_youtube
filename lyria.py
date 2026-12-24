@@ -2,7 +2,8 @@
 horrible). Lyria 3 es el modelo de música de Google: canta en español con la letra exacta que se le da. Va con las claves
 gratuitas de Gemini del canal (gem._claves; nunca se imprimen). Los audios llevan la marca de agua SynthID de Google.
 Uso: python lyria.py modelos                                  -> lista los modelos de música disponibles con nuestras claves
-     python lyria.py <modelo> prompt.txt salida.(mp3|wav)     -> genera"""
+     python lyria.py <modelo> prompt.txt salida.(mp3|wav)     -> genera
+     python lyria.py arregla prompt.txt base.wav salida.mp3    -> Lyria 4 (de pago) canta sobre nuestra base"""
 from __future__ import annotations
 
 import base64
@@ -49,9 +50,46 @@ def genera(modelo, prompt, salida):
     return False
 
 
+def _clave_pago():
+    for l in (gem.RAIZ / ".env").read_text(encoding="utf-8").splitlines():
+        if l.startswith("GEMINI_PAGO_API_KEY="):
+            return l.split("=", 1)[1].strip().strip("\"'")
+    raise SystemExit("Falta GEMINI_PAGO_API_KEY en .env")
+
+
+def arregla(prompt, audio, salida):
+    """Lyria 4 (de pago, 0,10 $ la toma; 24-dic-2026, excepción aprobada por el usuario para el villancico): canta encima
+    de una base INSTRUMENTAL nuestra, fijada a su línea de tiempo (modo «direct arrangement»)."""
+    audio = Path(audio)
+    cuerpo = {"model": "lyria-4", "input": [
+        {"type": "text", "text": prompt},
+        {"type": "audio", "mime_type": "audio/wav" if audio.suffix == ".wav" else "audio/mpeg",
+         "data": base64.b64encode(audio.read_bytes()).decode()}]}
+    r = requests.post(f"{URL}/interactions", json=cuerpo, timeout=900,
+                      headers={"x-goog-api-key": _clave_pago(), "Api-Revision": "2026-05-20"})
+    if not r.ok:
+        print("error:", r.status_code, r.text[:400])
+        return False
+    d = r.json()
+    textos, ok = [], False
+    for st in d.get("steps", []):
+        for c in st.get("content", []) or []:
+            if c.get("type") == "audio" and c.get("data"):
+                Path(salida).write_bytes(base64.b64decode(c["data"]))
+                ok = True
+            elif c.get("type") == "text":
+                textos.append(c.get("text", ""))
+    if textos:
+        Path(salida).with_suffix(".txt").write_text("\n".join(textos), encoding="utf-8")
+    print("audio:" if ok else "sin audio:", salida, "|", (d.get("errors") or "")) 
+    return ok
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[0] == "modelos":
+    if a[0] == "arregla":                     # lyria.py arregla prompt.txt base.wav salida.mp3
+        arregla(Path(a[1]).read_text(encoding="utf-8"), a[2], a[3])
+    elif a[0] == "modelos":
         for m in modelos():
             print(*m)
     else:

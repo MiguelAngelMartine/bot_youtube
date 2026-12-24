@@ -265,6 +265,9 @@ Referencia: `dia/2026-11-22/shorts/short_1.json` (Morant y las «cuatro bofetada
   timbre de un cantante SINTÉTICO de ACE-Step. Es la única conversión de voz permitida: nunca el timbre de una persona real
   (eso sigue siendo «voz clonada», prohibida). La voz, siempre con acento de España (el usuario: «que la voz no sea latina
   sino española»). Melodías solo populares o de dominio público; nunca grabaciones ni arreglos ajenos (Content ID).
+  **Excepción de pago aprobada** (24-dic-2026, el usuario: «si pagamos, ¿se puede hacer?»): **Lyria 4** de Google
+  (`lyria.py arregla`, 0,10 $ por toma, clave `GEMINI_PAGO_API_KEY`), que canta sobre nuestra base instrumental con la
+  melodía popular fijada a su tiempo. Solo para canciones; el resto sigue siendo gratis.
 - El guion se escribe **para esa energía**: ritmo, frases algo más cortas y punzantes, arranques rápidos, verbos de acción.
 - **Sin preguntas en el cuerpo** (Tristán no las entona): la única pregunta es la final. En el cuerpo, en afirmativo.
 - **Sin chascarrillos de UNA palabra** tras una cita («Toma.», «Ahí va.»): coletillas más largas y con gancho.
