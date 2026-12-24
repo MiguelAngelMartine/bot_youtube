@@ -223,8 +223,12 @@ def canta(cfg, salida):
     v = voz_out[:n] / (np.abs(voz_out).max() + 1e-9) * 0.8
     mezcla = v + musica[:n]
     fin = int((ultima + 1.2) * SR)
-    mezcla = mezcla[:fin] / (np.abs(mezcla[:fin]).max() + 1e-9) * 0.9
-    sf.write(str(salida), mezcla, SR)
+    pico = np.abs(mezcla[:fin]).max() + 1e-9
+    sf.write(str(salida), mezcla[:fin] / pico * 0.9, SR)
+    # 24-dic-2026: también por separado (la voz, para convertirla en voz de cantante con Seed-VC; y la música)
+    base = Path(salida)
+    sf.write(str(base.with_name(base.stem + "_voz.wav")), v[:fin] / pico * 0.9, SR)
+    sf.write(str(base.with_name(base.stem + "_musica.wav")), musica[:fin] / pico * 0.9, SR)
     return salida
 
 

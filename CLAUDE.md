@@ -22,6 +22,7 @@
   `git pull` aparte. Los commits terminan con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - **Nunca mostrar secretos:** ni leer `.env`, `client_secret.json` ni `token_youtube.json`. Las claves de Telegram están en el
   `.env` de `../kraken-futures-bot`; solo `notifica.py` las lee.
+- **Consentimiento permanente para lo técnico** (24-dic-2026): no preguntar para instalar herramientas gratis, usar las cuentas del canal, lanzar pruebas o desbloquear un vídeo; hacerlo y avisar (NORMAS §9). Las aprobaciones de contenido por Telegram siguen igual.
 - **Informar sin que pregunte:** en las tareas largas (renders, jornadas), avisar al terminar, también si falla. Por Telegram
   (`notifica.py`), en lenguaje llano.
 - **Tras una corrección de un vídeo, responder y ESPERAR** (20-dic-2026): no se vuelve a montar ni a grabar sin la orden del
@@ -33,7 +34,7 @@
   publicado: lo publicado no se toca.
 - Las búsquedas web sencillas se pueden delegar en un ayudante barato; el diseño, el análisis y los cambios de código, nunca.
 - No proponer de nuevo lo que el usuario ya descartó (está en `oficina/HISTORIAL_DECISIONES.md`): ritmo «TikTok» de cortes
-  en los Shorts, LTX, caricaturas IA, voces de OpenAI/ElevenLabs, voz propia o clonada, estilo tablero, fondos borrosos, emojis animados (12-dic-2026: «no quedan profesionales»), filo de luz de color detrás de los personajes y escenas del pasado en blanco y negro (12-dic-2026).
+  en los Shorts, LTX, caricaturas IA, voces de OpenAI/ElevenLabs, voz propia o clonada de personas reales (24-dic-2026: sí se permite convertir con un timbre sintético para canciones, NORMAS §4), estilo tablero, fondos borrosos, emojis animados (12-dic-2026: «no quedan profesionales»), filo de luz de color detrás de los personajes y escenas del pasado en blanco y negro (12-dic-2026).
 
 ## Mapa técnico (dónde está cada cosa)
 - **Jornada:** cron del servidor → `jornada.sh lanza --si-hora 10` (10:30 Madrid) → `jornada.py` (fases con programas y

@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
+**Última actualización: 24-dic-2026 (consentimiento permanente para lo técnico, §9; canciones: voz cantada de ACE-Step y conversión de voz con timbres sintéticos, §4); 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
 
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
@@ -259,6 +259,12 @@ Referencia: `dia/2026-11-22/shorts/short_1.json` (Morant y las «cuatro bofetada
   **Solo puntual** (decisión del usuario, 21-nov-2026): nunca para todas las palabras; dictar todo quita naturalidad.
   Las tomas aprobadas se conservan: añadir una palabra al diccionario solo vuelve a grabar los trozos que la llevan. Licencia comercial. **Sin voz de reserva en producción:** si Azure falla, se reintenta y, si sigue, no se sube
   nada (edge-tts no tiene licencia comercial; solo pruebas a mano). Ni voz propia ni clonada.
+- **Canciones** (24-dic-2026, villancico del Barça en Grada 47): Tristán no canta. La voz cantada sale de **ACE-Step**
+  (código abierto, la canción es nuestra; `canta_ace.py`, cuenta del canal en Hugging Face, clave solo a espacios oficiales)
+  o de la guía de Tristán con la melodía nota a nota (`canta.py`, pronunciación de España) pasada por **Seed-VC** con el
+  timbre de un cantante SINTÉTICO de ACE-Step. Es la única conversión de voz permitida: nunca el timbre de una persona real
+  (eso sigue siendo «voz clonada», prohibida). La voz, siempre con acento de España (el usuario: «que la voz no sea latina
+  sino española»). Melodías solo populares o de dominio público; nunca grabaciones ni arreglos ajenos (Content ID).
 - El guion se escribe **para esa energía**: ritmo, frases algo más cortas y punzantes, arranques rápidos, verbos de acción.
 - **Sin preguntas en el cuerpo** (Tristán no las entona): la única pregunta es la final. En el cuerpo, en afirmativo.
 - **Sin chascarrillos de UNA palabra** tras una cita («Toma.», «Ahí va.»): coletillas más largas y con gancho.
@@ -773,6 +779,12 @@ y no se usa hasta nueva orden del usuario.**
 - Música propia: sin reclamaciones de Content ID.
 
 ## 9. Proceso y control de calidad
+- **Consentimiento permanente para lo técnico** (24-dic-2026, el usuario: «hazlo tú, no me preguntes más… tienes mi
+  consentimiento siempre para hacer lo necesario para que los vídeos salgan adelante y las pruebas también»). Claude no
+  pregunta para instalar herramientas gratis, usar las cuentas y claves del canal (Hugging Face, Azure, Gemini…) sin
+  mostrarlas, lanzar pruebas ni arreglar lo que bloquee un vídeo: lo hace y avisa. Siguen igual las aprobaciones del
+  CONTENIDO (guion → voz → vídeo por Telegram → subida con su OK), los límites legales y de veracidad, no gastar dinero y no
+  mostrar secretos.
 - **La toma que se aprueba es la que sale en el vídeo** (20-dic-2026, el usuario: «¿el audio es el que yo aprobé?»; no lo era: la toma de prueba se grababa con otra cola, tenía otra clave de caché y el montaje usó otra lectura de Tristán). Las tomas de prueba de un Short se graban SIEMPRE con `voz_prueba.py <carpeta> [N]`, igual que las pide el montaje; antes de mandar un vídeo se comprueba que su pista de voz es la toma aprobada.
 - **El guion se aprueba ANTES que la voz** (15-dic-2026, el usuario: «no hagas nada de voz hasta que se dé el ok al
   guion; cuando se haga un cambio me muestras el guion con el cambio y hasta que no le dé el ok al guion no se hace la voz
