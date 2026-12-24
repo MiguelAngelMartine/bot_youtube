@@ -80,9 +80,10 @@ def recita(cfg, salida, maximo=None):
     v_out = np.zeros(len(m))
     tmp = Path(tempfile.mkdtemp(prefix="recita_"))
     tiempos = []
+    fin_prev = 0.0
     for k, v in enumerate(cfg["versos"]):
         texto = v["silabas"].replace("-", "").replace("_", "")
-        t0 = mel[v["desde"]][0] * seg
+        t0 = max(mel[v["desde"]][0] * seg, fin_prev + 0.06)   # si el anterior no cabía, este entra justo después
         s, d, _ = mel[v["hasta"] - 1]
         hueco = (s + d) * seg - t0
         if k + 1 < len(cfg["versos"]):                       # si el siguiente verso entra más tarde, puede usar ese hueco
@@ -102,13 +103,14 @@ def recita(cfg, salida, maximo=None):
         x, _ = sf.read(str(wav))
         x, _ = librosa.effects.trim(x, top_db=35)
         r = len(x) / SR / max(0.3, hueco * 0.97)
-        r = min(1.30, max(1.0, r))                           # si sobra frase, no se frena (suena raro): deja que suene la melodía
+        r = 1.0                                              # nunca se acelera ni se frena: sonaba raro (24-dic-2026)
         if abs(r - 1) > 0.03:
             x = librosa.effects.time_stretch(x, rate=r)
         i = int(t0 * SR)
         j = min(len(v_out), i + len(x))
         v_out[i:j] += x[: j - i]
         print(f"verso {k + 1}: frase {hueco:.1f} s, voz x{r:.2f}")
+        fin_prev = t0 + len(x) / SR
         tiempos.append({"verso": texto.strip("¡!"), "t0": round(t0, 3), "dur": round(len(x) / SR, 3)})
     mm = m.mean(axis=1)
     # la música baja un poco mientras habla Tristán
