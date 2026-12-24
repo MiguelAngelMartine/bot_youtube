@@ -85,6 +85,11 @@ def recita(cfg, salida, maximo=None):
         t0 = mel[v["desde"]][0] * seg
         s, d, _ = mel[v["hasta"] - 1]
         hueco = (s + d) * seg - t0
+        if k + 1 < len(cfg["versos"]):                       # si el siguiente verso entra más tarde, puede usar ese hueco
+            sig = mel[cfg["versos"][k + 1]["desde"]][0] * seg - 0.12  # (sin acelerarse: acelerar sonaba raro, 24-dic)
+            hueco = max(hueco, sig - t0)
+        else:
+            hueco = max(hueco, 3.0)
         mp3 = tmp / f"v{k}.mp3"
         import os
         if os.environ.get("RECITA_EXCLAMA") == "1":          # más alegre: cada verso, exclamado (solo para la voz)
