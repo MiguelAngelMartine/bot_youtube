@@ -62,13 +62,16 @@ def musica(cfg, ganancia_mel=1.0):
         ch = 3 if n < 52 else 2
         ev.append((s * seg, ch, n, 72 if ch == 3 else 52, d * seg * 0.95))
     pulsos = int(fin / seg * 2)
+    fuerte = cfg.get("percusion") == "fuerte"               # «más pandereta y zambomba» (24-dic-2026)
     for b in range(pulsos):                                  # pandereta en corcheas y cascabeles en cada tiempo
         t = b * seg / 2
-        ev.append((t, 9, 54, 70 if b % 2 == 0 else 45, 0.1))
+        ev.append((t, 9, 54, (85 if fuerte else 70) if b % 2 == 0 else (62 if fuerte else 45), 0.1))
         if b % 2 == 0:
-            ev.append((t, 9, 83, 55, 0.2))
-        if b % 4 == 0:
-            ev.append((t, 9, 36, 60, 0.2))                   # bombo suave (la zambomba)
+            ev.append((t, 9, 83, 70 if fuerte else 55, 0.2))
+        if b % (2 if fuerte else 4) == 0:
+            ev.append((t, 9, 36, 80 if fuerte else 60, 0.2))  # bombo (la zambomba)
+        if fuerte and b % 4 == 2:
+            ev.append((t, 9, 39, 60, 0.1))                   # palmas a contratiempo
     return _toca(ev, fin, (synth, sid)), mel, seg
 
 
