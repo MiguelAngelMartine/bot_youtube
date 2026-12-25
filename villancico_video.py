@@ -133,7 +133,7 @@ def main(audio, guion, salida):
     tiempos = json.loads(Path(audio).with_suffix(".tiempos.json").read_text(encoding="utf-8"))
     bpm, versos = tiempos["bpm"], tiempos["versos"]
     x, sr = sf.read(str(audio))
-    total = len(x) / sr
+    total = max(len(x) / sr, versos[-1]["t0"] + versos[-1]["dur"] + 2.8)   # que el «¡Feliz Navidad!» se lea
     secs = g["secciones"]
     for i, s in enumerate(secs):
         s["t0"] = versos[s["desde"]]["t0"] - (0.25 if i else 0)
@@ -149,7 +149,7 @@ def main(audio, guion, salida):
     logo = Image.open(RAIZ / "futbol/imagenes/Canal/Grada47_logo_perfil.png").convert("RGBA").resize((120, 120))
     cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
            f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(audio), "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", str(salida)]
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "apad", "-t", f"{total:.2f}", str(salida)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(total * FPS)
     for fr in range(n):
