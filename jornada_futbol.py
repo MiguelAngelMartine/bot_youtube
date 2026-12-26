@@ -486,6 +486,7 @@ class JornadaFutbol:
                 fallos += [f"cita sin quien_citas: «{c}»" for c in re.findall(r"«([^»]+)»", voz)
                            if c not in S["quien_citas"]]
                 fallos += [f"repetición o palabra vetada: {r}" for r in SG.repeticiones(voz) + SG.vetadas(voz)]
+                fallos += [f"cita mal presentada: {r}" for r in SG.citas_sin_presentar(voz)]   # 26-dic-2026
                 fallos += [f"fondo que no existe: {f}" for f in (S.get("fondos_quien") or {}).values()
                            if not (CATALOGO / "Fondos" / f).exists()]
                 fallos += ["menciona El Hoyformativo"] if "hoyformativo" in _n(json.dumps(S, ensure_ascii=False)) else []
@@ -800,6 +801,7 @@ class JornadaFutbol:
                 if not q:
                     fallos.append(f"cita sin item en «ve» de su paso (nombre y cita): «{c}»")
             fallos += [f"repetición o palabra vetada: {r}" for r in SG.repeticiones(texto) + SG.vetadas(texto)]
+            fallos += [f"cita mal presentada: {r}" for r in SG.citas_sin_presentar(texto)]   # 26-dic-2026
             for s in E["secciones"]:
                 fallos += [f"fondo que no existe: {f}" for f in [*(s.get("fondos_quien") or {}).values(),
                                                                   *([s["fondo_presentador"]] if s.get("fondo_presentador") else [])]

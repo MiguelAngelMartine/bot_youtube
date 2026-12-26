@@ -175,7 +175,9 @@ def citas_cortas(S):
 
 def revisa(fecha, n, con_voz=True):
     S = json.loads((RAIZ / "dia" / fecha / "shorts" / f"short_{n}.json").read_text(encoding="utf-8"))
-    out = {"escenas": escenas(S, fecha) + anclas(S) + huecos(S), "guion": frases_largas(S) + citas_cortas(S)}
+    import shorts_guion as SG                            # 26-dic-2026: citas a media frase (corte de sonido)
+    out = {"escenas": escenas(S, fecha) + anclas(S) + huecos(S),
+           "guion": frases_largas(S) + citas_cortas(S) + SG.citas_sin_presentar(S.get("voz", ""))}
     if con_voz:
         out["voz"] = ritmo(S)
     return out

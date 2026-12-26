@@ -381,3 +381,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 23-dic-2026: cifras negativas en rojo con gráfica de bolsa que se desploma (el usuario, Short de la palanca de Barça Studios).
 - 24-dic-2026: el usuario da consentimiento permanente para lo técnico («hazlo tú, no me preguntes más») y acepta, para el villancico del Barça, voz cantada de ACE-Step y conversión de voz (Seed-VC) con timbre sintético, porque ACE-Step canta con acento latino.
 - 26-dic-2026: vetado el fondo del Parlamento Europeo con todas las banderas («muy feo»); figuras que faltan en El Hoyformativo, con Gemini en Vertex (Maíllo no salía en el Short).
+- 26-dic-2026: en el Short de Maíllo las citas entraban a media frase y el silencio del cambio de plano sonaba a corte («esto ya se había solucionado»: la norma de los dos puntos existía pero nada la comprobaba). Ahora la comprueba el programa en los dos canales.

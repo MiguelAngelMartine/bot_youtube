@@ -173,6 +173,26 @@ def vetadas(voz):
     return out
 
 
+def citas_sin_presentar(voz):
+    """26-dic-2026 (el usuario: «las citas no entran bien, hay como un corte de sonido… esto ya se había solucionado»):
+    al entrar y salir el personaje, el montaje mete un silencio (presentador.HUECO_ESCENA); si la cita va a media frase
+    («no es «un hombre…»», «corona al Rey como «el más…»»), el silencio corta la frase. Toda cita de 4+ palabras se
+    presenta con DOS PUNTOS (NORMAS §4) y termina la frase (punto, cierre o «?!» tras las comillas)."""
+    out = []
+    for m in re.finditer(r"«([^»]+)»", voz or ""):
+        if len(m.group(1).split()) < 4:
+            continue                                     # las de 1-3 palabras las lee el presentador, sin cambio de plano
+        antes = voz[:m.start()].rstrip()
+        despues = voz[m.end():].lstrip()
+        if antes and not antes.endswith((":", ".", "!", "?", "…")):
+            out.append(f"la cita «{m.group(1)[:50]}» entra a media frase («…{antes[-35:]} «»): preséntala con DOS PUNTOS "
+                       "(«Maíllo lo soltó así: «…»») para que el corte del personaje caiga en la pausa")
+        if despues and not (m.group(1).rstrip().endswith((".", "!", "?", "…")) or despues[0] in ".!?…"):
+            out.append(f"la cita «{m.group(1)[:50]}» no cierra la frase (sigue «{despues[:30]}…»): acaba la frase con la "
+                       "cita y sigue en otra")
+    return out
+
+
 CONTEXTO = """CONTEXTO EN LOS CRUCES (23-nov-2026, el usuario: «hay frases buenas que, sin contexto, no parecen tener conexión con lo que se está contando»): cada cita tiene que entenderse SOLA para quien no sabe nada de la noticia. Justo antes o justo después, una frase corta dice DE QUÉ habla (el tema concreto: «sobre su voto en blanco», «sobre la censura en Pinto») y, si hace falta, a qué responde. El puente de un cruce puede llevar el tema («Sobre el voto en blanco, Bono le pide:») sin pasar de 12 palabras. Mejor 2-3 citas bien explicadas que 5 sueltas (45 s como mucho); si una frase buena necesita demasiado contexto, cámbiala por otra. Antes de terminar, relee el guion como alguien que no sabe nada: si alguna cita no se entiende, añádele su contexto o quítala."""
 GANCHO = """ELIGE LA FRASE POR SU GANCHO (23-nov-2026, datos del canal): los Shorts más vistos abren con una expresión coloquial o una imagen potente («las santas narices», «garrapatismo», «el perro del hortelano», «suspende en inglés y en economía», «cuatro bofetadas»); las declaraciones institucionales planas no despegan. Entre dos citas del mismo peso informativo, gana la que tiene expresión coloquial, metáfora, insulto político o sorpresa (por ejemplo, el afectado que le quita hierro). Abre SIEMPRE con la más fuerte."""
 

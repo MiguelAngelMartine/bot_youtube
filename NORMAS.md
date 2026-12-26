@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 26-dic-2026 (fondos vetados por el usuario, §6; figuras que faltan en El Hoyformativo, con Gemini en Vertex, §6); 24-dic-2026 (consentimiento permanente para lo técnico, §9; canciones: voz cantada de ACE-Step y conversión de voz con timbres sintéticos, §4); 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
+**Última actualización: 26-dic-2026 (citas siempre tras dos puntos y cerrando frase, §4; fondos vetados por el usuario, §6; figuras que faltan en El Hoyformativo, con Gemini en Vertex, §6); 24-dic-2026 (consentimiento permanente para lo técnico, §9; canciones: voz cantada de ACE-Step y conversión de voz con timbres sintéticos, §4); 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
 
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
@@ -381,6 +381,10 @@ large-v3 y el tono de la voz (`voz_calidad.uniones`, 28-nov-2026), Tristán hace
   sin coletilla detrás; si hay dos ideas, punto y nexo.
 - **Dos puntos:** pausa clara y la cita entra con fuerza; es la mejor forma de presentar una cita o una explicación
   («se vino arriba: tan importantes eran los informes, que…»).
+  **Toda cita de 4 palabras o más entra tras dos puntos (o empieza frase) y termina la frase** (26-dic-2026, el usuario:
+  «las citas no entran bien, hay como un corte de sonido»): el montaje mete un silencio al entrar y salir el personaje, y
+  a media frase («no es «un hombre del tiempo…»», «corona al Rey como «…»») suena a corte. Lo comprueba el programa
+  (`shorts_guion.citas_sin_presentar`, en `prechequeo`, `previo` y las dos jornadas) y el guion vuelve al guionista.
   **En los Shorts con `voz_sin_comas`, dos puntos solo ante una cita** (7-dic-2026, el usuario: «después de paga y cafecito
   la voz cambia el tono»; prueba B): fuera de las citas, «…no se toma el cafecito: dos partidos…» y «…paga, porque…» hacen
   que la voz cambie de tono como si empezara otra pieza. Se enlaza de corrido, sin signo: «…paga porque el Barça…»,

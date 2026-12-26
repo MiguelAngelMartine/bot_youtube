@@ -86,6 +86,8 @@ def chequea(fecha, nn):
     for m in re.finditer(r"»[,.]?\s+(?:dijo|dice|afirmó|afirma|aseguró|asegura|según|ha dicho|ha afirmado|añadió|sentenció)\b", voz):
         fallos.append(f"atribución DESPUÉS de la cita («{m.group(0)}»): en el formato presentador quién la dice va JUSTO "
                       "antes de la cita (NORMAS.md §4, «Escribir para el presentador»)")
+    import shorts_guion as SG                           # 26-dic-2026: cita a media frase = corte de sonido al entrar el personaje
+    fallos += [f"cita mal presentada: {r}" for r in SG.citas_sin_presentar(voz)]
     for frase in re.split(r"(?<=[.?!])\s+", voz):
         if len(frase.split()) > 34:
             fallos.append(f"frase de {len(frase.split())} palabras (máximo 30): «{frase[:60]}…»")

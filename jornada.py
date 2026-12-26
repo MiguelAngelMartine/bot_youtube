@@ -929,10 +929,11 @@ class Jornada:
         for j in jsons:
             voz_ = _json.loads(j.read_text(encoding="utf-8")).get("voz", "")
             reps = SG.repeticiones(voz_) + SG.vetadas(voz_)        # 19-nov: y nunca «zasca»
+            reps += SG.citas_sin_presentar(voz_)                  # 26-dic-2026: citas con dos puntos
             if reps:
                 self.parte(f"{j.name}: repeticiones o palabras prohibidas en el guion ({'; '.join(reps[:6])}), vuelve a Opus")
-                self.claude("redactor", f"El campo \"voz\" de {j.name} REPITE partes o usa palabras prohibidas: {'; '.join(reps)}. "
-                            "Reescríbelo sin palabras prohibidas y para que cada dato, cita, idea y muletilla salga UNA sola vez, con el mismo tono Vikingo, las "
+                self.claude("redactor", f"El campo \"voz\" de {j.name} REPITE partes, usa palabras prohibidas o mete citas a media frase: {'; '.join(reps)}. "
+                            "Reescríbelo sin palabras prohibidas, con cada cita presentada con dos puntos y cerrando su frase, y para que cada dato, cita, idea y muletilla salga UNA sola vez, con el mismo tono Vikingo, las "
                             "mismas citas literales «» y el mismo cierre. No toques los demás campos.",
                             j.relative_to(RAIZ), modelo="opus", motivo="quitar repeticiones del guion del Short")
         for j in jsons:                                    # 20-nov-2026: Opus no puede cambiar ni «completar» una cita
