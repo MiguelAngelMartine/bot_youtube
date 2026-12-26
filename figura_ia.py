@@ -219,9 +219,9 @@ def genera(nombre, fotos, estilo, n=1, ropa=ROPA):
     """Llama a gpt-image-2 con las fotos (rutas o PIL) y los modelos de estilo. Devuelve imágenes PIL."""
     import imagen_fondo
     key = imagen_fondo.clave_openai()
-    if not key:
-        raise RuntimeError("sin clave de OpenAI")
     prompt = PROMPT.format(nf=len(fotos), ne=len(estilo), nombre=nombre, ropa=ropa)
+    if not key:                                        # 26-dic-2026: El Hoyformativo no usa OpenAI -> Gemini en Vertex
+        return [_vertex(prompt, [*fotos, *estilo]) for _ in range(n)]
     r = requests.post("https://api.openai.com/v1/images/edits", headers={"Authorization": f"Bearer {key}"}, timeout=500,
                       data={"model": "gpt-image-2", "prompt": prompt, "size": "1024x1536", "quality": "high", "n": str(n)},
                       files=[("image[]", (f"r{i}.png", _png(p), "image/png")) for i, p in enumerate([*fotos, *estilo])])
@@ -229,6 +229,28 @@ def genera(nombre, fotos, estilo, n=1, ropa=ROPA):
         raise RuntimeError(f"OpenAI no la genera: HTTP {r.status_code} "
                            f"{(r.json().get('error') or {}).get('message', '')[:160] if r.content else ''}")
     return [Image.open(io.BytesIO(base64.b64decode(d["b64_json"]))) for d in r.json()["data"]]
+
+
+def _vertex(prompt, imagenes, modelo="gemini-2.5-flash-image"):
+    """26-dic-2026 (el usuario: Maíllo hablaba en el Short y no salía su personaje; El Hoyformativo no puede usar OpenAI):
+    la misma figura con Gemini Image en Vertex AI, pagado con el crédito gratuito de Google Cloud (VERTEX_API_KEY,
+    proyecto VERTEX_PROYECTO; la clave nunca se imprime)."""
+    kv = dict(l.split("=", 1) for l in (RAIZ / ".env").read_text(encoding="utf-8").splitlines()
+              if "=" in l and not l.startswith("#"))
+    k, proy = kv["VERTEX_API_KEY"].strip(), kv["VERTEX_PROYECTO"].strip()
+    partes = [{"inlineData": {"mimeType": "image/png", "data": base64.b64encode(_png(im)).decode()}} for im in imagenes]
+    u = (f"https://aiplatform.googleapis.com/v1/projects/{proy}/locations/global/publishers/google/models/"
+         f"{modelo}:generateContent")
+    r = requests.post(u, params={"key": k}, timeout=500, json={
+        "contents": [{"role": "user", "parts": [*partes, {"text": prompt}]}],
+        "generationConfig": {"responseModalities": ["IMAGE", "TEXT"], "imageConfig": {"aspectRatio": "2:3"}}})
+    if not r.ok:
+        raise RuntimeError(f"Gemini (Vertex) no la genera: HTTP {r.status_code} {r.text[:160]}")
+    for c in r.json().get("candidates", []):
+        for pt in c.get("content", {}).get("parts", []):
+            if "inlineData" in pt:
+                return Image.open(io.BytesIO(base64.b64decode(pt["inlineData"]["data"])))
+    raise RuntimeError(f"Gemini (Vertex) sin imagen: {str(r.json().get('candidates', [{}])[0].get('finishReason', ''))[:80]}")
 
 
 def _registro():
@@ -284,7 +306,7 @@ def crea(nombre, cat=None, fecha=None, contexto="", ropa=None):
         import notifica
         if destino:
             notifica.manda_foto(fecha or hoy, cat / "IA" / "_originales" / f"{base}.png",
-                                f"🖼️ Faltaba la imagen de {nombre}: la he hecho con ChatGPT a partir de sus fotos y la he "
+                                f"🖼️ Faltaba la imagen de {nombre}: la he hecho con IA a partir de sus fotos y la he "
                                 f"guardado en {destino.relative_to(RAIZ) if destino.is_relative_to(RAIZ) else destino}. "
                                 f"Si no se parece, dímelo y la quito.")
         else:

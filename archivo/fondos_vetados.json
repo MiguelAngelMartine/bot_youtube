@@ -1,0 +1,12 @@
+{
+ "_nota": "Fondos que el usuario ha vetado: no se listan en el catálogo ni se vuelven a generar (imagen_fondo.vetado). Los ficheros, en archivo/fondos_vetados/.",
+ "nombres": [
+  "Parlamento Europeo bajo banderas azules"
+ ],
+ "patrones": [
+  "(parlamento europeo|european parliament|eurocámara|estrasburgo|strasbourg).*(bandera|flag)",
+  "(bandera|flag).*(parlamento europeo|european parliament|eurocámara|estrasburgo|strasbourg)",
+  "(todas las banderas|banderas de (los|todos los) (países|estados)|banderas nacionales|row of (national|member state|country) flags|flags of (all|the) (member|eu|european))"
+ ],
+ "historial": {"Parlamento Europeo bajo banderas azules": "26-dic-2026, el usuario: «el fondo de Europa con todas las banderas es muy feo; quítalo de la biblioteca y que no se vuelva a usar»"}
+}

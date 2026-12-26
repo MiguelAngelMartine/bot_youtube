@@ -380,3 +380,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 22-dic-2026: no se suben los vídeos atrasados (largos del 20 y 21-dic de EH, Shorts «Paga y calla» y homenaje de G47). Se quedan como están (no volver a proponer): la fe de erratas sin OK previo por Telegram y los comentarios de EH en 28 Shorts de G47. Se mantiene la norma de la partitura: sin coma antes de «porque».
 - 23-dic-2026: cifras negativas en rojo con gráfica de bolsa que se desploma (el usuario, Short de la palanca de Barça Studios).
 - 24-dic-2026: el usuario da consentimiento permanente para lo técnico («hazlo tú, no me preguntes más») y acepta, para el villancico del Barça, voz cantada de ACE-Step y conversión de voz (Seed-VC) con timbre sintético, porque ACE-Step canta con acento latino.
+- 26-dic-2026: vetado el fondo del Parlamento Europeo con todas las banderas («muy feo»); figuras que faltan en El Hoyformativo, con Gemini en Vertex (Maíllo no salía en el Short).

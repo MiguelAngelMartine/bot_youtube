@@ -18,6 +18,23 @@ REGLAS = ("photorealistic editorial news photograph, dramatic cinematic lighting
           "no text, no letters, no logos, no flags with text. Scene: ")
 
 
+def vetado(nombre="", descripcion=""):
+    """26-dic-2026 (el usuario: «el fondo de Europa con todas las banderas es muy feo; quítalo de la biblioteca y que no se
+    vuelva a usar»): True si el fondo está en archivo/fondos_vetados.json (por nombre, sin el «-N» de las variantes, o
+    por un patrón de su nombre o descripción). Ni se lista en el catálogo ni se genera."""
+    import json
+    import re
+    try:
+        v = json.loads((RAIZ / "archivo" / "fondos_vetados.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    base = re.sub(r"(-\d+)?\.(png|jpe?g|webp)$", "", Path(str(nombre)).name, flags=re.I).strip().lower()
+    if base and base in {n.lower() for n in v.get("nombres", [])}:
+        return True
+    texto = f"{Path(str(nombre)).name} {descripcion}".lower()
+    return any(re.search(pt, texto) for pt in v.get("patrones", []))
+
+
 def es_g47():
     """12-dic-2026 (el usuario: «tienes créditos para las imágenes; importante: utilízalos solo con el canal G47»): OpenAI
     solo se usa en Grada 47 (la jornada de fútbol, una fecha «-futbol» o el catálogo futbol/imagenes)."""
@@ -177,6 +194,9 @@ def fondo_catalogo(descripcion, destino):
     a 1672x941 como los demás. Devuelve el motor o None."""
     from PIL import Image
     destino = Path(destino)
+    if vetado(destino.name, descripcion):
+        print(f"  (fondo vetado por el usuario, no se genera: {destino.name})")
+        return None
     destino.parent.mkdir(parents=True, exist_ok=True)
     prompt = ESTILO_CATALOGO + descripcion
     motor = None

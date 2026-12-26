@@ -208,7 +208,9 @@ NOMBRES_POSES = []      # 22-dic-2026: el nombre de cada pose (p. ej. «brazos_c
 
 
 def catalogo():
-    fondos = sorted(p for p in (IMG / "Fondos").glob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
+    import imagen_fondo
+    fondos = sorted(p for p in (IMG / "Fondos").glob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")
+                    and not imagen_fondo.vetado(p.name))           # 26-dic-2026: los vetados por el usuario, nunca
     pres, laminas = [], []
     nom, nom_l = [], []
     for p in sorted((IMG / "Presentador").glob("*.png")):
