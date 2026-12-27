@@ -46,6 +46,7 @@
 - **Guion:** agentes de `.claude/agents/`, `prechequeo.py`, `coletillas.py`, `shorts_guion.py` (`repeticiones`),
   `prevuelo_voz.py` + `voz_calidad.py` (control de calidad de voz y guion, local y gratis). LLM: `gem.py` (Gemini, dos claves) → freellmpool (`~/.local/bin/freellmpool`; desde el 19-dic-2026 con claves gratuitas de Groq, OpenRouter y NVIDIA dadas de alta con `freellmpool keys add`; Mistral descartado: su API ya no es gratis) → con imágenes, `gem._vision_libre` (modelos de visión gratis de OpenRouter/NVIDIA, para la revisión de fotogramas) → Claude.
 - **Voz:** `voz.py` (Azure Tristán HD, caché en `cache/voz`, Whisper para tiempos; Orus de Gemini solo para pruebas con `EH_VOZ_GEMINI=1`). Clave con `clave_azure.py`.
+- **Estándar visual (27-dic-2026, NORMAS §6):** el Short de la superapp, hecho con HyperFrames (instalado aparte en `/home/miguel/animacion`, `env.sh`; modelo en `plantillas_hf/superapp/`: escenas, sonido y tiempos de palabras). Mientras la jornada no lo use sola, monta `presentador.py`.
 - **Montaje (formato «presentador», SIEMPRE desde el 20-nov-2026):** `presentador.py <fecha> largo|N` con SOLO las imágenes
   de `Imagenes/` (`Fondos`, `Presentador`, `Políticos`; las amplía el usuario; `presentador.py catalogo` las lista; la
   biblioteca COMÚN a los dos canales desde el 19-dic-2026: el fondo que falte se genera gratis con Gemini/FLUX,

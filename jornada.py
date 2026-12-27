@@ -885,7 +885,7 @@ class Jornada:
                         "pantalla y la cita la lee el presentador) pon {\"cita tal cual va entre «» en voz\": \"Nombre "
                         "Apellido de quien la dijo\"} para CADA cita «» de voz, comprobando en el material quién la "
                         "dijo; si no consta quién, esa cita fuera. En \"golpes\" (16-dic-2026, estilo Grada 47: salen en grande "
-                        "en pantalla con un golpe de bombo) pon 3-5 golpes REPARTIDOS por todo el Short (las pullas y las palabras clave, uno cada 8-10 s; norma común con Grada 47 y el estándar de oro, 19-dic-2026; "
+                        "en pantalla con un golpe de bombo) pon 2-4 golpes REPARTIDOS por todo el Short (las pullas y las palabras clave; norma común con Grada 47, estándar visual del 27-dic-2026; "
                         "nunca dentro de una cita «» ni de una escena de dato), en el orden en que se dicen, así: [{\"cuando\": \"reclutas\", \"texto\": \"RECLUTAS\"}, {\"cuando\": \"primos\", "
                         "\"texto\": \"PRIMOS\"}] («cuando» = la palabra tal cual se dice en voz, sin puntuación; «texto» = "
                         "1-3 palabras en mayúsculas, irónicas, sin insultos ni delitos sin sentencia). En \"escenas_dato\" (30-nov-2026, NORMAS.md §4 «Noticias sin personajes» y §6 "

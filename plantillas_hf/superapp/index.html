@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920"><title>La superapp de Laporta</title>
+<style>
+@font-face{font-family:Bangers;src:url(assets/Bangers-Regular.ttf)}
+@font-face{font-family:Courier;src:url(assets/CourierPrime-Bold.ttf)}
+@font-face{font-family:Inter;font-weight:900;src:url(assets/Inter-Black.ttf)}
+@font-face{font-family:Inter;font-weight:700;src:url(assets/Inter-Bold.ttf)}
+@font-face{font-family:Inter;font-weight:600;src:url(assets/Inter-SemiBold.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070f}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter;background:#05070f}
+.esc{position:absolute;inset:0;overflow:hidden;perspective:1400px;perspective-origin:50% 50%;visibility:hidden}
+.cam{position:absolute;left:540px;top:960px;width:0;height:0;transform-style:preserve-3d}
+.g{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.bg{position:absolute;left:-800px;top:-1300px;width:1600px;height:2600px;background-size:100% 100%;transform:translateZ(-300px)}
+.velo{position:absolute;left:-2600px;top:-2000px;width:5200px;height:4000px;transform:translateZ(-298px)}
+.fig{position:absolute;transform-origin:50% 100%}
+.vin{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 48%,transparent 55%,rgba(0,0,0,.62)),linear-gradient(rgba(0,0,0,.45),transparent 24%)}
+.T{position:absolute;left:0;width:1080px;text-align:center;font-family:Bangers;color:#fff;line-height:.98;-webkit-text-stroke:24px #0d0a18;paint-order:stroke fill;letter-spacing:1px}
+.T em{font-style:normal;color:#ffcd3c}.T u{text-decoration:none;color:#ff4058}
+.pas{position:absolute;padding:10px 24px;border-radius:12px;background:rgba(12,11,24,.9);color:#eef;font:700 30px Inter;white-space:nowrap}
+.pas.roj{background:#c81630;color:#fff;font:900 42px Inter}
+.sello{position:absolute;padding:8px 34px 2px;border:12px solid #d3142f;border-radius:16px;color:#d3142f;font:400 120px/1.1 Bangers;white-space:nowrap;background:rgba(255,250,240,.92)}
+.mov{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.capa{position:absolute;left:-265px;top:-530px;width:530px;height:1060px;border-radius:66px;background:#30333f}
+.capa.c{background:#aeb2c2}.capa.f{background:#0a0b10}
+.pant{position:absolute;left:-248px;top:-513px;width:496px;height:1026px;border-radius:50px;overflow:hidden;background:linear-gradient(#14206a,#6b0d39);color:#fff;text-align:center;transform:translateZ(33px)}
+.pant .is{position:absolute;left:188px;top:20px;width:120px;height:30px;border-radius:15px;background:#000}
+.pant h1{position:absolute;left:0;width:496px;top:80px;font:900 64px/1 Inter;letter-spacing:-2px}
+.pant p{position:absolute;left:0;width:496px;top:152px;font:600 21px Inter;color:#cdd5f2}
+.pant .mk{position:absolute;left:62px;top:206px;width:372px;height:676px;border-radius:28px;background:#fff}
+.pant .et{position:absolute;left:0;width:496px;top:222px;font:900 24px Inter;color:#b4123f}
+.pant .bt{position:absolute;left:104px;top:916px;width:288px;height:62px;border-radius:31px;background:linear-gradient(#ffe08a,#ffc530);color:#231436;font:900 29px/62px Inter}
+.hj{position:absolute;top:-247px;width:166px;height:592px;border:4px solid}
+.hj i{position:absolute;left:18px;right:18px;border:6px solid;box-shadow:inset 0 6px 14px rgba(255,255,255,.22),inset 0 -8px 14px rgba(0,0,0,.4)}
+.hj b{position:absolute;width:10px;height:112px;top:240px;border-radius:5px;background:linear-gradient(90deg,#fff0b0,#ffc530 45%,#9a6a08)}
+.hj.i{left:-166px;transform-origin:0 50%;background:linear-gradient(100deg,#2a4fc4,#16307e);border-color:#0c184a}.hj.i i{border-color:#10205e;background:#2446b0}.hj.i b{right:7px}
+.hj.d{left:0;transform-origin:100% 50%;background:linear-gradient(260deg,#c4204f,#7e0f34);border-color:#54081f}.hj.d i{border-color:#680c2a;background:#b01c48}.hj.d b{left:7px}
+.fajo{position:absolute;left:-150px;top:-62px;width:300px;height:62px;transform-style:preserve-3d}.fajo>div{position:absolute}
+.fr{left:0;top:0;width:300px;height:62px;transform:translateZ(74px);background:repeating-linear-gradient(#c4dcc0 0 2px,#83a987 2px 3px,#a9c9a8 3px 5px);border:1px solid #3f6c4d}
+.fr span{position:absolute;left:96px;width:108px;top:0;height:60px;background:linear-gradient(#f7e6ad,#dfc06a);font:900 33px/60px Inter;color:#3e2307;text-align:center}
+.ar,.ab{left:0;top:-43px;width:300px;height:148px;background:linear-gradient(90deg,transparent 96px,#f3dfa0 96px 204px,transparent 204px),#a4cfab;border:1px solid #3f6c4d;outline:3px solid #7fae89;outline-offset:-16px}
+.ar{transform:translateY(-31px) rotateX(90deg)}.ab{transform:translateY(31px) rotateX(90deg);background:#38583f;outline:0}
+.iz,.de{left:76px;top:0;width:148px;height:62px;background:repeating-linear-gradient(#9dbf9c 0 2px,#5f8a66 2px 3px,#83aa84 3px 5px);border:1px solid #3f6c4d}
+.iz{transform:translateX(-150px) rotateY(90deg)}.de{transform:translateX(150px) rotateY(90deg)}
+.exp{position:absolute;left:-150px;top:-90px;width:300px;height:90px;transform-style:preserve-3d}.exp>div{position:absolute}
+.exp .a{left:0;top:0;width:300px;height:90px;transform:translateZ(110px);background:repeating-linear-gradient(#f3ead2 0 3px,#cbbf9f 3px 5px);border-top:9px solid var(--c);border-bottom:9px solid var(--c)}
+.exp .a s{position:absolute;left:24px;top:12px;width:186px;height:48px;background:#fff;border:2px solid #777;text-decoration:none;font:400 25px/50px Courier;color:#222;text-align:center}
+.exp .b{left:0;top:-65px;width:300px;height:220px;transform:translateY(-45px) rotateX(90deg);background:var(--c)}
+.exp .l{left:40px;top:0;width:220px;height:90px;background:var(--d)}.exp .l.x{transform:translateX(-150px) rotateY(90deg)}.exp .l.y{transform:translateX(150px) rotateY(90deg)}
+.pap{position:absolute;left:-430px;top:-600px;width:860px;height:1200px;background:linear-gradient(115deg,#fffdf5,#efe8d6);color:#1a1a22;font-family:Courier;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.pap h2{position:absolute;left:0;right:0;top:0;height:150px;background:#ddd4bd;font:400 66px/164px Courier;padding-left:56px}
+.pap .e{position:absolute;left:56px;font:400 32px Courier;color:#6b6558}.pap .v{position:absolute;left:56px;font:400 74px Courier}
+.pap .ln{position:absolute;left:56px;height:16px;background:#c9c1ad;border-radius:3px}
+.pap .pie{position:absolute;left:56px;bottom:36px;font:400 25px Courier;color:#756f61}
+.cita{position:absolute;left:-470px;top:0;width:940px;background:#fff;border-radius:26px;box-shadow:0 26px 60px rgba(0,0,0,.55);overflow:hidden}
+.cita .q{padding:38px 44px 30px;font:900 70px/1.16 Inter;letter-spacing:-1.5px;color:#a9adb8}.cita .q span{padding:0 8px;margin:0 -2px;border-radius:10px}
+.cita .n{background:#c81630;color:#fff;padding:20px 44px 24px;font:900 42px Inter}.cita .n small{display:block;font:600 27px Inter;opacity:.93;margin-top:4px}
+.etq{position:absolute;left:-330px;top:0;width:660px;height:760px;transform-origin:50% 0}
+.etq .c{position:absolute;inset:0;background:linear-gradient(120deg,#ffd94e,#ffb71f);clip-path:polygon(50% 0,100% 17%,100% 100%,0 100%,0 17%)}
+.etq .o{position:absolute;left:305px;top:62px;width:50px;height:50px;border-radius:50%;background:#1b1430}
+.etq .p1{position:absolute;left:0;width:660px;top:190px;text-align:center;font:400 190px/1 Bangers;color:#1b1430}
+.etq .p2{position:absolute;left:0;width:660px;top:430px;text-align:center;font:400 290px/1 Bangers;color:#d3142f}
+.etq .r{position:absolute;left:90px;top:270px;width:480px;height:22px;border-radius:11px;background:#d3142f;transform-origin:0 50%}
+.base{position:absolute;left:-190px;top:-70px;width:380px;height:140px;border-radius:26px;background:linear-gradient(#5b6072,#23262f);border:5px solid #12141a}
+.brazo{position:absolute;left:-24px;top:-370px;width:48px;height:370px;border-radius:24px;background:linear-gradient(90deg,#7b8092,#e9ecf5 40%,#6b7082);transform-origin:50% 100%}
+.brazo:before{content:"";position:absolute;left:-51px;top:-90px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9aa8,#d3142f 45%,#7a0417)}
+#sub{position:absolute;left:0;top:1335px;width:1080px;height:230px}
+.fz{position:absolute;left:50px;width:980px;top:0;text-align:center;font:900 76px/1.2 Inter;letter-spacing:-1.5px;color:#fff;opacity:0;-webkit-text-stroke:16px #0b0915;paint-order:stroke fill}
+.fz span{display:inline-block;padding:0 14px;margin:0 -3px;position:relative;z-index:0}
+.fz span i{position:absolute;inset:4px 0 2px;border-radius:14px;background:#ffcd17;opacity:0;z-index:-1}
+#logo{position:absolute;left:44px;top:64px;width:84px;height:84px;border-radius:50%;border:3px solid #fff}
+#kik{position:absolute;left:146px;top:80px;font:900 34px/52px Inter;background:#d3142f;color:#fff;padding:0 18px;border-radius:8px}
+#bar{position:absolute;left:0;bottom:0;height:9px;width:1080px;background:#ffcd17;transform-origin:0 50%}
+#fla{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="36.2" data-fps="30" data-width="1080" data-height="1920">
+<div id="pelis"></div><div id="sub"></div>
+<img id="logo" src="assets/logo.png" alt=""><div id="kik">LA APP DE LAPORTA</div><div id="bar"></div><div id="fla"></div>
+</div>
+<script src="assets/gsap.min.js"></script><script src="palabras.js"></script>
+<script>
+const tl=gsap.timeline({paused:true}),pelis=document.getElementById('pelis'),FIN=36.2;
+const E=(h,p)=>{const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstChild;p&&p.append(e);return e};
+function esc(id,t0,t1,bg,osc=.25){
+ const e=E(`<div class="esc" id="${id}"><div class="cam">${bg?`<div class="bg" style="background-image:url(assets/${bg}.jpg)"></div>${[-1,1].map(l=>`<div class="bg" style="background-image:url(assets/${bg}.jpg);left:${-800+l*1598}px;transform:translateZ(-301px) scaleX(-1)"></div>`).join('')}<div class="velo" style="background:rgba(5,7,18,${osc})"></div>`:''}</div><div class="vin"></div></div>`,pelis);
+ if(t0>0)tl.set(e,{visibility:'visible'},t0);else gsap.set(e,{visibility:'visible'});
+ if(t1<FIN)tl.set(e,{visibility:'hidden'},t1+.34);
+ if(t0>0)tl.fromTo(e,{opacity:0},{opacity:1,duration:.3,ease:'none'},t0);
+ e.c=e.querySelector('.cam');e.t0=t0;e.t1=t1;return e}
+const cam=(e,a,b,ease='none',t0=e.t0,t1=e.t1)=>tl.fromTo(e.c,a,{...b,duration:t1-t0,ease,immediateRender:false},t0);
+const fig=(e,src,w,x,y,z=0)=>E(`<img class="fig" src="assets/${src}.png" alt="" style="width:${w}px;left:${x-w/2}px;top:${y}px;transform:translateZ(${z}px)">`,e.c);
+const golpe=(e,t,f=14)=>{[[f,-f],[-f*.8,f*.6],[f*.5,f*.4],[-f*.25,-f*.2],[0,0]].forEach((q,i)=>tl.set(e,{x:q[0],y:q[1]},t+i*.034))};
+const txt=(e,h,top,size,t,o={})=>{const d=E(`<div class="T" style="top:${top}px;font-size:${size}px">${h}</div>`,e);
+ if(t===null)return d;tl.fromTo(d,{scale:.86,opacity:0,rotation:o.r||0},{scale:1,opacity:1,duration:.4,ease:'power2.out'},t);return d};
+const flash=(t,o=.75)=>tl.set('#fla',{opacity:o},t).to('#fla',{opacity:0,duration:.16,ease:'power2.out'},t+.001);
+const pas=(e,h,x,y,t,cl='')=>{const d=E(`<div class="pas ${cl}" style="left:${x}px;top:${y}px">${h}</div>`,e);gsap.set(d,{xPercent:-50});tl.fromTo(d,{opacity:0,y:24},{opacity:1,y:0,duration:.18,ease:'power2.out'},t);return d};
+const sello=(p,h,x,y,t,o={})=>{const d=E(`<div class="sello" style="left:${x}px;top:${y}px;font-size:${o.s||120}px">${h}</div>`,p);gsap.set(d,{xPercent:-50,yPercent:-50,rotation:o.r??-9,z:o.z||6});
+ tl.fromTo(d,{scale:1.6,opacity:0},{scale:1,opacity:1,duration:.28,ease:'power2.in'},t-.2);return d};
+function movil(p){const m=E('<div class="mov"></div>',p);for(let z=0;z<=32;z+=4)E(`<div class="capa ${z==32?'f':(z==8||z==24)?'c':''}" style="transform:translateZ(${z}px)"></div>`,m);
+ m.pt=E(`<div class="pant"><div class="is"></div><h1>SUPERAPP</h1><p>Todo el club en una sola aplicación</p><div class="mk"></div><div class="et">PUERTA DE ENTRADA</div><div class="bt">ENTRAR</div></div>`,m);
+ for(const l of 'id')m[l]=E(`<div class="hj ${l}"><i style="top:22px;height:182px"></i><i style="top:226px;height:134px"></i><i style="top:382px;height:182px"></i><b></b></div>`,m);
+ gsap.set([m.i,m.d],{z:35});return m}
+const fajo=(p,x,y,r)=>E(`<div class="g" style="transform:translate3d(${x}px,${y}px,0) rotateY(${r}deg)"><div class="fajo"><div class="ab"></div><div class="iz"></div><div class="de"></div><div class="ar"></div><div class="fr"><span>1 M€</span></div></div></div>`,p).firstChild;
+const papel=(p,tit,h)=>E(`<div class="pap"><h2>${tit}</h2>${h}</div>`,p);
+const lineas=(y,n,w=[748,690,720,540])=>Array.from({length:n},(_,k)=>`<div class="ln" style="top:${y+k*44}px;width:${w[k%4]}px"></div>`).join('');
+
+
+/* 1 · JUZGADOS COLAPSADOS */
+{const e=esc('s1',0,3.5,'juzgado',.3);const C=[['#9b2234','#6b1322'],['#2a4fa0','#19346f'],['#b7862c','#7d5a17'],['#3d6b4b','#274a32']];
+ for(let f=0;f<11;f++)for(let c=0;c<4;c++){const o=C[(f*3+c*2)%4],x=-495+c*330+((f*53)%30-15);
+  const g=E(`<div class="g" style="transform:translate3d(${x}px,${890-f*92}px,${-60+((c*71)%90)}px) rotateY(${((f*37+c*19)%13)-6}deg)"><div class="exp" style="--c:${o[0]};--d:${o[1]}"><div class="b"></div><div class="l x"></div><div class="l y"></div><div class="a"><s>EXPEDIENTE</s></div></div></div>`,e.c).firstChild;
+  if(f>2){const t=.15+(f-3)*.33+((c*3)%4)*.08;tl.fromTo(g,{y:-1900},{y:0,duration:.5,ease:'power2.in'},t)}}
+ cam(e,{z:60},{z:0},'none',0,3.84);E('<div class="T" style="top:210px;font-size:190px">NUEVA<br>DENUNCIA<br><em>AL BARÇA</em></div>',e)}
+/* 2 · LA SUPERAPP */
+{const e=esc('s2',3.5,7.38,'cesped',.12);fig(e,'p_senala',800,-215,-400,0);const m=movil(e.c);gsap.set(m,{y:-110,z:110});
+ tl.fromTo(m,{x:1150,rotationY:-130,scale:.86},{x:236,rotationY:-20,scale:.86,duration:1.4,ease:'power2.out'},3.95).to(m,{rotationY:-10,duration:2.2,ease:'sine.inOut'},5.35);
+ cam(e,{z:0},{z:70},'none',3.5,7.72);txt(e,'LA <em>SUPERAPP</em>',205,190,5.0)}
+/* 3 · LA CITA */
+{const e=esc('s3',7.38,10.42,'suite',.18);fig(e,'laporta',1040,0,-300,0);cam(e,{z:0},{z:90},'none',7.38,10.76);
+ const c=E(`<div class="cita"><div class="q"></div><div class="n">JOAN LAPORTA<small>Presidente del FC Barcelona · según Crónica Global</small></div></div>`,e),q=c.firstChild;gsap.set(c,{left:70,top:200});
+ PAL.slice(CI,CF).forEach(p=>{const s=E(`<span>${p[0]}</span>`,q);q.append(' ');tl.set(s,{color:'#14141c',backgroundColor:'#ffcd17'},p[1]);if(p[3]<10.7)tl.set(s,{backgroundColor:'rgba(255,205,23,0)'},p[3])})}
+/* 4 · LA PUERTA */
+{const e=esc('s4',10.42,12.5,null);const W=E('<div class="g"></div>',e.c);
+ E(`<div class="bg" style="background-image:url(assets/juzgado.jpg);transform:translate3d(0,49px,-560px)"></div>`,W);
+ E(`<div style="position:absolute;left:-1000px;top:-1000px;width:2000px;height:2000px;transform:translate3d(0,49px,0) scale(4);background:radial-gradient(330px 430px at 880px 880px,#1a48cc 0,transparent 72%),radial-gradient(330px 430px at 1130px 1130px,#a81246 0,transparent 72%),#0a0e28;clip-path:path(evenodd,'M0 0H2000V2000H0ZM958.5 926H1041.5V1074H958.5Z')"></div>`,W);
+ const m=movil(W);m.querySelectorAll('.capa').forEach(c=>c.style.clipPath="path(evenodd,'M0 0H530V1060H0ZM99 283H431V875H99Z')");m.pt.style.clipPath="path(evenodd,'M0 0H496V1026H0ZM82 266H414V858H82Z')";
+ tl.fromTo(m.i,{rotationY:0},{rotationY:104,duration:1.05,ease:'sine.inOut'},10.72).fromTo(m.d,{rotationY:0},{rotationY:-104,duration:1.05,ease:'sine.inOut'},10.72);
+ tl.fromTo(W,{z:220,rotationY:-10,rotationX:2,y:0},{z:290,rotationY:-3,rotationX:0,y:0,duration:.6,ease:'none'},10.42).to(W,{z:930,rotationY:0,y:-49,duration:1.8,ease:'sine.inOut'},11.02)}
+/* 5 · LA DEMANDA */
+{const e=esc('s5',12.5,16.98,'juzgado',.45);const g=E('<div class="g"></div>',e.c);const p=papel(g,'DEMANDA CIVIL',`<div class="e" style="top:200px">CONTRA</div><div class="v" style="top:240px">FC BARCELONA</div><div class="e" style="top:372px">RECLAMA</div><div class="v" style="top:412px;font-size:48px">El empresario del encargo</div>${lineas(510,2)}<div class="e" style="top:640px">CLÁUSULA DEL CONTRATO</div><div style="position:absolute;left:36px;top:685px;width:690px;height:124px;border:8px solid #d3142f;border-radius:14px" class="cj"></div><div class="v" style="top:706px;color:#d3142f;font-size:92px">9.000.000 €</div><div class="pie">Recreación con los datos de Crónica Global</div>`);
+ tl.fromTo(g,{y:1500,rotationX:30,rotationZ:4},{y:-20,rotationX:6,rotationZ:-2,duration:.8,ease:'power2.out'},12.5);
+ cam(e,{z:-30},{z:90},'none',12.5,17.32);tl.fromTo(p.querySelector('.cj'),{opacity:0},{opacity:1,duration:.35},14.6);sello(g,'SIN SENTENCIA',0,274,16.2,{s:84,r:-6,z:30})}
+/* 6 · DOCE CONTRA DOS */
+{const e=esc('s6',16.98,21.4,'juzgado',.32);const pa=E('<div class="g"></div>',e.c),pb=E('<div class="g"></div>',e.c);gsap.set(pa,{x:-275,y:640,scale:1.12});gsap.set(pb,{x:255,y:640,z:70,scale:1.08});
+ fig(e,'laporta',880,285,-330,-60);
+ for(let k=0;k<12;k++)tl.fromTo(fajo(pa,((k*37)%13-6)*1.4,-62*k,((k*53)%9-4)*1.1),{y:-1700},{y:0,duration:.34,ease:'power2.in'},17.7+k*.15);
+ [20.35,20.62].forEach((t,k)=>tl.fromTo(fajo(pb,k*12-6,-62*k,k*8-4),{y:-1700},{y:0,duration:.34,ease:'power2.in'},t));
+ cam(e,{z:-60},{z:10},'none',16.98,21.74);txt(e,'<em>12</em> CONTRA <u>2</u>',200,200,19.3);pas(e,'Según fuentes citadas por Crónica Global',540,430,17.4)}
+/* 7 · REBAJAS */
+{const e=esc('s7',21.4,24.2,'suite',.3);fig(e,'p_hombros',1080,-240,-190,-60);const g=E(`<div class="etq"><div class="c"></div><div class="o"></div><div class="p1">12 M€</div><div class="r"></div><div class="p2">2 M€</div></div>`,E('<div class="g" style="transform:translate3d(150px,-720px,60px) scale(.9)"></div>',e.c));
+ tl.fromTo(g,{rotationZ:5},{rotationZ:-4,duration:1.5,ease:'sine.inOut'},21.4).to(g,{rotationZ:2,duration:1.6,ease:'sine.inOut'},22.9);
+ tl.fromTo(g.querySelector('.r'),{scaleX:0},{scaleX:1,duration:.35,ease:'power1.inOut'},22.7);tl.fromTo(g.querySelector('.p2'),{scale:.7,opacity:0},{scale:1,opacity:1,duration:.35,ease:'power2.out'},23.12);cam(e,{z:0},{z:50},'none',21.4,24.54)}
+/* 8 · EL CONTRATO */
+{const e=esc('s8',24.2,27.3,'prensa',.62);const g=E('<div class="g"></div>',e.c);papel(g,'CONTRATO',`<div class="e" style="top:200px">OBJETO</div><div class="v" style="top:240px;font-size:46px">Superaplicación del club</div>${lineas(330,2)}<div class="e" style="top:480px">SEGÚN EL CLUB, LA EMPRESA CUMPLIÓ</div><div class="v" style="top:536px;font-size:62px">✕ Plazos</div><div class="v" style="top:620px;font-size:62px">✕ Requisitos</div><div class="v" style="top:704px;font-size:62px">✕ Condiciones</div><div class="pie">Recreación · versión del FC Barcelona</div>`);
+ tl.fromTo(g,{y:1500,rotationX:30,rotationZ:-4},{y:-20,rotationX:6,rotationZ:2,duration:.75,ease:'power2.out'},24.2);cam(e,{z:-30},{z:60},'none',24.2,27.64);sello(g,'INCUMPLIDO',90,240,26.2,{s:112,r:-8,z:30})}
+/* 9 · EN NINGUN CASO */
+{const e=esc('s9',27.3,30.3,'juzgado',.6);const g=E('<div class="g"></div>',e.c);
+ for(let z=0;z<7;z++)E(`<div style="position:absolute;left:-700px;width:1400px;top:-250px;text-align:center;font:400 200px/1 Bangers;color:${z==6?'#fff':'#59607a'};transform:translateZ(${z*7}px)">9.000.000 €</div>`,g);
+ const r1=E(`<div style="position:absolute;left:-460px;top:-166px;width:920px;height:28px;border-radius:14px;background:#e01834;transform-origin:0 50%"></div>`,g);gsap.set(r1,{z:52,rotation:-4});tl.fromTo(r1,{scaleX:0},{scaleX:1,duration:.4,ease:'power1.inOut'},28.3);
+ cam(e,{z:-40,rotationY:-8},{z:30,rotationY:5},'none',27.3,30.64);sello(e,'«EN NINGÚN CASO»',540,1080,28.85,{s:112,r:-4});pas(e,'Versión del FC Barcelona',540,560,27.6,'roj')}
+/* 10 · LA PALANCA */
+{const e=esc('s10',30.3,FIN,'obras',.28);fig(e,'p_cruz',960,-230,-300,-40);const m=movil(e.c);gsap.set(m,{x:235,y:-230,z:20,scale:.6});tl.fromTo(m,{rotationY:-26},{rotationY:-12,duration:3.2,ease:'sine.inOut'},30.3);
+ const v=E(`<div style="position:absolute;left:-250px;top:-80px;width:500px;height:160px;background:#ffcd17;border:12px solid #17122a;border-radius:16px;font:400 130px/146px Bangers;color:#17122a;text-align:center">SE VENDE</div>`,e.c);gsap.set(v,{x:205,y:-190,z:170,rotation:-10});tl.fromTo(v,{scale:.55,opacity:0},{scale:.78,opacity:1,duration:.35,ease:'power2.out'},33.42);
+ const g=E('<div class="g"><div class="brazo"></div><div class="base"></div></div>',e.c);gsap.set(g,{x:215,y:610,z:240,scale:.9});tl.fromTo(g.firstChild,{rotation:-48},{rotation:14,duration:.42,ease:'power2.in'},33.9);
+ cam(e,{z:0},{z:70},'none',30.3,FIN);golpe(e,34.32,14);txt(e,'OTRA <em>PALANCA</em>',205,205,34.34)}
+/* subtitulos */
+const sub=document.getElementById('sub');TRZ.forEach(z=>{const d=E('<div class="fz"></div>',sub);
+ z.p.forEach(p=>{const s=E(`<span><i></i>${p[0]}</span>`,d);d.append(' ');tl.set(s,{color:'#15121f',webkitTextStrokeWidth:0},p[1]).set(s.firstChild,{opacity:1},p[1]);tl.set(s,{color:'#fff',webkitTextStrokeWidth:16},p[3]).set(s.firstChild,{opacity:0},p[3])});
+ tl.set(d,{opacity:1},z.a).set(d,{opacity:0},z.b)});
+tl.fromTo('#bar',{scaleX:0},{scaleX:1,duration:FIN,ease:'none'},0);
+window.__timelines=window.__timelines||{};window.__timelines.main=tl;
+</script></body></html>
