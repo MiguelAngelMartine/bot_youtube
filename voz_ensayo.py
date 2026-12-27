@@ -31,6 +31,28 @@ def mide(wav, texto):
     return sum(PESO.get(t, 1) for t, _, _ in P), P
 
 
+def paradas(wav, texto):
+    """Fluidez (27-dic-2026, el usuario: «es muy importante que la voz sea fluida»): (segundos por parada, paradas de más que signos).
+    Las voces que le gustan paran cada 2,5 s o más; la que rechazó, cada 2,1."""
+    import re
+    import numpy as np
+    import soundfile as sf
+    x, sr = sf.read(str(wav))
+    x = x if x.ndim == 1 else x.mean(1)
+    h = int(.01 * sr)
+    e = np.array([np.sqrt((x[i:i + h] ** 2).mean()) for i in range(0, len(x) - h, h)])
+    q, i, o = 20 * np.log10(e / e.max() + 1e-9) < -38, 0, []
+    while i < len(q):
+        j = i
+        while j < len(q) and q[j]:
+            j += 1
+        if j - i >= 16 and i > 5 and j < len(q) - 5:
+            o.append((j - i) / 100)
+        i = max(j, i + 1)
+    signos = len(re.findall(r"[,.:;!?…](?=\s)", texto))
+    return len(x) / sr / max(1, len(o)), max(0, len(o) - signos)
+
+
 def ensayo(carpeta, n, tomas=3):
     os.environ.setdefault("EH_IMAGENES", "futbol/imagenes" if carpeta.endswith("-futbol") else "Imagenes")
     import coletillas as COL
@@ -63,6 +85,9 @@ def ensayo(carpeta, n, tomas=3):
                 finally:
                     voz.CACHE = buena
         nota, P = mide(w, S["voz"])
+        cada, extra = paradas(w, texto)
+        nota += 6 * extra + max(0, 2.5 - cada) * 40
+        P.append(("fluidez", f"una parada cada {cada:.1f} s", f"{extra} de más" if extra else "las del guion"))
         res.append((nota, k, P))
         print(f"toma {k}: nota {nota:g} (menos es mejor)" + "".join(f"\n   · {t}: «{x}» {d}" for t, x, d in P))
     nota, k, P = min(res)
@@ -72,7 +97,7 @@ def ensayo(carpeta, n, tomas=3):
     import imageio_ffmpeg
     import subprocess
     subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-loglevel", "error", "-y", "-i", str(D / "voz_prueba.wav"), "-b:a", "160k", str(D / "voz_prueba.mp3")])
-    comunes = [x for x in res[0][2] if x[0] != "dudosa" and all(any(x[0] == y[0] and x[1][:14] == y[1][:14] for y in r[2]) for r in res)]
+    comunes = [x for x in res[0][2] if x[0] not in ("dudosa", "fluidez") and all(any(x[0] == y[0] and x[1][:14] == y[1][:14] for y in r[2]) for r in res)]
     (T / "ensayo.json").write_text(json.dumps({"elegida": k, "notas": [[a, b] for a, b, _ in res], "del_guion": comunes, "problemas": P}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"ELEGIDA: toma {k} (nota {nota:g})")
     if comunes:
