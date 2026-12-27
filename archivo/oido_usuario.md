@@ -13,6 +13,7 @@ cual y su arreglo. Son ejemplos reales; valen más que cualquier regla.
 | «después de paga y cafecito» (dos puntos en mitad de la narración) | los dos puntos sin cita cambian el tono, como si empezara otra pieza | se enlaza de corrido, sin signo |
 | «¿Puede acabar el Barça en Segunda?» | entona mal las preguntas sueltas | «Sabat le pregunta si el Barça puede acabar en Segunda» |
 | «que, tengo César» (coma ante el nombre final) | la coma ante un vocativo final parte la frase | «que tengo César» |
+| «Y la próxima temporada | el Barça se va a Montjuïc | porque falta poner el techo», «Y jugar en ese estadio prestado | le quita cien millones» | «sin fluidez, con muchas paradas»: la voz para sola entre un arranque largo y el verbo, aunque no haya coma | (pendiente) empezar por quién hace qué: sujeto corto y verbo enseguida |
 | «temperatura» y «día» a final de frase, seguidas de otra corta | la voz cae en seco en cada punto | se unen con un nexo («y que…», «aunque…») |
 
 ## Pruebas a ciegas (lo que elige el usuario frente a lo que dice el medidor)
@@ -21,3 +22,5 @@ cual y su arreglo. Son ejemplos reales; valen más que cualquier regla.
   «Y el ingrediente es la rabia» en vez de «Y lleva rabia») frente a la antigua. El medidor daba mejor nota a la ANTIGUA (2,5 frente a 6): marcaba en la
   nueva «Porque a los que temen el futuro» como atropellado y al usuario no le molestó. El medidor sirve para elegir entre tomas del MISMO guion, no
   para comparar guiones: ahí manda el oído del usuario.
+- 27-dic-2026, «La casa del terror» (Camp Nou): el medidor eligió la toma con más cortes (una parada cada 2,1 s; las que le gustan, cada 2,5-2,7) y él la
+  rechazó: «lo noto sin fluidez, con muchas paradas». Desde entonces los cortes pesan ocho veces más que ir rápido.

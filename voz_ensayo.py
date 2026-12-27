@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
-PESO = {"atropellado": 4, "corte sin signo": 4, "pausa rara": 4, "punto comido": 4, "se oye otra cosa": 3, "coma que suena a punto": 3,
+# 27-dic-2026, calibrado con el oído del usuario: lo que le molesta son las PARADAS («sin fluidez, con muchas paradas»), no que vaya deprisa
+PESO = {"atropellado": 1, "corte sin signo": 8, "pausa rara": 8, "punto comido": 4, "se oye otra cosa": 3, "coma que suena a punto": 3,
         "coma demasiado larga": 3, "cambio de ritmo": 2, "corte largo": 2, "punto sin cerrar": 2, "sin respirar": 2, "plano": 2,
         "arrastrado": 2, "dudosa": .5, "pronunciación": 1}
 
