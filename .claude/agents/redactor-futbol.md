@@ -61,6 +61,7 @@ nombres esa marca). El oficio está en `guionista.md`; las normas, en `NORMAS.md
 - **Relato fluido, nunca telegrama** («Esto lo hemos corregido ya muchas veces»): la partitura de NORMAS §4 — punto y
   nexo para enlazar, nada de comas tras incisos (la coma hace pausa corta: solo donde se respira), dos puntos para abrir cita, ≤ 15 palabras entre pausas, nada de frases de
   enlace de 3-4 palabras sueltas («Y lo resolvió a su manera:» suena acelerado: intégralas en la frase anterior).
+- **DOS COMAS SEGUIDAS, NUNCA (norma INQUEBRANTABLE, 27-dic-2026):** entre dos comas de una frase no puede haber 4 palabras o menos; la voz hace dos pausas pegadas y suena raro. Mal: «Doce contra dos, Laporta, ni la tienda…», «Y Tellado, del PP, dice…», «Pues mira, Maíllo, tú…». Bien: «Y es que doce contra dos no lo rebaja ni la tienda del club». El nombre o el inciso se integra en la frase sin comas, o va al principio. Las enumeraciones cortas, con «y». Y **cada frase tras la primera empieza con un CONECTOR** «Y», «Pero», «Porque», «Así que», «Pues», «Por eso»… Lo comprueba el programa y, si falla, no se graba la voz.
 - **CONECTORES ENTRE FRASES, SIEMPRE** (18-dic-2026, el usuario, otra vez: «al final de cada frase sube un poco el tono y
   termina abrupto sin continuidad… lo solucionamos con conectores de frases para darle fluidez»). Tristán sube el tono y
   corta en seco cada vez que una frase acaba en punto y la siguiente empieza sin nexo. Cada frase tras la primera arranca

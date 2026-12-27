@@ -20,6 +20,10 @@ RAIZ = Path(__file__).parent
 def main(carpeta, n=1):
     D = RAIZ / "dia" / carpeta / "shorts"
     S = json.loads((D / f"short_{n}.json").read_text(encoding="utf-8"))
+    import shorts_guion as SG
+    mal = SG.norma_voz(S["voz"])                       # 27-dic-2026, inquebrantable: así no se graba
+    if mal:
+        raise SystemExit("NO SE GRABA (NORMAS §4):\n" + "\n".join(mal))
     voz.AZURE_TEMP = str(S.get("voz_temperatura") or voz.AZURE_TEMP)
     voz.SIN_COMAS = bool(S.get("voz_sin_comas"))
     wav = D / "voz_prueba.wav"

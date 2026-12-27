@@ -926,13 +926,14 @@ class Jornada:
                 fg = GS.revisa(_json.loads(j.read_text(encoding="utf-8")))
                 if fg:
                     self.parte(f"{j.name}: AVISO, los ganchos siguen sin cumplir: {'; '.join(fg)[:200]}")
-        for j in jsons:
+        for j in jsons + jsons:                            # dos vueltas: la segunda, solo si algo sigue mal
             voz_ = _json.loads(j.read_text(encoding="utf-8")).get("voz", "")
             reps = SG.repeticiones(voz_) + SG.vetadas(voz_)        # 19-nov: y nunca «zasca»
             reps += SG.citas_sin_presentar(voz_)                  # 26-dic-2026: citas con dos puntos
+            reps += SG.norma_voz(voz_)                            # 27-dic-2026: dos comas seguidas, nunca; conectores
             if reps:
                 self.parte(f"{j.name}: repeticiones o palabras prohibidas en el guion ({'; '.join(reps[:6])}), vuelve a Opus")
-                self.claude("redactor", f"El campo \"voz\" de {j.name} REPITE partes, usa palabras prohibidas o mete citas a media frase: {'; '.join(reps)}. "
+                self.claude("redactor", f"El campo \"voz\" de {j.name} REPITE partes, usa palabras prohibidas, mete citas a media frase, dos comas seguidas o frases sin conector: {'; '.join(reps)}. "
                             "Reescríbelo sin palabras prohibidas, con cada cita presentada con dos puntos y cerrando su frase, y para que cada dato, cita, idea y muletilla salga UNA sola vez, con el mismo tono Vikingo, las "
                             "mismas citas literales «» y el mismo cierre. No toques los demás campos.",
                             j.relative_to(RAIZ), modelo="opus", motivo="quitar repeticiones del guion del Short")

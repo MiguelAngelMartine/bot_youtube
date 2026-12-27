@@ -20,7 +20,7 @@ PROMPT = """Eres el guionista de Shorts de «El Hoyformativo»: política españ
 Pulla» o «Vikingo Blanco» (lee NORMAS.md (§4)). Pullas SUPER FUERTES e irónicas a quien salga en la noticia, del partido que sea, SIN neutralidad ni equilibrio (NORMAS §3, 16-dic-2026); límites: hechos con fuente, citas literales, nada de delitos sin sentencia, sin insultos propios. Elige las {n} FRASES MÁS IMPACTANTES (de más a menos) del día
 para hacer un Short de alrededor de 1 minuto con cada una. Reglas:
 - 27-nov-2026 (el usuario): el guion es un RELATO fluido y conexo, nunca un telegrama: cada frase nace de la anterior con conectores naturales, las citas se presentan dentro de la frase («…», remató) y nunca se apilan fragmentos sin verbo. Para ajustar la duración se quita una idea entera, nunca conectores ni verbos. Léelo en voz alta: si suena a lista, reescríbelo.
-- PARTITURA DE TRISTÁN (NORMAS §4, 28-nov-2026): la voz entona solo con tu puntuación. El enlace entre frases lo pone la PALABRA que abre la siguiente («Y…», «Pero…», «Y remató…») tras un punto, no una cadena de comas: Tristán baja el tono en la coma que cierra un inciso o que va antes de «porque» y la frase suena cortada. Un inciso como mucho por frase; dos puntos para presentar citas; unas 15 palabras como mucho entre pausas (si no, atropella); citas que empiezan por «Que/Cómo/Quién» con comas internas que marquen cómo se dijo (puede leerlas como pregunta); la pulla irónica corta al final de la frase («…, qué casualidad.»).
+- PARTITURA DE TRISTÁN (NORMAS §4, 28-nov-2026): la voz entona solo con tu puntuación. El enlace entre frases lo pone la PALABRA que abre la siguiente («Y…», «Pero…», «Y remató…») tras un punto, no una cadena de comas: Tristán baja el tono en la coma que cierra un inciso o que va antes de «porque» y la frase suena cortada. **DOS COMAS SEGUIDAS, NUNCA (norma INQUEBRANTABLE, 27-dic-2026):** entre dos comas de una frase no puede haber 4 palabras o menos; la voz hace dos pausas pegadas y suena raro. Mal: «Doce contra dos, Laporta, ni la tienda…», «Y Tellado, del PP, dice…», «Pues mira, Maíllo, tú…». Bien: «Y es que doce contra dos no lo rebaja ni la tienda del club». El nombre o el inciso se integra en la frase sin comas, o va al principio. Las enumeraciones cortas, con «y». Y **cada frase tras la primera empieza con un CONECTOR** «Y», «Pero», «Porque», «Así que», «Pues», «Por eso»… Lo comprueba el programa y, si falla, no se graba la voz; dos puntos para presentar citas; unas 15 palabras como mucho entre pausas (si no, atropella); citas que empiezan por «Que/Cómo/Quién» con comas internas que marquen cómo se dijo (puede leerlas como pregunta); la pulla irónica corta al final de la frase («…, qué casualidad.»).
 - IRONÍA ENLAZADA (NORMAS §4, estilo modelo del 27-nov-2026): la pulla va DENTRO de la frase que la provoca y lleva a la siguiente («…aunque sea el único que ha ganado sus cinco partidos; así que, o la máquina no ve el fútbol, o él no lee las estadísticas»; «Con esa delicadeza tan suya respondió…»; «y sacó su lado más tierno: «…»»; «En realidad tiene seis, así que…»). Nunca frases sueltas de dos palabras ni remates aislados; la pulla va a por quien sale en la noticia, sin repartir.
 - Prioriza los de la sección «GANCHOS DEL DÍA» (al principio del material; los «del director», primero): frases cortas
   con impacto, zascas y cruces con respuesta.
@@ -193,6 +193,44 @@ def citas_sin_presentar(voz):
     return out
 
 
+NEXOS_FRASE = {"y", "e", "ni", "o", "pero", "porque", "pues", "así", "aunque", "mientras", "encima", "además", "total", "por",
+               "eso", "entonces", "ahora", "luego", "después", "hasta", "incluso", "claro", "mira", "ojo", "sin", "cuando",
+               "como", "si", "que", "también", "tampoco", "al", "en", "a", "de", "con", "ahí", "o sea"}
+_NEXO_EN = {"por": ("eso", "tanto", "si", "cierto"), "sin": ("embargo",), "al": ("final", "menos"), "en": ("cambio", "fin"),
+            "a": ("cambio", "todo", "ver"), "de": ("hecho", "momento", "paso"), "con": ("todo",),   # solo como locución
+            "así": ("que", "pues"), "eso": ("sí",), "ahora": ("bien", "resulta")}
+
+
+def comas_seguidas(voz):
+    """27-dic-2026, NORMA INQUEBRANTABLE (el usuario: «no puede haber dos comas tan seguidas»; «Doce contra dos, Laporta, ni
+    la tienda…»): la voz hace dos pausas pegadas. Entre dos comas de la misma frase, nunca 4 palabras o menos. Las citas
+    literales «» no cuentan (no se pueden tocar)."""
+    out = []
+    for f in re.split(r"(?<=[.!?…:;])\s+", re.sub(r"«[^»]*»", " Q. ", voz or "")):
+        p = re.split(r",\s+", f)
+        out += [f"DOS COMAS SEGUIDAS: «…{' '.join(p[k - 1].split()[-3:])}, {p[k]}, {' '.join(p[k + 1].split()[:3])}…»: quita "
+                "una (une con un conector, mueve el nombre al principio o parte la frase con punto y nexo)"
+                for k in range(1, len(p) - 1) if len(p[k].split()) <= 4]
+    return out
+
+
+def sin_conector(voz):
+    """27-dic-2026 (el usuario: «y que use conectores»; ya era norma del 18-dic y nada la comprobaba): cada frase, menos la
+    primera, empieza con un conector («Y», «Pero», «Porque», «Así que», «Pues»…)."""
+    out = []
+    for f in re.split(r"(?<=[.!?…])\s+", re.sub(r"«[^»]*»\s*([.!?…]?)", "Q. ", voz or ""))[1:]:
+        w = re.findall(r"[a-záéíóúüñ]+", f.lower())
+        if len(w) < 2 or w[0] == "q" or not re.match(r"[¡¿\"]?[A-ZÁÉÍÓÚÑ0-9]", f.strip()):   # tras una cita, sigue la frase
+            continue
+        if w[0] not in NEXOS_FRASE or (w[0] in _NEXO_EN and w[1] not in _NEXO_EN[w[0]]):
+            out.append(f"frase sin conector: «{f[:45].strip()}…»: empiézala con uno («Y», «Pero», «Porque», «Así que», «Pues»…)")
+    return out
+
+
+def norma_voz(voz):
+    return comas_seguidas(voz) + sin_conector(voz)
+
+
 CONTEXTO = """CONTEXTO EN LOS CRUCES (23-nov-2026, el usuario: «hay frases buenas que, sin contexto, no parecen tener conexión con lo que se está contando»): cada cita tiene que entenderse SOLA para quien no sabe nada de la noticia. Justo antes o justo después, una frase corta dice DE QUÉ habla (el tema concreto: «sobre su voto en blanco», «sobre la censura en Pinto») y, si hace falta, a qué responde. El puente de un cruce puede llevar el tema («Sobre el voto en blanco, Bono le pide:») sin pasar de 12 palabras. Mejor 2-3 citas bien explicadas que 5 sueltas (45 s como mucho); si una frase buena necesita demasiado contexto, cámbiala por otra. Antes de terminar, relee el guion como alguien que no sabe nada: si alguna cita no se entiende, añádele su contexto o quítala."""
 GANCHO = """ELIGE LA FRASE POR SU GANCHO (23-nov-2026, datos del canal): los Shorts más vistos abren con una expresión coloquial o una imagen potente («las santas narices», «garrapatismo», «el perro del hortelano», «suspende en inglés y en economía», «cuatro bofetadas»); las declaraciones institucionales planas no despegan. Entre dos citas del mismo peso informativo, gana la que tiene expresión coloquial, metáfora, insulto político o sorpresa (por ejemplo, el afectado que le quita hierro). Abre SIEMPRE con la más fuerte."""
 
@@ -249,7 +287,7 @@ MEJORES = """Eres el guionista de Shorts de «El Hoyformativo» (tono Vikingo de
 El director quiere un Short de 25-40 s con LAS MEJORES FRASES de {persona} sobre «{tema}». Elige sus {k} frases con más
 impacto (las más comentadas por los medios, las más directas, las que más retratan el cara a cara), de más a menos. Reglas:
 - 27-nov-2026 (el usuario): el guion es un RELATO fluido y conexo, nunca un telegrama: cada frase nace de la anterior con conectores naturales, las citas se presentan dentro de la frase («…», remató) y nunca se apilan fragmentos sin verbo. Para ajustar la duración se quita una idea entera, nunca conectores ni verbos. Léelo en voz alta: si suena a lista, reescríbelo.
-- PARTITURA DE TRISTÁN (NORMAS §4, 28-nov-2026): la voz entona solo con tu puntuación. El enlace entre frases lo pone la PALABRA que abre la siguiente («Y…», «Pero…», «Y remató…») tras un punto, no una cadena de comas: Tristán baja el tono en la coma que cierra un inciso o que va antes de «porque» y la frase suena cortada. Un inciso como mucho por frase; dos puntos para presentar citas; unas 15 palabras como mucho entre pausas (si no, atropella); citas que empiezan por «Que/Cómo/Quién» con comas internas que marquen cómo se dijo (puede leerlas como pregunta); la pulla irónica corta al final de la frase («…, qué casualidad.»).
+- PARTITURA DE TRISTÁN (NORMAS §4, 28-nov-2026): la voz entona solo con tu puntuación. El enlace entre frases lo pone la PALABRA que abre la siguiente («Y…», «Pero…», «Y remató…») tras un punto, no una cadena de comas: Tristán baja el tono en la coma que cierra un inciso o que va antes de «porque» y la frase suena cortada. **DOS COMAS SEGUIDAS, NUNCA (norma INQUEBRANTABLE, 27-dic-2026):** entre dos comas de una frase no puede haber 4 palabras o menos; la voz hace dos pausas pegadas y suena raro. Mal: «Doce contra dos, Laporta, ni la tienda…», «Y Tellado, del PP, dice…», «Pues mira, Maíllo, tú…». Bien: «Y es que doce contra dos no lo rebaja ni la tienda del club». El nombre o el inciso se integra en la frase sin comas, o va al principio. Las enumeraciones cortas, con «y». Y **cada frase tras la primera empieza con un CONECTOR** «Y», «Pero», «Porque», «Así que», «Pues», «Por eso»… Lo comprueba el programa y, si falla, no se graba la voz; dos puntos para presentar citas; unas 15 palabras como mucho entre pausas (si no, atropella); citas que empiezan por «Que/Cómo/Quién» con comas internas que marquen cómo se dijo (puede leerlas como pregunta); la pulla irónica corta al final de la frase («…, qué casualidad.»).
 - IRONÍA ENLAZADA (NORMAS §4, estilo modelo del 27-nov-2026): la pulla va DENTRO de la frase que la provoca y lleva a la siguiente («…aunque sea el único que ha ganado sus cinco partidos; así que, o la máquina no ve el fútbol, o él no lee las estadísticas»; «Con esa delicadeza tan suya respondió…»; «y sacó su lado más tierno: «…»»; «En realidad tiene seis, así que…»). Nunca frases sueltas de dos palabras ni remates aislados; la pulla va a por quien sale en la noticia, sin repartir.
 - Cada frase tiene que ser de {persona} DICHA en «{tema}» (no de otro día ni de su entorno) y estar LITERAL en el material
   de abajo, entre comillas del medio (cópiala letra a letra; un programa lo comprueba). Entera palabras suyas, 4+ palabras,

@@ -80,6 +80,7 @@ personaje ENTRE en pantalla: tiene que durar lo bastante (2 s o más) para que n
 (19-dic-2026, el director, tras una toma «horrible»: «¿el guionista tiene en cuenta la voz para hacer el guion?».) El guion
 es la partitura: Tristán lee de corrido a +16 % y entona SOLO con tu puntuación. Lo medido (NORMAS §4, «la partitura»,
 28-nov-2026; léelo entero si dudas):
+- **DOS COMAS SEGUIDAS, NUNCA (norma INQUEBRANTABLE, 27-dic-2026):** entre dos comas de una frase no puede haber 4 palabras o menos; la voz hace dos pausas pegadas y suena raro. Mal: «Doce contra dos, Laporta, ni la tienda…», «Y Tellado, del PP, dice…», «Pues mira, Maíllo, tú…». Bien: «Y es que doce contra dos no lo rebaja ni la tienda del club». El nombre o el inciso se integra en la frase sin comas, o va al principio. Las enumeraciones cortas, con «y». Y **cada frase tras la primera empieza con un CONECTOR** «Y», «Pero», «Porque», «Así que», «Pues», «Por eso»… Lo comprueba el programa y, si falla, no se graba la voz. Antes de entregar, relee la voz coma a coma.
 - **Punto = respira y cierra** (0,6-0,9 s, baja el tono). El enlace entre frases lo pone la PALABRA que abre la siguiente
   («Y Laporta…», «Pero el club…», «Pues mira…»), no una coma. Es la forma normal de unir dos ideas.
 - **Coma = deja el tono en el aire**: solo para enumerar o donde respiraría una persona. **Coma antes de «porque»,

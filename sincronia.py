@@ -20,7 +20,8 @@ CONTROLES = ["prechequeo", "shorts_guion", "prevuelo_voz", "ganchos_short", "est
 # marcas de normas que tienen que estar en los DOS guionistas
 NORMAS_GUION = ["HILO CONDUCTOR", "ARRANQUE", "ESTÁNDAR DE ORO", "partitura", "telegrama", "citas_de_contexto",
                 "Conversación cara a cara", "golpes", "escenas_dato", "fondos_tramos", "fondos_citas", "menciones",
-                "coletillas_evitar", "palabras_vetadas", "sin punto final", "sentencia", "Noticias sin personajes", "zasca"]
+                "coletillas_evitar", "palabras_vetadas", "sin punto final", "sentencia", "Noticias sin personajes", "zasca",
+                "DOS COMAS SEGUIDAS"]
 # lo que es de un solo canal porque lo decidió el usuario (no es un fallo)
 EXCEPCIONES = {
     "verifica_hechos": "solo El Hoyformativo: desmentidos de EFE Verifica sobre políticos",

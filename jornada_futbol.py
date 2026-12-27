@@ -462,7 +462,7 @@ class JornadaFutbol:
         import prechequeo as PQ
         import shorts_guion as SG
         sal = self.dia / "shorts" / f"short_{n}.json"
-        for intento in range(2):
+        for intento in range(3):
             S = self.json(sal)
             if isinstance(S, dict):
                 self.fondos_nuevos(n, S)
@@ -487,6 +487,10 @@ class JornadaFutbol:
                            if c not in S["quien_citas"]]
                 fallos += [f"repetición o palabra vetada: {r}" for r in SG.repeticiones(voz) + SG.vetadas(voz)]
                 fallos += [f"cita mal presentada: {r}" for r in SG.citas_sin_presentar(voz)]   # 26-dic-2026
+                nv = SG.norma_voz(voz)                     # 27-dic-2026: dos comas seguidas, nunca; conectores
+                fallos += nv if intento < 2 else []        # (en la última vuelta no tira el Short: avisa por el parte)
+                if nv and intento == 2:
+                    self.parte(f"short_{n}: AVISO, NORMA DE VOZ SIN CUMPLIR: {'; '.join(nv)[:250]}")
                 fallos += [f"fondo que no existe: {f}" for f in (S.get("fondos_quien") or {}).values()
                            if not (CATALOGO / "Fondos" / f).exists()]
                 fallos += ["menciona El Hoyformativo"] if "hoyformativo" in _n(json.dumps(S, ensure_ascii=False)) else []
@@ -518,7 +522,7 @@ class JornadaFutbol:
                 sal.write_text(json.dumps(S, ensure_ascii=False, indent=1), encoding="utf-8")
                 break
             self.parte(f"short_{n}: {'; '.join(fallos)[:300]}")
-            if intento == 0:
+            if intento < 2:
                 self.opus(f"Corrige dia/{self.f}/shorts/short_{n}.json: {'; '.join(fallos)}. Las citas tienen que estar "
                           "LETRA A LETRA en articulos/ o redes.md (si no se puede, quita esa cita y reescribe el puente).",
                           f"corrección del Short {n}")
@@ -761,7 +765,7 @@ class JornadaFutbol:
 
     def guion_largo(self):
         sal = self.dia / "episodio.json"
-        for intento in range(2):
+        for intento in range(3):
             if not sal.exists():
                 hecho = self.json(self.dia / "shorts" / "short_1.json") or {}
                 self.opus(f"Lee dia/{self.f}/material.md, candidatos.json, redes.md y los artículos, y la sección «El vídeo "
@@ -802,6 +806,11 @@ class JornadaFutbol:
                     fallos.append(f"cita sin item en «ve» de su paso (nombre y cita): «{c}»")
             fallos += [f"repetición o palabra vetada: {r}" for r in SG.repeticiones(texto) + SG.vetadas(texto)]
             fallos += [f"cita mal presentada: {r}" for r in SG.citas_sin_presentar(texto)]   # 26-dic-2026
+            nv = [r for s in E["secciones"] for r in SG.norma_voz(   # 27-dic-2026: dos comas seguidas, nunca; conectores
+                " ".join(p.get("di", "") for p in s.get("pasos") or []))]
+            fallos += nv if intento < 2 else []            # (en la última vuelta no tira el largo: avisa por el parte)
+            if nv and intento == 2:
+                self.parte(f"largo: AVISO, NORMA DE VOZ SIN CUMPLIR: {'; '.join(nv)[:250]}")
             for s in E["secciones"]:
                 fallos += [f"fondo que no existe: {f}" for f in [*(s.get("fondos_quien") or {}).values(),
                                                                   *([s["fondo_presentador"]] if s.get("fondo_presentador") else [])]
@@ -847,7 +856,7 @@ class JornadaFutbol:
                 self.parte(f"largo: guion listo ({palabras} palabras, {len(E['secciones']) - 2} polémicas)")
                 return True
             self.parte(f"largo: {'; '.join(fallos)[:300]}")
-            if intento == 0:
+            if intento < 2:
                 self.opus(f"Corrige dia/{self.f}/episodio.json: {'; '.join(fallos)}. Las citas tienen que estar LETRA A "
                           "LETRA en articulos/ o redes.md (si no se puede, quita esa cita y reescribe el puente).",
                           "corrección del vídeo largo")
