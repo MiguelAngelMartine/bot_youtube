@@ -52,9 +52,13 @@ class Short:
             i=i.crop((x,0,x+w,h)).resize((1600,2600),Image.LANCZOS).filter(ImageFilter.UnsharpMask(3,80,2));i=ImageEnhance.Brightness(i).enhance(.88);BG[al]=np.asarray(i).astype(np.float32)/255;Image.fromarray((IN.acabado(BG[al])*255).astype(np.uint8)).save(s.w/f"img/b_{al}.jpg",quality=92);I[al]={"src":f"img/b_{al}.jpg"}
         yn=RAIZ/"cache/modelos/face_detection_yunet_2023mar.onnx"
         for al,nom in (D.get("figuras") or {}).items():
+            cerca=nom.endswith("|cerca");entero=nom.endswith("|entero");nom=nom.split("|")[0];nom,_,foto=nom.partition("@");C=2 if cerca else 1   # «Nombre@foto»: otra foto suya de Imagenes/Libres; «|cerca»: primer plano; «|entero»: cuerpo entero
             if nom.startswith("presentador:"):
                 pose=nom.split(":",1)[1].strip().lower();pose="manos_abiertas" if pose=="encoge_hombros" else pose;c=[q for b in (os.environ["EH_IMAGENES"],"Imagenes") for q in sorted((RAIZ/b/"Presentador").glob("Presentador*.png")) if re.sub(r"^Presentador\d+_?","",q.stem).lower()==pose]
                 src,per=(c[0] if c else None),"presentador"
+            elif foto:
+                src,per=RAIZ/"Imagenes/Libres"/f"{foto}.png",nom
+                if not src.exists() or nom not in json.loads((src.parent/"creditos.json").read_text(encoding="utf-8")).get(foto,{}).get("persona",""):fallos.append(f"la foto «{foto}» no es de {nom} o no existe");continue
             else:src,per=P.figura_de(nom,pols,{}),nom
             if not src:fallos.append(f"no hay figura de «{nom}» en la biblioteca: no lo saques (la voz lo cuenta sobre un objeto o un documento)");continue
             i=(Image.open(src) if isinstance(src,(str,Path)) else src).convert("RGBA");m=lambda q:q.getchannel("A").point(lambda v:255 if v>128 else 0).getbbox()
@@ -63,14 +67,23 @@ class Short:
             if cara is None:   # escudo o institución: 620 px de ancho
                 z=620/i.width;i=i.resize((620,max(1,int(i.height*z))),Image.LANCZOS);cx=i.width/2
             else:
-                z=300/(cara[3]/k);w,h=int(i.width*z),int(i.height*z);cx=(cara[0]+cara[2]/2)/k*z;i=i.resize((w,h),Image.LANCZOS).crop((0,0,w,min(h,1560))).filter(ImageFilter.UnsharpMask(2,60,2));b=m(i);i=i.crop((b[0],0,b[2],i.height));cx-=b[0]
-            c=Image.new("RGBA",(i.width+300,i.height+150));c.paste(i,(150,150));arr=np.asarray(c).astype(np.float32)/255;cara_y=170 if cara is not None else i.height/2
-            I[al]={"w":c.width,"h":c.height,"cx":round(float(cx)+150,1),"py":130,"k":1,"persona":per,"en":{}}
+                z=300*C/(cara[3]/k);w,h=int(i.width*z),int(i.height*z);cx=(cara[0]+cara[2]/2)/k*z;i=i.resize((w,h),Image.LANCZOS).crop((0,0,w,min(h,9999 if entero else 1560*C))).filter(ImageFilter.UnsharpMask(2,60,2));b=m(i);i=i.crop((b[0],0,b[2],i.height));cx-=b[0]
+            c=Image.new("RGBA",(i.width+300,i.height+150));c.paste(i,(150,150));arr=np.asarray(c).astype(np.float32)/255;cara_y=170*C if cara is not None else i.height/2
+            I[al]={"w":c.width,"h":c.height,"cx":round(float(cx)+150,1),"py":130,"k":1,"cerca":cerca,"persona":per,"en":{}}
             js=(s.w/"planos.js").read_text(encoding="utf-8") if (s.w/"planos.js").exists() else ""
             neutro=np.full((2600,1600,3),.16,np.float32)
             for fo,b in [("",neutro)]+list(BG.items()):   # una versión de la figura por fondo: su luz, su borde y su sombra
                 if fo and not re.search(r"plano\([^{]*\{[^}]*fondo:\s*['\"]"+re.escape(fo)+r"['\"][\s\S]{0,2500}?persona\(\s*\w+\s*,\s*['\"]"+re.escape(al)+r"['\"]",js):continue
-                n=f"img/f_{al}{'__'+fo if fo else ''}.png";Image.fromarray((np.clip(IN.integra(arr,b,cx+150,cara_y+150,cara is not None),0,1)*255).astype(np.uint8)).save(s.w/n);I[al]["en"][fo]=n
+                n=f"img/f_{al}{'__'+fo if fo else ''}.png";Image.fromarray((np.clip(IN.integra(arr,b,cx+150,cara_y+150,cara is not None,C),0,1)*255).astype(np.uint8)).save(s.w/n);I[al]["en"][fo]=n
+            I[al]["src"]=I[al]["en"][""]
+        for al,nom in (D.get("objetos") or {}).items():   # objetos fotográficos de Imagenes/Objetos, con la luz del fondo
+            src=RAIZ/"Imagenes/Objetos"/f"{nom}.png"
+            if not src.exists():fallos.append(f"no existe el objeto «{nom}»");continue
+            i=Image.open(src).convert("RGBA");z=min(1100/max(i.size),2);i=i.resize((int(i.width*z),int(i.height*z)),Image.LANCZOS);c=Image.new("RGBA",(i.width+240,i.height+240));c.paste(i,(120,120))
+            arr=np.asarray(c).astype(np.float32)/255;I[al]={"w":c.width,"h":c.height,"ow":i.width,"oh":i.height,"en":{}};js=(s.w/"planos.js").read_text(encoding="utf-8") if (s.w/"planos.js").exists() else ""
+            for fo,b in [("",np.full((2600,1600,3),.16,np.float32))]+list(BG.items()):
+                if fo and not re.search(r"plano\([^{]*\{[^}]*fondo:\s*['\"]"+re.escape(fo)+r"['\"][\s\S]{0,4000}?objeto\([^)]*?['\"]"+re.escape(al)+r"['\"]",js):continue
+                n=f"img/o_{al}{'__'+fo if fo else ''}.png";Image.fromarray((np.clip(IN.integra(arr,b,c.width/2,c.height/2,False),0,1)*255).astype(np.uint8)).save(s.w/n);I[al]["en"][fo]=n
             I[al]["src"]=I[al]["en"][""]
         s.IMG=I;return fallos
     def pagina(s):
@@ -145,7 +158,7 @@ _acaba();</script></body></html>''',encoding="utf-8");return cfg["fin"]
         from importlib import import_module
         f,I=s.prueba()
         if f:raise SystemExit("NO SE GENERA: "+"; ".join(f))
-        fin=s.pagina();sys.path.insert(0,str(AQUI));import_module("sonido").mezcla(s.w/"voz.wav",I,fin,s.w/"mix.wav",s.fecha+s.n);mudo=s.w/"mudo.mp4";t=time.time()
+        fin=s.pagina();sys.path.insert(0,str(AQUI));import_module("sonido").mezcla(s.w/"voz.wav",I,fin,s.w/"mix.wav",s.S.get("semilla") or s.fecha+s.n);mudo=s.w/"mudo.mp4";t=time.time()
         r=subprocess.run(["npx","hyperframes","render",str(s.w),"-o",str(mudo),"-f","30","-q","high","-w","3","--quiet"],cwd=A/"hf",env=_env(),capture_output=True,text=True,timeout=3600)
         if not mudo.exists() or mudo.stat().st_mtime<t:raise SystemExit("HyperFrames no lo genera: "+(r.stdout+r.stderr)[-500:])
         sal=s.sh/f"short_{s.n}.mp4";tmp=s.w/"final.mp4"
