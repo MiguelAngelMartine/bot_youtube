@@ -16,29 +16,30 @@ const son=(n,t,g=.35,pit=0)=>INFO.sonidos.push([n,+t.toFixed(3),g,pit]);
 /** musica('ironica'|'tensa'|'sobria'|'epica'): el carácter de la música; se dice una vez, al principio de planos.js */
 const musica=t=>{INFO.musica=t};
 /** efectos propios, además de los de canal/sfx: son('burbujas',t), son('aplauso',t), son('campanas',t), son('libro',t), son('puerta',t), son('monedas',t),
-    son('reloj',t), son('timbal',t), son('tension',t), son('silbato',t), son('grua',t). Elige el que hace de verdad el objeto que se ve */
+    son('reloj',t), son('timbal',t), son('tension',t), son('silbato',t), son('grua',t). Ambientes largos y bajos (.1-.2): son('pajaros',t), son('viento',t), son('sala',t). Elige el que hace de verdad el objeto que se ve */
 const _cola=[];
 /** plano(desde, opciones, dibuja): el plano empieza cuando la voz dice «desde» (0,3 s antes) y dura hasta el siguiente.
-    opciones: fondo (alias de imagenes.json), velo 0-1 (oscurece), zoom [z0,z1] (acercamiento lento), giro [g0,g1] grados */
+    opciones: fondo (alias de «fondos» o «decorados»; en un decorado, enc:{esc,x,y} lo encuadra), camara:1 (la mueves tú con e.c), velo 0-1 (oscurece), zoom [z0,z1] (acercamiento lento), giro [g0,g1] grados */
 const plano=(desde,o,fn)=>_cola.push([desde,o||{},fn]);
 function _monta(){
  const ini=[];let k=0;_cola.forEach(([d],i)=>{const r=i===0?[0,0]:_idx(d,k);if(!r)throw Error(`plano ${i+1}: no se dice «${d}» después del plano anterior`);k=r[0]+(i?1:0);ini.push([i===0?0:Math.max(PAL[r[0]][1]-.3,PAL[Math.max(0,r[0]-1)][2]-.05),r[0]])});
  _cola.forEach(([d,o,fn],i)=>{const t0=ini[i][0],t1=i+1<ini.length?ini[i+1][0]:FIN;_desde=ini[i][1];
   const e=E(`<div class="esc" id="p${i+1}"><div class="cam"></div><div class="vin"></div></div>`,pelis);e.c=e.firstChild;e.t0=t0;e.t1=t1;_e=e;
   if(o.fondo){if(!IMG[o.fondo])throw Error(`plano ${i+1}: el fondo «${o.fondo}» no está en imagenes.json`);
-   [[0,1,-300],[-1,-1,-301],[1,-1,-301]].forEach(([l,s,z])=>E(`<div class="bg" style="background-image:url(${IMG[o.fondo].src});left:${-800+l*1598}px;transform:translateZ(${z}px) scaleX(${s})"></div>`,e.c));
+   if(IMG[o.fondo].dec){const q=o.enc||{},s=(q.esc||1)*1.03;[-1,1].forEach(l=>E(`<div class="bg" style="background-image:url(${IMG[o.fondo].src});width:${1311.4*s}px;height:${2331.4*s}px;left:${-655.7*s+(q.x||0)+l*(1311.4*s-2)}px;top:${-1165.7*s+(q.y||0)}px;transform:translateZ(-301px) scaleX(-1)"></div>`,e.c));e.dec=E(`<div class="bg" style="background-image:url(${IMG[o.fondo].src});width:${1311.4*s}px;height:${2331.4*s}px;left:${-655.7*s+(q.x||0)}px;top:${-1165.7*s+(q.y||0)}px"></div>`,e.c);e.querySelector('.vin').style.opacity=.5}
+   else [[0,1,-300],[-1,-1,-301],[1,-1,-301]].forEach(([l,s,z])=>E(`<div class="bg" style="background-image:url(${IMG[o.fondo].src});left:${-800+l*1598}px;transform:translateZ(${z}px) scaleX(${s})"></div>`,e.c));
    E(`<div class="velo" style="background:rgba(5,7,18,${o.velo??.25})"></div>`,e.c)}
   if(t0>0)tl.set(e,{visibility:'visible'},t0).fromTo(e,{opacity:0},{opacity:1,duration:.3,ease:'none'},t0);else gsap.set(e,{visibility:'visible'});
   if(t1<FIN)tl.set(e,{visibility:'hidden'},t1+.34);
-  const z=o.zoom||[0,70],g=o.giro||[0,0];tl.fromTo(e.c,{z:z[0],rotationY:g[0]},{z:z[1],rotationY:g[1],duration:t1-t0+.34,ease:'none',immediateRender:t0===0},t0);
+  const z=o.zoom||[0,70],g=o.giro||[0,0];if(!o.camara)tl.fromTo(e.c,{z:z[0],rotationY:g[0]},{z:z[1],rotationY:g[1],duration:t1-t0+.34,ease:'none',immediateRender:t0===0},t0);
   INFO.planos.push({n:i+1,desde:d,t0:+t0.toFixed(2),t1:+t1.toFixed(2),fondo:o.fondo||''});
   fn(e,T)});}
 /** grupo(e,{x,y,z,rx,ry,rz,s}): caja vacía en el escenario 3D para meter piezas y moverlas juntas (con tl) */
 const grupo=(e,o={})=>{const g=E('<div class="g"></div>',e.c||e);gsap.set(g,{x:o.x||0,y:o.y||0,z:o.z||0,rotationX:o.rx||0,rotationY:o.ry||0,rotationZ:o.rz||0,scale:o.s||1});return g};
 /** persona(e,alias,{lugar:'centro'|'izq'|'der', escala:1, y:0, z}): figura de medio cuerpo; todas salen con la cabeza del mismo tamaño */
 const persona=(e,a,o={})=>{const f=IMG[a];if(!f)throw Error(`la figura «${a}» no está en imagenes.json`);const s=(o.escala||1)*f.k,w=f.w*s,h=f.h*s,x=(o.x??({izq:-215,der:235,centro:0}[o.lugar||'centro']));
- const y=Math.max((o.y??-(f.cerca?640:({centro:300,izq:330,der:330})[o.lugar||'centro']))-(f.py||0)*s,1010-h);INFO.figuras.push([INFO.planos.length,a,f.persona]);
- const fo=INFO.planos.at(-1).fondo;return E(`<img class="fig" src="${(f.en&&f.en[fo])||f.src}" alt="" data-figura="${f.persona}" data-mx="${90/f.w}" data-my="${130/f.h}" style="width:${w}px;left:${x-f.cx*s}px;top:${y}px;transform:translateZ(${o.z||0}px)">`,(e.c||e))};
+ const y=Math.max(o.libre?-9999:1010-h,(o.y??-(f.cerca?640:({centro:300,izq:330,der:330})[o.lugar||'centro']))-(f.py||0)*s);INFO.figuras.push([INFO.planos.length,a,f.persona]);
+ const fo=INFO.planos.at(-1).fondo;return E(`<img class="fig" src="${(f.en&&f.en[fo])||f.src}" alt="" data-figura="${f.persona}" data-cara="${f.cara||''}" data-mx="${90/f.w}" data-my="${130/f.h}" style="width:${w}px;left:${x-f.cx*s}px;top:${y}px;transform:translateZ(${o.z||0}px)${o.funde?';-webkit-mask-image:linear-gradient(#000 72%,transparent 97%);mask-image:linear-gradient(#000 72%,transparent 97%)':''}">`,(e.c||e))};
 /** objeto(padre,'alias',{x,y,z,alto:700,rx,ry,rz}): foto recortada de imagenes.json «objetos», centrada en (x,y). Devuelve el grupo: dentro se ponen rótulos y se mueve con tl */
 const objeto=(p,a,o={})=>{const f=IMG[a];if(!f)throw Error(`el objeto «${a}» no está en imagenes.json`);const s=o.ancho?o.ancho/f.ow:(o.alto||700)/f.oh,g=grupo(p,o),fo=INFO.planos.at(-1).fondo;
  E(`<img src="${(f.en&&f.en[fo])||f.src}" alt="" style="position:absolute;width:${f.w*s}px;height:${f.h*s}px;left:${-f.w*s/2}px;top:${-f.h*s/2}px;max-width:none">`,g);return g};

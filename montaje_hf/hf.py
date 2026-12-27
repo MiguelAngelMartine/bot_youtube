@@ -50,6 +50,12 @@ class Short:
             if not src.exists() or imagen_fondo.vetado(nom):fallos.append(f"el fondo «{nom}» no existe o está vetado");continue
             i=Image.open(src).convert("RGB");c=i.resize((max(1,i.width//8),i.height//8)).convert("L");h=i.height;w=min(i.width,int(h*1600/2600));x=int(min(max(0,i.width*cx-w/2),i.width-w))
             i=i.crop((x,0,x+w,h)).resize((1600,2600),Image.LANCZOS).filter(ImageFilter.UnsharpMask(3,80,2));i=ImageEnhance.Brightness(i).enhance(.88);BG[al]=np.asarray(i).astype(np.float32)/255;Image.fromarray((IN.acabado(BG[al])*255).astype(np.uint8)).save(s.w/f"img/b_{al}.jpg",quality=92);I[al]={"src":f"img/b_{al}.jpg"}
+        LUZ=D.get("luz") or {}
+        for al,nom in (D.get("decorados") or {}).items():   # foto vertical hecha para ese plano (decorado.py): llena la pantalla
+            src=RAIZ/"Imagenes/Decorados"/f"{nom}.png"
+            if not src.exists():fallos.append(f"no existe el decorado «{nom}»");continue
+            i=Image.open(src).convert("RGB").resize((1536,2731),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2,70,2));a=IN.acabado(np.asarray(i).astype(np.float32)/255);Image.fromarray((a*255).astype(np.uint8)).save(s.w/f"img/d_{al}.jpg",quality=92)
+            I[al]={"src":f"img/d_{al}.jpg","dec":1};b=cv2.resize(a,(1311,2331),interpolation=cv2.INTER_AREA);BG[al]=cv2.copyMakeBorder(b,134,135,144,145,cv2.BORDER_REFLECT)
         yn=RAIZ/"cache/modelos/face_detection_yunet_2023mar.onnx"
         for al,nom in (D.get("figuras") or {}).items():
             cerca=nom.endswith("|cerca");entero=nom.endswith("|entero");nom=nom.split("|")[0];nom,_,foto=nom.partition("@");C=2 if cerca else 1   # «Nombre@foto»: otra foto suya de Imagenes/Libres; «|cerca»: primer plano; «|entero»: cuerpo entero
@@ -67,14 +73,14 @@ class Short:
             if cara is None:   # escudo o institución: 620 px de ancho
                 z=620/i.width;i=i.resize((620,max(1,int(i.height*z))),Image.LANCZOS);cx=i.width/2
             else:
-                z=300*C/(cara[3]/k);w,h=int(i.width*z),int(i.height*z);cx=(cara[0]+cara[2]/2)/k*z;i=i.resize((w,h),Image.LANCZOS).crop((0,0,w,min(h,9999 if entero else 1560*C))).filter(ImageFilter.UnsharpMask(2,60,2));b=m(i);i=i.crop((b[0],0,b[2],i.height));cx-=b[0]
+                z=300*C/(cara[3]/k);w,h=int(i.width*z),int(i.height*z);cx=(cara[0]+cara[2]/2)/k*z;i=i.resize((w,h),Image.LANCZOS).crop((0,0,w,min(h,9999 if entero else 1560*C))).filter(ImageFilter.UnsharpMask(2,60 if C==1 else 15,2));b=m(i);i=i.crop((b[0],0,b[2],i.height));cx-=b[0]
             c=Image.new("RGBA",(i.width+300,i.height+150));c.paste(i,(150,150));arr=np.asarray(c).astype(np.float32)/255;cara_y=170*C if cara is not None else i.height/2
-            I[al]={"w":c.width,"h":c.height,"cx":round(float(cx)+150,1),"py":130,"k":1,"cerca":cerca,"persona":per,"en":{}}
+            I[al]={"w":c.width,"h":c.height,"cx":round(float(cx)+150,1),"py":130,"k":1,"cara":None if cara is None else [round(float(q),4) for q in [(cx+150-110*C)/c.width,(cara[1]/k*z+150)/c.height,(cx+150+110*C)/c.width,(cara[1]/k*z+150+300*C)/c.height]],"cerca":cerca,"persona":per,"en":{}}
             js=(s.w/"planos.js").read_text(encoding="utf-8") if (s.w/"planos.js").exists() else ""
             neutro=np.full((2600,1600,3),.16,np.float32)
             for fo,b in [("",neutro)]+list(BG.items()):   # una versión de la figura por fondo: su luz, su borde y su sombra
                 if fo and not re.search(r"plano\([^{]*\{[^}]*fondo:\s*['\"]"+re.escape(fo)+r"['\"][\s\S]{0,2500}?persona\(\s*\w+\s*,\s*['\"]"+re.escape(al)+r"['\"]",js):continue
-                n=f"img/f_{al}{'__'+fo if fo else ''}.png";Image.fromarray((np.clip(IN.integra(arr,b,cx+150,cara_y+150,cara is not None,C),0,1)*255).astype(np.uint8)).save(s.w/n);I[al]["en"][fo]=n
+                n=f"img/f_{al}{'__'+fo if fo else ''}.png";Image.fromarray((np.clip(IN.integra(arr,b,cx+150,cara_y+150,cara is not None,C,LUZ.get(fo)),0,1)*255).astype(np.uint8)).save(s.w/n);I[al]["en"][fo]=n
             I[al]["src"]=I[al]["en"][""]
         for al,nom in (D.get("objetos") or {}).items():   # objetos fotográficos de Imagenes/Objetos, con la luz del fondo
             src=RAIZ/"Imagenes/Objetos"/f"{nom}.png"
@@ -83,7 +89,7 @@ class Short:
             arr=np.asarray(c).astype(np.float32)/255;I[al]={"w":c.width,"h":c.height,"ow":i.width,"oh":i.height,"en":{}};js=(s.w/"planos.js").read_text(encoding="utf-8") if (s.w/"planos.js").exists() else ""
             for fo,b in [("",np.full((2600,1600,3),.16,np.float32))]+list(BG.items()):
                 if fo and not re.search(r"plano\([^{]*\{[^}]*fondo:\s*['\"]"+re.escape(fo)+r"['\"][\s\S]{0,4000}?objeto\([^)]*?['\"]"+re.escape(al)+r"['\"]",js):continue
-                n=f"img/o_{al}{'__'+fo if fo else ''}.png";Image.fromarray((np.clip(IN.integra(arr,b,c.width/2,c.height/2,False),0,1)*255).astype(np.uint8)).save(s.w/n);I[al]["en"][fo]=n
+                n=f"img/o_{al}{'__'+fo if fo else ''}.png";Image.fromarray((np.clip(IN.integra(arr,b,c.width/2,c.height/2,False,1.0,LUZ.get(fo)),0,1)*255).astype(np.uint8)).save(s.w/n);I[al]["en"][fo]=n
             I[al]["src"]=I[al]["en"][""]
         s.IMG=I;return fallos
     def pagina(s):

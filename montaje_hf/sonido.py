@@ -53,6 +53,9 @@ def propio(n):
     if n=="reloj":return _gm([(k*.5,"bat",76 if k%2==0 else 77,95,.05) for k in range(4)],2)
     if n=="timbal":return _gm([(0,47,41,115,1.2)],1.8)
     if n=="tension":return _gm([(0,44,52,95,1.6),(0,44,53,80,1.6)],1.9)
+    if n=="pajaros":return _gm([(0,123,74,70,1.6),(1.1,123,79,55,1.4)],2.9)
+    if n=="viento":return _ruido(3.2,180,900,lambda u:np.sin(np.pi*u)**1.2*(.7+.3*np.sin(9*u)))
+    if n=="sala":return _ruido(3.4,60,340,lambda u:np.sin(np.pi*u)**.5)
     if n=="silbato":return _gm([(0,"bat",71,110,.2),(.24,"bat",72,115,.6)],1)
     if n=="grua":
         t=np.arange(int(1.4*SR))/SR;m=np.sin(2*np.pi*70*t)+.5*np.sin(2*np.pi*141*t)+.25*np.sin(2*np.pi*283*t);return m*(.7+.3*np.sign(np.sin(2*np.pi*11*t)))*np.sin(np.pi*t/1.4)**.4+_ruido(1.4,300,1500,lambda u:.25*np.sin(np.pi*u))[:len(t)]

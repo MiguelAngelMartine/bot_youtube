@@ -33,8 +33,8 @@ def limpia(a):
     return o
 
 
-def integra(a, fondo, cx, cy, persona=True, tam=1.0):
-    """tam: 1 = plano medio (cara de 300 px); 2 = primer plano. a: figura RGBA 0-1 (con margen); fondo: RGB 0-1 de 1600x2600; (cx, cy): centro de la cara en la figura. Se calcula para la
+def integra(a, fondo, cx, cy, persona=True, tam=1.0, luz=None):
+    """luz: la de un decorado propio {lado: 1 izquierda/-1 derecha, tinte: [r,g,b] 0-1, fuerza, sombra}. tam: 1 = plano medio (cara de 300 px); 2 = primer plano. a: figura RGBA 0-1 (con margen); fondo: RGB 0-1 de 1600x2600; (cx, cy): centro de la cara en la figura. Se calcula para la
     colocación normal (persona en el centro, cara a 40 % de la altura): la luz del fondo va muy difuminada, así que vale para las demás."""
     h, w = a.shape[:2]
     f = limpia(a)
@@ -47,20 +47,28 @@ def integra(a, fondo, cx, cy, persona=True, tam=1.0):
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     # de qué lado viene la luz: la mitad más clara del fondo
     lz = float(np.clip((B[:, :w // 2, 0].mean() - B[:, w // 2:, 0].mean()) / 22, -1, 1))   # + izquierda, - derecha
+    if luz:
+        lz = float(luz.get('lado', 1))
     if m.any() and an.any() and persona:
         mb, mf = B[an].mean(0), L[m].mean(0)
         L[..., 1] += (mb[1] - mf[1]) * .08
         L[..., 2] += (mb[2] - mf[2]) * .10
         L[..., 0] *= 1 + min(0., float(np.clip(mb[0] / max(mf[0], 1), .7, 1) - 1)) * .25
-        lado = 1 - .10 * np.clip((xx - cx) / (420 * tam) * lz, 0, 1)
+        lado = 1 - (luz or {}).get('sombra', .10) * np.clip((xx - cx) / (420 * tam) * lz, 0, 1)
         L[..., 0] *= lado * (1 - .40 * np.clip((yy - (cy + 480 * tam)) / (850 * tam), 0, 1))
     c = _rgb(L)
     borde = np.clip((1 - G(A, 7)) * 1.7 - .15, 0, 1) * A
     lf = G(b, 20)
     k = (borde * np.clip(lf.mean(-1) * 1.8, .10, .8) * .50)[..., None]
+    if luz:                                               # el color de la escena baña la figura, y un filo de esa luz por su lado
+        t = np.float32(luz.get('tinte', [1, 1, 1]))
+        c = c * (1 + (t / max(t.mean(), .01) - 1) * luz.get('fuerza', .25)) * luz.get('brillo', 1.0)
+        filo = np.clip(A - G(cv2.warpAffine(A, np.float32([[1, 0, lz * 9], [0, 1, 5]]), (w, h)), 5), 0, 1) * A
+        c = 1 - (1 - np.clip(c, 0, 1)) * (1 - np.clip(t * filo[..., None] * luz.get('filo', .55), 0, 1))
+        k = k * .4
     c = 1 - (1 - c) * (1 - lf * k)
     c = acabado(c, 2)
     dx, dy = int(lz * 46), 30                             # sombra: al lado contrario de la luz y un poco abajo
-    s = np.clip(G(cv2.warpAffine(A, np.float32([[1, 0, dx], [0, 1, dy]]), (w, h)), 34) * .40 + G(A, 12) * .20, 0, .55) * (1 - A)
+    s = np.clip(G(cv2.warpAffine(A, np.float32([[1, 0, dx], [0, 1, dy]]), (w, h)), 34) * .40 + G(A, 12) * .20, 0, .55) * (1 - A) * (.35 if luz else 1)
     al = A + s
     return np.dstack([np.where(al[..., None] > 1e-4, c * A[..., None] / np.maximum(al, 1e-4)[..., None], 0), al]).astype(np.float32)
