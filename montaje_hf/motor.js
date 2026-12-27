@@ -43,6 +43,21 @@ const persona=(e,a,o={})=>{const f=IMG[a];if(!f)throw Error(`la figura «${a}» 
 /** objeto(padre,'alias',{x,y,z,alto:700,rx,ry,rz}): foto recortada de imagenes.json «objetos», centrada en (x,y). Devuelve el grupo: dentro se ponen rótulos y se mueve con tl */
 const objeto=(p,a,o={})=>{const f=IMG[a];if(!f)throw Error(`el objeto «${a}» no está en imagenes.json`);const s=o.ancho?o.ancho/f.ow:(o.alto||700)/f.oh,g=grupo(p,o),fo=INFO.planos.at(-1).fondo;
  E(`<img src="${(f.en&&f.en[fo])||f.src}" alt="" style="position:absolute;width:${f.w*s}px;height:${f.h*s}px;left:${-f.w*s/2}px;top:${-f.h*s/2}px;max-width:none">`,g);return g};
+/** vivo(t0,t1,f): llama a f(segundos desde t0) en cada fotograma, siempre igual para el mismo instante (para partículas, telas, lluvia…). azar(i,j): número fijo 0-1 */
+const vivo=(t0,t1,f)=>{const o={get k(){return this._k||0},set k(v){this._k=v;f(v)}};tl.fromTo(o,{k:0},{k:t1-t0,duration:t1-t0,ease:'none',immediateRender:t0===0},t0)};
+const azar=(i,j=0)=>{const x=Math.sin(i*127.1+j*311.7+7.3)*43758.5453;return x-Math.floor(x)};
+/** lienzo(padre,w,h,{x,y,z}): canvas centrado; devuelve [ctx, elemento]. Se dibuja dentro de vivo() */
+const lienzo=(p,w,h,o={})=>{const g=grupo(p,o),c=E(`<canvas width="${w}" height="${h}" style="position:absolute;left:${-w/2}px;top:${-h/2}px;width:${w}px;height:${h}px"></canvas>`,g);return[c.getContext('2d'),c,g]};
+/** lluvia(e,{n:150,z,fuerza:.5}) : cae mientras dura el plano */
+const lluvia=(e,o={})=>{const W=1500,H=2300,[x]=lienzo(e,W,H,{z:o.z??40});vivo(e.t0,e.t1+.34,t=>{x.clearRect(0,0,W,H);x.lineCap='round';for(let i=0;i<(o.n||150);i++){const v=1700+1300*azar(i,1),l=34+60*azar(i,2),y=((azar(i,3)*(H+200)+v*t)%(H+200))-100,px=(azar(i,4)*(W+300)-.12*y+W)%W;x.strokeStyle=`rgba(205,225,245,${(o.fuerza||.5)*(.25+.6*azar(i,5))})`;x.lineWidth=1.2+1.8*azar(i,6);x.beginPath();x.moveTo(px,y);x.lineTo(px-l*.12,y+l);x.stroke()}})};
+/** niebla(e,{color:'170,195,225',y:300,n:7,a:.22}) : jirones que pasan despacio */
+const niebla=(e,o={})=>{for(let i=0;i<(o.n||7);i++){const w=700+700*azar(i,1),h=170+200*azar(i,2),g=grupo(e,{y:(o.y??300)+(azar(i,3)-.5)*420,z:o.z??-40});E(`<div style="position:absolute;left:${-w/2}px;top:${-h/2}px;width:${w}px;height:${h}px;background:radial-gradient(closest-side,rgba(${o.color||'170,195,225'},${o.a||.22}),rgba(${o.color||'170,195,225'},0))"></div>`,g);const a=(azar(i,4)-.5)*1500,d=(i%2?1:-1)*(120+160*azar(i,5));tl.fromTo(g,{x:a},{x:a+d*(e.t1-e.t0)/2.5,duration:e.t1-e.t0+.34,ease:'none'},e.t0)}};
+/** tela(p,'alias',{x,y,z,alto,vuelo:26}): objeto de tela que ondea: quieto arriba, más movimiento abajo. Devuelve el grupo para moverlo */
+const tela=(p,a,o={})=>{const f=IMG[a];if(!f)throw Error(`la tela «${a}» no está en «objetos»`);const e=_e,s=(o.alto||900)/f.oh,m=90,W=Math.round(f.w*s+2*m),H=Math.round(f.h*s),[x,c,g]=lienzo(p,W,H,o),im=new Image();im.src=(f.en&&f.en[INFO.planos.at(-1).fondo])||f.src;const P=4;
+ const pinta=t=>{if(!im.complete||!im.naturalWidth)return;x.clearRect(0,0,W,H);const k=im.naturalHeight/H;for(let y=0;y<H;y+=P){const u=Math.max(0,(y/H-.3)/.7),A=(o.vuelo||26)*u*u,d=A*Math.sin(y*.011-t*3.1)+A*.45*Math.sin(y*.024-t*4.7+1),an=(W-2*m)*(1+.035*u*Math.sin(t*2.3+y*.008));x.drawImage(im,0,y*k,im.naturalWidth,P*k+1,m+d-(an-(W-2*m))/2,y,an,P+1)}};
+ im.onload=()=>pinta(c._t||0);vivo(e.t0,e.t1+.34,t=>{c._t=t;pinta(t)});return g};
+/** titila(e,x,y,r,'255,190,90'): luz que parpadea un poco (lámpara, farol), en coordenadas del escenario */
+const titila=(e,x,y,r,col='255,190,90',a=.35)=>{const g=grupo(e,{x,y,z:-200}),d=E(`<div style="position:absolute;left:${-r}px;top:${-r}px;width:${2*r}px;height:${2*r}px;background:radial-gradient(closest-side,rgba(${col},${a}),rgba(${col},0));mix-blend-mode:screen"></div>`,g);vivo(e.t0,e.t1+.34,t=>{d.style.opacity=(.62+.2*Math.sin(t*9.7)+.13*Math.sin(t*23.1+1)-(Math.sin(t*2.9)>.94?.5:0)).toFixed(3)})};
 /** titulo(e,'TEXTO <em>AMARILLO</em>',{cuando,y:205,tam:200}): letra grande; 4 como mucho por Short */
 const titulo=(e,h,o={})=>{const max=Math.max(...h.split(/<br>/).map(x=>x.replace(/<[^>]+>/g,'').length)),tam=Math.min(o.tam||200,Math.floor(2150/max));INFO.titulos++;
  const d=E(`<div class="T" data-r="titulo" style="top:${o.y??205}px;font-size:${tam}px">${h}</div>`,e),t=o.cuando===undefined?e.t0+.15:T(o.cuando);
