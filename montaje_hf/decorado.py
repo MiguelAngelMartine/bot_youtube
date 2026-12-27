@@ -1,13 +1,14 @@
 """DECORADOS PROPIOS (a prueba, versión D del 27-dic-2026): una foto vertical pensada para UN plano, con su hueco para la persona y el texto, una sola luz
 y, si hace falta, el objeto ya dentro. Gratis con Gemini en Vertex. Sitios genéricos, sin personas ni textos. Se guarda en Imagenes/Decorados/<alias>.png
-  python montaje_hf/decorado.py <alias> "<escena en inglés>" """
+  python montaje_hf/decorado.py <alias> "<escena en inglés>" [alias de base]"""
 import base64,io,sys,time
 from pathlib import Path
 RAIZ=Path(__file__).resolve().parent.parent;DIR=RAIZ/"Imagenes/Decorados"
 FORMA=("Vertical 9:16 cinematic editorial PHOTOGRAPH, photorealistic, shot on a full-frame camera with a 35mm lens at eye level, everything in crisp focus from front to back, natural materials, "
        "one single coherent light source, rich but believable colours. Absolutely no people, no faces, no text, no letters, no numbers, no logos, no flags, no coats of arms. Not an illustration, not a 3D render. Scene: ")
-MODELOS=("gemini-3-pro-image-preview","gemini-3-pro-image","gemini-2.5-flash-image")
-def genera(alias,desc,intentos=6):
+MODELOS=("gemini-3-pro-image","gemini-2.5-flash-image")
+def genera(alias,desc,base=None,intentos=6):
+    """base: alias de otro decorado que se retoca (la misma sala con la puerta abierta, por ejemplo)"""
     import requests
     from PIL import Image
     sal=DIR/f"{alias}.png"
@@ -18,10 +19,10 @@ def genera(alias,desc,intentos=6):
         m=M[0];ic={"aspectRatio":"9:16"}
         if "3-pro" in m:ic["imageSize"]="2K"
         r=requests.post(f"https://aiplatform.googleapis.com/v1/projects/{kv['VERTEX_PROYECTO'].strip()}/locations/global/publishers/google/models/{m}:generateContent",params={"key":kv["VERTEX_API_KEY"].strip()},timeout=300,
-          json={"contents":[{"role":"user","parts":[{"text":FORMA+desc}]}],"generationConfig":{"responseModalities":["IMAGE","TEXT"],"imageConfig":ic}})
+          json={"contents":[{"role":"user","parts":([{"inlineData":{"mimeType":"image/png","data":base64.b64encode((DIR/f"{base}.png").read_bytes()).decode()}}] if base else [])+[{"text":("Edit this photograph. Keep the room, camera, framing and light exactly the same. Change only this: " if base else FORMA)+desc}]}],"generationConfig":{"responseModalities":["IMAGE","TEXT"],"imageConfig":ic}})
         if r.status_code in(400,403,404) and len(M)>1:print(alias,m,"no disponible",r.status_code,flush=True);M.pop(0);continue
         if not r.ok:print(alias,m,"HTTP",r.status_code,flush=True);time.sleep(60);continue
         for c in r.json().get("candidates",[]):
             for q in c.get("content",{}).get("parts",[]):
                 if "inlineData" in q:DIR.mkdir(exist_ok=True);im=Image.open(io.BytesIO(base64.b64decode(q["inlineData"]["data"]))).convert("RGB");im.save(sal);print(alias,m,im.size,flush=True);return sal
-if __name__=="__main__":genera(*sys.argv[1:3])
+if __name__=="__main__":genera(*sys.argv[1:4])
