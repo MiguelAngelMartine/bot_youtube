@@ -561,7 +561,7 @@ y no se usa hasta nueva orden del usuario.**
     `Imagenes/Presentador`; el anterior, dibujado, queda en `Imagenes/Presentador/_antiguas/` sin usarse.
   - **Estilo visual de los Shorts de política = el de Grada 47** (16-dic-2026, el usuario: «quiero que se parezca más a G47,
     que tiene más calidad»): fondos por tramos (`fondos_tramos`, 4-6 tramos con el sitio del que se habla en cada momento,
-    solo fondos que existan en `Imagenes/Fondos`), 3-5 golpes repartidos por todo el Short, escena «cifra» cuando el material
+    solo fondos que existan en `Imagenes/Fondos`), 2-4 golpes repartidos por todo el Short, escena «cifra» cuando el material
     trae un número llamativo, portada «cartel» con la cara del protagonista (`portada_quien`, letra Bangers), letreros de los
     fondos difuminados (`EH_VELO`, puesto por `jornada.py`) y `nota` en la descripción cuando haga falta. Lo pide `jornada.py`
     al guionista (Opus) en cada Short.
