@@ -20,6 +20,10 @@ idea que la une y pregúntate en cada frase: ¿qué imagen la hace entender sin 
    0,4-1,4 s, después quieto. Nada de parpadeos, giros rápidos ni textos por todas partes. 4 títulos como mucho; muchos planos no
    llevan ninguno: el subtítulo ya está.
 
+6. **El sonido también cuenta.** Di el carácter de la música una vez, arriba del todo: `musica('ironica')`, `'tensa'`, `'sobria'` (víctimas, corrección, temas serios) o
+   `'epica'`. Y que cada objeto suene a lo que es: `son('burbujas', t)` si se llena un frasco, `'libro'` si se cierra, `'puerta'`, `'monedas'`, `'aplauso'`,
+   `'campanas'`, `'reloj'`, `'silbato'`, `'grua'`… (lista en motor.js). Uno por plano como mucho, y volumen .3-.5: la voz manda.
+
 ## Verdad y límites (obligatorio)
 - Solo cifras, cargos, fechas y hechos que estén en el JSON del Short (`voz`, `contexto`, `nota`, `escenas_dato`) o en el dossier del día. No inventes nada en
   un documento, ni fechas ni nombres. Los documentos dibujados llevan «Recreación» en `pie`, con la fuente.

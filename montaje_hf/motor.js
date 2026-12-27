@@ -13,6 +13,10 @@ const _idx=(frase,ini)=>{const w=frase.split(/\s+/).map(_n).filter(Boolean);for(
 const T=(frase,fin=0)=>{if(typeof frase==='number')return frase;const r=_idx(frase,_desde);if(!r)throw Error(`no se dice «${frase}» desde el plano ${INFO.planos.length}`);return fin?PAL[r[1]][2]:PAL[r[0]][1]};
 /** son(nombre,t,volumen,tono): efecto de canal/sfx (pocos: solo donde algo cae, se marca o se abre) */
 const son=(n,t,g=.35,pit=0)=>INFO.sonidos.push([n,+t.toFixed(3),g,pit]);
+/** musica('ironica'|'tensa'|'sobria'|'epica'): el carácter de la música; se dice una vez, al principio de planos.js */
+const musica=t=>{INFO.musica=t};
+/** efectos propios, además de los de canal/sfx: son('burbujas',t), son('aplauso',t), son('campanas',t), son('libro',t), son('puerta',t), son('monedas',t),
+    son('reloj',t), son('timbal',t), son('tension',t), son('silbato',t), son('grua',t). Elige el que hace de verdad el objeto que se ve */
 const _cola=[];
 /** plano(desde, opciones, dibuja): el plano empieza cuando la voz dice «desde» (0,3 s antes) y dura hasta el siguiente.
     opciones: fondo (alias de imagenes.json), velo 0-1 (oscurece), zoom [z0,z1] (acercamiento lento), giro [g0,g1] grados */

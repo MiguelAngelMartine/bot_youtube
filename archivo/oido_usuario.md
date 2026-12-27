@@ -14,3 +14,10 @@ cual y su arreglo. Son ejemplos reales; valen más que cualquier regla.
 | «¿Puede acabar el Barça en Segunda?» | entona mal las preguntas sueltas | «Sabat le pregunta si el Barça puede acabar en Segunda» |
 | «que, tengo César» (coma ante el nombre final) | la coma ante un vocativo final parte la frase | «que tengo César» |
 | «temperatura» y «día» a final de frase, seguidas de otra corta | la voz cae en seco en cada punto | se unen con un nexo («y que…», «aunque…») |
+
+## Pruebas a ciegas (lo que elige el usuario frente a lo que dice el medidor)
+
+- 27-dic-2026, Short de Matute: eligió la voz del guion corregido (sin coma en «la fórmula para frenar», «Pues mira Matute, qué valiente eres»,
+  «Y el ingrediente es la rabia» en vez de «Y lleva rabia») frente a la antigua. El medidor daba mejor nota a la ANTIGUA (2,5 frente a 6): marcaba en la
+  nueva «Porque a los que temen el futuro» como atropellado y al usuario no le molestó. El medidor sirve para elegir entre tomas del MISMO guion, no
+  para comparar guiones: ahí manda el oído del usuario.

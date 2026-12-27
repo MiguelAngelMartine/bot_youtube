@@ -123,7 +123,7 @@ _acaba();</script></body></html>''',encoding="utf-8");return cfg["fin"]
         return list(dict.fromkeys(fallos)),I
     def dirige(s,vueltas=2):
         """Opus 5.6 escribe planos.js e imagenes.json, mira la hoja y corrige; el programa tiene la última palabra."""
-        rel=s.w.relative_to(RAIZ);extra=""
+        rel=s.w.relative_to(RAIZ);extra=os.environ.get("HF_NOTA","")   # encargo puntual para el director
         for v in range(vueltas):
             pr=(f"Eres el DIRECTOR de vídeo del canal {'Grada 47 (fútbol)' if s.fut else 'El Hoyformativo (política)'}. Lee entera montaje_hf/GUIA_DIRECTOR.md y síguela. Dirige el Short dia/{s.fecha}/shorts/short_{s.n}.json: "
                 f"su material (tiempos de la voz, figuras y fondos que hay) está en {rel}/material.md. Escribe {rel}/imagenes.json y {rel}/planos.js. Después ejecuta «.venv/bin/python montaje_hf/hf.py prueba {s.fecha} {s.n}», MIRA {rel}/hoja.jpg con Read "
@@ -158,6 +158,11 @@ if __name__=="__main__":
         if q:raise SystemExit("el director no lo ha dejado bien: "+"; ".join(q)[:600])
         S.genera()
     elif o=="genera":S.genera()
+    elif o=="sonido":   # solo el sonido, sobre el vídeo ya hecho: deja hf_N/con_sonido.mp4 (no toca el Short)
+        q,I=S.prueba();sys.path.insert(0,str(AQUI));import sonido
+        if q:raise SystemExit("; ".join(q))
+        fin=S.pagina();sonido.mezcla(S.w/"voz.wav",I,fin,S.w/"mix.wav",f+n)
+        subprocess.run([FF,"-y","-loglevel","error","-i",str(S.sh/f"short_{n}.mp4"),"-i",str(S.w/"mix.wav"),"-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","256k","-shortest","-movflags","+faststart",str(S.w/"con_sonido.mp4")],check=True);print("hecho",S.w/"con_sonido.mp4",I.get("musica"),len(I["sonidos"]),"efectos")
     elif o=="prueba":
         q,I=S.prueba(sys.argv[4] if len(sys.argv)>4 else "auto")
         if I and I.get("planos"):print("PLANOS:"," | ".join(f"{p['n']} «{p['desde']}» {p['t0']}-{p['t1']}" for p in I["planos"]))

@@ -436,7 +436,7 @@ def subir_shorts(dia_txt, solo=None):
                  ([cita, ""] if (S.get("cita") or "").strip() else []) + \
                  [S["contexto"].strip(), ""] + \
                  ([S["nota"].strip(), ""] if (S.get("nota") or "").strip() else []) + \
-                 ([] if CANAL else ["Más información en el vídeo de hoy" + (f": {largo['url']}" if largo.get("url") else ".")]) + [
+                 ([] if CANAL or (dia / "LARGO_DESCARTADO.txt").exists() else ["Más información en el vídeo de hoy" + (f": {largo['url']}" if largo.get("url") else ".")]) + [
                   (re.sub(r"\s*Te leo en comentarios\.?\s*$", "", S['pregunta'].strip()) + " Te leo en comentarios."
                    if (S.get("pregunta") or "").strip()   # 4-dic-2026: la
                    else "¿Qué opinas? Te leo en comentarios."),                         # pregunta ya no se lee: va aquí
