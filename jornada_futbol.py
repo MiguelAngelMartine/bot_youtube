@@ -106,6 +106,9 @@ def html_unescape(s):
     return html.unescape(s)
 
 
+OPUS = "claude-opus-5-6"          # 27-dic-2026: Opus 5.6 al mando en los dos canales (jornada.OPUS)
+
+
 class JornadaFutbol:
     def __init__(self, fecha, num=1):
         self.fecha = fecha
@@ -142,7 +145,7 @@ class JornadaFutbol:
                   f".claude/agents/redactor-futbol.md (formato del canal). "
                   f"Fecha {self.fecha}; carpeta dia/{self.f}/. {encargo} Responde en una línea.")
         try:
-            r = subprocess.run(["claude", "-p", prompt, "--model", "opus", "--permission-mode", "auto"], cwd=RAIZ,
+            r = subprocess.run(["claude", "-p", prompt, "--model", OPUS, "--permission-mode", "auto"], cwd=RAIZ,
                                capture_output=True, text=True, timeout=CLAUDE_MIN)
             if r.stdout.strip():
                 self.parte(f"  {r.stdout.strip().splitlines()[-1][:220]}")
@@ -654,11 +657,16 @@ class JornadaFutbol:
             # 14-dic-2026 (el usuario: «el control de calidad debería detectarlo, ya que tarda tanto en montar»): control
             # previo en segundos (escenas que se caerán, personajes sin hueco, frases que la voz leerá atropelladas)
             self.py("previo.py", self.f, n, "--telegram", log="shorts.log", env=ENV_MONTAJE, timeout=600)
-            if self.py("presentador.py", self.f, n, log="shorts.log", env=ENV_MONTAJE, timeout=2400) != 0 or not mp4.exists():
+            # 27-dic-2026: el estándar nuevo (Opus 5.6 dirige, HyperFrames monta); si no puede, el montaje de antes
+            nuevo = self.py("montaje_hf/hf.py", "monta", self.f, n, log="shorts.log", env=ENV_MONTAJE, timeout=9000) == 0 and mp4.exists()
+            self.parte(f"short_{n}: " + ("montaje nuevo dirigido por Opus 5.6" if nuevo else
+                                         "AVISO, el montaje nuevo no ha salido (shorts.log); se hace con el de antes"))
+            if not nuevo and (self.py("presentador.py", self.f, n, log="shorts.log", env=ENV_MONTAJE, timeout=2400) != 0
+                              or not mp4.exists()):
                 self.parte(f"short_{n}: FALLO al montar (mira shorts.log)")
                 continue
             # 3-dic-2026 (el usuario, para TikTok): el primer segundo, la portada de calidad, tipo miniatura
-            if self.py("portada_short.py", self.f, n, log="shorts.log", env=ENV_MONTAJE, timeout=600) != 0:
+            if not nuevo and self.py("portada_short.py", self.f, n, log="shorts.log", env=ENV_MONTAJE, timeout=600) != 0:
                 self.parte(f"short_{n}: AVISO, sin portada al principio (mira shorts.log)")
             ok, nota = self.revisa(n, mp4)
             self.parte(f"short_{n}: montado; revisión: {nota}")

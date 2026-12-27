@@ -22,3 +22,5 @@ canal/biblioteca_vinetas/pendientes/
 cache/x_cuentas.db
 modelos/
 _importar/
+montaje_hf/node_modules
+dia/*/shorts/hf_*/

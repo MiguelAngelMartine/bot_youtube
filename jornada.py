@@ -28,6 +28,9 @@ PY = str(RAIZ / ".venv" / "bin" / "python")
 CLAUDE_MIN = 30 * 60                                   # tope de un puesto hecho por Claude (respaldo)
 
 
+OPUS = "claude-opus-5-6"          # 27-dic-2026 (el usuario: «que Opus 5.6 tome el mando en los vídeos de los dos canales»)
+
+
 class Jornada:
     def __init__(self, fecha):
         self.f = fecha
@@ -52,6 +55,7 @@ class Jornada:
 
     def claude(self, puesto, encargo, salida, modelo="sonnet", motivo="Gemini no responde"):
         """Respaldo: el agente de Claude de siempre, solo para este puesto."""
+        modelo = OPUS if modelo == "opus" else modelo
         self.parte(f"{puesto}: {motivo}, lo hace Claude")
         guia = " y .claude/agents/guionista.md (oficio del guionista, manda en estilo)" if puesto == "redactor" else ""
         prompt = (f"Eres el agente «{puesto}» de El Hoyformativo: lee y sigue .claude/agents/{puesto}.md{guia}. Fecha {self.f}. "
@@ -994,12 +998,19 @@ class Jornada:
             S_ = _json.loads(j.read_text(encoding="utf-8"))
             GS.avisa(self.f, S_, S_.get("titulo", j.stem))
         # 3) RENDER de cada Short con el motor de ambiente.
-        hechos = []
+        hechos, clasicos = [], []
         for j in jsons:
             k = j.stem.split("_")[1]
             # 15-dic-2026 (como en Grada 47): control previo en segundos antes del render, con aviso por Telegram
             self.py("previo.py", self.f, k, "--telegram", log="shorts.log", timeout=600)
+            # 27-dic-2026: el estándar nuevo (Opus 5.6 dirige, HyperFrames monta); si no puede, el montaje de antes
+            if self.py("montaje_hf/hf.py", "monta", self.f, k, log="shorts.log", timeout=9000) == 0 and (carpeta / f"short_{k}.mp4").exists():
+                self.parte(f"short_{k}: montaje nuevo dirigido por Opus 5.6")
+                hechos.append(k)
+                continue
+            self.parte(f"short_{k}: AVISO, el montaje nuevo no ha salido (shorts.log); se hace con el de antes")
             if self.py("presentador.py", self.f, k, log="shorts.log", timeout=1800) == 0 and (carpeta / f"short_{k}.mp4").exists():
+                clasicos.append(k)
                 hechos.append(k)
         if hechos:
             import shorts_dia
@@ -1009,7 +1020,7 @@ class Jornada:
             # 27-nov-2026 (el usuario): se suben DESPUÉS del largo (en publicacion), con su enlace y en franjas posteriores
             # 29-nov-2026 (el usuario: «a los shorts no le pongas miniatura, no funciona»): sin portada ni miniatura
             # 3-dic-2026 (el usuario, para TikTok): el PRIMER SEGUNDO del vídeo es una portada de calidad, tipo miniatura
-            for k in hechos:
+            for k in clasicos:                        # el montaje nuevo ya abre con su título
                 self.py("portada_short.py", self.f, k, log="shorts.log", timeout=600)
             self.parte(f"{len(hechos)} Shorts listos; se suben después del vídeo largo")
         else:

@@ -16,7 +16,7 @@ RAIZ = Path(__file__).parent
 
 # controles (módulos) que tienen que usar las DOS jornadas
 CONTROLES = ["prechequeo", "shorts_guion", "prevuelo_voz", "ganchos_short", "estandar_oro", "coletillas", "gem",
-             "presentador", "erratas"]
+             "presentador", "erratas", "montaje_hf"]
 # marcas de normas que tienen que estar en los DOS guionistas
 NORMAS_GUION = ["HILO CONDUCTOR", "ARRANQUE", "ESTÁNDAR DE ORO", "partitura", "telegrama", "citas_de_contexto",
                 "Conversación cara a cara", "golpes", "escenas_dato", "fondos_tramos", "fondos_citas", "menciones",

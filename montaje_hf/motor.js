@@ -1,0 +1,93 @@
+/* MOTOR DE PLANOS (27-dic-2026, estándar visual: NORMAS §6). El director escribe planos.js con plano(...) y estas piezas.
+   Lienzo 1080x1920. Dentro de un plano hay dos sitios donde poner cosas:
+   - e.c : el escenario 3D (origen en el centro de la pantalla, x a la derecha, y hacia abajo, z hacia la cámara; 1400 px de foco)
+   - e   : la pantalla (textos fijos; x 0-1080, y 0-1920)
+   PAL = palabras de la voz [texto, inicio, fin, siguiente]; IMG = imágenes preparadas; CFG = canal y rótulo. */
+const tl=gsap.timeline({paused:true}),pelis=document.getElementById('pelis');
+const FIN=CFG.fin,INFO={planos:[],titulos:0,golpes:0,citas:[],sonidos:[],figuras:[],calma:[],errores:[]};window.__info=INFO;
+const E=(h,p)=>{const d=document.createElement('div');d.innerHTML=h.trim();const x=d.firstChild;p&&p.append(x);return x};
+const _n=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\p{L}\p{N}]+/gu,'');
+const _P=PAL.map(p=>_n(p[0]));let _desde=0,_e=null;
+const _idx=(frase,ini)=>{const w=frase.split(/\s+/).map(_n).filter(Boolean);for(let i=ini;i<=_P.length-w.length;i++)if(w.every((x,k)=>_P[i+k]===x))return[i,i+w.length-1];return null};
+/** T('palabras tal cual se dicen'): segundo en que empieza esa frase (desde el plano actual). T(x,1): en que acaba. */
+const T=(frase,fin=0)=>{if(typeof frase==='number')return frase;const r=_idx(frase,_desde);if(!r)throw Error(`no se dice «${frase}» desde el plano ${INFO.planos.length}`);return fin?PAL[r[1]][2]:PAL[r[0]][1]};
+/** son(nombre,t,volumen,tono): efecto de canal/sfx (pocos: solo donde algo cae, se marca o se abre) */
+const son=(n,t,g=.35,pit=0)=>INFO.sonidos.push([n,+t.toFixed(3),g,pit]);
+const _cola=[];
+/** plano(desde, opciones, dibuja): el plano empieza cuando la voz dice «desde» (0,3 s antes) y dura hasta el siguiente.
+    opciones: fondo (alias de imagenes.json), velo 0-1 (oscurece), zoom [z0,z1] (acercamiento lento), giro [g0,g1] grados */
+const plano=(desde,o,fn)=>_cola.push([desde,o||{},fn]);
+function _monta(){
+ const ini=[];let k=0;_cola.forEach(([d],i)=>{const r=i===0?[0,0]:_idx(d,k);if(!r)throw Error(`plano ${i+1}: no se dice «${d}» después del plano anterior`);k=r[0]+(i?1:0);ini.push([i===0?0:Math.max(PAL[r[0]][1]-.3,PAL[Math.max(0,r[0]-1)][2]-.05),r[0]])});
+ _cola.forEach(([d,o,fn],i)=>{const t0=ini[i][0],t1=i+1<ini.length?ini[i+1][0]:FIN;_desde=ini[i][1];
+  const e=E(`<div class="esc" id="p${i+1}"><div class="cam"></div><div class="vin"></div></div>`,pelis);e.c=e.firstChild;e.t0=t0;e.t1=t1;_e=e;
+  if(o.fondo){if(!IMG[o.fondo])throw Error(`plano ${i+1}: el fondo «${o.fondo}» no está en imagenes.json`);
+   [[0,1,-300],[-1,-1,-301],[1,-1,-301]].forEach(([l,s,z])=>E(`<div class="bg" style="background-image:url(${IMG[o.fondo].src});left:${-800+l*1598}px;transform:translateZ(${z}px) scaleX(${s})"></div>`,e.c));
+   E(`<div class="velo" style="background:rgba(5,7,18,${o.velo??.25})"></div>`,e.c)}
+  if(t0>0)tl.set(e,{visibility:'visible'},t0).fromTo(e,{opacity:0},{opacity:1,duration:.3,ease:'none'},t0);else gsap.set(e,{visibility:'visible'});
+  if(t1<FIN)tl.set(e,{visibility:'hidden'},t1+.34);
+  const z=o.zoom||[0,70],g=o.giro||[0,0];tl.fromTo(e.c,{z:z[0],rotationY:g[0]},{z:z[1],rotationY:g[1],duration:t1-t0+.34,ease:'none',immediateRender:t0===0},t0);
+  INFO.planos.push({n:i+1,desde:d,t0:+t0.toFixed(2),t1:+t1.toFixed(2),fondo:o.fondo||''});
+  fn(e,T)});}
+/** grupo(e,{x,y,z,rx,ry,rz,s}): caja vacía en el escenario 3D para meter piezas y moverlas juntas (con tl) */
+const grupo=(e,o={})=>{const g=E('<div class="g"></div>',e.c||e);gsap.set(g,{x:o.x||0,y:o.y||0,z:o.z||0,rotationX:o.rx||0,rotationY:o.ry||0,rotationZ:o.rz||0,scale:o.s||1});return g};
+/** persona(e,alias,{lugar:'centro'|'izq'|'der', escala:1, y:0, z}): figura de medio cuerpo; todas salen con la cabeza del mismo tamaño */
+const persona=(e,a,o={})=>{const f=IMG[a];if(!f)throw Error(`la figura «${a}» no está en imagenes.json`);const s=(o.escala||1)*f.k,w=f.w*s,h=f.h*s,x=(o.x??({izq:-215,der:235,centro:0}[o.lugar||'centro']));
+ const y=Math.max((o.y??-(({centro:300,izq:330,der:330})[o.lugar||'centro'])),1010-h);INFO.figuras.push([INFO.planos.length,a,f.persona]);
+ return E(`<img class="fig" src="${f.src}" alt="" data-figura="${f.persona}" style="width:${w}px;left:${x-f.cx*s}px;top:${y}px;transform:translateZ(${o.z||0}px)">`,(e.c||e))};
+/** titulo(e,'TEXTO <em>AMARILLO</em>',{cuando,y:205,tam:200}): letra grande; 4 como mucho por Short */
+const titulo=(e,h,o={})=>{const max=Math.max(...h.split(/<br>/).map(x=>x.replace(/<[^>]+>/g,'').length)),tam=Math.min(o.tam||200,Math.floor(2150/max));INFO.titulos++;
+ const d=E(`<div class="T" data-r="titulo" style="top:${o.y??205}px;font-size:${tam}px">${h}</div>`,e),t=o.cuando===undefined?e.t0+.15:T(o.cuando);
+ if(e.t0===0&&o.cuando===undefined)return d;tl.fromTo(d,{scale:.86,opacity:0},{scale:1,opacity:1,duration:.4,ease:'power2.out'},t);return d};
+/** rotulo(e,'Según el club',{y,cuando,rojo}): pastilla pequeña que dice de quién es la versión o la fuente */
+const rotulo=(e,h,o={})=>{const d=E(`<div class="pas ${o.rojo?'roj':''}" data-r="rotulo" style="left:540px;top:${o.y??430}px;font-size:${Math.min(o.rojo?42:32,Math.floor((o.rojo?1650:1750)/h.length))}px">${h}</div>`,e);gsap.set(d,{xPercent:-50});
+ const t=o.cuando===undefined?e.t0+.3:T(o.cuando);tl.fromTo(d,{opacity:0,y:24},{opacity:1,y:0,duration:.25,ease:'power2.out'},t);return d};
+/** sello(padre,'SIN SENTENCIA',{x,y,cuando,tam,giro}): sello rojo. padre = e (pantalla) o un papel/grupo (3D, origen en su centro) */
+const sello=(p,h,o={})=>{const d=E(`<div class="sello" data-r="sello" style="left:${o.x??(p===_e?540:0)}px;top:${o.y??(p===_e?1130:270)}px;font-size:${o.tam||104}px">${h}</div>`,p);gsap.set(d,{xPercent:-50,yPercent:-50,rotation:o.giro??-6,z:30});
+ const t=o.cuando===undefined?_e.t0+1:T(o.cuando);tl.fromTo(d,{scale:1.6,opacity:0},{scale:1,opacity:1,duration:.28,ease:'power2.in'},t-.2);son('impact-medium-hard',t,.4);return d};
+/** cita(e,'texto literal tal cual está en la voz, sin comillas',{nombre,cargo,fuente}): globo con la palabra que suena en amarillo. Va con persona(...) de quien la dice */
+const cita=(e,texto,o)=>{const r=_idx(texto,_desde);if(!r)throw Error(`la cita «${texto.slice(0,50)}…» no está tal cual en la voz`);const L=texto.length,tam=L<70?70:L<120?58:L<190?47:40;
+ const c=E(`<div class="cita" data-r="cita"><div class="q" style="font-size:${tam}px"></div><div class="n">${o.nombre.toUpperCase()}<small>${[o.cargo,o.fuente].filter(Boolean).join(' · ')}</small></div></div>`,e),q=c.firstChild;gsap.set(c,{left:70,top:o.y??190});
+ PAL.slice(r[0],r[1]+1).forEach((p,k,A)=>{const w=(k===0&&!p[0].startsWith('«')?'«':'')+p[0]+(k===A.length-1&&!p[0].includes('»')?'»':'');const s=E(`<span>${w}</span>`,q);q.append(' ');tl.set(s,{color:'#14141c',backgroundColor:'#ffcd17'},p[1]);tl.set(s,{backgroundColor:'rgba(255,205,23,0)'},Math.min(p[3],e.t1+.3))});
+ INFO.citas.push({texto,nombre:o.nombre,i:r[0],j:r[1]});INFO.calma.push([+(PAL[r[0]][1]-.3).toFixed(2),+(PAL[r[1]][2]+.2).toFixed(2)]);return c};
+/** movil(padre,{titulo,sub,cuerpo}): móvil 3D de 530x1060. cuerpo = HTML dentro de la pantalla (496x1026) */
+const movil=(p,o={})=>{const m=E('<div class="mov"></div>',p.c||p);for(let z=0;z<=32;z+=4)E(`<div class="capa ${z==32?'f':(z==8||z==24)?'c':''}" style="transform:translateZ(${z}px)"></div>`,m);
+ m.pt=E(`<div class="pant" style="${o.color?`background:${o.color}`:''}"><div class="is"></div><h1 style="font-size:${Math.min(64,Math.floor(820/((o.titulo||'').length||1)))}px">${o.titulo||''}</h1><p>${o.sub||''}</p>${o.cuerpo||''}</div>`,m);return m};
+/** papel(e,{cabecera,lineas:[{e:'CONTRA',v:'FC BARCELONA',tam:74,rojo:1,marca:'palabra'}],pie,giro}) : documento que sube a la pantalla. «Recreación» siempre en el pie */
+const papel=(e,o)=>{const g=grupo(e);let y=200,h='';const M=[];(o.lineas||[]).forEach((l,k)=>{if(l.e){h+=`<div class="e" style="top:${y}px;font-size:${Math.min(32,Math.floor(1250/l.e.length))}px">${l.e}</div>`;y+=42}
+  const tam=Math.min(l.tam||66,Math.floor(1240/Math.max(1,l.v.length)));h+=`<div class="v" style="top:${y}px;font-size:${tam}px;${l.rojo?'color:#d3142f':''}">${l.v}</div>`;if(l.marca)M.push([y-7,tam+16,Math.min(790,l.v.length*tam*.6+50),l.marca]);y+=tam+44});
+ const p=E(`<div class="pap" data-r="papel"><h2 style="font-size:${Math.min(66,Math.floor(1240/o.cabecera.length))}px">${o.cabecera}</h2>${h}${M.map(m=>`<div class="mk2" style="position:absolute;left:34px;top:${m[0]}px;width:${m[2]}px;height:${m[1]}px;border:8px solid #d3142f;border-radius:14px"></div>`).join('')}<div class="pie" style="font-size:${Math.min(25,Math.floor(1250/o.pie.length))}px">${o.pie}</div></div>`,g);
+ p.querySelectorAll('.mk2').forEach((x,k)=>tl.fromTo(x,{opacity:0},{opacity:1,duration:.35},T(M[k][3])));
+ tl.fromTo(g,{y:1500,rotationX:30,rotationZ:4},{y:-20,rotationX:6,rotationZ:o.giro??-2,duration:.8,ease:'power2.out'},e.t0);son('whoosh-medium-soft',e.t0,.3);p.finY=y-600;return p};
+/** cifra(e,'9.000.000 €',{y:0,color,tam,cuenta,tachada:'palabra'}): número en relieve 3D; cuenta:1 sube desde 0; tachada: raya roja al decir esa palabra */
+const cifra=(e,txt,o={})=>{const g=grupo(e,{y:o.y??-150}),tam=Math.min(o.tam||300,Math.floor(1950/txt.length)),c=o.color||'#ffcd3c';for(let z=0;z<7;z++)E(`<div class="nm" ${z==6?'data-r="cifra"':''} style="position:absolute;left:-700px;width:1400px;top:${-tam/2}px;text-align:center;font:400 ${tam}px/1 Bangers;color:${z==6?c:'#4a4a5c'};transform:translateZ(${z*7}px)"><span>${txt}</span></div>`,g);
+ if(o.cuenta){const v=parseFloat(txt.replace(/[^\d,]/g,'').replace(',','.')),dec=(txt.match(/,(\d+)/)||['',''])[1].length,ns=g.querySelectorAll('.nm span'),q={v:0};tl.to(q,{v,duration:1.1,ease:'power2.out',onUpdate(){const s=q.v.toFixed(dec).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');ns.forEach(x=>x.textContent=txt.replace(/[\d.,]*\d/,s))}},typeof o.cuenta==='string'?T(o.cuenta):e.t0+.2)}
+ if(o.tachada){const w=Math.min(1000,txt.length*tam*.46+80),r=E(`<div style="position:absolute;left:${-w/2}px;top:-14px;width:${w}px;height:28px;border-radius:14px;background:#e01834;transform-origin:0 50%"></div>`,g);gsap.set(r,{z:52,rotation:-4});tl.fromTo(r,{scaleX:0},{scaleX:1,duration:.4,ease:'power1.inOut'},T(o.tachada));son('writing-marker-draw',T(o.tachada),.3)}return g};
+/** caja(padre,w,h,d,{frente,tapa,lado}): caja 3D; frente/tapa/lado = CSS de fondo o HTML en frenteHTML. Para construir objetos propios */
+const caja=(p,w,h,d,o={})=>{const g=E('<div class="g"></div>',p.c||p),f=(W,H,t,bg,html='')=>E(`<div style="position:absolute;left:${-W/2}px;top:${-H/2}px;width:${W}px;height:${H}px;transform:${t};background:${bg};overflow:hidden">${html}</div>`,g);
+ const l=o.lado||'#666',ta=o.tapa||'#999';f(w,d,`translateY(${h/2}px) rotateX(90deg)`,l);f(d,h,`translateX(${-w/2}px) rotateY(90deg)`,l);f(d,h,`translateX(${w/2}px) rotateY(90deg)`,l);f(w,d,`translateY(${-h/2}px) rotateX(90deg)`,ta);f(w,h,`translateZ(${d/2}px)`,o.frente||'#bbb',o.frenteHTML||'');return g};
+/** cae(objeto,t,{desde:-1700}): deja caer una pieza en su sitio en 0,34 s */
+const cae=(x,t,o={})=>{tl.fromTo(x,{y:o.desde??-1700},{y:0,duration:.34,ease:'power2.in'},t-.34);if(o.son!==0)son('pop-medium-in',t,.18,o.tono||0)};
+/** fajo(padre,x,y,giro,'1 M€'): fajo de billetes 3D (300x62). Se apilan de 62 en 62 hacia arriba (y negativa) */
+const fajo=(p,x=0,y=0,r=0,t='1 M€')=>E(`<div class="g" style="transform:translate3d(${x}px,${y}px,0) rotateY(${r}deg)"><div class="fajo"><div class="ab"></div><div class="iz"></div><div class="de"></div><div class="ar"></div><div class="fr"><span style="font-size:${Math.min(33,Math.floor(150/t.length))}px">${t}</span></div></div></div>`,p.c||p).firstChild;
+/** pila(e,n,{x,y:640,z,escala,cuando,paso:.15,texto}): n fajos que van cayendo; la cantidad se ve a escala (máx. 14 por pila) */
+const pila=(e,n,o={})=>{const g=grupo(e,{x:o.x||0,y:o.y??640,z:o.z||0,s:o.escala||1.1}),t=o.cuando===undefined?e.t0+.8:T(o.cuando);for(let k=0;k<n;k++)cae(fajo(g,((k*37)%13-6)*1.3,-62*k,((k*53)%9-4),o.texto||'1 M€'),t+k*(o.paso||.15),{tono:k*.4});return g};
+/** expediente(padre,'EXPEDIENTE',k): carpeta 3D de 300x90; k elige color */
+const expediente=(p,txt='EXPEDIENTE',k=0)=>{const c=[['#9b2234','#6b1322'],['#2a4fa0','#19346f'],['#b7862c','#7d5a17'],['#3d6b4b','#274a32']][k%4];return E(`<div class="exp" style="--c:${c[0]};--d:${c[1]}"><div class="b"></div><div class="l x"></div><div class="l y"></div><div class="a"><s style="font-size:${Math.min(25,Math.floor(270/txt.length))}px">${txt}</s></div></div>`,p.c||p)};
+/** muro(e,{filas:11,texto,hechas:3,hasta:'palabra'}): el escenario se llena de carpetas que caen */
+const muro=(e,o={})=>{const F=o.filas||11,q=o.hechas??3,fin=o.hasta?T(o.hasta):e.t1-.5,p=(fin-e.t0-.6)/Math.max(1,F-q);for(let f=0;f<F;f++)for(let c=0;c<4;c++){const g=grupo(e,{x:-495+c*330+((f*53)%30-15),y:890-f*92,z:-60+((c*71)%90),ry:((f*37+c*19)%13)-6}),x=expediente(g,o.texto||'EXPEDIENTE',f*3+c*2);if(f>=q){const t=e.t0+.15+(f-q)*p+((c*3)%4)*.08;tl.fromTo(x,{y:-1900},{y:0,duration:.5,ease:'power2.in'},t);if(c==0)son('pop-medium-in',t+.5,.16)}}};
+/** cartel(padre,'SE VENDE',{x,y,z,giro,cuando,escala}): cartel amarillo 500x160 */
+const cartel=(p,txt,o={})=>{const v=E(`<div data-r="cartel" style="position:absolute;left:-250px;top:-80px;width:500px;height:160px;background:#ffcd17;border:12px solid #17122a;border-radius:16px;font:400 ${Math.min(130,Math.floor(1000/txt.length))}px/146px Bangers;color:#17122a;text-align:center;white-space:nowrap">${txt}</div>`,p.c||p),s=o.escala||.8;gsap.set(v,{x:o.x||0,y:o.y||0,z:o.z??170,rotation:o.giro??-8});const t=o.cuando===undefined?_e.t0+.5:T(o.cuando);tl.fromTo(v,{scale:s*.7,opacity:0},{scale:s,opacity:1,duration:.35,ease:'power2.out'},t);son('pop-large-in',t,.28);return v};
+/** etiqueta(e,{antes:'12 M€',ahora:'2 M€',tacha:'palabra',cuando:'palabra',x,y}): etiqueta de precio que cuelga y se rebaja */
+const etiqueta=(e,o)=>{const q=grupo(e,{x:o.x??150,y:o.y??-720,z:60,s:o.escala||.9}),f=(t,m)=>Math.min(m,Math.floor(1250/t.length)),g=E(`<div class="etq" data-r="etiqueta"><div class="c"></div><div class="o"></div><div class="p1" style="font-size:${f(o.antes,190)}px">${o.antes}</div><div class="r"></div><div class="p2" style="font-size:${f(o.ahora,290)}px">${o.ahora}</div></div>`,q),d=e.t1-e.t0+.34;
+ tl.fromTo(g,{rotationZ:5},{rotationZ:-4,duration:d/2,ease:'sine.inOut'},e.t0).to(g,{rotationZ:2,duration:d/2,ease:'sine.inOut'},e.t0+d/2);tl.fromTo(g.querySelector('.r'),{scaleX:0},{scaleX:1,duration:.35,ease:'power1.inOut'},T(o.tacha));tl.fromTo(g.querySelector('.p2'),{scale:.7,opacity:0},{scale:1,opacity:1,duration:.35,ease:'power2.out'},T(o.cuando));son('writing-marker-draw',T(o.tacha),.32);return g};
+/** golpe(e,t): la ÚNICA sacudida de cámara del vídeo, en el remate */
+const golpe=(e,t,f=14)=>{INFO.golpes++;[[f,-f],[-f*.8,f*.6],[f*.5,f*.4],[-f*.25,-f*.2],[0,0]].forEach((q,i)=>tl.set(e,{x:q[0],y:q[1]},t+i*.034));son('cinematic-drum-big',t,.75);INFO.remate=+t.toFixed(2)};
+
+function _subtitulos(){const enCita=i=>INFO.citas.some(c=>i>=c.i&&i<=c.j),Z=[];let c=[];const MAL=new Set('de la el al que del le por y en los las si como a un una con su se o lo es no'.split(' ')),L=x=>x.map(p=>p[0]).join(' ').length;
+ PAL.forEach((p,i)=>{if(enCita(i)){if(c.length)Z.push(c);c=[];return}c.push(p);const s=PAL[i+1];if(/[,.:;!?…]$/.test(p[0])||!s||enCita(i+1)||L(c)+1+s[0].length>21||c.length>=4){Z.push(c);c=[]}});
+ for(let k=0;k<Z.length-1;k++){while(Z[k].length>1&&MAL.has(_n(Z[k].at(-1)[0]))&&Z[k+1][0][1]-Z[k].at(-1)[2]<.4&&L(Z[k+1])<18&&!/[,.:;!?…]$/.test(Z[k].at(-1)[0]))Z[k+1].unshift(Z[k].pop())}
+ const sub=document.getElementById('sub');Z.forEach((z,k)=>{const a=Math.max(0,z[0][1]-.04),b=Math.min(k+1<Z.length?Z[k+1][0][1]-.04:FIN,z.at(-1)[2]+.5),d=E(`<div class="fz" data-r="sub" style="font-size:${Math.min(76,Math.floor(1720/Math.max(18,L(z))))}px"></div>`,sub);
+  z.forEach(p=>{const s=E(`<span><i></i>${p[0]}</span>`,d);d.append(' ');tl.set(s,{color:'#15121f',webkitTextStrokeWidth:0},p[1]).set(s.firstChild,{opacity:1},p[1]);tl.set(s,{color:'#fff',webkitTextStrokeWidth:16},p[3]).set(s.firstChild,{opacity:0},p[3])});tl.set(d,{opacity:1},a).set(d,{opacity:0},b)})}
+function _acaba(){try{_monta();_subtitulos()}catch(x){INFO.errores.push(String(x.message||x));console.error(x)}
+ tl.fromTo('#bar',{scaleX:0},{scaleX:1,duration:FIN,ease:'none'},0);window.__timelines=window.__timelines||{};window.__timelines.main=tl}
