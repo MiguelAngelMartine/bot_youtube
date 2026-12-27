@@ -452,7 +452,9 @@ def subir_shorts(dia_txt, solo=None):
         if any("viñetas del tema" in c for c in cr):
             partes += ["Las viñetas son ilustraciones generadas con IA a partir de los hechos contados; las personas "
                        "dibujadas salen de fotos con licencia libre."]
-        if S.get("personajes") or S.get("portada_quien"):   # 21-nov-2026: formato presentador (6-dic: también si solo sale en la portada)
+        if S.get("texto_ia"):                           # 27-dic-2026: montaje con fotos reales y decorados hechos con IA
+            partes += [S["texto_ia"]]
+        elif S.get("personajes") or S.get("portada_quien"):   # 21-nov-2026: formato presentador (6-dic: también si solo sale en la portada)
             partes += [f"El fondo, el presentador (un personaje ficticio) y las ilustraciones de los {'protagonistas' if CANAL else 'políticos'} están "
                        "generados con IA; las frases que se les atribuyen son citas literales publicadas por los medios."]
         try:                                            # 22-nov-2026: búsquedas REALES de YouTube que describen el Short
