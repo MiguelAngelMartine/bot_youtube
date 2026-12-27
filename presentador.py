@@ -3451,6 +3451,15 @@ def menciones(tr, escenas, alto, escala):
                 for claves, ruta, nombre in indice:
                     for c in claves:
                         if tuple(nw[i:i + len(c)]) == c and (hit is None or len(c) > hit[2]):
+                            # 27-dic-2026 (fallo real: «Mònica Sales» sacó a Mónica García): una sola palabra no vale si
+                            # va pegada a otro nombre propio que no es de esa persona
+                            if len(c) == 1:
+                                suyos = {_n(x) for x in nombre.split()}
+                                sig_ = pal[i + 1][0] if i + 1 < len(pal) and not re.search(r"[.,:;!?»]$", pal[i][0]) else ""
+                                ant_ = pal[i - 1][0] if i > 1 and not re.search(r"[.,:;!?»]$", pal[i - 1][0]) \
+                                    and not re.search(r"[.:!?]$", pal[i - 2][0]) else ""
+                                if any(x[:1].isupper() and re.sub(r"[^\w]", "", _n(x)) not in suyos for x in (sig_, ant_)):
+                                    continue
                             hit = (ruta, nombre, len(c))
             if not hit:
                 i += 1

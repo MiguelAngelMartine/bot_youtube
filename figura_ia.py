@@ -221,7 +221,13 @@ def genera(nombre, fotos, estilo, n=1, ropa=ROPA):
     key = imagen_fondo.clave_openai()
     prompt = PROMPT.format(nf=len(fotos), ne=len(estilo), nombre=nombre, ropa=ropa)
     if not key:                                        # 26-dic-2026: El Hoyformativo no usa OpenAI -> Gemini en Vertex
-        return [_vertex(prompt, [*fotos, *estilo]) for _ in range(n)]
+        # 27-dic-2026: SIN figuras de muestra (Gemini copió la cara de la muestra, Sánchez, en vez de la de Albiol)
+        prompt = (f"The image(s) are photos of the same real person, {nombre}. Create a full-body image of THIS person, "
+                  "standing, head to shoes, on a plain pure black background, photorealistic, soft studio lighting. Keep "
+                  "the face faithful to the photos (features, hair, beard, glasses, age). "
+                  f"Outfit: {ropa}. Natural relaxed pose, one hand slightly raised as if speaking, confident expression. "
+                  "No text, no logos.")
+        return [_vertex(prompt, list(fotos)) for _ in range(n)]
     r = requests.post("https://api.openai.com/v1/images/edits", headers={"Authorization": f"Bearer {key}"}, timeout=500,
                       data={"model": "gpt-image-2", "prompt": prompt, "size": "1024x1536", "quality": "high", "n": str(n)},
                       files=[("image[]", (f"r{i}.png", _png(p), "image/png")) for i, p in enumerate([*fotos, *estilo])])
@@ -253,6 +259,49 @@ def _vertex(prompt, imagenes, modelo="gemini-2.5-flash-image"):
     raise RuntimeError(f"Gemini (Vertex) sin imagen: {str(r.json().get('candidates', [{}])[0].get('finishReason', ''))[:80]}")
 
 
+CARAS = RAIZ / "cache" / "modelos"                       # YuNet y SFace (OpenCV Zoo, MIT / Apache 2.0), en local
+CARA_OK = 0.55       # coseno de SFace; medido el 27-dic-2026: las 18 buenas, 0,69-0,94; la falsa de Albiol, 0,30
+
+
+def _huella(im):
+    """La huella de la cara más grande de la imagen (o None)."""
+    import cv2
+    import numpy as np
+    im = im if isinstance(im, Image.Image) else Image.open(im)
+    if im.mode == "RGBA":
+        f = Image.new("RGB", im.size, (90, 90, 90)); f.paste(im, mask=im.getchannel("A")); im = f
+    im = im.convert("RGB")
+    k = 1400 / max(im.size)
+    if k < 1:
+        im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    a = np.asarray(im)[..., ::-1].copy()
+    det = cv2.FaceDetectorYN.create(str(CARAS / "face_detection_yunet_2023mar.onnx"), "", (a.shape[1], a.shape[0]), 0.7)
+    _, caras = det.detect(a)
+    if caras is None or not len(caras):
+        return None
+    rec = cv2.FaceRecognizerSF.create(str(CARAS / "face_recognition_sface_2021dec.onnx"), "")
+    return rec.feature(rec.alignCrop(a, max(caras, key=lambda c: c[2] * c[3]))).flatten()
+
+
+def parecido(im, otras):
+    """Parecido (coseno, -1 a 1) de la cara de «im» con la que más se parezca de «otras»; -1 si no hay cara."""
+    import numpy as np
+    h = _huella(im)
+    hs = [x for x in (_huella(o) for o in otras) if x is not None]
+    if h is None or not hs:
+        return -1.0
+    return max(float(h @ x / (np.linalg.norm(h) * np.linalg.norm(x))) for x in hs)
+
+
+def comprueba_cara(im, fotos, estilo=()):
+    """27-dic-2026 (fallo real: la figura de Xavier García Albiol salió con la cara de Pedro Sánchez, que iba de muestra
+    de estilo, y su cita se montó con ella): la figura tiene que ser la persona de SUS fotos. Si no, error."""
+    p, e = parecido(im, fotos), parecido(im, estilo) if estilo else -1.0
+    if p < CARA_OK or e >= p:
+        raise RuntimeError(f"la cara no es la suya (parecido {p:.2f} con sus fotos, {e:.2f} con la muestra de estilo)")
+    return p
+
+
 def _registro():
     try:
         return json.loads(REGISTRO.read_text(encoding="utf-8"))
@@ -271,7 +320,7 @@ def crea(nombre, cat=None, fecha=None, contexto="", ropa=None):
     # 19-dic-2026 (auditoría): «Fiscalía Provincial de Barcelona», «Consejo Superior de Deportes» o «PP y Vox» no son
     # personas: se intentaba hacerles una cara. Instituciones, partidos y medios van con su rol o con el presentador.
     if re.search(r"^(fiscal[ií]a|consejo|federaci[oó]n|club|ministerio|gobierno|tribunal|juzgado|audiencia|partido|"
-                 r"comit[eé]|liga|asociaci[oó]n|sindicato|fuentes|portavoz|el |la |los |las |fc |cf |cd |ud |sd |rcd |real madrid|atl[eé]tico|athletic|partido )|\by\b|\bde (barcelona|madrid|"
+                 r"comit[eé]|liga|asociaci[oó]n|sindicato|fuentes?|persona|dirigente|portavoz|el |la |los |las |fc |cf |cd |ud |sd |rcd |real madrid|atl[eé]tico|athletic|partido )|\by\b|\bde (barcelona|madrid|"
                  r"espa[nñ]a|deportes)\b", nombre.lower()):
         return None
     reg = _registro()
@@ -289,7 +338,16 @@ def crea(nombre, cat=None, fecha=None, contexto="", ropa=None):
         entrada["fotos"] = [u for u, _ in fotos]
         if not fotos:
             raise RuntimeError("no encuentro fotos con su cara clara")
-        im = genera(nombre, [f for _, f in fotos], _estilo(cat), ropa=ropa or ROPA)[0]
+        caras_f, est = [f for _, f in fotos], _estilo(cat)
+        for vuelta in range(2):                         # dos intentos; si la cara no es la suya, no hay figura
+            im = genera(nombre, caras_f, est, ropa=ropa or ROPA)[0]
+            try:
+                entrada["parecido"] = round(comprueba_cara(im, caras_f, est), 2)
+                break
+            except RuntimeError as ex:
+                print(f"figura IA de {nombre}: {ex}")
+                if vuelta:
+                    raise
         (cat / "IA" / "_originales").mkdir(parents=True, exist_ok=True)
         im.save(cat / "IA" / "_originales" / f"{base}.png")
         from rembg import new_session, remove
