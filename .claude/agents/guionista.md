@@ -80,6 +80,7 @@ personaje ENTRE en pantalla: tiene que durar lo bastante (2 s o más) para que n
 (19-dic-2026, el director, tras una toma «horrible»: «¿el guionista tiene en cuenta la voz para hacer el guion?».) El guion
 es la partitura: Tristán lee de corrido a +16 % y entona SOLO con tu puntuación. Lo medido (NORMAS §4, «la partitura»,
 28-nov-2026; léelo entero si dudas):
+- **Antes de escribir, lee `archivo/elecciones_guion.md`**: qué guiones, arranques y finales elige el usuario y cuáles descarta, con sus palabras (27-dic-2026). Escribe como los que elige.
 - **Antes de escribir, lee `archivo/oido_usuario.md`**: frases reales que al usuario le sonaron mal con esta voz y cómo quedaron bien (27-dic-2026).
 - **Una fuente anónima se dice como tal** (27-dic-2026, fallo real: una frase de «una fuente de Vox» salió como de Abascal): «una fuente de Vox lo suelta así: «…»», nunca pegada al nombre del líder, tampoco en el título ni en la portada.
 - **PIENSA EN 8-10 PLANOS (estándar visual, 27-dic-2026, NORMAS §6; modelo, el Short de la superapp de Laporta):** cada frase tiene que poder verse con UNA sola imagen protagonista (una persona, un objeto que cuente la noticia, un documento o una cifra) durante 3-4 s. Escribe con imágenes concretas que se puedan enseñar («esa puerta da al juzgado», «rebajas de doce a dos», «venderla como palanca») y deja la más fuerte para el remate. `golpes`: 2-4 por Short, nunca más.

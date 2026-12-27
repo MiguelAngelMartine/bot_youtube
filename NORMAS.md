@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 27-dic-2026 (ESTÁNDAR VISUAL de todos los vídeos: 8-10 planos, una cosa por plano, §6; cada cara, la de su persona, §6; citas sin silencio añadido, §4 y §6; dos comas seguidas, nunca, y conector en cada frase, §4); 26-dic-2026 (citas siempre tras dos puntos y cerrando frase, §4; fondos vetados por el usuario, §6; figuras que faltan en El Hoyformativo, con Gemini en Vertex, §6); 24-dic-2026 (consentimiento permanente para lo técnico, §9; canciones: voz cantada de ACE-Step y conversión de voz con timbres sintéticos, §4); 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
+**Última actualización: 27-dic-2026 (se aprende de los guiones que elige el usuario, §4; ESTÁNDAR VISUAL de todos los vídeos: 8-10 planos, una cosa por plano, §6; cada cara, la de su persona, §6; citas sin silencio añadido, §4 y §6; dos comas seguidas, nunca, y conector en cada frase, §4); 26-dic-2026 (citas siempre tras dos puntos y cerrando frase, §4; fondos vetados por el usuario, §6; figuras que faltan en El Hoyformativo, con Gemini en Vertex, §6); 24-dic-2026 (consentimiento permanente para lo técnico, §9; canciones: voz cantada de ACE-Step y conversión de voz con timbres sintéticos, §4); 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
 
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
@@ -77,8 +77,8 @@ abogado de propiedad intelectual.
     pide equilibrio.
 - Los conectores no añaden lo que la fuente no dice: «por eso», «tras», «sin embargo»… solo si el dossier lo dice.
 - **Insultos y tacos:** descalificaciones políticas literales sí (entre «»), en cualquier sitio. Insultos vejatorios, solo
-  dentro de la pieza: **nunca en los primeros 30 s, la miniatura ni el título**. Tacos, **nunca** («con un insulto que no
-  reproducimos»). Títulos y miniaturas, sin tacos ni insultos personales (`apto_anuncios.py`).
+  dentro de la pieza: **nunca en los primeros 30 s, la miniatura ni el título**. Tacos, **nunca**: ni se dicen ni se
+  alude a ellos (27-dic-2026; antes se decía «un insulto que no reproducimos»). Títulos y miniaturas, sin tacos ni insultos personales (`apto_anuncios.py`).
 - Isabel Díaz Ayuso tiene mucho gancho: si ha dicho algo relevante, sale, y con la misma pulla fuerte que cualquiera que salga.
 
 ## 4. Guion y voz
@@ -250,6 +250,7 @@ Referencia: `dia/2026-11-22/shorts/short_1.json` (Morant y las «cuatro bofetada
   `presentador._locuta_entero`). Si algo suena acelerado o arrastrado, se arregla **en el guion** (una coma, un punto, un
   punto y seguido, partir la frase), nunca en el audio.
 - **Ensayo de voz** (27-dic-2026, aprobado por el usuario, a prueba): antes de mandarle una voz, se graba el guion entero tres veces, se mide cada toma y se queda la mejor (`voz_ensayo.py`); lo que falla en las tres vuelve al guionista. Lo que al usuario le suena mal se apunta con su arreglo en `archivo/oido_usuario.md`, que el guionista lee antes de escribir.
+- **Se aprende de lo que el usuario elige** (27-dic-2026): cada elección, mezcla o rechazo de un guion se apunta en el momento, con sus palabras, en `archivo/elecciones_guion.md`; el guionista lo lee antes de escribir, en los dos canales, y se anota si la recomendada acertó. Lo que no se puede decir en la voz (un taco), ni se menciona ni se insinúa.
 - **Pausa en las comillas** (27-dic-2026, el usuario: «las citas tienen que entrar fluidas, sin cortes ni cosas raras»): la cita entra y sale con la pausa de un punto normal, nunca más (0,25 s extra al cerrarla y 0,12 s antes de abrirla tras «:», `voz.pausas_citas`,
   `<break>` de la propia voz). Sin ella, la frase siguiente (una coletilla, por ejemplo) sonaba pegada a la cita.
 - **Despedida del largo:** se lee aparte, con temperatura 1,6 y velocidad normal (`voz.CIERRE`,
