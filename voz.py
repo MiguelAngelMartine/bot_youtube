@@ -301,7 +301,8 @@ def _siglas_ssml(texto_escapado):
     return out
 
 
-PAUSA_FIN_CITA, PAUSA_INI_CITA = 500, 300            # ms. 21-nov-2026 (aprobado por el usuario): las citas que van dentro
+PAUSA_FIN_CITA, PAUSA_INI_CITA = 250, 120   # 27-dic-2026: antes 500 y 300 («que entren fluidas, sin cortes»)
+#                                         # ms. 21-nov-2026 (aprobado por el usuario): las citas que van dentro
 #                                                      de la narración se leían pegadas a la frase siguiente («…que os
 #                                                      enterarais». Esto tiene una pinta regulera: 0,08 s) y la coletilla
 #                                                      parecía parte de la cita. La pausa la hace la propia voz (<break>).

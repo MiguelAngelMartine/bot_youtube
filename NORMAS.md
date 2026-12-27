@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 27-dic-2026 (dos comas seguidas, nunca, y conector en cada frase, §4); 26-dic-2026 (citas siempre tras dos puntos y cerrando frase, §4; fondos vetados por el usuario, §6; figuras que faltan en El Hoyformativo, con Gemini en Vertex, §6); 24-dic-2026 (consentimiento permanente para lo técnico, §9; canciones: voz cantada de ACE-Step y conversión de voz con timbres sintéticos, §4); 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
+**Última actualización: 27-dic-2026 (citas sin silencio añadido, §4 y §6; dos comas seguidas, nunca, y conector en cada frase, §4); 26-dic-2026 (citas siempre tras dos puntos y cerrando frase, §4; fondos vetados por el usuario, §6; figuras que faltan en El Hoyformativo, con Gemini en Vertex, §6); 24-dic-2026 (consentimiento permanente para lo técnico, §9; canciones: voz cantada de ACE-Step y conversión de voz con timbres sintéticos, §4); 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
 
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
@@ -249,7 +249,7 @@ Referencia: `dia/2026-11-22/shorts/short_1.json` (Morant y las «cuatro bofetada
   El montaje saca de los tiempos de cada palabra cuándo entra y sale cada personaje (`voz.LECTURA_ENTERA`,
   `presentador._locuta_entero`). Si algo suena acelerado o arrastrado, se arregla **en el guion** (una coma, un punto, un
   punto y seguido, partir la frase), nunca en el audio.
-- **Pausa en las comillas:** medio segundo al cerrar una cita y 0,3 s antes de abrirla tras «:» (`voz.pausas_citas`,
+- **Pausa en las comillas** (27-dic-2026, el usuario: «las citas tienen que entrar fluidas, sin cortes ni cosas raras»): la cita entra y sale con la pausa de un punto normal, nunca más (0,25 s extra al cerrarla y 0,12 s antes de abrirla tras «:», `voz.pausas_citas`,
   `<break>` de la propia voz). Sin ella, la frase siguiente (una coletilla, por ejemplo) sonaba pegada a la cita.
 - **Despedida del largo:** se lee aparte, con temperatura 1,6 y velocidad normal (`voz.CIERRE`,
   `voz.AZURE_TEMP_CIERRE`).
@@ -681,7 +681,7 @@ y no se usa hasta nueva orden del usuario.**
   con el personaje que entra), ni globos, ni subtítulos con globos. En cada cambio de escena (presentador ↔ personajes,
   o de un cruce a otro) **sale uno del todo y después entra el otro** (desde el 28-nov-2026, con corte seco: en el mismo
   fotograma, nunca los dos a la vez): si la voz no deja hueco, se alarga el silencio
-  (`presentador.HUECO_ESCENA`, 0,85 s, lo mete el montaje solo) y el guionista puede poner punto y aparte para dar ese
+  (`presentador.HUECO_ESCENA`, 0,42 s como mínimo, lo mete el montaje solo; con 0,85 s las citas sonaban a corte, 27-dic-2026) y el guionista puede poner punto y aparte para dar ese
   respiro. El subtítulo del puente dentro de un cruce va en el hueco del globo derecho y se retira antes de que entre.
   Todo tiene que verse dinámico y natural: relevo limpio, sin esperas largas. En un cruce, cada personaje cabe en su mitad de la
   pantalla y los dos van a la misma escala (con los brazos abiertos se pisaban); entre citas de grupos distintos el

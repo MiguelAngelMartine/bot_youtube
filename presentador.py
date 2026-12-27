@@ -833,7 +833,8 @@ def _locuta_entero(tramos, tmp, t_ini=0.0):
     return t, env
 
 
-HUECO_ESCENA = 0.85        # s de silencio mínimo en cada cambio de escena (sale uno del todo y luego entra el otro)
+HUECO_ESCENA = 0.42 if VISUAL else 0.85   # 27-dic-2026: con corte seco basta (0,85 s sonaba a corte en las citas)
+#                           s de silencio mínimo en cada cambio de escena (sale uno del todo y luego entra el otro)
 
 
 def _escena_de(g):
@@ -1385,7 +1386,7 @@ class Escena:
             V.sort(key=lambda w: w[2])
             for j in range(1, len(V)):
                 w2 = V[j]
-                previos = [k for k in range(j) if V[k][3] + TRANS <= w2[2] + 0.01 and w2[2] - (V[k][3] + TRANS) < 1.2]
+                previos = [k for k in range(j) if V[k][3] <= w2[2] + 0.03 and w2[2] - (V[k][3] + TRANS) < 1.2]
                 if not previos or any(V[k][3] > w2[2] for k in range(j) if k not in previos and V[k][2] < w2[2]):
                     continue
                 k = max(previos, key=lambda k: V[k][3])
