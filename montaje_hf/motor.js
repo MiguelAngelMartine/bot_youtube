@@ -38,7 +38,7 @@ const grupo=(e,o={})=>{const g=E('<div class="g"></div>',e.c||e);gsap.set(g,{x:o
 /** persona(e,alias,{lugar:'centro'|'izq'|'der', escala:1, y:0, z}): figura de medio cuerpo; todas salen con la cabeza del mismo tamaño */
 const persona=(e,a,o={})=>{const f=IMG[a];if(!f)throw Error(`la figura «${a}» no está en imagenes.json`);const s=(o.escala||1)*f.k,w=f.w*s,h=f.h*s,x=(o.x??({izq:-215,der:235,centro:0}[o.lugar||'centro']));
  const y=Math.max((o.y??-(({centro:300,izq:330,der:330})[o.lugar||'centro'])),1010-h);INFO.figuras.push([INFO.planos.length,a,f.persona]);
- return E(`<img class="fig" src="${f.src}" alt="" data-figura="${f.persona}" style="width:${w}px;left:${x-f.cx*s}px;top:${y}px;transform:translateZ(${o.z||0}px)">`,(e.c||e))};
+ const fo=INFO.planos.at(-1).fondo;return E(`<img class="fig" src="${(f.en&&f.en[fo])||f.src}" alt="" data-figura="${f.persona}" style="width:${w}px;left:${x-f.cx*s}px;top:${y}px;transform:translateZ(${o.z||0}px)">`,(e.c||e))};
 /** titulo(e,'TEXTO <em>AMARILLO</em>',{cuando,y:205,tam:200}): letra grande; 4 como mucho por Short */
 const titulo=(e,h,o={})=>{const max=Math.max(...h.split(/<br>/).map(x=>x.replace(/<[^>]+>/g,'').length)),tam=Math.min(o.tam||200,Math.floor(2150/max));INFO.titulos++;
  const d=E(`<div class="T" data-r="titulo" style="top:${o.y??205}px;font-size:${tam}px">${h}</div>`,e),t=o.cuando===undefined?e.t0+.15:T(o.cuando);
