@@ -249,6 +249,7 @@ Referencia: `dia/2026-11-22/shorts/short_1.json` (Morant y las «cuatro bofetada
   El montaje saca de los tiempos de cada palabra cuándo entra y sale cada personaje (`voz.LECTURA_ENTERA`,
   `presentador._locuta_entero`). Si algo suena acelerado o arrastrado, se arregla **en el guion** (una coma, un punto, un
   punto y seguido, partir la frase), nunca en el audio.
+- **Ensayo de voz** (27-dic-2026, aprobado por el usuario, a prueba): antes de mandarle una voz, se graba el guion entero tres veces, se mide cada toma y se queda la mejor (`voz_ensayo.py`); lo que falla en las tres vuelve al guionista. Lo que al usuario le suena mal se apunta con su arreglo en `archivo/oido_usuario.md`, que el guionista lee antes de escribir.
 - **Pausa en las comillas** (27-dic-2026, el usuario: «las citas tienen que entrar fluidas, sin cortes ni cosas raras»): la cita entra y sale con la pausa de un punto normal, nunca más (0,25 s extra al cerrarla y 0,12 s antes de abrirla tras «:», `voz.pausas_citas`,
   `<break>` de la propia voz). Sin ella, la frase siguiente (una coletilla, por ejemplo) sonaba pegada a la cita.
 - **Despedida del largo:** se lee aparte, con temperatura 1,6 y velocidad normal (`voz.CIERRE`,
