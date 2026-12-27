@@ -124,7 +124,38 @@ def _fotos_noticias(nombre, fecha, maximo=6):
     return fotos
 
 
+def _foto_wiki(nombre):
+    """La foto de SU artículo de Wikipedia (es, en): la referencia más fiable de quién es."""
+    for lang in ("es", "en"):
+        try:
+            j = requests.get(f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{nombre.replace(' ', '_')}",
+                             headers={"User-Agent": "GradaBot/1.0 (canal de noticias)"}, timeout=20).json()
+            u = (j.get("originalimage") or {}).get("source")
+            if u and _n(nombre.split()[0]) in _n(j.get("title", "")) and _n(nombre.split()[-1]) in _n(j.get("title", "")):
+                im = Image.open(io.BytesIO(requests.get(u, headers={"User-Agent": "GradaBot/1.0"}, timeout=30).content)).convert("RGB")
+                if _huella(im) is not None:
+                    return u, im
+        except Exception:
+            continue
+    return None
+
+
 def busca_fotos(nombre, n=2, contexto="", fecha=None):
+    """27-dic-2026 (fallo real: «Rebeca Torró» trajo fotos del futbolista Lucas Torró): la foto de su Wikipedia manda; las demás solo
+    valen si son la MISMA cara. Sin Wikipedia, las que haya tienen que parecerse entre sí."""
+    ref, otras = _foto_wiki(nombre), _busca_fotos(nombre, n + 2, contexto, fecha)
+    if ref:
+        return ([ref] + [(u, im) for u, im in otras if u.split("?")[0] != ref[0].split("?")[0] and parecido(im, [ref[1]]) >= 0.4])[:n]
+    if len(otras) < 2:
+        return otras
+    grupos = [[(u, im)] + [(u2, i2) for u2, i2 in otras if u2 != u and parecido(i2, [im]) >= 0.4] for u, im in otras]
+    mejor = max(grupos, key=len)
+    if len(mejor) < 2:
+        raise RuntimeError("las fotos encontradas son de personas distintas: no se sabe cuál es")
+    return mejor[:n]
+
+
+def _busca_fotos(nombre, n=2, contexto="", fecha=None):
     """Fotos reales de la persona (PIL), las de cara más grande primero."""
     ape = _n(nombre.split()[-1])
     vistos, buenas = set(), []
@@ -153,7 +184,7 @@ def busca_fotos(nombre, n=2, contexto="", fecha=None):
             continue
         t = html.unescape(r.text)
         for url, tit in zip(re.findall(r'"murl":"(.*?)"', t), re.findall(r'"t":"(.*?)"', t)):
-            if url in vistos or ape not in _n(tit):
+            if url in vistos or ape not in _n(tit) or _n(partes[0]) not in _n(tit):   # nombre Y apellido
                 continue
             vistos.add(url)
             try:
@@ -339,14 +370,14 @@ def crea(nombre, cat=None, fecha=None, contexto="", ropa=None):
         if not fotos:
             raise RuntimeError("no encuentro fotos con su cara clara")
         caras_f, est = [f for _, f in fotos], _estilo(cat)
-        for vuelta in range(2):                         # dos intentos; si la cara no es la suya, no hay figura
-            im = genera(nombre, caras_f, est, ropa=ropa or ROPA)[0]
+        for vuelta in range(3):                         # tres intentos (a veces responde en blanco); si la cara no es la suya, no hay figura
             try:
+                im = genera(nombre, caras_f, est, ropa=ropa or ROPA)[0]
                 entrada["parecido"] = round(comprueba_cara(im, caras_f, est), 2)
                 break
             except RuntimeError as ex:
                 print(f"figura IA de {nombre}: {ex}")
-                if vuelta:
+                if vuelta == 2:
                     raise
         (cat / "IA" / "_originales").mkdir(parents=True, exist_ok=True)
         im.save(cat / "IA" / "_originales" / f"{base}.png")
