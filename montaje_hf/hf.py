@@ -53,7 +53,7 @@ class Short:
         yn=RAIZ/"cache/modelos/face_detection_yunet_2023mar.onnx"
         for al,nom in (D.get("figuras") or {}).items():
             if nom.startswith("presentador:"):
-                pose=nom.split(":",1)[1].strip().lower();c=[q for b in (os.environ["EH_IMAGENES"],"Imagenes") for q in sorted((RAIZ/b/"Presentador").glob("Presentador*.png")) if re.sub(r"^Presentador\d+_?","",q.stem).lower()==pose]
+                pose=nom.split(":",1)[1].strip().lower();pose="manos_abiertas" if pose=="encoge_hombros" else pose;c=[q for b in (os.environ["EH_IMAGENES"],"Imagenes") for q in sorted((RAIZ/b/"Presentador").glob("Presentador*.png")) if re.sub(r"^Presentador\d+_?","",q.stem).lower()==pose]
                 src,per=(c[0] if c else None),"presentador"
             else:src,per=P.figura_de(nom,pols,{}),nom
             if not src:fallos.append(f"no hay figura de «{nom}» en la biblioteca: no lo saques (la voz lo cuenta sobre un objeto o un documento)");continue
@@ -64,13 +64,13 @@ class Short:
                 z=620/i.width;i=i.resize((620,max(1,int(i.height*z))),Image.LANCZOS);cx=i.width/2
             else:
                 z=300/(cara[3]/k);w,h=int(i.width*z),int(i.height*z);cx=(cara[0]+cara[2]/2)/k*z;i=i.resize((w,h),Image.LANCZOS).crop((0,0,w,min(h,1560))).filter(ImageFilter.UnsharpMask(2,60,2));b=m(i);i=i.crop((b[0],0,b[2],i.height));cx-=b[0]
-            c=Image.new("RGBA",(i.width+120,i.height+20));c.paste(i,(60,20));arr=np.asarray(c).astype(np.float32)/255;cara_y=170 if cara is not None else i.height/2
-            I[al]={"w":c.width,"h":c.height,"cx":round(float(cx)+60,1),"k":1,"persona":per,"en":{}}
+            c=Image.new("RGBA",(i.width+300,i.height+150));c.paste(i,(150,150));arr=np.asarray(c).astype(np.float32)/255;cara_y=170 if cara is not None else i.height/2
+            I[al]={"w":c.width,"h":c.height,"cx":round(float(cx)+150,1),"py":130,"k":1,"persona":per,"en":{}}
             js=(s.w/"planos.js").read_text(encoding="utf-8") if (s.w/"planos.js").exists() else ""
             neutro=np.full((2600,1600,3),.16,np.float32)
             for fo,b in [("",neutro)]+list(BG.items()):   # una versión de la figura por fondo: su luz, su borde y su sombra
                 if fo and not re.search(r"plano\([^{]*\{[^}]*fondo:\s*['\"]"+re.escape(fo)+r"['\"][\s\S]{0,2500}?persona\(\s*\w+\s*,\s*['\"]"+re.escape(al)+r"['\"]",js):continue
-                n=f"img/f_{al}{'__'+fo if fo else ''}.png";Image.fromarray((np.clip(IN.integra(arr,b,cx+60,cara_y+20,cara is not None),0,1)*255).astype(np.uint8)).save(s.w/n);I[al]["en"][fo]=n
+                n=f"img/f_{al}{'__'+fo if fo else ''}.png";Image.fromarray((np.clip(IN.integra(arr,b,cx+150,cara_y+150,cara is not None),0,1)*255).astype(np.uint8)).save(s.w/n);I[al]["en"][fo]=n
             I[al]["src"]=I[al]["en"][""]
         s.IMG=I;return fallos
     def pagina(s):

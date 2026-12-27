@@ -61,6 +61,6 @@ def integra(a, fondo, cx, cy, persona=True):
     c = 1 - (1 - c) * (1 - lf * k)
     c = acabado(c, 2)
     dx, dy = int(lz * 46), 30                             # sombra: al lado contrario de la luz y un poco abajo
-    s = np.clip(G(np.roll(A, (dy, dx), (0, 1)), 34) * .40 + G(A, 12) * .20, 0, .55) * (1 - A)
+    s = np.clip(G(cv2.warpAffine(A, np.float32([[1, 0, dx], [0, 1, dy]]), (w, h)), 34) * .40 + G(A, 12) * .20, 0, .55) * (1 - A)
     al = A + s
     return np.dstack([np.where(al[..., None] > 1e-4, c * A[..., None] / np.maximum(al, 1e-4)[..., None], 0), al]).astype(np.float32)
