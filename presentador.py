@@ -1531,7 +1531,8 @@ class Escena:
             a = g["t0"] - 0.3
             # 20-dic-2026 (fluidez): tras una cita con un hueco corto, el fondo nuevo entra al acabar la cita, a la vez que
             # lo que tapa el hueco (antes Laporta entraba y el fondo cambiaba debajo de él 0,6 s después)
-            if k and self.tr[k - 1].get("tipo") == "Q" and 0 < g["t0"] - self.tr[k - 1]["t1"] < HUECO_MIN:
+            # 27-dic-2026: con el hueco normal del relevo (≤ 0,6 s) el fondo cambia en el mismo corte que la figura
+            if k and self.tr[k - 1].get("tipo") == "Q" and 0.6 < g["t0"] - self.tr[k - 1]["t1"] < HUECO_MIN:
                 a = min(a, self.tr[k - 1]["t1"])
             return a
         i = max([k for k, g in enumerate(self.tr) if ini(k, g) <= t] or [0])
@@ -3251,6 +3252,8 @@ def _escenas(lista, tr):
                     tiempos.append(pal[h[0]][1])
                     j = h[1] + 1
             e["tiempos"] = tiempos
+            if tiempos:                                # 27-dic-2026: el cuadro nunca se ve vacío: entra con su 1.er dato
+                e["t0"] = max(e["t0"], min(tiempos[0] - 0.6, e["t1"] - 1.5))
         elif c.get("tipo") == "titular":
             # 22-dic-2026 (mejora visual 3): el TITULAR del medio en su recorte de periódico, subrayado mientras se habla
             e["tipo"], e["medio"] = "periodico", c["medio"]
