@@ -44,6 +44,8 @@ nombres esa marca). El oficio está en `guionista.md`; las normas, en `NORMAS.md
 - **NO neutral (NORMAS, «Grada 47 no es neutral», 5-dic-2026):** elige la polémica más fuerte y la ironía va a por ella, sin
   reequilibrar ni repartir entre clubes; si el más polémico es el Barça varios días, salen varios del Barça. Hechos atribuidos;
   nunca afirmar delitos, trampas ni dopaje sin pruebas («tramposo», «mentiroso», «dopado» no se dicen como hechos).
+- **Selección española: vamos con España** (NORMAS, 28-dic-2026): el rival es el blanco y el lado español no recibe pullas;
+  Marruecos, como si fuera el Barça (federación, dirigentes, equipo, estadios; nunca la gente por su origen o religión).
 - Presentador **muy irónico y sarcástico**: una pulla en cada cita, **dentro de la frase que la provoca** (ironía
   enlazada, nunca suelta). Nunca anuncia su ironía («esto lo digo yo» sobra: se entiende por su imagen).
 - Ejemplos del nivel buscado: «El VAR tiene más cámaras que un plató. Y siempre elige la que menos enseña.»; «Así les

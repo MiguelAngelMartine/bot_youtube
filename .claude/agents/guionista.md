@@ -176,6 +176,8 @@ Relee tu guion como el director y contesta. Si alguna respuesta es «no», reesc
 - **El Hoyformativo (política española):** la pulla va a por quien sale en la noticia, del partido que sea, sin reparto
   ni equilibrio. Fuentes: los dossieres y las noticias del día. Formato: `bloques/NN.json` y `shorts/short_N.json`
   (ver `redactor.md` y `oficina/CONTRATOS.md`).
+- **Selección española (los dos canales, 28-dic-2026):** vamos con España y el rival es el blanco; Marruecos, como si fuera el
+  Barça. Pulla a su federación, dirigentes, equipo y estadios; nunca a la gente por su origen o religión.
 - **Grada 47 (Real Madrid y Barça):** la polémica más gorda del día, sin repartir entre clubes; nunca afirmar trampas,
   dopaje o amaño sin sentencia. Fuentes: `material.md`, los artículos y `redes.md`. Formato: `shorts/short_N.json` y
   `episodio.json` (ver `redactor-futbol.md`). Nunca menciones El Hoyformativo.

@@ -15,6 +15,7 @@ momento y con sus palabras. Las normas están en `NORMAS.md`; esto son ejemplos 
    cotizaran, Puente ya estaría jubilado». Mejor que un juego de palabras («sigue teniendo cartera»).
 6. **Pullas para los dos lados del cruce**, y duras: pide «más duro», «más fuerte», nunca más suave.
 7. **Mezcla el arranque de una con el final de otra**: las variantes tienen que poder intercambiarse (mismo hilo, distinto arranque y final).
+8. **En los temas de selección hay bando: España.** El blanco es el rival, y Marruecos se trata como al Barça.
 
 ## Registro
 | Fecha y Short | Eligió | Descartó | Sus palabras |
@@ -24,6 +25,8 @@ momento y con sus palabras. Las normas están en `NORMAS.md`; esto son ejemplos 
 | 27-dic, PP y Puente (EH), 1.ª ronda | la D, con más contexto | escaño (A), cena de empresa entera (C) | «añade contexto al guion» |
 | 27-dic, PP y Puente, 2.ª ronda | E1 y la rechazó al oírla | la alusión a Vito Quiles sin decir el insulto | «no quiero que salga Vito si no se puede reproducir» |
 | 27-dic, PP y Puente, 3.ª ronda | F1 (zorro y megáfono) con el cierre de la E1 (jubilado) | cierre «sigue teniendo cartera»; F2 (currículum); F3 (portero de discoteca) | «F1 con el cierre del original» |
+| 27-dic, Louzán y el Mundial (G47), prueba a ciegas | el guion del método de siempre («Louzán reclama el Mundial para Europa con África delante de las narices») | el del método nuevo (10 premisas, 15 finales, 15 arranques): más enrevesado, 9 frases y bromas que hay que pensar («entre la vendimia y el turrón») | «me gusta más el X, pero cambiaría esta frase: así que al socio lo quiere para trabajar, y la fiesta se la queda él» |
+| 28-dic, Louzán y el Mundial (G47), vuelta | dar la vuelta al guion: pullas contra Marruecos | todas las versiones con Louzán de blanco | «en los casos de la selección española vamos con España y el resto son los enemigos, Marruecos es como si fuera el Barça» |
 
 ## ¿Acertamos? (para saber cuándo puede ir solo)
 Se apunta qué recomendamos y qué eligió. 27-dic, PP y Puente: recomendada D → pidió más contexto; recomendada E1 → elegida y luego
