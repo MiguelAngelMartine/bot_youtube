@@ -32,4 +32,4 @@ momento y con sus palabras. Las normas están en `NORMAS.md`; esto son ejemplos 
 
 ## ¿Acertamos? (para saber cuándo puede ir solo)
 Se apunta qué recomendamos y qué eligió. 27-dic, PP y Puente: recomendada D → pidió más contexto; recomendada E1 → elegida y luego
-rechazada; recomendada F3 → eligió F1 con otro final. **Aciertos a la primera: 0 de 3.** 28-dic, Marruecos: recomendada D → cambió el enfoque: el hilo es el choque con España, no el trapo sucio del rival. **0 de 4.** Tras el cambio de enfoque, recomendada E → elegida con dos retoques (pendiente del OK final).
+rechazada; recomendada F3 → eligió F1 con otro final. **Aciertos a la primera: 0 de 3.** 28-dic, Marruecos: recomendada D → cambió el enfoque: el hilo es el choque con España, no el trapo sucio del rival. **0 de 4.** Tras el cambio de enfoque, recomendada E → elegida con tres retoques; el vídeo: «ha quedado muy bien».
