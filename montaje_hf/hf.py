@@ -124,7 +124,8 @@ _acaba();</script></body></html>''',encoding="utf-8");return cfg["fin"]
         d=json.loads((o/"info.json").read_text(encoding="utf-8"));I=d["info"] or {};fallos+=d["errores"]+d["fallos"]
         if not d["errores"]:
             pl=I["planos"]
-            if not MIN_PL<=len(pl)<=MAX_PL:fallos.append(f"{len(pl)} planos: tienen que ser 8-10 (de {MIN_PL} a {MAX_PL})")
+            mn=MIN_PL if pl[-1]["t1"]>24 else 5   # Shorts de menos de 24 s («Se leen mejor juntas»): 5 planos bastan
+            if not mn<=len(pl)<=MAX_PL:fallos.append(f"{len(pl)} planos: tienen que ser 8-10 (de {mn} a {MAX_PL})")
             fallos+=[f"plano {p['n']}: dura {p['t1']-p['t0']:.1f} s; mínimo 1,6 s (júntalo con otro)" for p in pl if p["t1"]-p["t0"]<1.6]
             fallos+=[f"plano {p['n']}: dura {p['t1']-p['t0']:.1f} s; máximo 7 s (salvo una cita)" for p in pl if p["t1"]-p["t0"]>7 and not any(p["t0"]-.5<=json_t<=p["t1"] for json_t in [c[0] for c in I["calma"]])]
             if I["titulos"]>MAX_TIT:fallos.append(f"{I['titulos']} títulos grandes: 4 como mucho")

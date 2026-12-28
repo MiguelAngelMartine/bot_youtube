@@ -43,5 +43,33 @@
  "cita": "",
  "categoria": "IRONÍA",
  "sintetico": true,
- "creditos": []
+ "creditos": [],
+ "miniatura": {
+  "fondo": "j_panuelos_claro",
+  "encuadre": [
+   1.75,
+   330,
+   560
+  ],
+  "brillo": 1.15,
+  "figura": "futbol/imagenes/Personajes/JoanLaporta.png",
+  "talla": 0.95,
+  "fx": -230,
+  "fy": 720,
+  "lineas": [
+   [
+    "NOTA: 8,49",
+    240,
+    0
+   ],
+   [
+    "PAÑOLADA",
+    270,
+    1
+   ]
+  ],
+  "rotulo": "SE LEEN MEJOR JUNTAS",
+  "sello": "",
+  "objetos": []
+ }
 }

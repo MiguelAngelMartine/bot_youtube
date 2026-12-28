@@ -42,5 +42,33 @@
  "cita": "",
  "categoria": "IRONÍA",
  "sintetico": true,
- "creditos": []
+ "creditos": [],
+ "miniatura": {
+  "fondo": "j_mordaza",
+  "encuadre": [
+   1.8,
+   150,
+   455
+  ],
+  "brillo": 1.1,
+  "figura": "Imagenes/Políticos/IA/IdoiaMendia.png",
+  "talla": 0.85,
+  "fx": -215,
+  "fy": 730,
+  "lineas": [
+   [
+    "«AMORDAZAR»",
+    230,
+    0
+   ],
+   [
+    "+2.650 €",
+    290,
+    1
+   ]
+  ],
+  "rotulo": "LO QUE GANARÍA EL PSOE AL MES",
+  "sello": "",
+  "objetos": []
+ }
 }
