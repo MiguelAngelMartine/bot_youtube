@@ -61,7 +61,9 @@ def ensayo(carpeta, n, tomas=3):
     D = RAIZ / "dia" / carpeta / "shorts"
     S = json.loads((D / f"short_{n}.json").read_text(encoding="utf-8"))
     mal = SG.norma_voz(S["voz"])
-    if mal:
+    if mal and S.get("texto_usuario") == S["voz"]:         # 28-dic-2026: texto dictado y aprobado por el usuario, letra a letra: manda
+        print("AVISO (texto del usuario, se graba igual):\n" + "\n".join(mal))
+    elif mal:
         raise SystemExit("NO SE GRABA (NORMAS §4):\n" + "\n".join(mal))
     voz.AZURE_TEMP = str(S.get("voz_temperatura") or voz.AZURE_TEMP)
     voz.SIN_COMAS = bool(S.get("voz_sin_comas"))
