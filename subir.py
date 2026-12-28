@@ -495,7 +495,14 @@ def subir_shorts(dia_txt, solo=None):
         print(f"short {f.stem} -> {vid} (PRIVADO)")
         aviso = ""
         portada = carpeta / f"{f.stem}_portada.png"
-        # 29-nov-2026 (el usuario: «a los shorts no le pongas miniatura, no funciona»): ya no se pone miniatura
+        # 28-dic-2026 (el usuario: «haz una miniatura para subir también igual que hacías antes»): si hay short_N_miniatura.jpg, se pone
+        mini = carpeta / f"{f.stem}_miniatura.jpg"
+        if mini.exists():
+            try:
+                yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(mini), mimetype="image/jpeg")).execute()
+                print("miniatura puesta")
+            except Exception as e:
+                aviso = f"miniatura no puesta ({type(e).__name__})"
         try:                                            # 23-nov-2026: listas de reproducción (la general y por persona)
             import listas                               # 17-dic: Grada 47 con sus propias listas (archivo/listas_futbol.json)
             listas.anade(yt, vid, "short", list(S.get("personajes") or []) + [S.get("quien", ""),
