@@ -55,7 +55,7 @@ for i in range(26):
 s=bpy.data.objects.new("sol",bpy.data.lights.new("sol","SUN"));S.collection.objects.link(s);s.data.energy=5.2;s.data.color=(1,.80,.52);s.data.angle=math.radians(4);s.rotation_euler=Vector((.80,.42,-.52)).to_track_quat("-Z","Y").to_euler()
 v=bpy.data.objects.new("ventana",bpy.data.lights.new("ventana","AREA"));S.collection.objects.link(v);v.location=(-3.5,-4,4.5);v.rotation_euler=(Vector((1.1,.5,.6))-v.location).to_track_quat("-Z","Y").to_euler();v.data.energy=120;v.data.size=1.6;v.data.color=(1,.88,.7)
 wo=bpy.data.worlds.new("w");S.world=wo;wo.use_nodes=True;wo.node_tree.nodes["Background"].inputs[0].default_value=(.055,.045,.036,1)
-S.render.engine="CYCLES";S.cycles.device="CPU";S.cycles.samples=mu;S.cycles.use_denoising=True;S.cycles.max_bounces=2;S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.06;S.cycles.adaptive_min_samples=4;S.cycles.caustics_reflective=False;S.cycles.caustics_refractive=False;S.render.film_transparent=True;S.render.use_motion_blur=True;S.render.motion_blur_shutter=.5;S.view_settings.view_transform="Standard"
+S.render.engine="CYCLES";S.cycles.device="CPU";S.cycles.samples=mu;S.cycles.use_denoising=True;S.cycles.denoising_quality='FAST';S.cycles.denoising_prefilter='NONE';S.cycles.max_bounces=2;S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.06;S.cycles.adaptive_min_samples=4;S.cycles.caustics_reflective=False;S.cycles.caustics_refractive=False;S.render.film_transparent=True;S.render.use_motion_blur=True;S.render.motion_blur_shutter=.5;S.view_settings.view_transform="Standard"
 S.render.image_settings.file_format="PNG";S.render.image_settings.color_mode="RGBA";S.render.use_persistent_data=True
 bpy.ops.ptcache.bake_all(bake=True)
 for f in (solo or range(1,FR+1)):
