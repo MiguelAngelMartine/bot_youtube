@@ -19,7 +19,7 @@ const musica=t=>{INFO.musica=t};
     son('reloj',t), son('timbal',t), son('tension',t), son('silbato',t), son('grua',t). Ambientes largos y bajos (.1-.2): son('pajaros',t), son('viento',t), son('sala',t). Elige el que hace de verdad el objeto que se ve */
 const _cola=[];
 /** plano(desde, opciones, dibuja): el plano empieza cuando la voz dice «desde» (0,3 s antes) y dura hasta el siguiente.
-    opciones: fondo (alias de «fondos» o «decorados»; en un decorado, enc:{esc,x,y} lo encuadra), camara:1 (la mueves tú con e.c), velo 0-1 (oscurece), zoom [z0,z1] (acercamiento lento), giro [g0,g1] grados */
+    opciones: fondo (alias de «fondos» o «decorados»; en un decorado, enc:{esc,x,y} lo encuadra), camara:1 (la mueves tú con e.c), seco:1 (entra por corte, sin fundido), velo 0-1 (oscurece), zoom [z0,z1] (acercamiento lento), giro [g0,g1] grados */
 const plano=(desde,o,fn)=>_cola.push([desde,o||{},fn]);
 function _monta(){
  const ini=[];let k=0;_cola.forEach(([d],i)=>{const r=i===0?[0,0]:_idx(d,k);if(!r)throw Error(`plano ${i+1}: no se dice «${d}» después del plano anterior`);k=r[0]+(i?1:0);ini.push([i===0?0:Math.max(PAL[r[0]][1]-.3,PAL[Math.max(0,r[0]-1)][2]-.05),r[0]])});
@@ -29,7 +29,7 @@ function _monta(){
    if(IMG[o.fondo].dec){const q=o.enc||{},s=(q.esc||1)*1.03;[-1,1].forEach(l=>E(`<div class="bg" style="background-image:url(${IMG[o.fondo].src});width:${1311.4*s}px;height:${2331.4*s}px;left:${-655.7*s+(q.x||0)+l*(1311.4*s-2)}px;top:${-1165.7*s+(q.y||0)}px;transform:translateZ(-301px) scaleX(-1)"></div>`,e.c));e.dec=E(`<div class="bg" style="background-image:url(${IMG[o.fondo].src});width:${1311.4*s}px;height:${2331.4*s}px;left:${-655.7*s+(q.x||0)}px;top:${-1165.7*s+(q.y||0)}px"></div>`,e.c);e.querySelector('.vin').style.opacity=.5}
    else [[0,1,-300],[-1,-1,-301],[1,-1,-301]].forEach(([l,s,z])=>E(`<div class="bg" style="background-image:url(${IMG[o.fondo].src});left:${-800+l*1598}px;transform:translateZ(${z}px) scaleX(${s})"></div>`,e.c));
    E(`<div class="velo" style="background:rgba(5,7,18,${o.velo??.25})"></div>`,e.c)}
-  if(t0>0)tl.set(e,{visibility:'visible'},t0).fromTo(e,{opacity:0},{opacity:1,duration:.3,ease:'none'},t0);else gsap.set(e,{visibility:'visible'});
+  if(t0>0)tl.set(e,{visibility:'visible'},t0).fromTo(e,{opacity:0},{opacity:1,duration:o.seco?.01:.3,ease:'none'},t0);else gsap.set(e,{visibility:'visible'});
   if(t1<FIN)tl.set(e,{visibility:'hidden'},t1+.34);
   const z=o.zoom||[0,70],g=o.giro||[0,0];if(!o.camara)tl.fromTo(e.c,{z:z[0],rotationY:g[0]},{z:z[1],rotationY:g[1],duration:t1-t0+.34,ease:'none',immediateRender:t0===0},t0);
   INFO.planos.push({n:i+1,desde:d,t0:+t0.toFixed(2),t1:+t1.toFixed(2),fondo:o.fondo||''});
