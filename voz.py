@@ -418,11 +418,19 @@ def _norm(w):
 
 def alinea(wav, texto):
     """Tiempo de cada palabra del guion (con su puntuacion, como la escribe el redactor) escuchando el audio."""
-    segs, _ = _modelo().transcribe(str(wav), language="es", word_timestamps=True, beam_size=1, vad_filter=False,
-                                   condition_on_previous_text=False)
-    s0 = SESGO.get(WHISPER, 0.0)
-    oidas = [(max(0.0, w.start - s0), max(0.0, w.end - s0), _norm(w.word)) for s in segs for w in s.words if _norm(w.word)]
-    toks = texto.split()
+    s0, toks = SESGO.get(WHISPER, 0.0), texto.split()
+
+    def oye(beam):
+        segs, _ = _modelo().transcribe(str(wav), language="es", word_timestamps=True, beam_size=beam, vad_filter=False,
+                                       condition_on_previous_text=False)
+        o = [(max(0.0, w.start - s0), max(0.0, w.end - s0), _norm(w.word)) for s in segs for w in s.words if _norm(w.word)]
+        ops = difflib.SequenceMatcher(None, [_norm(t) for t in toks], [x[2] for x in o], autojunk=False).get_opcodes()
+        return o, max([i2 - i1 - (j2 - j1) for op, i1, i2, j1, j2 in ops if op in ("delete", "replace")] or [0])
+    oidas, falta = oye(1)
+    if falta >= 4:                                  # 28-dic-2026: se saltó una frase entera («Y el 1 de enero la ley entra en vigor sola»)
+        otra, falta2 = oye(5)
+        if falta2 < falta:
+            oidas = otra
     tt = [None] * len(toks)
     sm = difflib.SequenceMatcher(None, [_norm(t) for t in toks], [o[2] for o in oidas], autojunk=False)
     for op, i1, i2, j1, j2 in sm.get_opcodes():
