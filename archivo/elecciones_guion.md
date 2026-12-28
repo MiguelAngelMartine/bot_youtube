@@ -27,7 +27,8 @@ momento y con sus palabras. Las normas están en `NORMAS.md`; esto son ejemplos 
 | 27-dic, PP y Puente, 3.ª ronda | F1 (zorro y megáfono) con el cierre de la E1 (jubilado) | cierre «sigue teniendo cartera»; F2 (currículum); F3 (portero de discoteca) | «F1 con el cierre del original» |
 | 27-dic, Louzán y el Mundial (G47), prueba a ciegas | el guion del método de siempre («Louzán reclama el Mundial para Europa con África delante de las narices») | el del método nuevo (10 premisas, 15 finales, 15 arranques): más enrevesado, 9 frases y bromas que hay que pensar («entre la vendimia y el turrón») | «me gusta más el X, pero cambiaría esta frase: así que al socio lo quiere para trabajar, y la fiesta se la queda él» |
 | 28-dic, Louzán y el Mundial (G47), vuelta | dar la vuelta al guion: pullas contra Marruecos | todas las versiones con Louzán de blanco | «en los casos de la selección española vamos con España y el resto son los enemigos, Marruecos es como si fuera el Barça» |
+| 28-dic, Marruecos y la final (G47), 1.ª ronda | ninguna: cambia el enfoque | A, B, C y D, centradas en el título de África perdido en el TAS | «la idea tiene que ser Marruecos quiere la final del Mundial y desafía a España; con un estadio sin terminar […] se permite el lujo de menospreciar a España» |
 
 ## ¿Acertamos? (para saber cuándo puede ir solo)
 Se apunta qué recomendamos y qué eligió. 27-dic, PP y Puente: recomendada D → pidió más contexto; recomendada E1 → elegida y luego
-rechazada; recomendada F3 → eligió F1 con otro final. **Aciertos a la primera: 0 de 3.**
+rechazada; recomendada F3 → eligió F1 con otro final. **Aciertos a la primera: 0 de 3.** 28-dic, Marruecos: recomendada D → cambió el enfoque: el hilo es el choque con España, no el trapo sucio del rival. **0 de 4.**
