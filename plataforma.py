@@ -57,6 +57,11 @@ def main(fecha):
     if not isinstance(r, dict) or not r.get("titulo"):
         print("Gemini no responde: usa el agente editor-plataforma")
         sys.exit(2)
+    # 28-dic-2026 (fallo real): Gemini devolvió hashtags y etiquetas como texto y salieron partidos letra a letra
+    if isinstance(r.get("etiquetas"), str):
+        r["etiquetas"] = r["etiquetas"].split(",")
+    if isinstance(r.get("hashtags"), str):
+        r["hashtags"] = re.split(r"[\s,]+", r["hashtags"])
     titulo = r["titulo"].strip().removesuffix(" | El Hoyformativo")
     if len(titulo) > 70:                               # se corta por la ultima palabra entera
         titulo = titulo[:70].rsplit(" ", 1)[0]
