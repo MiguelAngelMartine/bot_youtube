@@ -30,6 +30,8 @@ idea que la une y pregúntate en cada frase: ¿qué imagen la hace entender sin 
    - **Una cámara distinta por plano** con `camara:1` y `mira()`: lateral, subir, abrirse, ir de objeto en objeto. Nunca el mismo acercamiento lento en todos.
    - **El presentador, 3 o 4 veces** (1,5-2 s), con gestos distintos, en las pullas. Nunca una figura que crece hacia la cámara.
    - **Una o dos transiciones con un objeto de la noticia** (`rueda`, `barrera`); las demás, corte seco (`seco:1`) o fundido corto. Sin destellos.
+   - **Nada con volumen volando** (aceitunas, petos, balones recortados): «queda poco profesional». Se mueve lo plano (tarjeta, sello, señal, papel) y la cámara;
+     la broma va DENTRO de la foto del decorado (`decorado.py`), como el zorro con gorra del Short de Puente (`dia/2026-12-27-comparativa/shorts/hf_3`). Sin Blender.
    - **Lo que hay que leer (sello, título) se ve al menos 0,8 s** antes de que algo lo tape.
 
 ## Verdad y límites (obligatorio)

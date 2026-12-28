@@ -548,6 +548,10 @@ Vale para los Shorts y los largos de los dos canales. **Modelo: el Short de la s
   visual»; eligió la versión movida del Short de los tomates): dentro de cada plano, **dos encuadres** (el general y, en la palabra clave, el
   detalle; unos 20 por Short, de 0,8 s como mínimo), **una cámara distinta en cada plano**, el **presentador 3 o 4 veces** en las pullas y una o
   dos transiciones con un objeto de la noticia. Lo que hay que leer se ve al menos 0,8 s. Piezas: `corte`, `mira`, `rueda`, `barrera` en `montaje_hf/motor.js`.
+- **NADA CON VOLUMEN VOLANDO** (28-dic-2026, los dos canales, el usuario: «las uvas moviéndose, los petos… queda poco profesional»): no se
+  lanzan ni hacen girar recortes de objetos con volumen (frutas, balones, ropa). Se mueve lo que es plano de verdad (tarjeta, sello, señal,
+  papel, cartel) y la cámara; **la broma va dentro de la foto del decorado** (el zorro con gorra de guardia del Short de Puente, luGiYbWtJ_g).
+  **Sin Blender** ni otras simulaciones 3D lentas: «nada de Blender, que tarda mucho».
 - **Paso entre planos: corte seco o fundido corto (0,3 s)**, salvo esas transiciones con objeto. Sin otros barridos, sin destellos blancos y sin sacudidas; un único golpe de cámara, en el remate.
 - **Cámara:** siempre con un motivo (seguir algo, descubrirlo, ir al detalle) y sin tirones; en los largos (`presentador.py`), acercamiento lento. Las animaciones duran 0,4-1,4 s, con un momento quieto al final para que se lean.
 - **Títulos grandes, 4 como mucho por Short** (arranque, la idea, el choque y el remate). El primer fotograma ya lleva título e imagen fuerte. El subtítulo está siempre, abajo y en el mismo sitio, con la palabra que suena en amarillo; durante una cita lo sustituye su globo. Nada tapa el subtítulo ni una cara, ni se sale de la pantalla.
