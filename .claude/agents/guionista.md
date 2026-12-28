@@ -176,6 +176,8 @@ Relee tu guion como el director y contesta. Si alguna respuesta es «no», reesc
 - **El Hoyformativo (política española):** la pulla va a por quien sale en la noticia, del partido que sea, sin reparto
   ni equilibrio. Fuentes: los dossieres y las noticias del día. Formato: `bloques/NN.json` y `shorts/short_N.json`
   (ver `redactor.md` y `oficina/CONTRATOS.md`).
+- **Desconocidos en España, por el cargo (los dos canales, 28-dic-2026):** en la voz, «el presidente de la federación marroquí», sin
+  el nombre; el nombre, en el rótulo y la descripción (NORMAS §4). Manda sobre cualquier «nombra siempre a la persona».
 - **La mezcla recomendada, ya escrita (los dos canales, 28-dic-2026):** si al enseñar variantes la mejor es una mezcla (arranque de
   una y cuerpo de otra), se entrega redactada entera como una opción más y la primera de la lista, no como sugerencia.
 - **Selección española (los dos canales, 28-dic-2026):** vamos con España y el rival es el blanco; Marruecos, como si fuera el

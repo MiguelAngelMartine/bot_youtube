@@ -86,6 +86,9 @@ abogado de propiedad intelectual.
 - **El guion lo escribe SIEMPRE Claude Opus** (largo y Shorts). Gemini y freellmpool pueden preparar material, pero no el
   texto final. Cada Short usa **solo su propio contexto** (nada de material de otro Short o pieza).
 - **UN SOLO GUIONISTA PARA LOS DOS CANALES** (19-dic-2026, el usuario: «vamos a centrarnos en el guionista»): el oficio está en `.claude/agents/guionista.md` (guía corta con los ejemplos de oro aprobados por el usuario, lo que rechazó con sus palabras y una autocrítica obligatoria antes de entregar) y **manda en estilo** sobre los ficheros de canal (`redactor.md`, `redactor-futbol.md`), que solo aportan formato y lo propio de cada canal. Los encargos de la jornada ya no repiten instrucciones de estilo: remiten a la guía. Cada guion nuevo que el usuario apruebe o rechace con un comentario se añade a sus ejemplos. **Pullas agresivas por defecto** (19-dic-2026, el usuario: «si las pullas son más agresivas tienen más impacto»): el guionista sube un punto la mala leche de cada pulla antes de entregar, siempre dentro de los límites de §3.
+- **A quien no conoce nadie en España, por el cargo y no por el nombre** (28-dic-2026, el usuario, por Fouzi Lekjaa: «no vamos a
+  decir el nombre porque nadie conoce a esta persona en España»): en la voz, «el presidente de la federación marroquí». El nombre
+  completo va en el rótulo y en la descripción. A los conocidos se les sigue nombrando.
 - **Si se recomienda una mezcla de variantes, se presenta ya escrita entera como opción** (28-dic-2026, el usuario: «si harías la B
   con el arranque de la A, ¿por qué no lo propones directamente como opción?»), con sus controles pasados.
 - **Los guiones que pide el usuario los escribe DIRECTAMENTE el agente guionista** del canal (`redactor-futbol` en Grada 47,
