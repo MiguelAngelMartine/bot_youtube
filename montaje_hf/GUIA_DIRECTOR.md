@@ -24,6 +24,14 @@ idea que la une y pregúntate en cada frase: ¿qué imagen la hace entender sin 
    `'epica'`. Y que cada objeto suene a lo que es: `son('burbujas', t)` si se llena un frasco, `'libro'` si se cierra, `'puerta'`, `'monedas'`, `'aplauso'`,
    `'campanas'`, `'reloj'`, `'silbato'`, `'grua'`… (lista en motor.js). Uno por plano como mucho, y volumen .3-.5: la voz manda.
 
+7. **Movimiento con sentido** (28-dic-2026, el usuario: «más profesionales y serios, pero han perdido dinamismo visual»; eligió la versión
+   movida de los tomates: míralo en `dia/2026-12-28-tomates-b/shorts/arma.py`). Los 8-11 planos siguen, pero:
+   - **Dos encuadres en casi todas las escenas:** el general y, en la palabra clave, `corte()` al detalle (unos 20 encuadres por Short, ≥ 0,8 s cada uno).
+   - **Una cámara distinta por plano** con `camara:1` y `mira()`: lateral, subir, abrirse, ir de objeto en objeto. Nunca el mismo acercamiento lento en todos.
+   - **El presentador, 3 o 4 veces** (1,5-2 s), con gestos distintos, en las pullas. Nunca una figura que crece hacia la cámara.
+   - **Una o dos transiciones con un objeto de la noticia** (`rueda`, `barrera`); las demás, corte seco (`seco:1`) o fundido corto. Sin destellos.
+   - **Lo que hay que leer (sello, título) se ve al menos 0,8 s** antes de que algo lo tape.
+
 ## Verdad y límites (obligatorio)
 - Solo cifras, cargos, fechas y hechos que estén en el JSON del Short (`voz`, `contexto`, `nota`, `escenas_dato`) o en el dossier del día. No inventes nada en
   un documento, ni fechas ni nombres. Los documentos dibujados llevan «Recreación» en `pie`, con la fuente.
