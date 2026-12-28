@@ -17,6 +17,8 @@ momento y con sus palabras. Las normas están en `NORMAS.md`; esto son ejemplos 
 7. **Mezcla el arranque de una con el final de otra**: las variantes tienen que poder intercambiarse (mismo hilo, distinto arranque y final).
 8. **En los temas de selección hay bando: España.** El blanco es el rival, y Marruecos se trata como al Barça.
 
+9. **La noticia por delante de las pullas.** Una historia en orden que se siga a la primera, con 2 o 3 pullas; si las bromas tapan el fondo, lo rechaza.
+
 ## Registro
 | Fecha y Short | Eligió | Descartó | Sus palabras |
 |---|---|---|---|
@@ -32,6 +34,7 @@ momento y con sus palabras. Las normas están en `NORMAS.md`; esto son ejemplos 
 | 28-dic, Marruecos y sus exportaciones (EH), 1.ª ronda | ninguna | las tres de las vacas y Bolaños en Tánger: se entendió mal la noticia (es Marruecos quien deja de vender) y faltaba contexto | «no hay contexto, no se sabe de qué se está hablando»; «mejor que se los queden ellos, que aquí no los queremos» |
 | 28-dic, Marruecos y sus exportaciones (EH), 2.ª y 3.ª ronda | la G (arreglar la ensalada, caja de munición) con el final de la F (un marco a cada tomate) | J (matamoscas, cebolla podrida), H (agradecido), I (desprecio), escritas a petición suya con más maldad | «la G con el final de la F, pero aún haría un guion más original y con maldad»; al verlas: «ok a la G» |
 | 28-dic, Marruecos y sus exportaciones (EH), 4.ª ronda | la K: la G con el tomate raf de Almería «que se come a mordiscos» justo antes del final | L, duelo producto a producto (raf contra tomate, cebolla de Fuentes de Ebro contra la suya) | «ensalzaría los productos españoles frente a los marroquíes»; «ok a la K» |
+| 28-dic, Trump, los chips y Taiwán (EH), 1.ª ronda | ninguna | A (búnker), B (rotulador) y C (puerta y bombero), con una broma o una imagen casi en cada frase | «tiene que contar una historia de forma que no se pierda el foco en la noticia; está bien una pulla de vez en cuando, pero hay veces que cuesta seguir el fondo de la noticia» |
 
 ## ¿Acertamos? (para saber cuándo puede ir solo)
 Se apunta qué recomendamos y qué eligió. 27-dic, PP y Puente: recomendada D → pidió más contexto; recomendada E1 → elegida y luego

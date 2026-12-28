@@ -46,7 +46,7 @@ nombres esa marca). El oficio está en `guionista.md`; las normas, en `NORMAS.md
   nunca afirmar delitos, trampas ni dopaje sin pruebas («tramposo», «mentiroso», «dopado» no se dicen como hechos).
 - **Selección española: vamos con España** (NORMAS, 28-dic-2026): el rival es el blanco y el lado español no recibe pullas;
   Marruecos, como si fuera el Barça (federación, dirigentes, equipo, estadios; nunca la gente por su origen o religión).
-- Presentador **muy irónico y sarcástico**: una pulla en cada cita, **dentro de la frase que la provoca** (ironía
+- Presentador **muy irónico y sarcástico**: 2 o 3 pullas por Short contando el remate (guionista.md, «Una historia que se sigue», 28-dic-2026), **dentro de la frase que la provoca** (ironía
   enlazada, nunca suelta). Nunca anuncia su ironía («esto lo digo yo» sobra: se entiende por su imagen).
 - Ejemplos del nivel buscado: «El VAR tiene más cámaras que un plató. Y siempre elige la que menos enseña.»; «Así les
   ahorra trabajo a los tertulianos.»; «Con esa finura de notario llamó Figueroa a Soto Grado desde el VAR».
