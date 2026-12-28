@@ -1,0 +1,50 @@
+{
+ "titulo": "Trump avisa de una guerra por la ley de los chips y la deja pasar sin firmarla #Shorts",
+ "kicker": "SIN SU FIRMA",
+ "tipo": "institucional",
+ "quien": "Donald Trump",
+ "cargo": "Presidente de Estados Unidos",
+ "voz": "Trump deja pasar sin firmarla una ley que él mismo ve peligrosa. Y esa ley limita vender a China los chips más avanzados de inteligencia artificial. Y el Congreso la aprobó sin un solo voto en contra, tampoco del partido de Trump. Pero Taiwán fabrica la mayoría de esos chips y China reclama esa isla como suya. Y en un mensaje enviado en nombre de Trump, sus congresistas leyeron que esta ley hace inevitable un ataque chino a Taiwán. Pues Trump dijo en Nochebuena que la firmaba y puede vetarla, pero se cruza de brazos. Y el 1 de enero la ley entra en vigor sola. Así que Trump es como el alumno que no firma el examen para que no le suspendan",
+ "texto_usuario": "Trump deja pasar sin firmarla una ley que él mismo ve peligrosa. Y esa ley limita vender a China los chips más avanzados de inteligencia artificial. Y el Congreso la aprobó sin un solo voto en contra, tampoco del partido de Trump. Pero Taiwán fabrica la mayoría de esos chips y China reclama esa isla como suya. Y en un mensaje enviado en nombre de Trump, sus congresistas leyeron que esta ley hace inevitable un ataque chino a Taiwán. Pues Trump dijo en Nochebuena que la firmaba y puede vetarla, pero se cruza de brazos. Y el 1 de enero la ley entra en vigor sola. Así que Trump es como el alumno que no firma el examen para que no le suspendan",
+ "semilla": "2026-12-28-trump-chips",
+ "quien_citas": {},
+ "protagonista": "Donald Trump",
+ "personajes": [
+  "Donald Trump"
+ ],
+ "portada_quien": [],
+ "cita": "",
+ "categoria": "IRONÍA",
+ "sintetico": true,
+ "contexto": "El Congreso de Estados Unidos aprobó por 331 votos a 0 en la Cámara, y sin oposición en el Senado, una ley que limita la venta a China de los chips más avanzados de inteligencia artificial. Trump dijo el 24 de diciembre que la firmaría y el 27 anunció que no la firma, pero que la deja seguir adelante: si no la veta, entra en vigor el 1 de enero. Según Axios, un mensaje enviado en su nombre a congresistas republicanos daba por inevitable un ataque chino a Taiwán.",
+ "nota": "Ironía y opinión. El aviso de un ataque es lo que dice ese mensaje, no un hecho ni una previsión nuestra: nadie lo ha confirmado y la Casa Blanca no ha comentado el texto.",
+ "pregunta": "¿Trump debería vetar la ley o firmarla?",
+ "fuente": "NBC News, CNBC y Axios (27-dic-2026).",
+ "enlace": "https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142",
+ "fuentes": [
+  "https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142",
+  "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+  "https://www.israelhayom.com/2026/12/28/trump-lets-chip-export-bill-become-law"
+ ],
+ "creditos": [],
+ "texto_ia": "Los decorados, los objetos, el presentador (un personaje ficticio) y la figura de Donald Trump están generados con IA: las escenas son recreaciones y no ocurrieron.",
+ "hashtags": [
+  "#Trump",
+  "#China",
+  "#Taiwán",
+  "#Chips",
+  "#EstadosUnidos"
+ ],
+ "etiquetas": [
+  "Trump",
+  "China",
+  "Taiwán",
+  "chips",
+  "inteligencia artificial",
+  "ley de chips",
+  "Estados Unidos",
+  "Nvidia",
+  "Casa Blanca",
+  "Congreso de Estados Unidos"
+ ]
+}
