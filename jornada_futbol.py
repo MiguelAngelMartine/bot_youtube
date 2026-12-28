@@ -624,7 +624,7 @@ class JornadaFutbol:
                     and not (p.get("tipo") == "pronunciación" and (p.get("texto") or "")[:1].isupper())]
         for vuelta in range(2):
             S = self.json(sal)
-            v = PV.revisa(S["voz"])
+            v = PV.revisa_aparte(S["voz"])
             fuera = reales(v)
             if not fuera:
                 self.parte(f"short_{n}: control de voz: suena fluido")

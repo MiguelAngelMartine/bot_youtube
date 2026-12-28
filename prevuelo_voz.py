@@ -223,6 +223,15 @@ def revisa(texto, auto_veta=False):
             "oido_subjetivo": oido_extra, "medidas": r["medidas"]}
 
 
+def revisa_aparte(texto, auto_veta=False):
+    """28-dic-2026 (fallo real: la jornada llegó a 7 GB con los modelos de voz cargados y el sistema la mató a mitad de un
+    render): lo mismo que revisa(), en un proceso aparte que devuelve la memoria al terminar."""
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(1, mp_context=mp.get_context("spawn")) as p:
+        return p.submit(revisa, texto, auto_veta).result()
+
+
 def _piezas(fecha):
     dia = RAIZ / "dia" / fecha
     piezas = []

@@ -711,7 +711,7 @@ class Jornada:
             for s_ in secs:
                 txt = " ".join(p.get("di", "") for p in s_.get("pasos", []))
                 if txt.strip():
-                    v = PV.revisa(txt)
+                    v = PV.revisa_aparte(txt)
                     lista += [f"[sección «{s_.get('titulo', '')[:30]}»] [{p.get('tipo', 'oído')}] «{p['texto'][:90]}»: "
                               f"{p.get('detalle', '')} → {p.get('alternativa', '')}" for p in v["problemas"]]
             if not lista:
@@ -959,7 +959,7 @@ class Jornada:
             for j in jsons:
                 S_ = _json.loads(j.read_text(encoding="utf-8"))
                 antes = S_.get("voz", "")
-                v = PV.revisa(antes)
+                v = PV.revisa_aparte(antes)
                 fuera = v.get("problemas", [])
                 if fuera:
                     # 21-nov-2026: control de VOZ Y GUION (voz_calidad): palabra mal dicha, tramo sin respirar, plano o
@@ -979,7 +979,7 @@ class Jornada:
                         j.write_text(_json.dumps(S2, ensure_ascii=False, indent=1), encoding="utf-8")
                         self.parte(f"{j.name}: Opus cambió una cita al arreglar la voz; se queda el texto anterior")
                     elif S2.get("voz", "") != antes:
-                        v2 = PV.revisa(S2["voz"])           # segunda escucha
+                        v2 = PV.revisa_aparte(S2["voz"])           # segunda escucha
                         if v2.get("problemas"):
                             self.parte(f"{j.name}: AVISO, tras corregir aún suena raro: "
                                        + "; ".join(f"«{p['texto'][:40]}» ({p.get('tipo')})" for p in v2["problemas"])[:200])
