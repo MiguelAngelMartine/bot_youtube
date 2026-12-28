@@ -792,7 +792,7 @@ y no se usa hasta nueva orden del usuario.**
   arranca a la vez con el gancho. Modelo: la portada de Simeone del 3-dic («Buscábamos que no se lesionara nadie»): SOLO el protagonista, en plano medio con la cara grande, en el fondo de su cita, con su frase gancho literal y su nombre corto. El guion la fija con `portada` (3-7 palabras literales) y `destaca`; `portada_quien` solo si hace falta otra persona. 
   En YouTube, **con miniatura cuando el usuario la pide** (28-dic-2026: «haz una miniatura para subir también igual que hacías antes»):
   `shorts/short_N_miniatura.jpg`, vertical, con el estilo de las portadas (marca, 2-4 palabras, nombre y protagonista en grande); `subir.py` la pone
-  sola si existe. Modelo: `dia/2026-12-28-taiwan/shorts/miniatura.py`. Lo ya subido no se rehace.
+  sola si existe. Se hace con `montaje_hf/miniatura_short.py` (campo «miniatura» del JSON del Short). Lo ya subido no se rehace.
 
 ## 7. Monetización (todo lo que se sube tiene que serlo)
 - **Riesgo n.º 1: «contenido no auténtico».** Guion original cada día con narrativa propia, estructura variable, imágenes que

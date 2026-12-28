@@ -43,5 +43,53 @@
   "pesticidas",
   "aceitunas con plomo",
   "España"
- ]
+ ],
+ "miniatura": {
+  "fondo": "t_puerta2",
+  "encuadre": [
+   1.7,
+   690,
+   660
+  ],
+  "brillo": 0.92,
+  "figura": "Imagenes/Presentador/Presentador2_brazos_cruzados.png",
+  "talla": 0.92,
+  "fx": -200,
+  "fy": 740,
+  "lineas": [
+   [
+    "QUE SE LOS",
+    225,
+    0
+   ],
+   [
+    "QUEDEN",
+    290,
+    1
+   ]
+  ],
+  "rotulo": "MARRUECOS Y SUS TOMATES",
+  "sello": "",
+  "objetos": [
+   [
+    "Imagenes/Objetos/bandera_marruecos.png",
+    440,
+    602,
+    800,
+    0
+   ],
+   [
+    "Imagenes/Objetos/caja_tomates.png",
+    840,
+    330,
+    1335,
+    0
+   ]
+  ],
+  "mastil": [
+   590,
+   790,
+   1500
+  ]
+ }
 }
