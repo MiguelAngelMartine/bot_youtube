@@ -1,0 +1,4 @@
+{"decorados":{"gaso":"v_gasolinera_b","gaso_2":"v_gasolinera_2","muelle":"v_muelle","atril":"v_atril","disgusto":"v_disgusto","garrafa":"v_garrafa","ruina":"v_ruina","ruina_2":"v_ruina_2","refi":"v_refineria","refi_2":"v_refineria_2","caja":"v_caja","tubo":"v_tubo","tubo_2":"v_tubo_2","cortina":"v_cortina","enchufe":"v_enchufe","valvula":"v_valvula"},
+"luz":{"refi_2":{"lado":-1,"tinte":[1,0.9,0.75],"fuerza":0.2,"filo":0.4},"gaso":{"lado":1,"tinte":[1,0.96,0.88],"fuerza":0.12,"filo":0.15},"valvula":{"lado":1,"tinte":[1,0.86,0.66],"fuerza":0.2,"filo":0.4,"brillo":0.95}},
+"objetos":{"bm":"bandera_marruecos","be":"bandera_espana"},
+"figuras":{"pse":"presentador:señala","pcr":"presentador:brazos_cruzados","pma":"presentador:manos_abiertas"}}

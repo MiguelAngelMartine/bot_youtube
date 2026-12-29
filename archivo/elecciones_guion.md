@@ -40,6 +40,9 @@ momento y con sus palabras. Las normas están en `NORMAS.md`; esto son ejemplos 
 | 29-dic, el diésel y el gas de Marruecos (EH), 1.ª ronda | ninguna | A (diésel cero, gas al límite), B (mano dura) y C (ni tocar la llave), con toneladas, fechas y Tarifa | «más sencillo de entender y bien explicado pero sin muchos datos, con la idea es suficiente; mi audiencia tiene de media 60 años» |
 | 29-dic, el diésel y el gas de Marruecos (EH), 2.ª ronda | ninguna: pide otro enfoque | D (sujeta la puerta) y E (nos toman el pelo), sencillas y sin cifras | «¿hay otro enfoque? El vídeo de los tomates ha sido un éxito» |
 | 29-dic, el diésel y el gas de Marruecos (EH), 3.ª ronda | la F («que se lo guarde», orgullo de las refinerías españolas, la garrafa), con dos retoques: «compra» en vez de «compra fuera» y la pregunta final sin «Y» | G (no tiene ni grifo) | «la F» |
+| 29-dic, 4.060 € en ayudas y 480 € tras 30 años cotizados (EH), 1.ª ronda | ninguna: pide marcar el contraste | A (30 años cotizados) y B (480 euros al mes) | «quiero el contraste de la cotización, una persona que no ha cotizado y otra que sí» |
+| 29-dic, ayudas y 480 € tras 30 años cotizados (EH), 2.ª ronda | la línea de la C (caso real de la mujer de Navarra frente al que ha cotizado), con cambios | E (dos vecinos de ejemplo) | «la C va más en la línea que quiero, pero quita a los sobrinos y hazlo más original» |
+| 29-dic, 4.060 € en ayudas y 480 € tras 30 años cotizados (EH), rondas 3.ª a 5.ª | su propio guion: directo, sin comparaciones, «¿Sabes lo que te queda?», «sí, lo has oído bien», «¿Qué opinas?» | F (carpeta de nóminas), G (despertador), y las comparaciones de igual a igual | «mi guion […] la idea es muy clara y quiero la que he expuesto» |
 
 ## ¿Acertamos? (para saber cuándo puede ir solo)
 Se apunta qué recomendamos y qué eligió. 27-dic, PP y Puente: recomendada D → pidió más contexto; recomendada E1 → elegida y luego

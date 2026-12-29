@@ -1,0 +1,74 @@
+{
+ "titulo": "Marruecos nos deja sin su diésel y en España no tiembla ni una gasolinera #Shorts",
+ "kicker": "QUE SE LO GUARDE",
+ "tipo": "institucional",
+ "quien": "Marruecos",
+ "voz": "Marruecos nos ha dejado sin su diésel y aquí no ha temblado ni una gasolinera. Y dejó de llegar este verano sin que el Gobierno marroquí explique por qué. Pero qué disgusto, si Marruecos ni siquiera lo fabrica. Porque el diésel se hace en las refinerías y allí no funciona ninguna. Y España tiene ocho y hace aquí casi todo el que gastamos. Así que ese diésel que se lo guarde, que aquí nadie lo echa de menos. Pero el gas que Marruecos compra le llega por España. Así que nos esconde la garrafa y sigue enchufado a nuestra tubería. ¿Deberíamos cerrarle también el grifo?",
+ "texto_usuario": "Marruecos nos ha dejado sin su diésel y aquí no ha temblado ni una gasolinera. Y dejó de llegar este verano sin que el Gobierno marroquí explique por qué. Pero qué disgusto, si Marruecos ni siquiera lo fabrica. Porque el diésel se hace en las refinerías y allí no funciona ninguna. Y España tiene ocho y hace aquí casi todo el que gastamos. Así que ese diésel que se lo guarde, que aquí nadie lo echa de menos. Pero el gas que Marruecos compra le llega por España. Así que nos esconde la garrafa y sigue enchufado a nuestra tubería. ¿Deberíamos cerrarle también el grifo?",
+ "semilla": "2026-12-29-diesel",
+ "quien_citas": {},
+ "fuentes": [
+  "https://www.vozpopuli.com/economia/energia/marruecos-castiga-a-espana-con-un-cerrojazo-total-de-las-exportaciones-de-diesel-tras-la-invasion-de-ceuta.html",
+  "https://es.assahifa.com/en-plena-tension-diplomatica-marruecos-suspende-sus-exportaciones-de-diesel-a-espana-mientras-mantiene-las-importaciones-de-gas-espanol/",
+  "https://es.rue20.com/2026/12/27/el-suministro-de-gas-a-marruecos-desde-espana-alcanza-niveles-proximos-a-su-capacidad-maxima/",
+  "https://www.articulo14.es/economia/diesel-y-queroseno-por-que-su-produccion-en-espana-es-clave-para-la-seguridad-energetica-20261217.html",
+  "https://www.riotimesonline.com/al-amoudi-broke-morocco-only-refinery-2026/"
+ ],
+ "cita": "",
+ "personajes": [],
+ "portada_quien": [],
+ "categoria": "IRONÍA",
+ "sintetico": true,
+ "contexto": "El diésel que España compraba a Marruecos cayó en julio y quedó prácticamente a cero en agosto y septiembre de 2026, últimos datos disponibles de CORES. Marruecos no tiene ninguna refinería en marcha desde 2015. España tiene ocho, que hasta agosto fabricaron gasóleo equivalente a cerca del 98 % del consumo nacional. El gas que Marruecos compra en el mercado internacional le llega a través de España, por el gasoducto de Tarifa.",
+ "nota": "Ironía y opinión. El Gobierno marroquí no ha explicado el motivo y no consta que sea una represalia. España sigue importando algo de gasóleo. El gas lo compra y lo paga Marruecos.",
+ "pregunta": "¿Deberíamos cerrarle también el grifo?",
+ "fuente": "Vozpópuli (28-dic-2026), con datos de CORES; Assahifa, Rue20, Artículo14 y Rio Times.",
+ "creditos": [],
+ "miniatura": {
+  "fondo": "v_valvula",
+  "encuadre": [
+   1.12,
+   60,
+   0
+  ],
+  "figura": "Imagenes/Presentador/Presentador1_manos_abiertas.png",
+  "talla": 0.86,
+  "fx": 110,
+  "fy": 1010,
+  "lineas": [
+   [
+    "¿LE CERRAMOS",
+    230,
+    0
+   ],
+   [
+    "EL GRIFO?",
+    300,
+    1
+   ]
+  ],
+  "rotulo": "MARRUECOS NOS DEJA SIN SU DIÉSEL",
+  "sello": ""
+ },
+ "enlace": "https://www.vozpopuli.com/economia/energia/marruecos-castiga-a-espana-con-un-cerrojazo-total-de-las-exportaciones-de-diesel-tras-la-invasion-de-ceuta.html",
+ "texto_ia": "Los decorados, los objetos y el presentador (un personaje ficticio) están generados con IA: las escenas son recreaciones y no ocurrieron.",
+ "hashtags": [
+  "#Marruecos",
+  "#Diésel",
+  "#Gas",
+  "#España",
+  "#Gasolina"
+ ],
+ "etiquetas": [
+  "Marruecos",
+  "diésel",
+  "diésel Marruecos España",
+  "gas Marruecos",
+  "gasoducto Magreb Europa",
+  "refinerías españolas",
+  "precio del diésel",
+  "Ceuta",
+  "Tarifa",
+  "España"
+ ]
+}
