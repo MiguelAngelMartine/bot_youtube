@@ -109,13 +109,24 @@
    "voz": "En Navarra una mujer marroquí recibe 4.060 euros al mes en ayudas, según publica El Español. Pero imagina que llevas trabajando desde los 18 años. Y que has madrugado toda tu vida. Y por desgracia, a los 52 años te quedas sin trabajo y con el paro agotado. Y a esa edad casi nadie te contrata. ¿Sabes lo que te queda de subsidio? 480 euros. Sí, lo has oído bien: 480 euros al mes después de más de 30 años cotizando. Y paga con eso el alquiler y la luz, y a ver con qué llenas la nevera. Pues sí, esto pasa en España. ¿Qué opinas?",
    "remate": "Pues sí, esto pasa en España. ¿Qué opinas?",
    "pregunta": "¿Qué opinas?",
+   "descartada": true,
+   "visual": "En «480 euros»: comparación en grande de 4.060 € frente a 480 €, con «La mayor parte, por acoger a dos menores» legible bajo los 4.060",
+   "dictado_por_el_usuario": true
+  },
+  {
+   "id": "L",
+   "titulo": "Más de 30 años cotizando y a los 52 te quedan 480 euros de subsidio #Shorts",
+   "kicker": "480 EUROS AL MES",
+   "voz": "En Navarra una mujer marroquí recibe 4.060 euros al mes en ayudas, según publica El Español. Pero imagina que llevas trabajando desde los 18 años. Y que has madrugado toda tu vida. Y por desgracia, a los 52 años te quedas sin trabajo y con el paro agotado. Y a esa edad casi nadie te contrata. ¿Sabes lo que te queda de subsidio? Te quedan 480 euros. Sí, lo has oído bien: 480 euros al mes después de más de 30 años cotizando. Y paga con eso el alquiler y la luz, y a ver con qué llenas la nevera. Pues sí, esto pasa en España. ¿Qué opinas?",
+   "remate": "Pues sí, esto pasa en España. ¿Qué opinas?",
+   "pregunta": "¿Qué opinas?",
    "descartada": false,
    "visual": "En «480 euros»: comparación en grande de 4.060 € frente a 480 €, con «La mayor parte, por acoger a dos menores» legible bajo los 4.060",
    "dictado_por_el_usuario": true,
    "elegida": true
   }
  ],
- "recomendada": "K",
+ "recomendada": "L",
  "por_que": "Es el guion del usuario (I) con su idea, su orden y sus frases, un poco más largo: añade los madrugones, lo difícil que es que te contraten a los 52, que no hay pagas extra y una pulla corta a los políticos.",
- "elegida": "K"
+ "elegida": "L"
 }
