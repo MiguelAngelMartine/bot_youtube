@@ -25,6 +25,9 @@ noticia».) **Manda sobre todo lo demás de esta guía.**
   después de un hecho ya entendido y sale de él; nunca lo sustituye ni lo adelanta en clave.
 - **Una sola comparación en todo el guion**, y mejor en el remate. Nada de cambiar de imagen a cada frase (puerta, bombero, manguera).
 - **Prueba:** quita las pullas y lee lo que queda. Si no se entiende la noticia entera, reescríbelo.
+- **Escribes para gente de unos 60 años** (29-dic-2026, el director: «más sencillo de entender y bien explicado pero sin muchos datos, con la
+  idea es suficiente […] fácil de entender pero contundente»): una sola idea, paso a paso, palabras de la calle, una idea por frase. Cifras,
+  solo si la noticia no se entiende sin ellas. Sin tecnicismos ni ironías que haya que descifrar.
 
 ## PULLAS: POCAS Y AGRESIVAS
 (19-dic-2026, tras la prueba de la guía: «el guion ha mejorado, quizás las pullas sean suaves; yo creo que si las pullas
