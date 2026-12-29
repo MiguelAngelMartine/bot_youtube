@@ -43,6 +43,7 @@ momento y con sus palabras. Las normas están en `NORMAS.md`; esto son ejemplos 
 | 29-dic, 4.060 € en ayudas y 480 € tras 30 años cotizados (EH), 1.ª ronda | ninguna: pide marcar el contraste | A (30 años cotizados) y B (480 euros al mes) | «quiero el contraste de la cotización, una persona que no ha cotizado y otra que sí» |
 | 29-dic, ayudas y 480 € tras 30 años cotizados (EH), 2.ª ronda | la línea de la C (caso real de la mujer de Navarra frente al que ha cotizado), con cambios | E (dos vecinos de ejemplo) | «la C va más en la línea que quiero, pero quita a los sobrinos y hazlo más original» |
 | 29-dic, 4.060 € en ayudas y 480 € tras 30 años cotizados (EH), rondas 3.ª a 5.ª | su propio guion: directo, sin comparaciones, «¿Sabes lo que te queda?», «sí, lo has oído bien», «¿Qué opinas?» | F (carpeta de nóminas), G (despertador), y las comparaciones de igual a igual | «mi guion […] la idea es muy clara y quiero la que he expuesto» |
+| 29-dic, 480 € tras 30 años cotizados (EH), ronda final | su guion alargado (K), con «Y paga con eso el alquiler y la luz, y a ver con qué llenas la nevera» | la pulla «un político no aguanta ni una semana» y la recomendada, «tienen la cara de pedirte el voto» | «la 3»: prefiere lo que la gente vive en casa |
 
 ## ¿Acertamos? (para saber cuándo puede ir solo)
 Se apunta qué recomendamos y qué eligió. 27-dic, PP y Puente: recomendada D → pidió más contexto; recomendada E1 → elegida y luego
