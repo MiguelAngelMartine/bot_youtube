@@ -129,7 +129,8 @@ abogado de propiedad intelectual.
   entero). Si la entrada ya cuenta quién dice qué, el contexto no lo repite; la réplica ya dicha no se anuncia otra vez; nada
   de «según él» dos veces ni «lo suyo… lo suyo». Lo mide `shorts_guion.repeticiones`; si repite, vuelve a Opus.
 - Cierre de los Shorts (4-dic-2026): el Short **termina en el remate**, que enlaza con la portada y
-  la primera frase para que se repita en bucle; **sin pregunta ni «Te leo en comentarios» en la voz**. La pregunta de sí o
+  la primera frase para que se repita en bucle; **sin pregunta ni «Te leo en comentarios» en la voz**. Única excepción: si el
+  usuario pide que la voz acabe en pregunta, va tras el remate y sin conector delante (29-dic-2026: «la pregunta final sin el y»). La pregunta de sí o
   no nombrando a quien dijo la frase («¿Tiene razón Ayuso?») va en el campo `pregunta` y sale en la descripción.
 
 ### Tres ganchos por Short, en los dos canales (17-dic-2026, el usuario aprueba la mejora de «subir de nivel»: medir y mejorar los 3 primeros segundos)

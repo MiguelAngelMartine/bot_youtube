@@ -218,7 +218,10 @@ def sin_conector(voz):
     """27-dic-2026 (el usuario: «y que use conectores»; ya era norma del 18-dic y nada la comprobaba): cada frase, menos la
     primera, empieza con un conector («Y», «Pero», «Porque», «Así que», «Pues»…)."""
     out = []
-    for f in re.split(r"(?<=[.!?…])\s+", re.sub(r"«[^»]*»\s*([.!?…]?)", "Q. ", voz or ""))[1:]:
+    frases = re.split(r"(?<=[.!?…])\s+", re.sub(r"«[^»]*»\s*([.!?…]?)", "Q. ", (voz or "").strip()))[1:]
+    if frases and frases[-1].startswith("¿"):          # 29-dic-2026, el usuario: la pregunta final, sin la «Y»
+        frases.pop()
+    for f in frases:
         w = re.findall(r"[a-záéíóúüñ]+", f.lower())
         if len(w) < 2 or w[0] == "q" or not re.match(r"[¡¿\"]?[A-ZÁÉÍÓÚÑ0-9]", f.strip()):   # tras una cita, sigue la frase
             continue
