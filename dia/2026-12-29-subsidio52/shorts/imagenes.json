@@ -1,0 +1,4 @@
+{"decorados":{"navarra":"s_navarra","monedas":"s_monedas","taller":"s_taller","botas":"s_botas","desp":"s_despertador","cafe":"s_cafetera","fabrica":"s_fabrica","reloj":"s_reloj","espera":"s_espera","tel":"s_telefono","fact":"s_facturas","cartera":"s_cartera","torres":"s_torres","nevera":"s_nevera","plaza":"s_plaza"},
+"luz":{"taller":{"lado":-1,"tinte":[1,0.88,0.68],"fuerza":0.2,"filo":0.35},"plaza":{"lado":-1,"tinte":[1,0.86,0.68],"fuerza":0.2,"filo":0.35}},
+"objetos":{"be":"bandera_espana"},
+"figuras":{"pma":"presentador:manos_abiertas","pcr":"presentador:brazos_cruzados"}}

@@ -23,5 +23,51 @@
  "pregunta": "¿Qué opinas: son justos 480 euros después de más de 30 años cotizando?",
  "fuente": "El Español (1-nov-2026), Noticias Trabajo y Noticias de Navarra.",
  "creditos": [],
- "voz_temperatura": "1.02"
+ "voz_temperatura": "1.02",
+ "miniatura": {
+  "fondo": "s_cartera",
+  "encuadre": [
+   1.12,
+   20,
+   0
+  ],
+  "figura": "Imagenes/Presentador/Presentador1_manos_abiertas.png",
+  "talla": 0.86,
+  "fx": -70,
+  "fy": 1190,
+  "lineas": [
+   [
+    "TE QUEDAN",
+    190,
+    0
+   ],
+   [
+    "480 €",
+    330,
+    1
+   ]
+  ],
+  "rotulo": "TRAS MÁS DE 30 AÑOS COTIZANDO",
+  "sello": ""
+ },
+ "texto_ia": "Los decorados, los objetos y el presentador (un personaje ficticio) están generados con IA: las escenas son recreaciones y no ocurrieron.",
+ "enlace": "https://www.elespanol.com/mujer/interiorismo/20261101/mujer-marroqui-viviendo-espana-recibo-mes-eur-ayudas-no-trabajo-sobrinos-menores-conmigo-tratan-bien/1003744437857_0.amp.html",
+ "hashtags": [
+  "#Subsidio",
+  "#Mayores52",
+  "#Paro",
+  "#España",
+  "#Pensiones",
+  "#Navarra"
+ ],
+ "etiquetas": [
+  "subsidio mayores de 52 años",
+  "480 euros",
+  "subsidio 52 años 2026",
+  "paro agotado",
+  "ingreso mínimo vital",
+  "ayudas sociales",
+  "Navarra",
+  "años cotizados"
+ ]
 }
