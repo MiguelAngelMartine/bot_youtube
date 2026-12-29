@@ -1,2 +1,70 @@
-{"fondos": {"juzgado": "Pasillo de un juzgado con puertas de salas de vistas.png", "cesped": "A pie de campo con el césped verde.png", "prensa": "Sala de Prensa del FC Barcelona.png", "suite": "Suite VIP del Camp Nou con mosaico blaugrana.png", "obras": "Camp Nou en obras con grúas.png"},
- "figuras": {"laporta": "Joan Laporta", "senala": "presentador:señala", "hombros": "presentador:encoge_hombros", "brazos": "presentador:brazos_cruzados"}}
+{
+ "decorados": {
+  "ley": "u_ley",
+  "ley_2": "u_ley_2",
+  "chips": "u_chips",
+  "chips_2": "u_chips_2",
+  "voto": "u_voto",
+  "voto_2": "u_voto_2",
+  "isla": "u_isla",
+  "isla_2": "u_isla_2",
+  "movil": "u_movil",
+  "navidad": "u_navidad",
+  "veto": "u_veto",
+  "puerta": "u_puerta",
+  "aula": "u_aula",
+  "aula_2": "u_aula_2"
+ },
+ "luz": {
+  "ley": {
+   "lado": -1,
+   "tinte": [
+    1,
+    0.86,
+    0.66
+   ],
+   "fuerza": 0.2,
+   "sombra": 0.25,
+   "filo": 0.4,
+   "brillo": 0.95
+  },
+  "navidad": {
+   "lado": 1,
+   "tinte": [
+    1,
+    0.84,
+    0.6
+   ],
+   "fuerza": 0.22,
+   "sombra": 0.25,
+   "filo": 0.4
+  },
+  "voto": {
+   "lado": 1,
+   "tinte": [
+    1,
+    0.9,
+    0.75
+   ],
+   "fuerza": 0.2,
+   "filo": 0.3
+  },
+  "veto": {
+   "lado": -1,
+   "tinte": [
+    0.85,
+    0.93,
+    1
+   ],
+   "fuerza": 0.2,
+   "sombra": 0.3,
+   "filo": 0.5,
+   "brillo": 0.93
+  }
+ },
+ "figuras": {
+  "tr": "Donald Trump",
+  "pse": "presentador:señala",
+  "pcr": "presentador:brazos_cruzados"
+ }
+}

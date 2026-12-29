@@ -1,7 +1,7 @@
 # Guía del director de vídeo (Opus 5.6)
 
-El usuario (27-dic-2026): «que Opus 5.6 tome el mando en los vídeos de los dos canales». El modelo es el Short de la superapp de
-Laporta. Antes de escribir nada, lee **montaje_hf/ejemplo/planos.js** y **montaje_hf/ejemplo/imagenes.json** (ese Short entero) y
+El usuario (27-dic-2026): «que Opus 5.6 tome el mando en los vídeos de los dos canales». El modelo es el Short de Trump, los
+chips y Taiwán (29-dic-2026, el usuario: «cambia el estándar al de Trump»; vídeo en `dia/2026-12-28-taiwan/shorts/short_1.mp4`). Antes de escribir nada, lee **montaje_hf/ejemplo/planos.js** y **montaje_hf/ejemplo/imagenes.json** (ese Short entero) y
 las cabeceras `/** … */` de **montaje_hf/motor.js** (las piezas). Normas: NORMAS.md §6, «Estándar visual de todos los vídeos».
 
 ## Tu trabajo
