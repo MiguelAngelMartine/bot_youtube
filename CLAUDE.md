@@ -37,6 +37,7 @@
   en los Shorts, LTX, caricaturas IA, voces de OpenAI/ElevenLabs, voz propia o clonada de personas reales (24-dic-2026: sí se permite convertir con un timbre sintético para canciones, NORMAS §4), estilo tablero, fondos borrosos, emojis animados (12-dic-2026: «no quedan profesionales»), filo de luz de color detrás de los personajes y escenas del pasado en blanco y negro (12-dic-2026).
 
 ## Mapa técnico (dónde está cada cosa)
+- **SIN VÍDEOS AUTOMÁTICOS (29-dic-2026, NORMAS §5):** las jornadas de los dos canales están pausadas en el cron (`#PAUSADO_29DIC`); el usuario elige cada noticia. No lanzarlas sin su orden. Lo que sigue describe cómo funcionan si se reactivan.
 - **Jornada:** cron del servidor → `jornada.sh lanza --si-hora 10` (10:30 Madrid) → `jornada.py` (fases con programas y
   Gemini en cada puesto; Opus para escaleta, guiones y Shorts; Claude de respaldo). Si no termina, `claude -p
   "/edicion-diaria"` retoma (`.claude/skills/edicion-diaria/`). `jornada.sh vigila --si-hora 14` avisa si no hay vídeo.
@@ -56,7 +57,7 @@
 - **Grada 47 (canal de fútbol, independiente):** cron → `jornada_futbol.sh --si-hora 07` (7:30 Madrid, antes de la jornada de
   política) → `jornada_futbol.py` (recogida de `futbol/fuentes.py` y X, candidatos con puntuación, guion del Short y del
   largo con `.claude/agents/redactor-futbol.md`, controles, montaje con `futbol/imagenes`, subida con `subir.py
-  <fecha>-futbol` (largo, 14:00) y `subir.py <fecha>-futbol shorts` (20:00) a Grada 47). Desde el 22-dic-2026 la jornada de Grada 47 hace solo el largo: sus Shorts, a demanda (el usuario elige tema y momento). Todo en `dia/<fecha>-futbol/`.
+  <fecha>-futbol` (largo, 14:00) y `subir.py <fecha>-futbol shorts` (20:00) a Grada 47). Todo a demanda desde el 29-dic-2026. Todo en `dia/<fecha>-futbol/`.
 - **Publicación:** `subir.py <fecha> [shorts]` (privado; `autorizar` si caduca el token), `descripcion.py`,
   `plataforma.py`, `apto_anuncios.py`, `comenta.py` (cron horario), `notifica.py`, `analitica.py`, `informe_semanal.py`.
 - **Pendientes conocidos:** consulta con un abogado de propiedad intelectual antes de monetizar; avatar y banner EH a mano;

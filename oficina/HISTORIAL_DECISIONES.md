@@ -396,3 +396,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 28-dic-2026: publicado el Short de Trump y los chips (uVnpJRZ_yOc), con el formato del zorro más movimiento y miniatura propia. Nuevo formato a prueba, «Se leen mejor juntas»: dos noticias reales del mismo protagonista que hacen solas la broma.
 - 28-dic-2026: «Se leen mejor juntas», hechos los dos primeros (2026-12-28-juntas y 2026-12-28-juntas-futbol). El usuario: «de momento estos vídeos son una prueba»: no se suben ni es formato fijo hasta que lo diga.
 - 29-dic-2026: el estándar visual pasa del Short de la superapp al de Trump y los chips (uVnpJRZ_yOc), que reúne lo aprobado desde entonces: decorado propio, broma dentro de la foto, dos encuadres por escena, más presentador y miniatura.
+- 29-dic-2026: pausados los vídeos automáticos de los dos canales; el usuario elige las noticias. Para reactivarlos, quitar `#PAUSADO_29DIC` de las tres líneas del crontab.
