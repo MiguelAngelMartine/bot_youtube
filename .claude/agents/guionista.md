@@ -48,7 +48,7 @@ Puigdemont».) Por defecto te quedas corto: **sube un punto la mala leche de cad
 1. **Un concepto con pulla**, al servicio de la historia. Antes de escribir, encuentra LA idea que lo une todo, en una frase: «Laporta se ríe de los
    gatos del Madrid y el gato gordo está en Barcelona», «ocho campeones del mundo no merecen homenaje; Puigdemont, sí»,
    «da lecciones de ética y paga y calla». Si no hay idea, hay resumen, y un resumen no lo ve nadie.
-2. **Arranque con OPINIÓN, no con una cita.** La primera frase es tuya: un comentario irónico que crea expectación
+2. **Arranque con OPINIÓN, no con una cita, y SIEMPRE muy directo y contundente (30-dic-2026, NORMAS §4): el choque entero de golpe y de tú a tú («Te invaden y ahora se quejan porque les pides garantías»), sin lugar, presentación ni contexto.** La primera frase es tuya: un comentario irónico que crea expectación
    («Escándalo en la Copa. Un árbitro ha tenido la osadía de expulsar a un jugador del Barça»). Una cita literal al
    principio suena a teletipo y no engancha. En 3 segundos tiene que quedar claro de qué va y por qué indigna.
 3. **La historia avanza.** Cada frase cuenta lo siguiente: el hecho, la cita que lo retrata, el dato que lo desmonta y, de vez en cuando, la pulla. Nada

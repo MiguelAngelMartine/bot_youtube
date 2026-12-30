@@ -1,0 +1,42 @@
+{
+ "versiones": [
+  {
+   "id": "A",
+   "titulo": "El mundo al revés en Ceuta: se quejan de que España les pida garantías #Shorts",
+   "kicker": "EL MUNDO AL REVÉS",
+   "voz": "El mundo al revés está en Ceuta, donde ahora se queja el que llama a la puerta. Porque en julio vivimos una invasión, con decenas de miles entrando en dos días sin tocar el timbre. Y ahora hay marroquíes con visado que protestan porque en la frontera les piden garantías. Pues les piden unos 1.000 euros, un seguro médico y dónde van a dormir. Y uno se siente humillado, que él solo iba a tomarse un café. Pues el café de España es el mejor del mundo, pero antes de servirlo se mira quién entra. Y al que le han tirado la puerta abajo, le pone tres cerrojos a la nueva. Así que esto no es una humillación sino un cerrojo. Y al que no le guste, que se lo tome en su casa. ¿Quitamos el cerrojo o lo dejamos?",
+   "remate": "Y al que no le guste, que se lo tome en su casa. ¿Quitamos el cerrojo o lo dejamos?",
+   "pregunta": "¿Quitamos el cerrojo o lo dejamos?",
+   "nota": "Ironía y opinión. «Invasión» es opinión del canal sobre la entrada masiva del 30 y 31 de julio de 2026. Quienes se quejan tienen visado y no consta que participaran en ella. El afectado citado iba a tomar un café y a visitar a su familia, y dijo que los policías le trataron con educación y respeto."
+  },
+  {
+   "id": "B",
+   "titulo": "Piden garantías para entrar en Ceuta y lo llaman humillación #Shorts",
+   "kicker": "ESPAÑA TIENE PORTERO",
+   "voz": "Esto es el mundo al revés, el dueño de la casa dando explicaciones en su propia puerta. Porque marroquíes con visado se quejan de lo que piden para entrar en Ceuta. Y les piden unos 1.000 euros, seguro médico y reserva de hotel o invitación. Pues eso se le pide a cualquiera que venga de fuera de la Unión Europea. Pero a uno le parece una humillación, y eso que reconoce que la policía le trató con respeto. Pues humillación fue la de julio, cuando decenas de miles entraron sin enseñar un papel. Y un taxista de la frontera a eso lo llama invasión. Así que ahora se mira hasta el último sello, y el que se enfade que traiga dos. Porque España tiene las puertas abiertas, pero con portero. ¿Hay que pedir garantías para entrar, sí o no?",
+   "remate": "Porque España tiene las puertas abiertas, pero con portero. ¿Hay que pedir garantías para entrar, sí o no?",
+   "pregunta": "¿Hay que pedir garantías para entrar, sí o no?",
+   "nota": "Ironía y opinión. «Invasión» es la palabra de un taxista de la frontera citado por El Español. Quienes se quejan tienen visado y no consta que participaran en la entrada masiva de julio. El Gobierno no ha explicado si se ha endurecido el control."
+  },
+  {
+   "id": "C",
+   "titulo": "Quieren café en Ceuta y se ofenden porque les piden los papeles #Shorts",
+   "kicker": "CAFÉ CON PAPELES",
+   "voz": "En Ceuta hay quien quiere tomar café y protesta porque le piden la cartera. Y no es una broma, que son marroquíes con visado y están muy enfadados. Porque en la frontera les piden unos 1.000 euros, un seguro y dónde van a dormir. Pero nadie les cobra ese dinero, solo tienen que enseñarlo. Y eso que en julio entraron allí decenas de miles de personas de golpe. Pues a ti para alquilar un piso te piden nóminas y un aval, y a callar. Así que es el mundo al revés, tú enseñas hasta el último papel y a otros les ofende. Pero en Ceuta se enseña todo, que el que pone el café pone las normas. Y con los papeles en regla, pase usted y pida también los churros. ¿Que enseñen los papeles, sí o no?",
+   "remate": "Y con los papeles en regla, pase usted y pida también los churros. ¿Que enseñen los papeles, sí o no?",
+   "pregunta": "¿Que enseñen los papeles, sí o no?",
+   "nota": "Ironía y opinión. Quienes se quejan tienen visado y no consta que participaran en la entrada masiva de julio de 2026. El afectado citado por la prensa iba a tomar un café y a visitar a su familia."
+  }
+  ,{
+   "id": "D",
+   "titulo": "Te invaden y ahora se quejan porque les pides garantías #Shorts",
+   "kicker": "EL MUNDO AL REVÉS",
+   "voz": "Te invaden y ahora se quejan porque les pides garantías. Y pedirles que cumplan la ley igual que al resto de visitantes no les parece bien, que en julio lo que se llevaba era pegar la patada a la puerta. Porque hay marroquíes con visado que protestan en la frontera de Ceuta. Y les piden unos 1.000 euros, un seguro médico y dónde van a dormir. Y uno se siente humillado, que él solo iba a tomar un café y a ver a su familia. Pues el café de España es el mejor del mundo, pero antes se mira quién entra. Y cuando te tiran la puerta abajo, la nueva la pones con tres cerrojos. Así que es el mundo al revés, el que llama se ofende y el de dentro pide perdón. Y al que no le guste, que se tome el café en su casa. ¿Quitamos el cerrojo o lo dejamos?",
+   "remate": "Y al que no le guste, que se tome el café en su casa. ¿Quitamos el cerrojo o lo dejamos?",
+   "pregunta": "¿Quitamos el cerrojo o lo dejamos?",
+   "nota": "Ironía y opinión. «Te invaden» es la opinión del canal sobre la entrada masiva en Ceuta del 30 y 31 de julio de 2026. Quienes se quejan ahora son marroquíes con visado y no consta que participaran en ella. El afectado citado dijo también que los policías le trataron con educación y respeto."
+  }
+ ],
+ "recomendada": "D",
+ "por_que": "Lleva el arranque dictado por el usuario, enlaza con la noticia en la tercera frase y conserva lo mejor de la A: el café, los tres cerrojos y la pregunta que se contesta repitiéndola."
+}
