@@ -2,37 +2,22 @@
  "decorados": {
   "monton": "p_monton",
   "hucha": "p_hucha",
-  "regalo": "p_regalo",
   "barco": "p_barco",
-  "consulta": "p_consulta",
-  "fiebre": "p_fiebre",
-  "fiebre_2": "p_fiebre_2",
-  "atril": "p_atril",
-  "facturas": "p_facturas",
-  "facturas_2": "p_facturas_2",
-  "tanger": "p_tanger",
-  "escuela": "p_escuela",
-  "ventanilla": "p_ventanilla",
-  "persiana": "p_persiana",
-  "nube": "p_nube",
-  "nube_2": "p_nube_2",
-  "agua": "p_agua",
-  "agua_2": "p_agua_2",
-  "sarten": "p_sarten",
-  "escanos": "p_escanos",
-  "bolsillo": "p_bolsillo"
+  "pol_regalo": "x_pol_regalo_l",
+  "pol_consulta": "x_pol_consulta_l",
+  "pol_atril": "x_pol_atril_l",
+  "pol_tanger": "x_pol_tanger_l",
+  "pol_nube": "x_pol_nube_l",
+  "pol_bolsillo": "x_pol_bolsillo_l",
+  "aut_fiebre": "x_aut_fiebre_l",
+  "aut_facturas": "x_aut_facturas",
+  "aut_ventanilla": "x_aut_ventanilla_l",
+  "aut_persiana": "x_aut_persiana_l",
+  "aut_agua": "x_aut_agua",
+  "aut_sarten": "x_aut_sarten_l",
+  "aut_bolsillos": "x_aut_bolsillos_l"
  },
  "luz": {
-  "escanos": {
-   "lado": 1,
-   "tinte": [
-    1,
-    0.9,
-    0.75
-   ],
-   "fuerza": 0.2,
-   "filo": 0.35
-  },
   "hucha": {
    "lado": -1,
    "tinte": [
@@ -45,7 +30,6 @@
   }
  },
  "figuras": {
-  "pse": "presentador:señala",
-  "pcr": "presentador:brazos_cruzados"
+  "pse": "presentador:señala"
  }
 }

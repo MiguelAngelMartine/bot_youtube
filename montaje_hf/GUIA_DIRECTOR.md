@@ -34,6 +34,9 @@ idea que la une y pregúntate en cada frase: ¿qué imagen la hace entender sin 
      la broma va DENTRO de la foto del decorado (`decorado.py`), como el zorro con gorra del Short de Puente (`dia/2026-12-27-comparativa/shorts/hf_3`). Sin Blender.
    - **Lo que hay que leer (sello, título) se ve al menos 0,8 s** antes de que algo lo tape.
 
+8. **Que se entienda quién hace qué** (30-dic-2026, NORMAS §6, «Personajes inventados y lista fija»): si ayuda, uno o dos personajes inventados, siempre
+   con la misma cara (`decorado.py … --personaje <retrato>`), que no se parezcan a nadie real. Si la voz enumera, una lista fija arriba que se va rellenando y no se va.
+
 ## Verdad y límites (obligatorio)
 - Solo cifras, cargos, fechas y hechos que estén en el JSON del Short (`voz`, `contexto`, `nota`, `escenas_dato`) o en el dossier del día. No inventes nada en
   un documento, ni fechas ni nombres. Los documentos dibujados llevan «Recreación» en `pie`, con la fuente.
