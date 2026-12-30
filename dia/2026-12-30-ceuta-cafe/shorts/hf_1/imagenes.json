@@ -1,0 +1,19 @@
+{
+ "decorados": {
+  "patada": "k_patada2",
+  "puerta": "k_puerta",
+  "ofendido": "k_ofendido_l",
+  "papeles": "k_papeles_l",
+  "frontera": "k_frontera",
+  "cadena": "k_cadena",
+  "humillado": "k_humillado_l",
+  "cafe": "k_cafe_l",
+  "timbre": "k_timbre_l",
+  "cerrojos": "k_cerrojos",
+  "cerrojos_2": "k_cerrojos_2_l",
+  "perdon": "k_perdon_l",
+  "ensucasa": "k_ensucasa_l",
+  "final": "k_final_l"
+ },
+ "figuras": {}
+}

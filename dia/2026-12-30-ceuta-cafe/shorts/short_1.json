@@ -23,7 +23,7 @@
  "pregunta": "¿Quitamos el cerrojo o lo dejamos?",
  "fuente": "El Faro de Ceuta, El Español y Ministerio de Asuntos Exteriores.",
  "creditos": [],
- "texto_ia": "Los decorados, los objetos y el presentador (un personaje ficticio) están generados con IA: las escenas son recreaciones y no ocurrieron.",
+ "texto_ia": "Los decorados, los objetos, el dueño de la casa y el visitante son ficticios y están generados con IA: no representan a personas reales, y las escenas son recreaciones que no ocurrieron.",
  "hashtags": [
   "#Shorts",
   "#Ceuta",
@@ -44,5 +44,28 @@
   "El Hoyformativo"
  ],
  "dictado_por_el_usuario": true,
- "semilla": "2026-12-30-ceuta-cafe"
+ "semilla": "2026-12-30-ceuta-cafe",
+ "miniatura": {
+  "fondo": "k_perdon_l",
+  "encuadre": [
+   1.12,
+   60,
+   0
+  ],
+  "brillo": 1.0,
+  "lineas": [
+   [
+    "TE INVADEN",
+    270,
+    0
+   ],
+   [
+    "Y SE QUEJAN",
+    270,
+    1
+   ]
+  ],
+  "rotulo": "PORQUE LES PIDES GARANTÍAS",
+  "sello": ""
+ }
 }

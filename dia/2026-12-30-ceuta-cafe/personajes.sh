@@ -20,3 +20,5 @@ d k_perdon "Both characters together from the waist up, their faces at 55 percen
 d k_ensucasa "$C The man, sulking and grumpy, drinks a cup of coffee alone on the sofa of his own living room, still in his trench coat, his closed suitcase beside him" k_visita
 d k_final "$C The homeowner looks straight at the camera with raised eyebrows, asking a question, one hand on the big steel bolt of his closed green front door and the other hand holding a steaming cup of coffee" k_dueno
 wait
+d k_patada2 "$C The homeowner stands shocked, mouth open and hands on his white hair, right behind his own green wooden front door, which has been kicked off its hinges, split and splintered, and now leans broken across the foreground in front of his belly with a big dusty boot print on it; empty bright doorway behind him, splinters in the air" k_dueno
+wait
