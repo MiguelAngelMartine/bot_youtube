@@ -21,6 +21,10 @@ class Short:
         s.sh=RAIZ/"dia"/fecha/"shorts";s.json=s.sh/f"short_{n}.json";s.S=json.loads(s.json.read_text(encoding="utf-8"));s.w=s.sh/f"hf_{n}"
     def voz(s):
         """La misma toma que voz_prueba.py (la que aprueba el usuario): sale de la caché."""
+        if s.S.get("voz_unida"):   # 30-dic-2026: voz aprobada hecha uniendo tomas (voz_prueba.wav + sus tiempos): se usa tal cual
+            import wave
+            t=(s.sh/s.S["voz_unida"]).read_text(encoding="utf-8");shutil.copy(s.sh/"voz_prueba.wav",s.w/"voz.wav")
+            with wave.open(str(s.w/"voz.wav")) as w:return json.loads(t[t.index("=")+1:t.index(",CFG=")]),w.getnframes()/w.getframerate()
         import voz,coletillas as COL
         voz.AZURE_TEMP=str(s.S.get("voz_temperatura") or voz.AZURE_TEMP);voz.SIN_COMAS=bool(s.S.get("voz_sin_comas"))
         pal,d=voz.locuta([{"di":COL.sin_exclamaciones(s.S["voz"])}],"normal",s.w/"voz.wav",cola=0.0)

@@ -14,24 +14,24 @@ const cam=(c,a,b,k0,k1,fx=.5,f=.5,g)=>mira(c,Q,a,b,[fx,f,k0],[fx,f,k1],{ease:'si
 plano('Te invaden',{fondo:'patada',velo:0,camara:1,enc:Q},(e,T)=>{const t=T('se quejan')-.1;cam(e.c,0,t,1.1,1.0);const a=titulo(e,'TE <em>INVADEN</em>',{tam:250});son('puerta',.02,.6);tl.set(a,{opacity:0},t);
  const d=corte(e,t,'ofendido',Q);cam(d.c,t,e.t1+.34,1.0,1.1);titulo(e,'¡Y SE <em>QUEJAN!</em>',{tam:250,cuando:'se quejan'})});
 // 2. No quiere ver los papeles
-plano('Pedirles que',{fondo:'papeles',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{cam(e.c,e.t0,e.t1+.34,1.0,1.14);etiq(e,'IGUAL QUE AL RESTO',300,{bg:'#17122a',tam:118,t:T('igual')})});
+plano('No les parece',{fondo:'papeles',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{cam(e.c,e.t0,e.t1+.34,1.0,1.14);etiq(e,'IGUAL QUE EL RESTO',300,{bg:'#17122a',tam:118,t:T('igual')})});
 // 3. La patada
 const Q3={esc:1.12};
-plano('que en julio',{fondo:'puerta',velo:0,camara:1,seco:1,enc:Q3},(e,T)=>{const t=T('patada');mira(e.c,Q3,e.t0,t,[.50,.52,1.0],[.50,.54,1.06],{ease:'sine.inOut'});mira(e.c,Q3,t,e.t1+.34,[.50,.54,1.06],[.50,.54,1.16],{ease:'power2.out'});etiq(e,'EN JULIO',190,{tam:170,t:T('julio')});son('impact-heavy-hard',t,.6);son('puerta',t+.05,.4)});
+plano('En julio',{fondo:'puerta',velo:0,camara:1,seco:1,enc:Q3},(e,T)=>{const t=T('patada');mira(e.c,Q3,e.t0,t,[.50,.52,1.0],[.50,.54,1.06],{ease:'sine.inOut'});mira(e.c,Q3,t,e.t1+.34,[.50,.54,1.06],[.50,.54,1.16],{ease:'power2.out'});etiq(e,'EN JULIO',190,{tam:170,t:T('julio')});son('impact-heavy-hard',t,.6);son('puerta',t+.05,.4)});
 // 4. La queja en la frontera
 plano('Ahora hay',{fondo:'frontera',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{cam(e.c,e.t0,e.t1+.34,1.12,1.0);etiq(e,'CON VISADO',190,{bg:'#17122a',tam:120,t:T('con visado')});etiq(e,'FRONTERA DE CEUTA',345,{tam:122,t:T('frontera')})});
 // 5. La lista
-plano('Les piden',{fondo:'cadena',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{tl.set(L,{visibility:'visible'},e.t0).fromTo(L,{y:-720},{y:0,duration:.34,ease:'power3.out'},e.t0);cam(e.c,e.t0,e.t1+.34,1.0,1.1);linea(0,'UNOS 1.000 EUROS',T('unos'));linea(1,'SEGURO MÉDICO',T('seguro'));linea(2,'DÓNDE VAS A DORMIR',T('dónde'))});
+plano('Les piden',{fondo:'cadena',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{tl.set(L,{visibility:'visible'},e.t0).fromTo(L,{y:-720},{y:0,duration:.34,ease:'power3.out'},e.t0);cam(e.c,e.t0,e.t1+.34,1.0,1.1);linea(0,'UNOS 1.000 EUROS',T('unos'));linea(1,'SEGURO MÉDICO',T('seguro'));linea(2,'UN SITIO DONDE DORMIR',T('un sitio'))});
 // 6. El drama del café
-plano('Uno se siente',{fondo:'humillado',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{cam(e.c,e.t0,e.t1+.34,1.0,1.14)});
+plano('Uno dice',{fondo:'humillado',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{cam(e.c,e.t0,e.t1+.34,1.0,1.14)});
 // 7. Café sí, pero primero el timbre
 plano('Aquí el café',{fondo:'cafe',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{const t=T('pero primero')-.08;cam(e.c,e.t0,t,1.0,1.1);const d=corte(e,t,'timbre',Q);cam(d.c,t,e.t1+.34,1.12,1.0);son('campanas',T('timbre'),.35);MARCAS.forEach((m,i)=>{const q=T('enseñan')+i*.24;tl.to(m,{strokeDashoffset:0,duration:.2,ease:'power2.out'},q);son('writing-marker-draw',q,.25)})});
 // 8. La puerta nueva → los tres cerrojos, uno tras otro
 const Q8={esc:1.12,x:0,y:60};
-plano('Cuando te tiran',{fondo:'cerrojos',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{const t=T('con tres')-.06;cam(e.c,e.t0,t,1.0,1.1,.6);const d=corte(e,t,'cerrojos_2',Q8);mira(d.c,Q8,t,e.t1+.34,[.50,.50,1.0],[.50,.50,1.05],{ease:'power2.out'});[0,.26,.52].forEach(k=>son('impact-medium-hard',t+.05+k,.45,k*2))});
+plano('Si te tiran',{fondo:'cerrojos',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{const t=T('con tres')-.06;cam(e.c,e.t0,t,1.0,1.1,.6);const d=corte(e,t,'cerrojos_2',Q8);mira(d.c,Q8,t,e.t1+.34,[.50,.50,1.0],[.50,.50,1.05],{ease:'power2.out'});[0,.26,.52].forEach(k=>son('impact-medium-hard',t+.05+k,.45,k*2))});
 // 9. El mundo al revés
 plano('Es el mundo',{fondo:'perdon',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{cam(e.c,e.t0,e.t1+.34,1.04,1.12,.5,.5,[-3,3]);etiq(e,'EL MUNDO AL REVÉS',640,{giro:-2,tam:92,t:T('mundo')})});
 // 10. El café, en su casa
-plano('Y al que no',{fondo:'ensucasa',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{cam(e.c,e.t0,e.t1+.34,1.1,1.0)});
+plano('Y si a alguien',{fondo:'ensucasa',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{cam(e.c,e.t0,e.t1+.34,1.1,1.0)});
 // 11. La pregunta
 plano('¿Quitamos',{fondo:'final',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{const k=T('dejamos');cam(e.c,e.t0,k,1.0,1.1);cam(e.c,k,e.t1,1.1,1.13);golpe(e,k)});
