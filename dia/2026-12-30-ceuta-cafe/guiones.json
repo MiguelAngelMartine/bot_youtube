@@ -26,8 +26,8 @@
    "remate": "Y con los papeles en regla, pase usted y pida también los churros. ¿Que enseñen los papeles, sí o no?",
    "pregunta": "¿Que enseñen los papeles, sí o no?",
    "nota": "Ironía y opinión. Quienes se quejan tienen visado y no consta que participaran en la entrada masiva de julio de 2026. El afectado citado por la prensa iba a tomar un café y a visitar a su familia."
-  }
-  ,{
+  },
+  {
    "id": "D",
    "titulo": "Te invaden y ahora se quejan porque les pides garantías #Shorts",
    "kicker": "EL MUNDO AL REVÉS",
@@ -35,6 +35,16 @@
    "remate": "Y al que no le guste, que se tome el café en su casa. ¿Quitamos el cerrojo o lo dejamos?",
    "pregunta": "¿Quitamos el cerrojo o lo dejamos?",
    "nota": "Ironía y opinión. «Te invaden» es la opinión del canal sobre la entrada masiva en Ceuta del 30 y 31 de julio de 2026. Quienes se quejan ahora son marroquíes con visado y no consta que participaran en ella. El afectado citado dijo también que los policías le trataron con educación y respeto."
+  },
+  {
+   "id": "D",
+   "titulo": "Te invaden y ahora se quejan porque les pides garantías #Shorts",
+   "kicker": "EL MUNDO AL REVÉS",
+   "voz": "Te invaden y ahora se quejan porque les pides garantías. Pedirles que cumplan la ley igual que al resto de visitantes no les parece bien, que en julio lo que se llevaba era pegar la patada a la puerta. Ahora hay marroquíes con visado que protestan en la frontera de Ceuta. Les piden unos 1.000 euros, un seguro médico y dónde van a dormir. Uno se siente humillado, que él solo iba a tomar un café y a ver a su familia. Aquí el café lo servimos encantados, pero primero se llama al timbre y se enseñan los papeles. Cuando te tiran la puerta abajo, la nueva la pones con tres cerrojos. Es el mundo al revés, el que llama se ofende y el de dentro pide perdón. Y al que no le guste, que se tome el café en su casa. ¿Quitamos el cerrojo o lo dejamos?",
+   "remate": "Y al que no le guste, que se tome el café en su casa. ¿Quitamos el cerrojo o lo dejamos?",
+   "pregunta": "¿Quitamos el cerrojo o lo dejamos?",
+   "nota": "Ironía y opinión. «Te invaden» es la opinión del canal sobre la entrada masiva en Ceuta del 30 y 31 de julio de 2026. Quienes se quejan ahora son marroquíes con visado y no consta que participaran en ella. El afectado citado dijo también que los policías le trataron con educación y respeto.",
+   "nota_eleccion": "elegida por el usuario: conectores solo donde aportan"
   }
  ],
  "recomendada": "D",
