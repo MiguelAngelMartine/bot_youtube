@@ -2,7 +2,7 @@
 y, si hace falta, el objeto ya dentro. Gratis con Gemini en Vertex. Sitios genéricos, sin personas ni textos. Se guarda en Imagenes/Decorados/<alias>.png
   python montaje_hf/decorado.py <alias> "<escena en inglés>" [alias de base]
 PERSONAJES INVENTADOS (30-dic-2026, NORMAS §6): para que la noticia se entienda, con la MISMA cara en todas las escenas
-  python montaje_hf/decorado.py <alias> "<escena en inglés>" --personaje [alias de su retrato, para repetir a la misma persona]"""
+  python montaje_hf/decorado.py <alias> "<escena en inglés>" --personaje [alias de su retrato, para repetir a la misma persona; dos retratos, con coma: a,b]"""
 import base64,io,sys,time
 from pathlib import Path
 RAIZ=Path(__file__).resolve().parent.parent;DIR=RAIZ/"Imagenes/Decorados"
@@ -21,12 +21,12 @@ def genera(alias,desc,base=None,intentos=6,personaje=None):
     kv=dict(l.split("=",1) for l in (RAIZ/".env").read_text(encoding="utf-8").splitlines() if "=" in l and not l.startswith("#"))
     M=list(MODELOS)
     ref=base or personaje;pide=("Edit this photograph. Keep the room, camera, framing and light exactly the same. Change only this: " if base else FORMA)+desc
-    if personaje is not None:pide=("The attached photo is the reference of the character: keep exactly the same face, age, hair and clothes, but make a completely NEW photograph. " if personaje else "")+FORMA_P+desc
+    if personaje is not None:pide=("Each attached photo is the reference of one character: keep exactly the same face, age, hair and clothes, but make a completely NEW photograph. " if personaje else "")+FORMA_P+desc
     for _ in range(intentos):
         m=M[0];ic={"aspectRatio":"9:16"}
         if "3-pro" in m:ic["imageSize"]="2K"
         r=requests.post(f"https://aiplatform.googleapis.com/v1/projects/{kv['VERTEX_PROYECTO'].strip()}/locations/global/publishers/google/models/{m}:generateContent",params={"key":kv["VERTEX_API_KEY"].strip()},timeout=300,
-          json={"contents":[{"role":"user","parts":([{"inlineData":{"mimeType":"image/png","data":base64.b64encode((DIR/f"{ref}.png").read_bytes()).decode()}}] if ref else [])+[{"text":pide}]}],"generationConfig":{"responseModalities":["IMAGE","TEXT"],"imageConfig":ic}})
+          json={"contents":[{"role":"user","parts":([{"inlineData":{"mimeType":"image/png","data":base64.b64encode((DIR/f"{q}.png").read_bytes()).decode()}} for q in ref.split(",")] if ref else [])+[{"text":pide}]}],"generationConfig":{"responseModalities":["IMAGE","TEXT"],"imageConfig":ic}})
         if r.status_code in(400,403,404) and len(M)>1:print(alias,m,"no disponible",r.status_code,flush=True);M.pop(0);continue
         if not r.ok:print(alias,m,"HTTP",r.status_code,flush=True);time.sleep(60);continue
         for c in r.json().get("candidates",[]):

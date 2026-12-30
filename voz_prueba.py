@@ -21,8 +21,7 @@ def main(carpeta, n=1):
     D = RAIZ / "dia" / carpeta / "shorts"
     S = json.loads((D / f"short_{n}.json").read_text(encoding="utf-8"))
     import shorts_guion as SG
-    # 29-dic-2026: el texto que dicta el usuario se graba como él lo dice (sin exigir conectores)
-    mal = SG.comas_seguidas(S["voz"]) if S.get("dictado_por_el_usuario") else SG.norma_voz(S["voz"])                       # 27-dic-2026, inquebrantable: así no se graba
+    mal = SG.norma_voz(S["voz"])                       # 27-dic-2026, inquebrantable: así no se graba
     if mal:
         raise SystemExit("NO SE GRABA (NORMAS §4):\n" + "\n".join(mal))
     voz.AZURE_TEMP = str(S.get("voz_temperatura") or voz.AZURE_TEMP)

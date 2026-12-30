@@ -490,7 +490,7 @@ class JornadaFutbol:
                            if c not in S["quien_citas"]]
                 fallos += [f"repetición o palabra vetada: {r}" for r in SG.repeticiones(voz) + SG.vetadas(voz)]
                 fallos += [f"cita mal presentada: {r}" for r in SG.citas_sin_presentar(voz)]   # 26-dic-2026
-                nv = SG.norma_voz(voz)                     # 27-dic-2026: dos comas seguidas, nunca; conectores
+                nv = SG.norma_voz(voz)                     # 27-dic-2026: dos comas seguidas, nunca
                 fallos += nv if intento < 2 else []        # (en la última vuelta no tira el Short: avisa por el parte)
                 if nv and intento == 2:
                     self.parte(f"short_{n}: AVISO, NORMA DE VOZ SIN CUMPLIR: {'; '.join(nv)[:250]}")
@@ -814,7 +814,7 @@ class JornadaFutbol:
                     fallos.append(f"cita sin item en «ve» de su paso (nombre y cita): «{c}»")
             fallos += [f"repetición o palabra vetada: {r}" for r in SG.repeticiones(texto) + SG.vetadas(texto)]
             fallos += [f"cita mal presentada: {r}" for r in SG.citas_sin_presentar(texto)]   # 26-dic-2026
-            nv = [r for s in E["secciones"] for r in SG.norma_voz(   # 27-dic-2026: dos comas seguidas, nunca; conectores
+            nv = [r for s in E["secciones"] for r in SG.norma_voz(   # 27-dic-2026: dos comas seguidas, nunca
                 " ".join(p.get("di", "") for p in s.get("pasos") or []))]
             fallos += nv if intento < 2 else []            # (en la última vuelta no tira el largo: avisa por el parte)
             if nv and intento == 2:

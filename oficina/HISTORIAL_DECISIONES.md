@@ -399,3 +399,4 @@ Cada dato, cita, idea y muletilla sale una sola vez (fallos reales: Feijóo «pr
 - 29-dic-2026: pausados los vídeos automáticos de los dos canales; el usuario elige las noticias. Para reactivarlos, quitar `#PAUSADO_29DIC` de las tres líneas del crontab.
 - 29-dic-2026: publicado el Short del diésel de Marruecos (6Wqrwn5MGvE), enfoque «que se lo guarde», al estilo del de los tomates. Primer Short con el estándar visual de Trump.
 - 30-dic-2026: el primer montaje del Short de las ayudas a Marruecos (11 planos de objetos) no retenía la idea; se rehace con una lista fija que se rellena y dos personajes inventados. Desde hoy se permiten personajes inventados en los dos canales (antes, solo el presentador).
+- 30-dic-2026: fuera la norma del conector obligatorio al empezar cada frase (18 y 27-dic). El usuario veía demasiados «Y» y «Porque» tras los puntos; la voz del Short de Ceuta, sin ellos, le suena bien.

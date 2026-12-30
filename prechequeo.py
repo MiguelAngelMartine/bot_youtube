@@ -88,7 +88,7 @@ def chequea(fecha, nn):
                       "antes de la cita (NORMAS.md §4, «Escribir para el presentador»)")
     import shorts_guion as SG                           # 26-dic-2026: cita a media frase = corte de sonido al entrar el personaje
     fallos += [f"cita mal presentada: {r}" for r in SG.citas_sin_presentar(voz)]
-    fallos += SG.norma_voz(voz)                          # 27-dic-2026: dos comas seguidas, nunca; conector en cada frase
+    fallos += SG.norma_voz(voz)                          # 27-dic-2026: dos comas seguidas, nunca
     for frase in re.split(r"(?<=[.?!])\s+", voz):
         if len(frase.split()) > 34:
             fallos.append(f"frase de {len(frase.split())} palabras (máximo 30): «{frase[:60]}…»")
