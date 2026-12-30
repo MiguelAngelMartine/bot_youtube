@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 29-dic-2026 (SIN VÍDEOS AUTOMÁTICOS en ningún canal: el usuario elige las noticias, §5; el ESTÁNDAR VISUAL pasa a ser el Short de Trump y los chips, §6; guion para una audiencia de unos 60 años: sencillo, bien explicado, con pocos datos y contundente, §4); 28-dic-2026 (más movimiento en los Shorts: dos encuadres por escena, cámara variada y presentador 3-4 veces, §6; el guion cuenta una historia y la noticia no se pierde: 2 o 3 pullas por Short, §4; selección española: vamos con España, los demás son el rival, apartado de Grada 47); 27-dic-2026 (se aprende de los guiones que elige el usuario, §4; ESTÁNDAR VISUAL de todos los vídeos: 8-10 planos, una cosa por plano, §6; cada cara, la de su persona, §6; citas sin silencio añadido, §4 y §6; dos comas seguidas, nunca, y conector en cada frase, §4); 26-dic-2026 (citas siempre tras dos puntos y cerrando frase, §4; fondos vetados por el usuario, §6; figuras que faltan en El Hoyformativo, con Gemini en Vertex, §6); 24-dic-2026 (consentimiento permanente para lo técnico, §9; canciones: voz cantada de ACE-Step y conversión de voz con timbres sintéticos, §4); 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
+**Última actualización: 30-dic-2026 (la PRIMERA FRASE, siempre muy directa y contundente, §4); 29-dic-2026 (SIN VÍDEOS AUTOMÁTICOS en ningún canal: el usuario elige las noticias, §5; el ESTÁNDAR VISUAL pasa a ser el Short de Trump y los chips, §6; guion para una audiencia de unos 60 años: sencillo, bien explicado, con pocos datos y contundente, §4); 28-dic-2026 (más movimiento en los Shorts: dos encuadres por escena, cámara variada y presentador 3-4 veces, §6; el guion cuenta una historia y la noticia no se pierde: 2 o 3 pullas por Short, §4; selección española: vamos con España, los demás son el rival, apartado de Grada 47); 27-dic-2026 (se aprende de los guiones que elige el usuario, §4; ESTÁNDAR VISUAL de todos los vídeos: 8-10 planos, una cosa por plano, §6; cada cara, la de su persona, §6; citas sin silencio añadido, §4 y §6; dos comas seguidas, nunca, y conector en cada frase, §4); 26-dic-2026 (citas siempre tras dos puntos y cerrando frase, §4; fondos vetados por el usuario, §6; figuras que faltan en El Hoyformativo, con Gemini en Vertex, §6); 24-dic-2026 (consentimiento permanente para lo técnico, §9; canciones: voz cantada de ACE-Step y conversión de voz con timbres sintéticos, §4); 23-dic-2026 (cifras negativas en rojo con gráfica de bolsa, §6); 22-dic-2026 (el largo, claro y sin atropellarse, con ensayo supervisado del montaje, §6; plano visual del guion, cámara con profundidad, §6; mejoras visuales: dato señalado, tuit, titular, rótulo animado, marcador G47, §6; más ritmo en el largo: arranque con la miniatura, barra, poses por frase, cara a cara, 1:30 y retención, §6; el largo, lleno y con todos del mismo tamaño, §6; nada se sube sin pasar antes por Telegram y el OK del usuario, §9; los Shorts de Grada 47, a demanda: la jornada solo hace el largo, §9). El historial de fechas anteriores está en `oficina/HISTORIAL_DECISIONES.md`.**
 
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
@@ -116,8 +116,9 @@ abogado de propiedad intelectual.
 - La **corrección** (si la hay) va honesta y directa, sin chascarrillos.
 
 ### Estructura de cada pieza y de cada Short
-- **Gancho primero:** la frase literal de más impacto (3-12 palabras) abre el Short y cada pieza; luego quién la dice, a quién,
-  el resto de la cita y el contexto.
+- **La primera frase, SIEMPRE muy directa y contundente** (30-dic-2026, el usuario, en los dos canales; su modelo: «Te invaden y ahora se
+  quejan porque les pides garantías»): una opinión del presentador que suelta el choque entero de golpe, hablándole de tú a quien mira,
+  sin rodeos, presentación, lugar ni contexto. La segunda la remata y la noticia (quién, dónde, la cita como prueba) llega después.
 - **El gancho, una sola vez:** ni la entrada ni la cita que sigue lo repiten; si la cita empieza por el gancho, después va
   solo el resto. Enlace afirmativo y variado («Y remata:», «Y sigue:», «Y añade:»), nunca «¿Por qué?» ni siempre la misma
   fórmula.
@@ -929,7 +930,7 @@ y no se usa hasta nueva orden del usuario.**
 - Ley de Propiedad Intelectual (arts. 32 y 33): https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930
 
 ## Mejoras de calidad aprobadas (23-nov-2026, el usuario: «aplica todos menos el 7»)
-- **Gancho:** se elige y abre con la frase de más gancho (expresión coloquial, metáfora, insulto político, sorpresa).
+- **Gancho:** la primera frase, directa y contundente (§4).
 - **Cierre de los Shorts:** el remate, que enlaza con la portada y la primera frase para que el Short se repita; sin
   pregunta en la voz (4-dic-2026; la pregunta, en la descripción).
 - **Títulos:** ≤ 45 caracteres en Shorts (≤ 60 el largo), apellido que se busca + expresión de gancho; `titulos.py`

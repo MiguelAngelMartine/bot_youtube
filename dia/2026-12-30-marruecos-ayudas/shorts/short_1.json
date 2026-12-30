@@ -43,5 +43,36 @@
   "AECID",
   "bebiendo las nubes",
   "IVA facturas impagadas"
- ]
+ ],
+ "miniatura": {
+  "fondo": "p_barco",
+  "encuadre": [
+   1.12,
+   60,
+   60
+  ],
+  "brillo": 1.0,
+  "figura": "Imagenes/Presentador/Presentador4_señala.png",
+  "talla": 0.8,
+  "fx": -60,
+  "fy": 960,
+  "lineas": [
+   [
+    "2 MILLONES",
+    290,
+    1
+   ],
+   [
+    "PARA MARRUECOS",
+    170,
+    0
+   ]
+  ],
+  "rotulo": "LOS HAS PUESTO TÚ",
+  "sello": "PAGA, AUTÓNOMO",
+  "sello_xy": [
+   290,
+   1420
+  ]
+ }
 }
