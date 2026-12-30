@@ -25,30 +25,47 @@
  "creditos": [],
  "voz_temperatura": "1.02",
  "miniatura": {
-  "fondo": "s_cartera",
+  "fondo": "s_torres",
   "encuadre": [
-   1.12,
-   20,
-   0
+   1.3,
+   150,
+   190
   ],
-  "figura": "Imagenes/Presentador/Presentador1_manos_abiertas.png",
-  "talla": 0.86,
-  "fx": -70,
-  "fy": 1190,
-  "lineas": [
+  "brillo": 1.0,
+  "figura": "",
+  "lineas": [],
+  "rotulo": "",
+  "sello": "",
+  "vs": [
+   770,
+   700
+  ],
+  "duelo": [
    [
-    "TE QUEDAN",
-    190,
-    0
+    "4.060 €",
+    310,
+    0,
+    540,
+    140,
+    [
+     "LA MAYOR PARTE, POR",
+     "ACOGER A DOS MENORES"
+    ],
+    "#2b2f77"
    ],
    [
     "480 €",
-    330,
-    1
+    238,
+    1,
+    768,
+    845,
+    [
+     "TRAS MÁS DE 30",
+     "AÑOS COTIZANDO"
+    ],
+    "#c8102e"
    ]
-  ],
-  "rotulo": "TRAS MÁS DE 30 AÑOS COTIZANDO",
-  "sello": ""
+  ]
  },
  "texto_ia": "Los decorados, los objetos y el presentador (un personaje ficticio) están generados con IA: las escenas son recreaciones y no ocurrieron.",
  "enlace": "https://www.elespanol.com/mujer/interiorismo/20261101/mujer-marroqui-viviendo-espana-recibo-mes-eur-ayudas-no-trabajo-sobrinos-menores-conmigo-tratan-bien/1003744437857_0.amp.html",

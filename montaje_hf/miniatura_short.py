@@ -1,7 +1,8 @@
 """MINIATURA VERTICAL DE UN SHORT (28-dic-2026), con el estilo de las portadas: marca, 2-4 palabras, rótulo y protagonista en grande. subir.py la pone sola.
   python montaje_hf/miniatura_short.py <carpeta del día> <n>   lee shorts/short_N.json, campo «miniatura»:
   {"fondo": decorado, "encuadre": [aumento,x,y], "figura": ruta desde la raíz, "talla": 1, "fx": x, "fy": y, "lineas": [["TEXTO", tamaño, amarilla 0/1], …], "rotulo": "…", "sello": "…" o "",
-   "mastil": [x, y arriba, y abajo], "objetos": [[ruta, ancho, x, y, giro], …]}   «…» en el texto solo si es literal"""
+   "mastil": [x, y arriba, y abajo], "objetos": [[ruta, ancho, x, y, giro], …],
+   "duelo": dos cifras enfrentadas con VS (ejemplo: dia/2026-12-29-subsidio52)}   «…» en el texto solo si es literal"""
 import json,sys;from pathlib import Path
 R=Path(__file__).resolve().parents[1];from PIL import Image,ImageDraw,ImageFont,ImageEnhance,ImageFilter,ImageChops
 F=lambda n,z:ImageFont.truetype(str(R/"fuentes"/n),z);W,H=1080,1920
@@ -21,6 +22,12 @@ def haz(carpeta,n):
         t=Image.open(R/M["figura"]).convert("RGBA");t=t.crop(t.getchannel("A").point(lambda v:255 if v>128 else 0).getbbox());z=M.get("talla",1)*1000/t.width;t=t.resize((int(t.width*z),int(t.height*z)),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,60,2));pega(t,M["fx"],M["fy"],True)
     d=ImageDraw.Draw(im);d.rectangle((0,0,W,9),fill="#c8102e");d.rectangle((0,9,W,17),fill="#ffcd17");f=F("Inter-Black.ttf",38);A,B,cb=("GRADA ","47","#9be22d") if g47 else ("EL HOY ","FORMATIVO","#ffcd17")
     w=d.textlength(A+B,f);d.text(((W-w)/2,52),A,font=f,fill="white");d.text(((W-w)/2+d.textlength(A,f),52),B,font=f,fill=cb);y=118
+    if M.get("duelo"):   # 30-dic-2026 (el usuario: «más como un 4060 vs 480»): dos cifras enfrentadas, [[cifra, tamaño, amarilla, x centro, y, [líneas del rótulo], color], …] y VS en [x, y]
+        for s,z,am,x,y0,rot,col in M["duelo"]:
+            f=F("Bangers-Regular.ttf",z);d.text((x,y0),s,font=f,fill="#ffcd17" if am else "white",anchor="mt",stroke_width=16,stroke_fill="#0d0b18")
+            f=F("Inter-Black.ttf",40);an=max(d.textlength(q,f) for q in rot)+48;y1=y0+z*.86+20;d.rounded_rectangle((x-an/2,y1,x+an/2,y1+len(rot)*50+26),12,fill=col)
+            [d.text((x,y1+15+i*50),q,font=f,fill="white",anchor="mt") for i,q in enumerate(rot)]
+        x,y0=M["vs"];d.ellipse((x-88,y0-88,x+88,y0+88),fill="#c8102e",outline="white",width=9);d.text((x,y0+4),"VS",font=F("Bangers-Regular.ttf",120),fill="white",anchor="mm")
     for s,z,am in M["lineas"]:
         f=F("Bangers-Regular.ttf",z)
         while d.textlength(s,f)>W-90:z-=5;f=F("Bangers-Regular.ttf",z)
