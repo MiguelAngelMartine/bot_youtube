@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 31-dic-2026** (HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
+**Última actualización: 31-dic-2026** (LA IDEA DEL VÍDEO NO SE PIERDE NUNCA y la controversia, muy evidente, §4; HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
 
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
@@ -92,6 +92,13 @@ abogado de propiedad intelectual.
   fondo de la noticia»): la noticia, en llano, en las dos primeras frases; después, en orden, qué pasó, por qué importa y cómo queda.
   **2 o 3 pullas por Short contando el remate** (1 o 2 por pieza en el largo), siempre tras un hecho ya entendido, y una sola comparación.
   Prueba: sin las pullas, la noticia se entiende entera. Pocas, pero igual de fuertes (§3).
+- **LA IDEA DEL VÍDEO NO SE PIERDE NUNCA** (31-dic-2026, los dos canales, el usuario: «muy importante, en el guion no se puede perder la idea del vídeo;
+  las imágenes y el guion tienen que ir en consonancia con la noticia para no perder el foco y además se tiene que ver la controversia de forma muy evidente para generar comentarios»):
+  - **Antes de escribir, la idea en una frase** (campo `idea`): quién es la víctima, quién se ofende y por qué es el mundo al revés. En Ceuta: «nos invaden y encima se ofenden porque se les pide lo mismo que al resto de extranjeros; las víctimas somos los españoles».
+  - **Cada frase y cada escena empujan esa idea.** La que se va a otra cosa, aunque tenga gracia, se quita.
+  - **Todo pasa en el sitio de la noticia.** Si la noticia es la frontera, la patada es a la puerta de la frontera, no a la de una casa. Ni metáforas ni decorados que lleven a otro lugar.
+  - **La controversia, muy evidente:** los dos bandos claros (nosotros y ellos), el agravio dicho sin rodeos y repartido por todo el guion, y un final que obligue a tomar partido y a comentar.
+  - **Límites, los de siempre** (§3): hechos reales, y la caña va a la queja, a los hechos y a los Gobiernos, nunca a la gente por su origen.
 - **PARA UNA AUDIENCIA DE UNOS 60 AÑOS: SENCILLO Y CONTUNDENTE** (29-dic-2026, los dos canales, el usuario: «más sencillo de entender y bien
   explicado pero sin muchos datos, con la idea es suficiente; mi audiencia tiene de media 60 años, así que tiene que ser fácil de entender
   pero contundente»): una sola idea por Short, explicada paso a paso con palabras de la calle; una idea por frase; las cifras, solo si la
@@ -546,7 +553,7 @@ Vale para los Shorts y los largos de los dos canales. **Modelo: el Short de Trum
 
 ### Hoja de escenas ANTES de montar (31-dic-2026, el usuario aprueba la propuesta de la auditoría; los dos canales)
 - Con la voz aprobada y las imágenes hechas, se le manda por Telegram UNA imagen con todas las escenas en orden, cada una con la frase que suena y lo que pasa en ella. **No se monta hasta su OK.** Así se corrige en minutos, no con el vídeo ya montado (pasó con las ayudas a Marruecos, Ceuta y las campanadas).
-- Antes de mandarla se comprueba: el protagonista se reconoce en todas, el personaje es el de la noticia y se entiende sin sonido.
+- Antes de mandarla se comprueba: cada escena cuenta la idea del vídeo y pasa en el sitio de la noticia (§4, «La idea del vídeo»), el protagonista se reconoce en todas, el personaje es el de la noticia y se entiende sin sonido.
 - `montaje_hf/hoja_escenas.py <fecha> <n>` (con `hf_N/escenas.json`) hace la hoja; `… manda` la envía; `… ok` apunta el visto bueno del usuario. Sin él, `hf.py genera` no monta.
 
 ### Fuente visible en todos los Shorts (31-dic-2026, el usuario aprueba la propuesta de la auditoría; los dos canales)
