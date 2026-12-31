@@ -1,0 +1,62 @@
+[
+ {
+  "dice": "Te invaden",
+  "imagen": "f_corren",
+  "pasa": "ANIMADA. En grupo, de espaldas, corren hacia la puerta de la frontera"
+ },
+ {
+  "dice": "y ahora se quejan",
+  "imagen": "f_queja",
+  "pasa": "El viajero protesta en la ventanilla del control"
+ },
+ {
+  "dice": "En julio decenas de miles",
+  "imagen": "f_patada1",
+  "pasa": "ANIMADA. La patada a la puerta de la frontera. Golpe fuerte"
+ },
+ {
+  "dice": "la puerta de la frontera",
+  "imagen": "f_rota",
+  "pasa": "La puerta cede y queda reventada"
+ },
+ {
+  "dice": "Ahora protestan allí",
+  "imagen": "f_llega",
+  "pasa": "El viajero llega con su visado. Es otro hombre"
+ },
+ {
+  "dice": "Les piden enseñar",
+  "imagen": "f_mostrador",
+  "pasa": "Lista que se rellena: 1.000 €, seguro médico, alojamiento"
+ },
+ {
+  "dice": "Ese dinero se exige",
+  "imagen": "f_cola",
+  "pasa": "Viajeros de todo el mundo, en la misma cola"
+ },
+ {
+  "dice": "Uno se siente humillado",
+  "imagen": "f_cafe",
+  "pasa": "ANIMADA. Muy ofendido, con su café"
+ },
+ {
+  "dice": "Nos revientan la frontera",
+  "imagen": "f_mira",
+  "pasa": "El español ve la puerta destrozada"
+ },
+ {
+  "dice": "y encima quedamos",
+  "imagen": "f_cara",
+  "pasa": "Cara a cara: encima le señala a él"
+ },
+ {
+  "dice": "Y al que no le guste",
+  "imagen": "f_vuelve",
+  "pasa": "Se da la vuelta con su café"
+ },
+ {
+  "dice": "Les pedimos garantías",
+  "imagen": "f_duelo",
+  "pasa": "Los dos bandos: GARANTÍAS o FRONTERA ABIERTA"
+ }
+]

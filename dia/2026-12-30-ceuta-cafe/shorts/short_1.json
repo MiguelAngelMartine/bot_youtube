@@ -3,7 +3,7 @@
  "kicker": "EL MUNDO AL REVÉS",
  "tipo": "institucional",
  "quien": "",
- "voz": "Te invaden y ahora se quejan porque les pides garantías. No les parece bien cumplir la ley igual que el resto de visitantes. En julio lo que se llevaba era pegar la patada a la puerta. Ahora hay marroquíes con visado que protestan en la frontera de Ceuta. Les piden unos 1.000 euros, un seguro médico y un sitio donde dormir. Uno dice que se siente humillado porque solo iba a tomar un café y a ver a su familia. Aquí el café lo servimos encantados, pero primero se llama al timbre y se enseñan los papeles. Si te tiran la puerta abajo, la nueva la pones con tres cerrojos. Es el mundo al revés. El que llama se ofende y el de dentro pide perdón. Y si a alguien no le gusta, que se tome el café en su casa. ¿Quitamos el cerrojo o lo dejamos?",
+ "voz": "Te invaden y ahora se quejan porque les pides garantías. En julio decenas de miles pegaron la patada a la puerta de la frontera. Ahora protestan allí marroquíes con visado. Les piden enseñar unos 1.000 euros, un seguro médico y un sitio donde dormir. Ese dinero se exige a cualquiera de fuera de la Unión Europea. Uno se siente humillado porque solo iba a tomar un café y ver a su familia. Nos revientan la frontera y encima quedamos como los malos. Y al que no le guste, que se tome el café en su casa. ¿Les pedimos garantías o abrimos la frontera?",
  "quien_citas": {},
  "fuentes": [
   "https://elfarodeceuta.es/actualidad/frontera-inmigracion/exigencias-cruzar-frontera-ceuta-marruecos-1000-euros-seguro-medico/",
@@ -20,10 +20,10 @@
  "sintetico": true,
  "contexto": "Marroquíes con visado se quejan de que en la frontera de Ceuta les piden unos 1.000 euros, seguro médico y reserva de hotel o invitación, según El Faro de Ceuta y El Español. El control se ha endurecido tras la entrada de decenas de miles de personas a finales de julio, según vecinos de la zona; el Gobierno no lo ha confirmado.",
  "nota": "Ironía y opinión: «te invaden» es la opinión del canal sobre la entrada masiva en Ceuta de finales de julio. Quienes se quejan son viajeros marroquíes con visado en vigor; no consta que sean los mismos que entraron en Ceuta en julio. El afectado que escribió a la Policía contó que solo quería entrar una o dos horas para tomar un café y visitar a su familia, y que los agentes le trataron con educación y respeto. España exige con carácter general a los extranjeros de fuera de la Unión Europea acreditar medios económicos: en 2026, un mínimo de 1.098,90 euros.",
- "pregunta": "¿Quitamos el cerrojo o lo dejamos?",
+ "pregunta": "¿Les pedimos garantías o abrimos la frontera?",
  "fuente": "El Faro de Ceuta, El Español y Ministerio de Asuntos Exteriores.",
  "creditos": [],
- "texto_ia": "Los decorados, los objetos, el dueño de la casa y el visitante son ficticios y están generados con IA: no representan a personas reales, y las escenas son recreaciones que no ocurrieron.",
+ "texto_ia": "Los decorados, los objetos, el viajero y el resto de personajes son ficticios y están generados con IA: no representan a personas reales, y las escenas son recreaciones que no ocurrieron.",
  "hashtags": [
   "#Shorts",
   "#Ceuta",
@@ -68,5 +68,9 @@
   "rotulo": "PORQUE LES PIDES GARANTÍAS",
   "sello": ""
  },
- "voz_unida": "voz_unida_datos.js"
+ "idea": "Nos invaden y encima se ofenden porque se les pide lo mismo que al resto de extranjeros; las víctimas somos los españoles.",
+ "fuente_visible": {
+  "texto": "El Faro de Ceuta",
+  "cuando": "Les piden enseñar"
+ }
 }
