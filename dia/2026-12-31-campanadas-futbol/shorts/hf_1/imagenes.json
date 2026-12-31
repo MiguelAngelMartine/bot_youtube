@@ -1,19 +1,19 @@
 {
  "decorados": {
-  "plaza": "n_plaza",
-  "fifa": "n_fifa",
-  "himno": "n_himno",
-  "multa": "n_multa",
-  "griez": "n_griez",
-  "calabozo": "n_calabozo",
-  "folios": "n_folios",
-  "palancas": "n_palancas",
-  "agentes": "n_agentes",
-  "estadio": "n_estadio_b",
-  "deuda": "n_deuda",
-  "juez": "n_juez",
-  "brindis": "n_brindis",
-  "uefa": "n_uefa"
+  "plaza": "b_plaza",
+  "fifa": "b_fifa",
+  "himno": "b_himno",
+  "multa": "b_multa",
+  "griez": "b_griez",
+  "calabozo": "b_calabozo",
+  "folios": "b_folios",
+  "palancas": "b_palancas",
+  "agentes": "b_agentes",
+  "estadio": "b_estadio_b",
+  "deuda": "b_deuda",
+  "juez": "b_juez",
+  "brindis": "b_brindis",
+  "uefa": "b_uefa"
  },
  "figuras": {}
 }

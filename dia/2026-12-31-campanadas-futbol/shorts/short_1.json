@@ -51,7 +51,7 @@
  ],
  "semilla": "2026-12-31-campanadas-futbol",
  "miniatura": {
-  "fondo": "n_juez",
+  "fondo": "b_juez",
   "encuadre": [
    1.12,
    20,
@@ -71,6 +71,15 @@
    ]
   ],
   "rotulo": "LAS CAMPANADAS DEL BARÇA",
-  "sello": ""
+  "sello": "",
+  "objetos": [
+   [
+    "futbol/imagenes/Escudos/Barcelona.png",
+    250,
+    660,
+    800,
+    0
+   ]
+  ]
  }
 }
