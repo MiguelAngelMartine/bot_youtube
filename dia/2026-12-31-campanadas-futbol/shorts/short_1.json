@@ -22,5 +22,55 @@
  "nota": "Ironía y opinión. No todo son multas ni condenas: la multa por la pitada al himno (2015) fue una propuesta que el club recurrió y no consta cómo acabó; en el Barçagate, Josep Maria Bartomeu fue detenido en marzo de 2021 y pasó una noche en el calabozo, la causa sigue en investigación, él niega los hechos y el club figura como perjudicado; el caso Negreira es una investigación sin juicio; los 23 millones de Hacienda (2024) están recurridos; el retraso del estadio y la deuda bruta al cierre de 2025-26 no son sanciones; y la querella de diciembre de 2026 es por un presunto fraude fiscal, sin sentencia.",
  "voz_temperatura": 1.5,
  "voz_sin_comas": false,
- "voz_unida": "voz_unida_datos.js"
+ "voz_unida": "voz_unida_datos.js",
+ "contexto": "Repaso con ironía, en doce campanadas, a los líos del FC Barcelona de los últimos años: sanciones, pagos a Hacienda, investigaciones abiertas, el estadio y la deuda.",
+ "pregunta": "¿Qué campanada le duele más al Barça?",
+ "fuente": "El Debate, Crónica Global, Soccerway y El Español.",
+ "creditos": [],
+ "texto_ia": "Los decorados, los objetos y las personas que aparecen son ficticios y están generados con IA: no representan a personas reales, y las escenas son recreaciones que no ocurrieron.",
+ "hashtags": [
+  "#Shorts",
+  "#Barça",
+  "#FCBarcelona",
+  "#Campanadas",
+  "#Nochevieja",
+  "#Fútbol",
+  "#Grada47"
+ ],
+ "etiquetas": [
+  "Barça",
+  "FC Barcelona",
+  "campanadas",
+  "Nochevieja",
+  "caso Negreira",
+  "Barçagate",
+  "Camp Nou",
+  "UEFA",
+  "LaLiga",
+  "Grada 47"
+ ],
+ "semilla": "2026-12-31-campanadas-futbol",
+ "miniatura": {
+  "fondo": "n_juez",
+  "encuadre": [
+   1.12,
+   20,
+   0
+  ],
+  "brillo": 1.08,
+  "lineas": [
+   [
+    "12 UVAS",
+    270,
+    0
+   ],
+   [
+    "12 LÍOS",
+    270,
+    1
+   ]
+  ],
+  "rotulo": "LAS CAMPANADAS DEL BARÇA",
+  "sello": ""
+ }
 }

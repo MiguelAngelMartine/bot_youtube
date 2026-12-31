@@ -12,7 +12,7 @@ function T_FIN(){const p=PAL.find(x=>x[0].startsWith('Feliz'));return p[1]-.25}
 const TY=70,Q={esc:1.12,x:0,y:70};
 const cam=(c,a,b,k0,k1,g,fx=.5,f=.5)=>mira(c,Q,a,b,[fx,f,k0],[fx,f,k1],{ease:'sine.inOut',ty:TY,giro:g});
 const uno=(d,al,k0,k1,g,f)=>plano(d,{fondo:al,velo:0,camara:1,seco:1,enc:Q},(e,T)=>{cam(e.c,e.t0,e.t1+.34,k0,k1,g);f&&f(e,T)});
-const dos=(d,al,seg,al2,i)=>plano(d,{fondo:al,velo:0,camara:1,seco:1,enc:Q},(e,T)=>{const t=CAMP[i]-.02;cam(e.c,e.t0,t,1.0,1.12,[-1.5,1]);const c=corte(e,t,al2,Q);cam(c.c,t,e.t1+.34,1.14,1.0,[1.5,-1])});
+const dos=(d,al,seg,al2,i,f)=>plano(d,{fondo:al,velo:0,camara:1,seco:1,enc:Q},(e,T)=>{const t=CAMP[i]-.02;cam(e.c,e.t0,t,1.0,1.12,[-1.5,1]);const c=corte(e,t,al2,Q);cam(c.c,t,e.t1+.34,1.14,1.0,[1.5,-1]);f&&f(e,T)});
 // 1. El reloj marca las doce
 uno('Doce campanadas','plaza',1.14,1.0,[-1,1],e=>{motas(e,60,{v:260})});
 // 2. FIFA → pitada
@@ -25,12 +25,12 @@ uno('Negocia con','griez',1.14,1.0,[2,-1]);
 uno('El Barçagate','calabozo',1.0,1.16,[-1,1],(e,T)=>son('puerta',T('calabozo'),.35));
 // 6. Negreira
 uno('El club sigue','folios',1.14,1.0,[1,-1.5],(e,T)=>son('libro',T('investigado'),.4));
-// 7. Palancas
-uno('La UEFA cobra','palancas',1.0,1.14,[-2,1],(e,T)=>son('impact-heavy-hard',T('palancas'),.5));
-// 8. Hacienda → 15 millones
-uno('Hacienda reclama','agentes',1.14,1.0,[1,-1]);
+// 7. Palancas → Hacienda (un plano: máximo 11)
+dos('La UEFA cobra','palancas','Hacienda','agentes',7,(e,T)=>son('impact-heavy-hard',T('palancas'),.5));
+// 8. 15 millones
 uno('Vuelve la UEFA','uefa',1.0,1.14,[1.5,-1.5],(e,T)=>son('monedas',T('15'),.45));
-// 10. Estadio → deuda
-plano('El estadio',{fondo:'estadio',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{const t=CAMP[10]-.02;cam(e.c,e.t0,t,1.0,1.14,[-1.5,1.5]);const c=corte(e,t,'deuda',Q);cam(c.c,t,e.t1+.34,1.14,1.0,[1.5,-1]);lluvia(e,{n:90,fuerza:.35})});
+// 9. Estadio; 10. deuda (separados: juntos pasaban de 7 s)
+uno('El estadio','estadio',1.0,1.14,[-1.5,1.5],e=>lluvia(e,{n:90,fuerza:.35}));
+uno('La deuda','deuda',1.14,1.0,[1.5,-1]);
 // 11. La querella → feliz año
 plano('Un juez',{fondo:'juez',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{const t=T('Feliz')-.12;cam(e.c,e.t0,t,1.0,1.14,[-1,1.5]);const c=corte(e,t,'brindis',Q);cam(c.c,t,e.t1,1.12,1.0,[1,0]);titulo(e,'FELIZ <em>AÑO NUEVO</em>',{y:440,tam:190,cuando:'Feliz'});golpe(e,T('Feliz'));son('matasuegras',T('Feliz')+1,.4);motas(e,70,{v:300})});
