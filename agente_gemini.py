@@ -15,7 +15,7 @@ from pathlib import Path
 import gem
 
 RAIZ = Path(__file__).parent
-COMUNES = [RAIZ / "NORMAS.md", RAIZ / "oficina" / "CONTRATOS.md", RAIZ / "oficina" / "EJEMPLOS_GANCHOS.md"]   # 19-nov: NORMAS.md = guía única
+COMUNES = [RAIZ / "NORMAS.md", RAIZ / "oficina" / "NORMAS_ANEXO_LARGO_Y_PRESENTADOR.md", RAIZ / "oficina" / "CONTRATOS.md", RAIZ / "oficina" / "EJEMPLOS_GANCHOS.md"]   # 19-nov: NORMAS.md = guía única
 
 
 def instrucciones(puesto):
@@ -35,7 +35,7 @@ def ejecuta(puesto, fecha, encargo, ficheros, salida=None, formato="json", tope_
     """Devuelve el contenido (dict/list si json, texto si md) y, si hay salida, lo guarda. None si no hay respuesta válida."""
     partes = []
     for f in list(ficheros) + COMUNES:
-        t = _lee(f, tope_fichero)
+        t = _lee(f, 400000 if f in COMUNES else tope_fichero)   # 31-dic-2026: las normas, enteras (se cortaban a 40.000 letras y no llegaba ni a la voz)
         if t is not None:
             partes.append(f"=== {Path(f).relative_to(RAIZ) if Path(f).is_absolute() else f} ===\n{t}")
     salida_txt = (f"Devuelve SOLO el contenido del fichero que te toca escribir ({Path(salida).name}), "

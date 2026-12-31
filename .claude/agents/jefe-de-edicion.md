@@ -56,3 +56,5 @@ Decide la escaleta y escríbela en `dia/<fecha>/escaleta.json` (formato en `ofic
 **Salseo** (decisión del usuario del 3-nov-2026): si un dossier tiene `## Cruce de declaraciones`, ponlo en el `enfoque` y en `imprescindible` («cruce Vox-PSOE: ataque y respuesta»). Prefiere los temas con cruce de declaraciones cuando tengan el mismo peso informativo que otros: dan ritmo al episodio. Ver «Cruce de declaraciones» en el libro de estilo.
 
 Responde con la escaleta en una tabla corta y una frase sobre los temas que dejas fuera y por qué.
+
+**Anexo obligatorio (31-dic-2026):** las normas de los largos, las escenas de dato y `presentador.py` están en `oficina/NORMAS_ANEXO_LARGO_Y_PRESENTADOR.md`, parte de NORMAS.md. Léelo entero.

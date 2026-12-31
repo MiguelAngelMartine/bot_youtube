@@ -37,6 +37,8 @@ idea que la une y pregúntate en cada frase: ¿qué imagen la hace entender sin 
 8. **Que se entienda quién hace qué** (30-dic-2026, NORMAS §6, «Personajes inventados y lista fija»): si ayuda, uno o dos personajes inventados, siempre
    con la misma cara (`decorado.py … --personaje <retrato>`), que no se parezcan a nadie real. Si la voz enumera, una lista fija arriba que se va rellenando y no se va.
 9. **El protagonista, a la vista en todas las escenas** (31-dic-2026, NORMAS §6): escudo real fijo y colores del club en la ropa, la lista y el decorado (o el símbolo del partido o país). Sin sonido, cualquier fotograma dice de quién se habla.
+10. **Fuente visible** (31-dic-2026, NORMAS §6): la pone el programa bajo el subtítulo (y 1470-1530) con `fuente_visible` del JSON. No pongas nada que leer en esa franja.
+11. **Antes de montar, la hoja de escenas** (31-dic-2026, NORMAS §6): `hoja_escenas.py`; sin el OK del usuario, `hf.py genera` no monta.
 
 ## Verdad y límites (obligatorio)
 - Solo cifras, cargos, fechas y hechos que estén en el JSON del Short (`voz`, `contexto`, `nota`, `escenas_dato`) o en el dossier del día. No inventes nada en

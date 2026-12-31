@@ -151,5 +151,9 @@ function _subtitulos(){const enCita=i=>INFO.citas.some(c=>i>=c.i&&i<=c.j),Z=[];l
  for(let k=0;k<Z.length-1;k++){while(Z[k].length>1&&MAL.has(_n(Z[k].at(-1)[0]))&&Z[k+1][0][1]-Z[k].at(-1)[2]<.4&&L(Z[k+1])<18&&!/[,.:;!?…]$/.test(Z[k].at(-1)[0]))Z[k+1].unshift(Z[k].pop())}
  const sub=document.getElementById('sub');Z.forEach((z,k)=>{const a=Math.max(0,z[0][1]-.04),b=Math.min(k+1<Z.length?Z[k+1][0][1]-.04:FIN,z.at(-1)[2]+.5),d=E(`<div class="fz" data-r="sub" style="font-size:${Math.min(76,Math.floor(1720/Math.max(18,L(z))))}px"></div>`,sub);
   z.forEach(p=>{const s=E(`<span><i></i>${p[0]}</span>`,d);d.append(' ');tl.set(s,{color:'#15121f',webkitTextStrokeWidth:0},p[1]).set(s.firstChild,{opacity:1},p[1]);tl.set(s,{color:'#fff',webkitTextStrokeWidth:16},p[3]).set(s.firstChild,{opacity:0},p[3])});tl.set(d,{opacity:1},a).set(d,{opacity:0},b)})}
-function _acaba(){try{_monta();_subtitulos()}catch(x){INFO.errores.push(String(x.message||x));console.error(x)}
+/** Fuente visible (31-dic-2026, NORMAS §6): etiqueta bajo el subtítulo, 3,5 s desde CFG.fuente.cuando. La pone el programa sola. */
+function _fuente(){const f=CFG.fuente;if(!f||!f.texto)return;const r=_idx(f.cuando||PAL[0][0],0);if(!r)throw Error(`fuente_visible: no se dice «${f.cuando}»`);const h='Fuente: '+f.texto,t=Math.max(.1,Math.min(PAL[r[0]][1],FIN-3.8));
+ const d=E(`<div data-r="fuente" style="position:absolute;left:540px;top:1470px;padding:8px 26px;border-radius:12px;background:rgba(13,16,28,.86);color:#fff;font:600 ${Math.min(38,Math.floor(1500/h.length))}px/1.2 Inter,sans-serif;white-space:nowrap;z-index:6">${h}</div>`,document.getElementById('root'));gsap.set(d,{xPercent:-50,opacity:0});
+ tl.fromTo(d,{opacity:0,y:16},{opacity:1,y:0,duration:.25,ease:'power2.out'},t).to(d,{opacity:0,duration:.25},t+3.5);INFO.fuente=+t.toFixed(2)}
+function _acaba(){try{_monta();_subtitulos();_fuente()}catch(x){INFO.errores.push(String(x.message||x));console.error(x)}
  tl.fromTo('#bar',{scaleX:0},{scaleX:1,duration:FIN,ease:'none'},0);window.__timelines=window.__timelines||{};window.__timelines.main=tl}

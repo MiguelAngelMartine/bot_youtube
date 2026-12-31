@@ -12,6 +12,7 @@
   sustituyendo lo que quede viejo, y se revisa que ningún agente ni prompt diga lo contrario. Si conviene dejar constancia del
   porqué, una línea con la fecha en `oficina/HISTORIAL_DECISIONES.md` (historia, no normas). Nunca se vuelven a crear guías
   paralelas (`LIBRO_DE_ESTILO.md` y `GUION_ESTILO.md` se fundieron en `NORMAS.md`).
+- **Largos, monográficos y montaje con `presentador.py`:** sus normas están en `oficina/NORMAS_ANEXO_LARGO_Y_PRESENTADOR.md`, parte de la guía única (31-dic-2026); leerlo entero antes de hacer uno.
 - Anexos técnicos: `oficina/CONTRATOS.md` (ficheros entre fases y catálogo de escenas), `oficina/EJEMPLOS_GANCHOS.md`,
   `archivo/palabras_vetadas.json`, `archivo/coletillas_evitar.txt`.
 

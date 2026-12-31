@@ -84,3 +84,7 @@ Cada dato, cita, idea y muletilla sale UNA sola vez en el guion: si la entrada y
 - **Última frase sin punto final** (estándar de oro, NORMAS §6): la voz no cae en seco al terminar.
 - **Citas de antes (NORMAS §6):** la noticia, siempre de hoy; para dar la otra versión puedes usar una cita anterior si la pones en `citas_de_contexto` [«cita tal cual»] y dices en la voz cuándo se dijo («ya respondió en septiembre»). Si el control te devuelve una cita antigua, NO la quites sin más: si es la otra parte de la conversación, féchala y márcala.
 - **`menciones`**: [«Nombre Apellido»] de los que se NOMBRAN sin hablar; salen en pantalla mientras el presentador habla de ellos (igual que en Grada 47).
+
+## Fuente visible y anexo (31-dic-2026, los dos canales)
+- Todo Short lleva `fuente_visible` = {"texto": "<nombre corto de la fuente REAL comprobada: BOE, El Faro de Ceuta…>", "cuando": "<palabras de la voz donde se dice el dato principal>"}. Sale escrita en pantalla; en la voz no se nombra (NORMAS §2 y §6).
+- Si escribes un vídeo LARGO, un monográfico o `escenas_dato`, lee antes entero `oficina/NORMAS_ANEXO_LARGO_Y_PRESENTADOR.md`: es parte de NORMAS.md.

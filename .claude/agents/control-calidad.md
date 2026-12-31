@@ -49,3 +49,5 @@ Escribe `dia/<fecha>/calidad/informe.md` con **APTO** o **CORREGIR** y, por cada
 
 ## Nada se dice dos veces (19-nov-2026, el usuario: «estás repitiendo partes»; vale para el largo y los Shorts)
 Cada dato, cita, idea y muletilla sale UNA sola vez en el guion: si la entrada ya lo cuenta, el contexto no lo repite; si la réplica ya se ha dicho, no se anuncia otra vez; nada de «según él» dos veces ni la misma cita en dos piezas. Varía los enlaces (nunca la misma fórmula, como «Y la explicación es esta», todos los días). Lo mide `shorts_guion.repeticiones` y, si hay repeticiones, el guion vuelve al redactor. Si en el vídeo se repite una cita, un dato o una frase: CORREGIR.
+
+**Anexo obligatorio (31-dic-2026):** las normas de los largos, las escenas de dato y `presentador.py` están en `oficina/NORMAS_ANEXO_LARGO_Y_PRESENTADOR.md`, parte de NORMAS.md. Léelo entero.

@@ -33,7 +33,7 @@ class Short:
     def prepara(s):
         import presentador as P
         s.w.mkdir(exist_ok=True);(s.w/"img").mkdir(exist_ok=True);pal,d=s.voz();fin=round(d+1.6,2)
-        cfg={"fin":fin,"kicker":(s.S.get("kicker") or "").upper()[:26],"canal":"G47" if s.fut else "EH"}
+        cfg={"fin":fin,"kicker":(s.S.get("kicker") or "").upper()[:26],"canal":"G47" if s.fut else "EH","fuente":s.S.get("fuente_visible")}
         (s.w/"datos.js").write_text("const PAL="+json.dumps(pal,ensure_ascii=False)+",CFG="+json.dumps(cfg,ensure_ascii=False)+";",encoding="utf-8")
         fondos,_,pols=P.catalogo();nombres=sorted({" ".join(re.findall(r"[A-ZÁÉÍÓÚÑ][a-záéíóúñüç]+",re.sub(r"[-_]?\d+$","",f.stem.split("_")[0])) or [f.stem]) for v in pols.values() for f in v if "Siluetas" not in f.parts and "Roles" not in f.parts})
         poses=sorted({re.sub(r"^Presentador\d+_?","",f.stem).lower() for f in (RAIZ/os.environ["EH_IMAGENES"]/"Presentador").glob("Presentador*.png")}|{re.sub(r"^Presentador\d+_?","",f.stem).lower() for f in (RAIZ/"Imagenes/Presentador").glob("Presentador*.png")})
@@ -133,6 +133,7 @@ _acaba();</script></body></html>''',encoding="utf-8");return cfg["fin"]
             fallos+=[f"plano {p['n']}: dura {p['t1']-p['t0']:.1f} s; mínimo 1,6 s (júntalo con otro)" for p in pl if p["t1"]-p["t0"]<1.6]
             fallos+=[f"plano {p['n']}: dura {p['t1']-p['t0']:.1f} s; máximo 7 s (salvo una cita)" for p in pl if p["t1"]-p["t0"]>7 and not any(p["t0"]-.5<=json_t<=p["t1"] for json_t in [c[0] for c in I["calma"]])]
             if I["titulos"]>MAX_TIT:fallos.append(f"{I['titulos']} títulos grandes: 4 como mucho")
+            if not (s.S.get("fuente_visible") or {}).get("texto"):fallos.append("falta «fuente_visible» en el JSON del Short (NORMAS §6): {\"texto\": \"BOE\", \"cuando\": \"palabras de la voz\"}")
             if I["golpes"]>1:fallos.append("más de un golpe de cámara: solo en el remate")
             if len(I["sonidos"])>45:fallos.append(f"{len(I['sonidos'])} efectos de sonido: demasiados")
             import prechequeo as PQ;N=PQ._n;qc={N(k):v for k,v in (s.S.get("quien_citas") or {}).items()}
@@ -188,7 +189,9 @@ if __name__=="__main__":
         q=S.dirige()
         if q:raise SystemExit("el director no lo ha dejado bien: "+"; ".join(q)[:600])
         S.genera()
-    elif o=="genera":S.genera()
+    elif o=="genera":
+        if not (S.w/"escenas.ok").exists():raise SystemExit("NO SE GENERA: falta el OK del usuario a la hoja de escenas (NORMAS §6): montaje_hf/hoja_escenas.py "+f+" "+n+" manda; y con su OK, … ok")
+        S.genera()
     elif o=="sonido":   # solo el sonido, sobre el vídeo ya hecho: deja hf_N/con_sonido.mp4 (no toca el Short)
         q,I=S.prueba();sys.path.insert(0,str(AQUI));import sonido
         if q:raise SystemExit("; ".join(q))

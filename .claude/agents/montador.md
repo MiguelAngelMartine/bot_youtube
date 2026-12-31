@@ -25,3 +25,5 @@ Te darán una fecha.
 
 **Solo puedes cambiar campos técnicos de las escenas** (un `ambiente` que salga mal, un texto de pantalla que se salga), manteniendo el sentido. Nunca toques los `di` ni los hechos.
 Responde con la duración del vídeo, los avisos (personas sin imagen) y lo que corregiste.
+
+**Anexo obligatorio (31-dic-2026):** las normas de los largos, las escenas de dato y `presentador.py` están en `oficina/NORMAS_ANEXO_LARGO_Y_PRESENTADOR.md`, parte de NORMAS.md. Léelo entero.
