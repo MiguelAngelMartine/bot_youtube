@@ -8,6 +8,7 @@ freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere gu
 - **LA ÚLTIMA NORMA MANDA Y LA ANTERIOR SE BORRA** (20-dic-2026, el usuario: «la última norma es la que prevalece; si hay dos que chocan, la última prevalece y la otra se borra para no tener confusiones»). Al escribir una decisión nueva se busca en esta guía, en `.claude/agents/` y en los prompts del código todo lo que la contradiga y se BORRA (no se deja «sustituido» ni tachado); su historia, si hace falta, va a `oficina/HISTORIAL_DECISIONES.md`.
 - **Correcciones de un vídeo: respuesta y espera** (20-dic-2026, el usuario: «cuando te haga correcciones de algo en un vídeo no lances un montaje nuevo sin mi permiso, porque a lo mejor quiero darte normas nuevas; das la respuesta y esperas instrucciones»). Tras una corrección se explica qué se cambia y se espera su orden para volver a montar (ni voz ni montaje sin su OK).
 - **NORMAS COMUNES A TODOS LOS CANALES** (19-dic-2026, el usuario: «cuando se haga un cambio, siempre siempre, si no se indica lo contrario, es un cambio para todos los canales; las normas tienen que ser comunes para todos los canales»). Toda decisión, norma o arreglo vale a la vez para El Hoyformativo y Grada 47 (y para los canales que vengan): se aplica en `jornada.py` y en `jornada_futbol.py`, en `redactor` y en `redactor-futbol`, en los dos catálogos. Solo es de un canal si el usuario lo dice. Las diferencias que ya existen y el usuario decidió (temas, marca, horarios, OpenAI solo en Grada 47) siguen. **Vigilancia** (19-dic-2026, el usuario: «muy importante: los dos canales tienen que estar siempre sincronizados; si hago un cambio en uno se tiene que hacer en todos»): `sincronia.py` compara los controles de las dos jornadas, las normas clave de los dos guionistas y la biblioteca común; corre al empezar cada jornada (aviso por Telegram si hay diferencias) y antes de cada commit. Las dos jornadas usan las MISMAS funciones donde se puede (p. ej., Grada 47 llama al control de voz del largo de El Hoyformativo), no copias. Cada canal comenta y sube SOLO con su propia cuenta.
+- **Sin preguntarle otra vez** (31-dic-2026, el usuario: «las nuevas siempre sustituyen a las antiguas si se contradicen»): al encontrar dos normas que chocan, se deja la nueva, se quita la antigua de todos los sitios y se le cuenta.
 - **Cada decisión nueva del usuario se escribe AQUÍ en el mismo cambio** (y se actualiza la fecha de arriba), sustituyendo
   lo que quede viejo: nunca se añade una norma nueva dejando la antigua contradictoria. La historia de cada decisión está en
   `oficina/HISTORIAL_DECISIONES.md` (solo consulta, no son normas).
@@ -140,11 +141,11 @@ abogado de propiedad intelectual.
   por segundo, frente a 0,9 en las citas), y que los peores ganchos son los **crípticos** (una cita sin saber de qué va) y los
   que **empiezan explicando**.
 - El guionista escribe **tres aperturas distintas** en `ganchos` ([{`texto`, `tipo`, `por_que`}] ×3), elige la que más retiene
-  en `gancho_elegido` (0-2) y **abre la `voz` con ella letra a letra**. Tipos: **cita** (la frase literal más fuerte y, en la
-  misma frase, quién la dice y contra qué o quién: «…», le suelta Rufián a Sánchez), **choque** (promesa contra realidad, lo de
+  en `gancho_elegido` (0-2) y **abre la `voz` con ella letra a letra**. Las tres, frases del
+  presentador, directas y contundentes, nunca una cita (30-dic-2026). Tipos: **opinión** (el choque entero, de tú a tú), **choque** (promesa contra realidad, lo de
   antes contra lo de hoy, en una frase) o **cifra** (el dato que escandaliza con su protagonista). Como mucho **18 palabras**
-  hasta el primer punto (unos 3 s), sin preguntas, sin empezar por un medio. Amplía «Gancho primero» de arriba: el gancho
-  puede ser también un choque o una cifra si retiene más que la cita sola.
+  hasta el primer punto (unos 3 s), sin preguntas, sin empezar por un medio. La cita
+  literal llega después, como prueba.
 - `ganchos_short.revisa` lo comprueba en las dos jornadas (si falla, vuelve a Opus) y `ganchos_short.avisa` manda los tres
   por Telegram con el elegido marcado: el usuario puede pedir otro antes de la hora de subida. **A mano** (Claude con el
   usuario), se le enseñan los tres ganchos con el guion y elige él.
@@ -152,9 +153,7 @@ abogado de propiedad intelectual.
 ### Escribir para el presentador (formato de §6, desde el 20-nov-2026)
 - El narrador es el **presentador**: cuenta, presenta y da paso. Cada **cita literal** (4+ palabras) va **sola, como su propia
   frase**, y **justo antes** se dice quién la dice y a quién («Y Feijóo le suelta a Sánchez:», «Sánchez le contesta:»), nunca
-  después («…», dijo Feijóo), porque en pantalla el personaje entra al empezar su cita. Única excepción: el **gancho que
-  abre** la pieza o el Short va primero y quién lo dice, en la frase **inmediatamente siguiente** («…». Sánchez ataca a
-  Feijóo). En la frase que introduce una cita, que no haya otro posible hablante como sujeto: si el montaje no sabe con
+  después («…», dijo Feijóo), porque en pantalla el personaje entra al empezar su cita. En la frase que introduce una cita, que no haya otro posible hablante como sujeto: si el montaje no sabe con
   seguridad de quién es la cita, no saca a nadie.
 - **Cruce:** ataque literal → puente muy corto (≤ 12 palabras: «Y Sánchez le devuelve:») → réplica literal → el presentador
   vuelve con el chascarrillo o sigue. Nada de narración larga entre el ataque y la réplica (si no, se rompe el cruce).
@@ -192,8 +191,8 @@ abogado de propiedad intelectual.
   había dejado en Instagram:»). Si entre las dos citas hay narración más larga, el montaje saca al presentador y la
   conversación se rompe. El contexto largo (quién es, dónde, cuándo) va **antes** del intercambio o **después**, nunca en
   medio.
-- **El orden es el de la conversación real**: primero lo que se dijo primero y después la respuesta, salvo que el gancho
-  sea la réplica; entonces se abre con ella y el puente lleva a lo que la provocó.
+- **El orden es el de la conversación real**: primero lo que se dijo primero y después la respuesta, tras la frase
+  de arranque del presentador.
 - `presentador.py` lo monta solo: un grupo de cruce (`_ordena_lados`) con los dos personajes a la vez; contesta el que ya
   está y sigue el grupo; su globo nuevo sustituye al suyo anterior.
 - **El presentador como parte del cruce** (5-dic-2026, el usuario: «las promesas las cita Laporta y las realidades el
@@ -223,8 +222,8 @@ abogado de propiedad intelectual.
 
 ### El Short de cruce modelo (22-nov-2026, el usuario: «ha salido perfecto, guarda las directrices como norma para todos»)
 Referencia: `dia/2026-11-22/shorts/short_1.json` (Morant y las «cuatro bofetadas»). Todo Short o pieza con cruce sigue esto:
-- **Abre con la frase literal que lo desata**, entera, de la fuente más fiel (transcripción del vídeo o de la noticia, nunca
-  la paráfrasis de un rival); quién la dice, en la frase siguiente y muy breve («Lo dijo Morant en un mitin.»).
+- **Abre el presentador con su frase directa y contundente** (30-dic-2026) y enseguida llega la frase literal que lo desata,
+  presentada, entera y de la fuente más fiel (transcripción del vídeo o de la noticia, nunca la paráfrasis de un rival).
 - **Dos cruces como mucho, de dos personajes cada uno**: el que lanza la frase a la IZQUIERDA y el que replica a la DERECHA,
   con un puente de ≤ 12 palabras que nombra al que replica justo antes de su cita («Ester Muñoz, del PP:», «Y Morant le
   contesta por escrito:»). Entre un cruce y el siguiente, el **presentador** da el contexto (quién es, dónde y cuándo lo dijo,
@@ -564,7 +563,7 @@ Vale para los Shorts y los largos de los dos canales. **Modelo: el Short de Trum
 
 ### Personajes inventados y lista fija (30-dic-2026, el usuario, sobre el Short de las ayudas a Marruecos: «se pierde el foco y no se retiene la idea. Yo lo haría en plan lista que se vaya rellenando con los items visibles con su precio» y «echo de menos que salgan personajes aunque sean inventados, identifica mejor lo que está pasando»)
 - **Personajes inventados, en los dos canales, cuando ayuden a entender la noticia** (el autónomo, el político que reparte, el vecino). Dos como mucho por vídeo, **con la misma cara y la misma ropa en todas las escenas** (`montaje_hf/decorado.py <alias> "<escena>" --personaje <alias del retrato>`: primero el retrato, luego cada escena).
-- **Nunca se parecen a una persona real**, no llevan nombre ni dicen citas, y no salen como si fueran los protagonistas reales de la noticia. La descripción avisa (`texto_ia`): personajes ficticios hechos con IA y escenas recreadas, que no ocurrieron. La burla va a la situación, nunca al origen ni al físico.
+- **Nunca se parecen a una persona real**, no llevan nombre ni dicen citas. Representan a quien protagoniza la noticia (31-dic-2026) y SIEMPRE se avisa de que es una recreación: «Recreación» en pantalla cuando la escena pueda parecer real, y en la descripción (`texto_ia`): personajes ficticios hechos con IA y escenas recreadas, que no ocurrieron. La burla va a la situación, nunca al origen ni al físico.
 - **Si la noticia enumera cosas (ayudas, gastos, promesas), una LISTA FIJA** en pantalla desde la primera hasta el final: cada línea aparece con su precio cuando la voz la dice y ya no se va; al final, el total. La escena se ve debajo, con la cara por debajo de la lista. Ejemplo: `dia/2026-12-30-marruecos-ayudas/shorts/hf_1/planos.js`.
 ### Formato y motor
 Motor de la jornada: `presentador.py` (`largo` horizontal 1920×1080 y Shorts verticales 1080×1920). Lo de antes (escenas de ambiente con
@@ -636,7 +635,7 @@ y no se usa hasta nueva orden del usuario.**
 - **Nunca dos globos superpuestos ni un globo encima de un personaje:** el globo de una cita se va antes de que entre el
   de la siguiente; la misma persona escrita de dos formas («Feijóo» / «Alberto Núñez Feijóo») es una sola figura (antes
   salía dos veces, una a cada lado, con los globos encima).
-- **Lo que engancha: el modelo del Short del VAR** (30-nov-2026, el usuario, tras ver que el Short de los audios del VAR de Figueroa y Soto Grado es el que más visitas y «me gusta» lleva en TikTok: «ok», a dejarlo como norma). Al ELEGIR y al ESCRIBIR un Short: (1) primero, lo que se cuenta «desde dentro» (audios del VAR, la cámara del árbitro, conversaciones captadas, imágenes inéditas, un documento interno) antes que lo que alguien dice en rueda de prensa o publica un medio; (2) una ESCENA con desenlace (quién hace qué, giro y consecuencia), no un tema que se explica; (3) abre una PERSONA con su frase más fuerte (figura y globo), nunca el titular de un medio; (4) hablan personas con cara: los medios, solo de fuente secundaria (en recorte, como mucho uno); (5) cada persona en su sitio (`fondos_quien`: sala del VAR, campo, sala de prensa…): el decorado cambia cada 4-6 s; (6) se entiende sin cifras ni contexto previo (cada persona, vestida de su papel); (7) la pregunta final, de dos bandos: «¿A o B?» (¿Mejor cámara o mejor actor?), que cada afición defiende la suya.
+- **Lo que engancha: el modelo del Short del VAR** (30-nov-2026, el usuario, tras ver que el Short de los audios del VAR de Figueroa y Soto Grado es el que más visitas y «me gusta» lleva en TikTok: «ok», a dejarlo como norma). Al ELEGIR y al ESCRIBIR un Short: (1) primero, lo que se cuenta «desde dentro» (audios del VAR, la cámara del árbitro, conversaciones captadas, imágenes inéditas, un documento interno) antes que lo que alguien dice en rueda de prensa o publica un medio; (2) una ESCENA con desenlace (quién hace qué, giro y consecuencia), no un tema que se explica; (3) tras la frase de arranque del presentador, la primera voz es la de una PERSONA con su frase más fuerte (figura y globo), nunca el titular de un medio; (4) hablan personas con cara: los medios, solo de fuente secundaria (en recorte, como mucho uno); (5) cada persona en su sitio (`fondos_quien`: sala del VAR, campo, sala de prensa…): el decorado cambia cada 4-6 s; (6) se entiende sin cifras ni contexto previo (cada persona, vestida de su papel); (7) la pregunta final, de dos bandos: «¿A o B?» (¿Mejor cámara o mejor actor?), que cada afición defiende la suya.
 - **El formato que buscamos: la conversación** (30-nov-2026, el usuario, al ver el ejemplo del recurso de Bellingham: «esto es lo que busco en los vídeos, varios personajes opinando o dando su versión sobre el mismo tema […]. Sería como simular un diálogo o una conversación con distintos puntos de vista sobre el mismo tema. Muchos de estos diálogos quizás salen de vídeos y hay que transcribirlos, pero el formato es bueno porque al haber varios personajes en pantalla se llena y visualmente lo que se cuenta es más atractivo»). El Short ideal junta a 2-4 PERSONAS dando su versión del mismo hecho (el que acusa, el que se defiende, el árbitro, el entrenador…), en cruces de dos en pantalla, como si conversaran; el presentador hace de moderador irónico entre una versión y otra. Se buscan sus palabras también en los VÍDEOS: la jornada transcribe con Whisper (`videos.py`) los vídeos cortos de cuentas de la lista cerrada que incrustan las noticias candidatas, y lo que se oye vale como cita literal (atribuida a quien lo dice, «según DAZN»…). En un cruce, la cabeza de cada personaje queda siempre entera y dentro de la pantalla (si algo se corta, el brazo de fuera).
 - **Citas de antes, solo como contexto y con fecha** (30-nov-2026, al rehacer el Short de Laporta en formato conversación: la respuesta del tesorero y el libro de Laporta eran de septiembre y la norma de «solo noticias de las últimas 30 h» las quitaba). La NOTICIA del Short es siempre de hoy; una cita de antes vale para dar la otra versión si el guion la marca en `citas_de_contexto` y la voz dice cuándo se dijo («el club ya respondió en septiembre», «lo dejó escrito en su libro»). Nunca se presenta como si fuera de hoy.
 - **Nunca un personaje con la cara en sombra** (2-dic-2026, el usuario: «no se monta ningún vídeo con un personaje con cara con sombra, si no tenemos el personaje se crea y se hace el vídeo con él, si no se puede crear y no lo tenemos no sale, su frase la dice el presentador de turno»; fallo real: en el Short de Garamendi se creó su figura pero el vídeo salió con el personaje de rol, porque el rol se ponía antes de intentar la figura). Quien habla sin figura en la biblioteca se crea con `figura_ia` desde sus fotos reales ANTES de montar y el vídeo se hace con ella; si no se puede crear, su cita la lee el presentador como narración, sin globo ni figura. Un medio citado sale en su recorte de periódico. Ni roles con camiseta ni siluetas (`presentador.siluetas_para` ya no los pone; `EH_ROLES=1` solo para pruebas).

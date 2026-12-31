@@ -23,7 +23,7 @@ Lee el `voz` de `dia/<fecha>/shorts/short_N.json` y los `pasos` de `dia/<fecha>/
 - hay **ráfagas de frases de una palabra**, tacos o insultos vejatorios, o doble puntuación «.:»;
 - una **cita «...» no es literal** (debe coincidir con la fuente) o falta la atribución;
 - un **Short mezcla contexto de otro** (bleed): cada Short trata SOLO su tema;
-- el guion no abre con el **gancho literal** o no cierra con la **pregunta nombrando a quien lo dijo**.
+- el guion no abre con una **frase del presentador directa y contundente** (abrir con una cita literal es CORREGIR, 30-dic-2026) o no cierra con el **remate** (la pregunta en la voz, solo si la pidió el usuario).
 
 ## 1 bis. Control de calidad de VOZ Y GUION (antes de montar, 21-nov-2026)
 La jornada pasa `prevuelo_voz.py` (oído local y gratuito `voz_calidad.py`: fonemas, Whisper small, ritmo y entonación) sobre la

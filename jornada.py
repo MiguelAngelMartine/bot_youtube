@@ -275,8 +275,6 @@ class Jornada:
             ini, fin = " ".join(w[:4]), " ".join(w[-4:])
             if ini not in corp and fin not in corp:     # ni el principio ni el final están literales: inventada
                 fallos.append(f"cita no literal en las fuentes: «{c[:90]}»")
-        if pasos and "«" not in pasos[0].get("di", "")[:200] and "breve" not in txt[:300]:
-            fallos.append("el primer «di» no abre con la frase gancho literal entre «»")
         tipos = [(p.get("ve") or {}).get("tipo") for p in pasos if p.get("ve")]
         minimo = 2 if (segundos or 99) <= 35 else 3        # 17-nov: piezas de 20-30 s (formato «todo breves»), 2 bastan
         if len(set(tipos)) < minimo and "breve" not in tipos:

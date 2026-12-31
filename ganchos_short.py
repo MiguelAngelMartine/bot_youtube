@@ -22,17 +22,17 @@ REGLA = (
     "TRES GANCHOS (17-dic-2026, NORMAS §4 «Tres ganchos por Short»; retención real: en el gancho se va 4,3 puntos/s y en "
     "las citas 0,9). Antes de escribir la voz, escribe en \"ganchos\" TRES aperturas DISTINTAS para los primeros 3 s: "
     "[{\"texto\": \"la primera frase tal cual se dirá (como mucho 18 palabras hasta el primer punto)\", \"tipo\": "
-    "\"opinion|choque|cifra|cita\", \"por_que\": \"por qué retiene, en 6-12 palabras\"}]. Cada una dice el CHOQUE y deja "
+    "\"opinion|choque|cifra\", \"por_que\": \"por qué retiene, en 6-12 palabras\"}]. Cada una dice el CHOQUE y deja "
     "claro de qué va sin explicarlo todo. LA MEJOR APERTURA (19-dic-2026, el usuario, Short de Cancelo: «una opinión que "
     "genera expectación y no suena a cita literal»): «opinion» = un comentario irónico del presentador que anuncia el "
     "choque y crea expectación («Ocho campeones del mundo no merecieron un homenaje en el Camp Nou. Puigdemont, sí»); "
-    "al menos UNO de los tres es «opinion» y es el que se elige salvo que otro sea claramente más fuerte. «cita» = la frase literal más fuerte seguida, en la MISMA frase, de quién la dice y "
-    "contra qué/quién («…», le suelta Rufián a Sánchez en pleno Congreso); «choque» = el contraste en una frase "
+    "las tres aperturas son frases tuyas, "
+    "directas y contundentes, NUNCA una cita literal (30-dic-2026; la cita llega después, como prueba); "
+    "«choque» = el contraste en una frase "
     "(promesa contra realidad, lo que dijo antes contra lo de hoy); «cifra» = el dato que escandaliza con su "
-    "protagonista. PROHIBIDO: una cita sin saber de qué va (críptica), empezar explicando el contexto, empezar por un "
+    "protagonista. PROHIBIDO: abrir con una cita, empezar explicando el contexto, empezar por un "
     "medio, preguntas. En \"gancho_elegido\" pon el índice (0, 1 o 2) del que más retiene y ABRE la \"voz\" con ese texto "
-    "LETRA A LETRA; el resto del guion sigue sin repetir lo que ya dijo el gancho. Las citas de los tres ganchos, "
-    "literales como en las fuentes."
+    "LETRA A LETRA; el resto del guion sigue sin repetir lo que ya dijo el gancho."
 )
 
 
@@ -66,6 +66,8 @@ def revisa(S: dict) -> list[str]:
     if pal > MAX_PALABRAS:
         fallos.append(f"el gancho elegido ({k}) tiene {pal} palabras hasta el primer punto (como mucho {MAX_PALABRAS}: "
                       f"~3 s): «{x['texto'][:120]}»; acórtalo o pon un punto antes")
+    if x["texto"].lstrip().startswith("«"):               # 30-dic-2026: abre el presentador, no una cita
+        fallos.append(f"el gancho elegido ({k}) abre con una cita literal: tiene que ser una frase del presentador")
     if "?" in x["texto"] or "¿" in x["texto"]:
         fallos.append(f"el gancho elegido ({k}) es una pregunta")
     voz = _n(S.get("voz", ""))
