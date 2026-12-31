@@ -45,6 +45,9 @@ def propio(n):
         return x+_ruido(1.5,250,900,lambda u:.22*np.sin(np.pi*u))[:len(x)]
     if n=="aplauso":return _gm([(0,126,60,100,1.9)],2.3)*np.concatenate([np.ones(int(1.5*SR)),np.linspace(1,0,int(2.3*SR)-int(1.5*SR))])
     if n=="campanas":return _gm([(0,14,72,90,1.2),(.09,9,84,95,1),(.18,9,88,95,1),(.27,9,91,100,1.2)],1.9)
+    if n=="campanada":   # reloj de plaza, un golpe grave (31-dic-2026, las campanadas de Nochevieja)
+        t=np.arange(int(2.6*SR))/SR;x=sum(a*np.sin(2*np.pi*233*r*t+k)*np.exp(-t*d) for k,(r,a,d) in enumerate([(.5,.55,1.1),(1,.8,1.7),(1.19,.6,2.1),(1.5,.35,2.6),(2,.9,2.4),(2.51,.3,4),(3.01,.35,4.5),(4.17,.22,7),(5.43,.14,10)]))
+        return x*np.minimum(1,t/.002)*np.minimum(1,(2.6-t)/.3)+np.pad(_ruido(.03,1200,6000,lambda u:.5*np.exp(-u*5)),(0,len(t)-int(.03*SR)))
     if n=="libro":
         x=_ruido(.5,60,900,lambda u:np.exp(-u*16));t=np.arange(len(x))/SR;return x+1.6*np.sin(2*np.pi*(95*t-60*t**2))*np.exp(-t*17)+np.pad(_ruido(.12,1500,6000,lambda u:.35*np.exp(-u*9)),(0,len(x)-int(.12*SR)))
     if n=="puerta":

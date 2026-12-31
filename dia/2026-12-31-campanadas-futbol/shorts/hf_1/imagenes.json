@@ -1,0 +1,18 @@
+{
+ "decorados": {
+  "plaza": "n_plaza",
+  "fifa": "n_fifa",
+  "himno": "n_himno",
+  "multa": "n_multa",
+  "griez": "n_griez",
+  "calabozo": "n_calabozo",
+  "folios": "n_folios",
+  "palancas": "n_palancas",
+  "agentes": "n_agentes",
+  "estadio": "n_estadio",
+  "deuda": "n_deuda",
+  "juez": "n_juez",
+  "brindis": "n_brindis"
+ },
+ "figuras": {}
+}
