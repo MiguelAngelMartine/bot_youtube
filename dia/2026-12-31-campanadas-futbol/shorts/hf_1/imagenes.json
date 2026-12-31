@@ -9,10 +9,11 @@
   "folios": "n_folios",
   "palancas": "n_palancas",
   "agentes": "n_agentes",
-  "estadio": "n_estadio",
+  "estadio": "n_estadio_b",
   "deuda": "n_deuda",
   "juez": "n_juez",
-  "brindis": "n_brindis"
+  "brindis": "n_brindis",
+  "uefa": "n_uefa"
  },
  "figuras": {}
 }
