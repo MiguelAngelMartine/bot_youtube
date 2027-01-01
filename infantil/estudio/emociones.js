@@ -12,6 +12,11 @@ const EMO={
  pena:{ojo:1.06,pup:1.25,lid:.2,lin:.8,bi:26,bo:-12,cu:-1.1,an:.85,cab:.07,orj:.9,enc:.5,my:.3,br:1},
  apuro:{ojo:1.16,pup:.82,bi:28,bo:4,cu:-.7,an:.85,sud:.9,orj:.35},
  verguenza:{ojo:1.05,pup:1.1,lid:.22,lin:.6,bi:26,bo:-8,cu:-.6,an:.7,rub:1,orj:1,cab:.13,enc:.8,mx:.3,my:.5},
+ // la escalera de la sospecha: curiosa, sospecha, seria, preocupada
+ curiosa:{ojo:1.16,pup:1.05,bi:20,bo:18,cu:.05,an:.7,cab:-.03},
+ sospecha:{ojo:1,lid:.17,asim:1.1,cu:-.25,an:.72,cab:.08},
+ seria:{ojo:1.1,pup:.92,bi:6,bo:-2,cu:-.75,an:.78},
+ preocupada:{ojo:1.24,pup:.78,bi:30,bo:0,cu:-.9,an:.8,cab:.03},
  duda:{ojo:1.04,lid:.1,asim:1,tuer:1,cab:.12,mx:.65,my:-.6}};
 // dónde van las manos, en medidas de cada personaje (x, y): [izquierda, derecha]
 const EMAN={farolina:{alegria:[[-246,-640],[246,-640]],risa:[[-52,-330],[52,-330]],tristeza:[[-62,-262],[62,-262]],enfado:[[-82,-338],[82,-338]],miedo:[[-62,-498],[62,-498]],sorpresa:[[-142,-540],[142,-540]],duda:[null,[46,-492]]},

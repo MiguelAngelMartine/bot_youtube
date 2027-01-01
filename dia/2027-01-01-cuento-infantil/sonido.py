@@ -36,6 +36,7 @@ def efecto(n):
         o=np.zeros(int(.9*SR))
         for k in range(3):z=sm._ruido(.2,250,1400,lambda u:np.sin(np.pi*u)**2);a=int(k*.26*SR);o[a:a+len(z)]+=z
         return o
+    if n=="pasitos":return efecto("pasos")[:int(.62*SR)]
     if n=="pasos":
         o=np.zeros(int(1.5*SR))
         for k in range(6):z=sm._ruido(.07,200,1100,lambda u:np.exp(-u*6));a=int(k*.22*SR);o[a:a+len(z)]+=z
@@ -44,6 +45,13 @@ def efecto(n):
     if n=="golpe":x=t(.3);return np.sin(2*np.pi*np.cumsum(90+70*np.exp(-x*30))/SR)*np.exp(-x*16)
     if n=="tripa":x=t(1.0);return np.sin(2*np.pi*np.cumsum(85+35*np.sin(2*np.pi*2.3*x)+22*np.sin(2*np.pi*13*x))/SR)*(.6+.4*np.sin(2*np.pi*17*x))*np.sin(np.pi*x/1.0)**.7
     if n=="puerta":x=t(.55);return np.sin(2*np.pi*np.cumsum(300+190*(x/.55)+60*np.sin(2*np.pi*23*x))/SR)*np.sin(np.pi*x/.55)*(.5+.5*np.sign(np.sin(2*np.pi*31*x)))*.6
+    if n=="crujido":   # mordisco de galleta: tres chasquidos secos y suaves
+        o=np.zeros(int(.34*SR))
+        for a,g,d in((.0,1,.05),(.07,.6,.04),(.15,.75,.06),(.22,.35,.05)):z=sm._ruido(d,900,5200,lambda u:np.exp(-u*5))*g;i=int(a*SR);o[i:i+len(z)]+=z
+        return o
+    if n=="agua":x=t(2.2);r=sm._ruido(2.2,1400,6000,lambda u:np.sin(np.pi*u)**.4);return r[:len(x)]*(.55+.45*np.abs(np.sin(2*np.pi*3.1*x)*np.sin(2*np.pi*7.3*x)))
+    if n=="roce":x=t(1.5);r=sm._ruido(1.5,250,2200,lambda u:np.sin(np.pi*u)**.5);return r[:len(x)]*(.5+.5*np.sin(2*np.pi*13*x))
+    if n=="clinc":return sm._gm([(0,9,91,70,.4),(.03,9,98,45,.5)],.9)
     if n=="uy":return sm._gm([(0,12,76,90,.25),(0,9,88,60,.25)],.5)
     if n=="brillo":return sm._gm([(k*.06,9,x,70,.9) for k,x in enumerate((84,88,91,96,100))],1.6)
     if n=="alivio":return sm._gm([(0,11,67,70,1),(.14,11,72,75,1),(.28,11,76,80,1.4)],2)

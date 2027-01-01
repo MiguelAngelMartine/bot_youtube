@@ -80,181 +80,181 @@
  {
   "quien": "FAROLINA",
   "di": "¡Hola, abuela! ¡Qué orejas tan largas! ¡Uy, uy, uy, aquí pasa algo!",
-  "t0": 61.029,
-  "t1": 66.845
+  "t0": 62.529,
+  "t1": 68.345
  },
  {
   "quien": "MIGAS",
   "di": "Son para oírte mejor.",
-  "t0": 67.085,
-  "t1": 69.312
+  "t0": 69.845,
+  "t1": 72.072
  },
  {
   "quien": "FAROLINA",
   "di": "¡Qué ojos tan grandes!",
-  "t0": 69.672,
-  "t1": 71.753
+  "t0": 72.432,
+  "t1": 74.513
  },
  {
   "quien": "MIGAS",
   "di": "Son para ver mejor las galletas.",
-  "t0": 71.993,
-  "t1": 75.45
+  "t0": 74.903,
+  "t1": 78.36
  },
  {
   "quien": "FAROLINA",
   "di": "¡Qué nariz tan negra! ¡Uy, uy, uy, aquí pasa algo!",
-  "t0": 75.81,
-  "t1": 79.239
+  "t0": 78.72,
+  "t1": 82.149
  },
  {
   "quien": "MIGAS",
   "di": "Es que... me he manchado de chocolate.",
-  "t0": 79.479,
-  "t1": 82.777
+  "t0": 83.649,
+  "t1": 86.947
  },
  {
   "quien": "FAROLINA",
   "di": "¡Qué dientes tan grandes!",
-  "t0": 83.137,
-  "t1": 85.109
+  "t0": 87.307,
+  "t1": 89.279
  },
  {
   "quien": "MIGAS",
   "di": "Es que... me los lavo mucho.",
-  "t0": 85.349,
-  "t1": 88.013
+  "t0": 89.669,
+  "t1": 92.333
  },
  {
   "quien": "FAROLINA",
   "di": "¡Qué cola tan peluda! ¡Uy, uy, uy, aquí pasa algo!",
-  "t0": 88.373,
-  "t1": 92.412
+  "t0": 92.693,
+  "t1": 96.732
  },
  {
   "quien": "MIGAS",
   "di": "¿Cola? Es... mi gato. ¡Miau!",
-  "t0": 92.652,
-  "t1": 96.626
+  "t0": 98.232,
+  "t1": 102.206
  },
  {
   "quien": "NARRADORA",
   "di": "Esa no era la abuela.",
-  "t0": 97.106,
-  "t1": 99.203
+  "t0": 102.686,
+  "t1": 104.783
  },
  {
   "quien": "NARRADORA",
   "di": "Farolina se asustó un poquito.",
-  "t0": 99.653,
-  "t1": 102.167
+  "t0": 105.233,
+  "t1": 107.747
  },
  {
   "quien": "FAROLINA",
   "di": "¿Dónde está la abuela?",
-  "t0": 102.867,
-  "t1": 104.728
+  "t0": 108.447,
+  "t1": 110.308
  },
  {
   "quien": "FAROLINA",
   "di": "¡Ahí está! ¡En el huerto!",
-  "t0": 106.928,
-  "t1": 109.216
+  "t0": 112.508,
+  "t1": 114.796
  },
  {
   "quien": "NARRADORA",
   "di": "Farolina no se quedó allí. Salió corriendo a buscarla.",
-  "t0": 109.816,
-  "t1": 113.515
+  "t0": 115.396,
+  "t1": 119.095
  },
  {
   "quien": "FAROLINA",
   "di": "¡Abuela! ¡Hay alguien raro en tu cama!",
-  "t0": 118.915,
-  "t1": 121.269
+  "t0": 123.045,
+  "t1": 125.399
  },
  {
   "quien": "ABUELA",
   "di": "Tú, detrás de mí.",
-  "t0": 121.509,
-  "t1": 123.597
+  "t0": 125.639,
+  "t1": 127.727
  },
  {
   "quien": "NARRADORA",
   "di": "La abuela entró delante. ¡La manta temblaba!",
-  "t0": 123.997,
-  "t1": 127.742
+  "t0": 128.127,
+  "t1": 131.872
  },
  {
   "quien": "ABUELA",
   "di": "¿Quién hay ahí debajo?",
-  "t0": 128.102,
-  "t1": 129.459
+  "t0": 132.232,
+  "t1": 133.589
  },
  {
   "quien": "MIGAS",
   "di": "La abuela.",
-  "t0": 129.739,
-  "t1": 130.896
+  "t0": 133.869,
+  "t1": 135.026
  },
  {
   "quien": "ABUELA",
   "di": "La abuela soy yo.",
-  "t0": 131.176,
-  "t1": 133.131
+  "t0": 135.306,
+  "t1": 137.261
  },
  {
   "quien": "NARRADORA",
   "di": "Y el gorro se cayó al suelo.",
-  "t0": 133.491,
-  "t1": 135.7
+  "t0": 137.621,
+  "t1": 139.83
  },
  {
   "quien": "NARRADORA",
   "di": "A Migas le dio mucha vergüenza.",
-  "t0": 136.4,
-  "t1": 138.694
+  "t0": 140.53,
+  "t1": 142.824
  },
  {
   "quien": "MIGAS",
   "di": "Perdón. Olían tan bien las galletas...",
-  "t0": 139.594,
-  "t1": 143.828
+  "t0": 143.724,
+  "t1": 147.958
  },
  {
   "quien": "ABUELA",
   "di": "En una casa no se entra sin llamar.",
-  "t0": 144.188,
-  "t1": 147.779
+  "t0": 148.318,
+  "t1": 151.909
  },
  {
   "quien": "NARRADORA",
   "di": "Migas hizo la cama, devolvió el gorro y salió a la calle.",
-  "t0": 148.179,
-  "t1": 152.726
+  "t0": 152.309,
+  "t1": 157.256
  },
  {
   "quien": "NARRADORA",
   "di": "Entonces llamó a la puerta. Toc, toc, toc.",
-  "t0": 153.086,
-  "t1": 157.034
+  "t0": 157.616,
+  "t1": 161.564
  },
  {
   "quien": "MIGAS",
   "di": "Buenas tardes. ¿Me dais una galleta, por favor?",
-  "t0": 157.394,
-  "t1": 161.112
+  "t0": 161.924,
+  "t1": 165.642
  },
  {
   "quien": "ABUELA",
   "di": "Ahora sí. ¡A merendar!",
-  "t0": 161.472,
-  "t1": 163.566
+  "t0": 166.802,
+  "t1": 168.896
  },
  {
   "quien": "NARRADORA",
   "di": "Y merendaron todos contentos en el huerto.",
-  "t0": 163.886,
-  "t1": 166.513
+  "t0": 169.216,
+  "t1": 171.843
  }
 ]

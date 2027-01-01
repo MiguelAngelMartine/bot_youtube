@@ -8,7 +8,7 @@ Referencia: el vídeo «Farolina y el lobo en la cama» (`cuentos/05_farolina_lo
 ## Mundo: el Valle del Farolillo (nombre provisional)
 - **Ya dibujados:** casa de Farolina (tejado naranja) con su cocina, camino, colinas con manzanos, casa de la abuela (tejado morado) con dormitorio y huerto.
 - **El Árbol de los Cuentos:** de su rama cuelga el farolillo; ahí empieza y acaba cada cuento (dibujado y aprobado).
-- **Dormitorio de la abuela, de izquierda a derecha:** mesilla con lámpara, cama, ventana redonda con cortinas rosas, estantería con juguetes y alfombra rosa. **Cocina:** alacena con platos, ventana, horno verde y nevera rosa. Siempre igual.
+- **Dormitorio de la abuela, de izquierda a derecha:** mesilla con lámpara, cama, ventana redonda con cortinas rosas que da al huerto (valla, tomateras y calabaza), estantería con juguetes y alfombra rosa. **Cocina:** alacena con platos, ventana, horno verde y nevera rosa. Siempre igual.
 - **El caracol** (concha rosa): el secreto de cada cuento. Sale al fondo, nadie lo nombra y siempre llega el último.
 - **Por dibujar:** el río con su puente, la montaña y el claro con las casas de los amigos.
 - **Seña fija:** un farolillo encendido en algún sitio de cada cuento.

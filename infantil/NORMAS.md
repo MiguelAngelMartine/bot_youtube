@@ -96,6 +96,17 @@ Cinco agentes en `.claude/agents/`, solo para este canal. Revisan; no cambian na
 - Lo que se repita en más de un cuento se convierte en norma aquí, para que no vuelva a pasar.
 - Las voces y el texto aprobados no se cambian por una revisión sin su OK.
 
+**Lista de lo que encontraron en el episodio 1** (1-ene-2027). Se comprueba al dibujar cada cuento, antes de llamar a los agentes:
+- **Pausa para contestar:** tras la frase que se repite, 1,5 s con el personaje mirando al niño, y un gesto distinto cada vez.
+- **La cara va por delante de la frase** y cambia paso a paso (curiosa, desconfiada, seria, preocupada). Nunca sonríe diciendo que algo va mal.
+- **Lo que se busca no se ve hasta que se pregunta por ello**, si el niño ya sabe que está a salvo.
+- **Lo que se dice es lo que se ve:** si dicen «huerto», hay tomates y no flores. El objeto importante (la galleta de estrella) tiene siempre la misma forma.
+- **Nadie ni nada se esfuma:** quien está en la escena sigue en el plano siguiente; los objetos se quedan donde se dejaron; lo que se da pasa de mano a mano.
+- **Nadie tapa una cara al cruzar:** se pasa por detrás. Nadie pisa al caracol.
+- **El premio del final dura:** la alegría se ve al menos 1 s antes de cambiar de plano, y la merienda o celebración, 3 s con todos dentro.
+- **Ningún efecto tapa la palabra que el niño aprende,** y toda acción clara suena (morder, regar, temblar).
+- **Máximo, 3 minutos,** con las pausas incluidas.
+
 ## Estándar de calidad (nada se le manda sin cumplirlo todo)
 1. **Guion:** se entiende sin saber nada antes, frases de 10 palabras o menos siempre que se pueda, un problema y una solución, tres repeticiones, al menos una broma que se vea sin sonido y nada peligroso que imitar.
 2. **Voz:** cada personaje con su voz fija. Un programa la transcribe y no puede fallar ninguna palabra importante. Sin sonido metálico: las voces se graban solo con `estudio/reparto.py` (reparto fijo), que cambia el tono y el ritmo sin rubberband. Acento de España en todas (z y c bien pronunciadas): las voces llevan `"idioma": "es-ES"`. El usuario la oye antes de animar.
@@ -110,5 +121,6 @@ Si algo falla, se corrige y se repite la revisión de esa parte.
 ## Mapa técnico
 - **`estudio/`: biblioteca única** para todos los cuentos, en 1920×1080: `base.js` (Farolina, Migas, abuela, mamá, el caracol, decorados y cámara), `nico.js`, `emociones.js` (`emo:'tristeza'` en cualquier personaje), `ritual.js` y `ritual.py` (imagen y sonido del farolillo, iguales en todos los cuentos), `reparto.py` (voces), `pagina.py` (monta la página) y `hoja.py` (fotogramas para revisar).
 - **Modelo para todos los cuentos: `cuentos/05_farolina_lobo/`.** `guion.md`, `voces.json` (voces), `arma.py` (junta escenas, tiempos y subtítulos), `planos.js` (planos propios), `planos.py` y `suena.py` (música, efectos y mezcla) y `graba.sh` (vídeo final). Sus escenas salen de `dia/2027-01-01-cuento-infantil/largo/escenas.js` y su música de `dia/2027-01-01-cuento-infantil/sonido.py`: no se borran.
+- `tiempos.py` (en la carpeta del cuento) añade pausas o recorta silencios sobre la voz aprobada (`voz_base.wav`) sin volver a grabarla. `estudio/previa.py` saca las hojas para los revisores antes de grabar.
 - `montaje_hf/graba_lienzo.mjs` graba un lienzo animado (`window.dibuja(t)`).
 - `listos/`: vídeos terminados, en orden. `presentacion/`: pruebas aprobadas del ritual, las voces y las emociones.
