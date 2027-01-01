@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 1-ene-2027** (cada bando se reconoce de un vistazo, §6; LA IDEA DEL VÍDEO NO SE PIERDE NUNCA y la controversia, muy evidente, §4; HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
+**Última actualización: 1-ene-2027** (la noticia interpretada, a prueba, y fuera las fotos naturales, §6; cada bando se reconoce de un vistazo, §6; LA IDEA DEL VÍDEO NO SE PIERDE NUNCA y la controversia, muy evidente, §4; HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
 
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
@@ -563,6 +563,12 @@ Vale para los Shorts y los largos de los dos canales. **Modelo: el Short de Trum
 ### El protagonista de la noticia, a la vista en TODO el vídeo (31-dic-2026, el usuario, sobre las campanadas del Barça: «visualmente pierdes el foco de que estamos hablando del Barça»)
 - En cualquier fotograma, sin sonido, se tiene que saber de quién se habla. Si es un club: su escudo real fijo en pantalla y sus colores en la ropa del personaje, en la lista y en el decorado. Si es un partido, un país o una institución: su símbolo o sus colores, igual de constantes.
 - No basta con nombrarlo en el rótulo de arriba. Se comprueba en la hoja de fotogramas antes de montar, y también en la miniatura.
+
+### La noticia interpretada (A PRUEBA desde el 1-ene-2027 con Ceuta; el usuario: «la idea de fotos naturales no funciona, volvemos al formato anterior; podemos simular una escena contada con el trasfondo de la noticia […]. Sería como la noticia interpretada»)
+- **La noticia, contada como una escena corta entre dos personajes inventados** (en Ceuta, el viajero que quiere entrar y el policía de la frontera), con el presentador para abrir y cerrar. Cada uno defiende su bando y el choque se entiende sin explicaciones.
+- **Imagen: el formato de siempre** (modelo Trump y los chips): figuras recortadas sobre el decorado, como el presentador, sin integrarlas en la foto. **Descartado el aspecto de foto de móvil** (se veía «muy plano»).
+- **Lo que dicen los personajes sale de la noticia:** solo requisitos, cifras y argumentos reales. Nunca se ponen como cita literal (sin «» ni nombre) y nunca habla así una persona real. «Escena interpretada» a la vista y en la descripción.
+- **El humor va al argumento, no al origen:** nadie habla con acento de burla ni con faltas.
 
 ### El personaje es el de la noticia (31-dic-2026, el usuario, sobre la prueba natural de Ceuta: «los personajes tienen que estar relacionados con la noticia; si habla de marroquís, incorporar un personaje marroquí en las escenas»)
 - Quien sale en pantalla es quien protagoniza la noticia (el viajero marroquí, el autónomo, el jubilado…), siempre inventado, el mismo en todas sus escenas y con la cara que toca: si se queja, quejándose. Nada de un figurante cualquiera.
