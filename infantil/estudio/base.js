@@ -130,7 +130,7 @@ function cuarto(t){
   con(190,330,-.03,1,()=>{f(RR(-92,-110,184,220,14),'#a86a38');f(RR(-74,-92,148,184,8),'#fff6df');const p=S('M0 48 C-90 -10 -50 -72 0 -28 C50 -72 90 -10 0 48 Z');fv(p,'#ef6a5b',0,0,70)});
 }
 function cama(t){ // cabecero a la izquierda
-  fv(S('M-40 760 Q-40 660 60 660 L330 660 Q430 660 430 760 L430 1500 L-40 1500 Z'),'#b5733c',200,1000,520);f(S('M0 790 Q0 704 76 704 L314 704 Q390 704 390 790 L390 1200 L0 1200 Z'),'#c98a50');
+  fv(S('M-40 760 Q-40 660 60 660 L330 660 Q430 660 430 760 L430 1500 L-40 1500 Z'),'#b5733c',200,1000,520);f(S('M0 790 Q0 704 76 704 L314 704 Q390 704 390 790 L390 1200 L0 1200 Z'),'#c98a50');for(const[x,a]of[[60,8],[120,-6],[196,9],[268,-8],[330,6]])li([[x,730],[x+a,860],[x-a*.5,1000]],5,'rgba(120,65,25,.22)');el(300,800,13,18,'rgba(120,65,25,.18)');
   fv(S('M10 1010 Q20 900 200 905 Q400 900 410 1010 Q420 1160 220 1160 Q0 1160 10 1010 Z'),'#fff',200,1030,230,.1,.12)}
 function colcha(t,y=0,cola=0){ // y: cuánto sube la colcha
   const o=sin(t*1.6)*5,p=S(`M-60 ${1215-y} Q100 ${1168-y+o} 250 ${1196-y} Q440 ${1215-y*.5-o} 640 1236 Q700 1242 706 1310 L716 1640 Q330 1690 -60 1640 Z`);f(p,'#ffd35c');g.save();g.clip(p);
@@ -221,6 +221,13 @@ const sube=(t,a,d=.5)=>reb(cl((t-a)/d)), pulso=(t,a,d)=>t<a||t>a+d?0:sin(PI*(t-a
 const FX=(t,x,o,e=1.06,y=1735)=>{sombra(x,y,190);con(x,y,0,e,()=>farolina({t,...o}))};
 const alza=(t,a,r=1)=>[mix(-118,-212,sube(t,a)),mix(-292,-486,sube(t,a))+sin(t*8)*14*r];
 const comelon=(t,x,y,e)=>{for(let k=0;k<5;k++){const u=(t*.45+k/5)%1;con(x+k*170+sin(t*2+k)*20,y-u*420,sin(t+k)*.2,e*(.35+.2*(k%2)),()=>{g.globalAlpha=sin(PI*u);f(S('M0 48 C-90 -10 -50 -72 0 -28 C50 -72 90 -10 0 48 Z'),'#ff7a8a');g.globalAlpha=1})}};
+// el secreto de la serie: un caracol. Pies en 0,0, mira a la derecha. lleva(): lo que carga encima de la concha
+const caracol=(x,y,e,t,o={})=>con(x,y,0,1,()=>{const s=o.quieto?0:sin(t*3.4)*5;sombra(0,2,95,.16);g.scale((o.lado||1)*e,e);fv(S(`M${-88-s} 2 Q${-92-s} -16 -62 -20 L30 -24 Q40 -72 62 -82 Q98 -88 ${98+s*.4} -52 Q${98+s*.4} -8 ${78+s} 2 Z`),'#f4cd92',0,-30,100,.2,.14);
+  const c=EL(-14,-60,54,50);fv(c,'#e98bb0',-14,-60,62,.3,.2);g.beginPath();for(let k=0;k<=40;k++){const a=k*.34,r=46-k*1.08;const px=-14+cos(a)*r,py=-60+sin(a)*r*.93;k?g.lineTo(px,py):g.moveTo(px,py)}g.lineWidth=7;g.lineCap='round';g.strokeStyle='#c9628b';g.stroke();
+  for(const[a,b]of[[62,50],[84,100]])con(0,0,0,1,()=>{const m=sin(t*2.3+a)*4;li([[a,-78],[b+m,-122]],6,'#f4cd92');el(b+m,-124,8,8,'#e0a860')});
+  if(o.feliz)li([[66,-60],[73,-68],[80,-60]],5,'#4a2a22');else{el(73,-60,8,10,'#2b1a26');el(70,-64,3,3,'#fff')}el(60,-44,9,6,'rgba(255,110,110,.45)');if(o.come)el(88,-40,6,4+4*abs(sin(t*9)),'#8c2233');else li([[74,-40],[83,-34],[92,-42]],5,'#a2452f');
+  o.lleva&&con(-14,-110,sin(t*3.4)*.05,1,o.lleva)});
+const estrellita=(e=1)=>{masa(0,0,.95*e,'#c98542');masa(0,-3*e,.82*e,'#e8ad63');for(const[x,y]of[[-10,-8],[12,-4],[0,12]])el(x*e,y*e,4*e,4*e,'#6b3a1c')};
 // Migas al lado de la cama (sin nadie dentro)
 const sola=(t,enc,col,antes,des)=>cam(...enc,()=>{cuarto(t);cama(t);antes&&antes();colcha(t,col);pies();des&&des()});
 function FY(t,x,o,e=1.04,y=1700){sombra(x,y,210);con(x,y,0,e,()=>yaya({t,...o}))}

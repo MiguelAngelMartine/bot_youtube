@@ -8,6 +8,10 @@ const EMO={
  enfado:{ojo:1,pup:.86,lid:.34,lin:-.85,bi:-30,bo:14,cu:-1.1,an:.72,rub:.5,orj:.3,cab:.03},
  miedo:{ojo:1.3,pup:.5,bi:30,bo:2,cu:-.5,onda:1,sud:1,tiem:1,orj:.62,enc:.6},
  sorpresa:{ojo:1.36,pup:.74,bi:38,bo:34,ab:1.1,O:1,ort:1.16,cab:-.04},
+ // matices para los cuentos
+ pena:{ojo:1.06,pup:1.25,lid:.2,lin:.8,bi:26,bo:-12,cu:-1.1,an:.85,cab:.07,orj:.9,enc:.5,my:.3,br:1},
+ apuro:{ojo:1.16,pup:.82,bi:28,bo:4,cu:-.7,an:.85,sud:.9,orj:.35},
+ verguenza:{ojo:1.05,pup:1.1,lid:.22,lin:.6,bi:26,bo:-8,cu:-.6,an:.7,rub:1,orj:1,cab:.13,enc:.8,mx:.3,my:.5},
  duda:{ojo:1.04,lid:.1,asim:1,tuer:1,cab:.12,mx:.65,my:-.6}};
 // dónde van las manos, en medidas de cada personaje (x, y): [izquierda, derecha]
 const EMAN={farolina:{alegria:[[-246,-640],[246,-640]],risa:[[-52,-330],[52,-330]],tristeza:[[-62,-262],[62,-262]],enfado:[[-82,-338],[82,-338]],miedo:[[-62,-498],[62,-498]],sorpresa:[[-142,-540],[142,-540]],duda:[null,[46,-492]]},
@@ -15,7 +19,7 @@ const EMAN={farolina:{alegria:[[-246,-640],[246,-640]],risa:[[-52,-330],[52,-330
  migas:{alegria:[[-290,-150],[330,-150]],risa:[[-50,300],[90,300]],tristeza:[[-70,372],[96,372]],enfado:[[-170,262],[190,262]],miedo:[[-96,70],[120,76]],sorpresa:[[-236,-60],[250,20]],duda:[null,[92,58]]}};
 const EM=(o,quien)=>{let q=o.emo;if(!q)return E0;if(typeof q==='string')q=[q,1];if(q.length===2)q=[null,...q];const[a,b,kk]=q,k=cl(kk),A=a?{...E0,...EMO[a],on:1}:E0,B={...E0,...EMO[b],on:1},R={};
   for(const n in E0)R[n]=mix(A[n],B[n],k);R.on=k>0||a?1:0;R.k=k;R.b=b;
-  const M=EMAN[quien];if(M)R.man=[0,1].map(i=>{const x=a&&M[a][i],y=M[b][i];return y?(x?[mix(x[0],y[0],k),mix(x[1],y[1],k)]:[...y,k]):x?[...x,1-k]:null});return R};
+  const M=EMAN[quien];if(M)R.man=[0,1].map(i=>{const x=a&&M[a]&&M[a][i],y=M[b]&&M[b][i];return y?(x?[mix(x[0],y[0],k),mix(x[1],y[1],k)]:[...y,k]):x?[...x,1-k]:null});if(o.quieto)R.bota=0;if(o.sm)R.man=null;return R};
 const emano=(m,base)=>m?(m.length>2?[mix(base[0],m[0],m[2]),mix(base[1],m[1],m[2])]:m):null;
 // postura: bota de alegría, tiembla de miedo, se encoge de pena. Se aplica con los pies en 0,0
 const epos=(E,t)=>{if(!E.on)return;const q=E.bota*abs(sin(t*6.5));g.translate(E.tiem*sin(t*46)*3.2,-q*16);const s=1-E.enc*.035-(E.bota?.02*E.bota*(1-abs(sin(t*6.5))):0);g.scale(1+(1-s)*.7,s)};
@@ -23,6 +27,7 @@ const epos=(E,t)=>{if(!E.on)return;const q=E.bota*abs(sin(t*6.5));g.translate(E.
 function ojoE(x,y,rx,ry,iris,mx,my,ci,piel,E,s){
   if(!E.on)return ojo(x,y,rx,ry,iris,mx,my,ci,piel);
   if(E.arco>.5)return li([[x-rx,y+ry*.3],[x,y-ry*.75],[x+rx,y+ry*.3]],11,'#5a2f22');
+  if(ci>.8){const u=E.cu>1?-1:1;return li([[x-rx,y+ry*.2*-u+6],[x,y+ry*.65*u],[x+rx,y+ry*.2*-u+6]],11,'#3a2436')}   // cerrado del todo: un arco, no una mancha
   const X=rx*(1+(E.ojo-1)*.75),Y=ry*E.ojo,o=EL(x,y,X,Y),p=E.pup;mx=cl(mx+E.mx,-1,1);my=cl(my+E.my,-1,1);f(o,'#fff');g.save();g.clip(o);
   const a=x+mx*X*.42,b=y+my*Y*.36;el(a,b,rx*.64*p,rx*.68*p,iris);el(a,b,rx*.4*p,rx*.44*p,'#1d1230');el(a-rx*.22*p,b-rx*.26*p,rx*.2*p,rx*.2*p,'#fff');el(a+rx*.2*p,b+rx*.22*p,rx*.1*p,rx*.1*p,'rgba(255,255,255,.85)');if(E.br>.5)el(a-rx*.05,b+rx*.4*p,rx*.2,rx*.08,'rgba(255,255,255,.5)');
   const de=cl(E.lid*(1-E.lin)+ci,0,1.05),fu=cl(E.lid*(1+E.lin)+ci,0,1.05),T=y-Y,yd=T+de*2*Y,yf=T+fu*2*Y,xd=x-s*X*1.1,xf=x+s*X*1.1;
