@@ -24,11 +24,11 @@
   },
   {
    "quien": "VIAJERO",
-   "di": "Tengo visado y solo quiero un café y ver a mi familia.",
+   "di": "Amigo. Tengo visado y solo quiero un café, un cigarro y ver a mi familia.",
    "tono": "alegre y confiado, llega sonriendo",
    "pausa": 0.15,
    "suena": {
-    "marcado": "Tengo vesado y solo quero un cafí y ver a me famelia."
+    "marcado": "Amego. Tengo vesado y solo quero un cafí, un segarro y ver a me famelia."
    }
   },
   {
