@@ -41,7 +41,9 @@
 - **Publicación, por canal:** título, descripción, palabras clave, hashtags, miniatura, lista de reproducción en orden y mención al cuento anterior y al siguiente en la descripción. Solo enlaces reales. Los vídeos «creados para niños» no admiten tarjetas ni pantalla final: el paso al siguiente cuento se hace con la lista de reproducción.
 
 ## Proceso: un episodio cada vez, sin saltar fases
-1. Guion completo en español → OK. 2. Voz en español → OK. 3. Vídeo en español, revisado segundo a segundo y enviado por Telegram → OK. 4. Versión inglesa → OK. 5. Publicar solo con su orden.
+1. Guion completo en español → OK. 2. Voz en español → OK. 3. Vídeo en español, revisado segundo a segundo y enviado por Telegram → OK. 4. Versión inglesa → OK. 5. Guardar en `infantil/listos/`. 6. Publicar solo con su orden.
+
+**Vídeos guardados en orden** (1-ene-2027, el usuario: «Vamos a ir guardando los vídeos de farolina en orden para que cuando estén todos subirlos de golpe uno a uno… dos carpetas una para español y otra para inglés»): cada vídeo terminado se guarda, en su máxima calidad, en `infantil/listos/español/` o `infantil/listos/inglés/` con `infantil/listos/guarda.py <vídeo> "<Título>" [español|inglés]`, que le pone el número de orden (`01 - Título.mp4`) y, si se corrige, sustituye el anterior. No se sube ninguno suelto: cuando estén todos y él lo ordene, se suben uno a uno en ese orden. Estas carpetas no se borran en las limpiezas y no van a git (pesan demasiado).
 - Si falta algo esencial, se pregunta antes. La calidad va antes que la rapidez. Solo herramientas gratis.
 
 | Orden del usuario | Qué se hace |
