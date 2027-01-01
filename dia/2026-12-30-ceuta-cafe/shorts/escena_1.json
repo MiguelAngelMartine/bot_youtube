@@ -1,0 +1,93 @@
+{
+ "personajes": {
+  "VIAJERO": {
+   "voz": "Algenib",
+   "dir": {
+    "suave": "un hombre marroquí de Tetuán de 45 años que habla bien español, con acento marroquí suave y creíble, erres vibradas y jotas guturales, ritmo ágil de conversación",
+    "marcado": "un hombre marroquí de Tetuán de 45 años que habla español con acento árabe marroquí muy marcado: vocales cerradas, erres muy vibradas, jotas guturales y ritmo cortado, ágil, de conversación"
+   },
+   "vel": 1.05
+  },
+  "POLICÍA": {
+   "voz": "Iapetus",
+   "dir": "un policía español de frontera de 50 años, con acento castellano peninsular, voz muy grave y profunda, educada y con autoridad, ritmo ágil de conversación",
+   "semitonos": -1.5,
+   "vel": 1.14
+  }
+ },
+ "lineas": [
+  {
+   "quien": "PRESENTADOR",
+   "di": "Te invaden y ahora se quejan porque les pides garantías. En julio decenas de miles le pegaron la patada a la frontera de Ceuta.",
+   "tono": "",
+   "pausa": 0.35
+  },
+  {
+   "quien": "VIAJERO",
+   "di": "Tengo visado y solo quiero un café y ver a mi familia.",
+   "tono": "alegre y confiado, llega sonriendo",
+   "pausa": 0.15,
+   "suena": {
+    "marcado": "Tengo vesado y solo quero un cafí y ver a me famelia."
+   }
+  },
+  {
+   "quien": "POLICÍA",
+   "di": "Enséñame unos 1.000 euros, seguro médico y reserva de hotel o invitación.",
+   "tono": "tranquilo, enumera con calma",
+   "pausa": 0.15,
+   "semilla": 101
+  },
+  {
+   "quien": "VIAJERO",
+   "di": "1.000 euros para un café. Si en dos horas me voy.",
+   "tono": "asombro e incredulidad, no se lo cree",
+   "pausa": 0.15,
+   "suena": {
+    "marcado": "Mel euros para un cafí. Se en dos uras me voy."
+   }
+  },
+  {
+   "quien": "POLICÍA",
+   "di": "No te los cobro, me los enseñas. Se piden a cualquiera de fuera de la Unión Europea.",
+   "tono": "paciente, aclarando",
+   "pausa": 0.12
+  },
+  {
+   "quien": "VIAJERO",
+   "di": "Esto es una humillación.",
+   "tono": "muy ofendido, indignado",
+   "pausa": 0.12,
+   "suena": {
+    "marcado": "Isto es una humeyación."
+   }
+  },
+  {
+   "quien": "POLICÍA",
+   "di": "Humillación es que te tiren la frontera a patadas. Tú no fuiste, pero la ley es para todos.",
+   "tono": "firme y serio, sin gritar",
+   "pausa": 0.15
+  },
+  {
+   "quien": "VIAJERO",
+   "di": "Pues no enseño nada.",
+   "tono": "enfadado y terco, cortante",
+   "pausa": 0.2,
+   "suena": {
+    "marcado": "Pues no inseño nada."
+   }
+  },
+  {
+   "quien": "POLICÍA",
+   "di": "Si no quieres cumplir la ley, te tomas el café en tu casa.",
+   "tono": "calma total, con sorna; remate de la escena",
+   "pausa": 0.45
+  },
+  {
+   "quien": "PRESENTADOR",
+   "di": "¿Pedimos garantías o abrimos la frontera?",
+   "tono": "",
+   "pausa": 0
+  }
+ ]
+}

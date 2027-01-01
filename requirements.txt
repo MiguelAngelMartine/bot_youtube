@@ -27,3 +27,4 @@ pyworld
 praat-parselmouth
 mido
 setuptools<81
+pyloudnorm

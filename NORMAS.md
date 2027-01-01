@@ -568,7 +568,8 @@ Vale para los Shorts y los largos de los dos canales. **Modelo: el Short de Trum
 - **La noticia, contada como una escena corta entre dos personajes inventados** (en Ceuta, el viajero que quiere entrar y el policía de la frontera), con el presentador para abrir y cerrar. Cada uno defiende su bando y el choque se entiende sin explicaciones.
 - **Imagen: el formato de siempre** (modelo Trump y los chips): figuras recortadas sobre el decorado, como el presentador, sin integrarlas en la foto. **Descartado el aspecto de foto de móvil** (se veía «muy plano»).
 - **Lo que dicen los personajes sale de la noticia:** solo requisitos, cifras y argumentos reales. Nunca se ponen como cita literal (sin «» ni nombre) y nunca habla así una persona real. «Escena interpretada» a la vista y en la descripción.
-- **El humor va al argumento, no al origen:** nadie habla con acento de burla ni con faltas.
+- **Una voz por personaje** (`voz_escena.py`): el presentador, Tristán; los demás, voces de Gemini con el crédito gratuito de Google, que se distingan de oído. **El acento del personaje, el suyo** (1-ene-2027, el usuario pide para el viajero acento marroquí, «amego» por «amigo»): creíble y que se entienda todo. Los subtítulos, siempre bien escritos.
+- **El humor va al argumento, no al origen:** el acento sitúa al personaje, nunca es el chiste. Nada de imitar ni clonar la voz de una persona real.
 
 ### El personaje es el de la noticia (31-dic-2026, el usuario, sobre la prueba natural de Ceuta: «los personajes tienen que estar relacionados con la noticia; si habla de marroquís, incorporar un personaje marroquí en las escenas»)
 - Quien sale en pantalla es quien protagoniza la noticia (el viajero marroquí, el autónomo, el jubilado…), siempre inventado, el mismo en todas sus escenas y con la cara que toca: si se queja, quejándose. Nada de un figurante cualquiera.
