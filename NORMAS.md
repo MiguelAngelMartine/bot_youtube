@@ -704,7 +704,7 @@ y no se usa hasta nueva orden del usuario.**
 ### Cuentos infantiles (A PRUEBA desde el 1-ene-2027; canal nuevo por decidir, nunca en El Hoyformativo ni en Grada 47)
 - El usuario: «Haz un cuento popular tipo Caperucita roja sin derechos de autor con estilo infantil y personajes propios». Solo cuentos de dominio público (Perrault, Grimm), con versión y personajes inventados por nosotros; nada de Disney ni de series conocidas.
 - No valen aquí las normas de noticias (pullas, presentador, público de 60 años, prohibición de dibujos). Niños de 3 a 6 años: frases cortas, una lección, una frase que se repite tres veces y nada que un niño no deba imitar.
-- Dos estilos en comparación, a la espera de que elija: animado con código (`montaje_hf/graba_lienzo.mjs`, modelo en `dia/2027-01-01-cuento-infantil/codigo/`) o ilustración 3D con IA.
+- **Estilo: dibujo plano animado con código** (1-ene-2027, el usuario: «Me ha gustado el plano animado»): los personajes se dibujan con formas y cada parte se mueve (andar, boca que sigue la voz, ojos, brazos). Se graba con `montaje_hf/graba_lienzo.mjs`; modelo, con Farolina, el lobo, la abuela, el dormitorio y el huerto para reutilizar: `dia/2027-01-01-cuento-infantil/codigo/` (`escenas.js` + `completa.py` -> `dibujo.js`). La ilustración 3D con IA, descartada.
 
 ## 7. Monetización (todo lo que se sube tiene que serlo)
 - **Riesgo n.º 1: «contenido no auténtico».** Guion original cada día con narrativa propia, estructura variable, imágenes que
