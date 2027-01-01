@@ -12,7 +12,8 @@ Referencia: el vídeo «Farolina y el lobo en la cama» (`cuentos/05_farolina_lo
 - **El Árbol de los Cuentos:** de su rama cuelga el farolillo; ahí empieza y acaba cada cuento (dibujado y aprobado).
 - **Dormitorio de la abuela, de izquierda a derecha:** mesilla con lámpara, cama, ventana redonda con cortinas rosas que da al huerto (valla, tomateras y calabaza), estantería con juguetes y alfombra rosa. **Cocina:** alacena con platos, ventana, horno verde y nevera rosa. Siempre igual.
 - **El caracol** (concha rosa): el secreto de cada cuento. Sale al fondo, nadie lo nombra y siempre llega el último.
-- **Por dibujar:** el río con su puente, la montaña y el claro con las casas de los amigos.
+- **El claro de los tres cerditos** (episodio de los tres cerditos), de izquierda a derecha: la casa de Pepo, la silla de la abuela, la casa de Lalo y la de Rita. Desde el final de ese cuento hay una sola casa de ladrillo con tres puertas (amarilla, verde y roja), un molinillo en cada una y el montón de paja delante.
+- **Por dibujar:** el río con su puente y la montaña.
 - **Seña fija:** un farolillo encendido en algún sitio de cada cuento.
 
 ## Protagonistas
@@ -31,6 +32,13 @@ Farolina y Migas se hicieron amigos en «Farolina y el lobo en la cama».
 
 ## Familia
 La abuela (Gacrux, -1): moño blanco, gafas, vestido lila. La mamá (Aoede): moño castaño, vestido azul, delantal amarillo. Narradora: Kore, con acento de España (elegida por el usuario el 1-ene-2027).
+
+## Los tres cerditos (dibujados; caras limpias como todos)
+Siempre en este orden, de izquierda a derecha: Pepo, Lalo, Rita. Hablan a coro, con una sola voz.
+- **Pepo:** redondo y bajito, sombrero de paja con cinta roja y camiseta de rayas amarillas. Puerta amarilla y sofá naranja. Nunca se altera.
+- **Lalo:** alto y delgado, flequillo granate, camiseta verde y pantalón marrón con tirantes. Puerta verde y sofá turquesa.
+- **Rita:** gafas redondas azules, lazo rojo y vestido rojo con botones. Puerta roja. Lo comprueba todo.
+- **El pajarito azul:** solo para desmentir con la cabeza una excusa de Migas.
 
 ## Amigos que entrarán después (sin dibujar)
 | | Luna, conejita | Bruno, osito | Mila, ardillita |

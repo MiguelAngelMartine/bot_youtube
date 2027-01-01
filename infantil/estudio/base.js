@@ -44,7 +44,7 @@ function farolina(o){const{t,and=0,mir=[0,0],b=[1,0],ceja=0,mano=null,cesta=1,la
   const bI=[-118+sin(F)*40*am,-292-abs(sin(F))*12*am],bD=[138-sin(F)*16*am,-300],libre=!cesta&&!o.farolMano&&!mano,mI=o.manoI||(E.man&&emano(E.man[0],bI))||bI,eD=libre&&E.man?emano(E.man[1],bD):null,enc=m=>E.on&&m[1]<-440;if(!enc(mI))B(-1,mI);
   // capa por delante
   const del=s=>{fv(S(s<0?`M-20 -478 C-120 -470 -150 -380 ${-196-v} -175 Q-150 -150 ${-112-v} -172 C-96 -300 -70 -400 -14 -452 Z`:`M20 -478 C120 -470 140 -380 ${180-v} -175 Q140 -150 ${108-v} -172 C96 -300 70 -400 14 -452 Z`),NAR,s*110,-320,170);pliegue([[s*62,-430],[s*112,-330],[s*(128-v*s*.5),-196]],'rgba(170,70,0,.2)');pliegue([[s*84,-438],[s*142,-330],[s*(166-v*s*.5),-200]],'rgba(255,225,170,.28)',7);costura([[s*(190-v*s),-196],[s*(150-v*s),-178],[s*(116-v*s),-190]],'rgba(255,236,200,.85)')};del(-1);if(!mano&&!(eD&&eD[1]<-340))del(1);else fv(S('M20 -478 C120 -470 150 -400 160 -330 Q130 -330 104 -350 C80 -400 50 -430 14 -452 Z'),NAR,90,-400,120);
-  const M=mano||eD||bD;if(!enc(M)||mano)B(1,M);
+  const M=mano||eD||bD;if(!enc(M)||mano&&!o.cara)B(1,M);
   if(o.farolMano)con(M[0],M[1],sin(t*2.4)*.08,1.15,()=>{li([[0,0],[0,26]],6,'#5c3a28');farol(t,.75);el(0,-2,25,25,PI_)});
   else if(cesta)con(M[0],M[1],sin(F+1)*.1*am,1,()=>{canasta();el(0,-4,27,27,PI_)});
   // capucha caída y lazo
@@ -61,7 +61,7 @@ function farolina(o){const{t,and=0,mir=[0,0],b=[1,0],ceja=0,mano=null,cesta=1,la
     for(const q of[-1,1]){const e=ecej(E,q);CEJ.push([[q*86+dx,hy-50+dy-ceja*6+e[0]*.55],[q*60+dx,hy-76+dy-ceja*22+e[1]*.6],[q*30+dx,hy-62+dy-ceja*20+e[2]*.6]])}
     el(dx*1.3,hy+40+dy,15,11,'#f4b58c');
     const[bw,bh]=b,bx=dx*1.1,by=hy+78+dy;if(bocaE(bx,by-4,o,E,1))0;else if(bh>.08){const w=40*bw,h=10+46*bh,p=S(`M${bx-w} ${by-6} Q${bx} ${by-14} ${bx+w} ${by-6} Q${bx+w*.95} ${by+h} ${bx} ${by+h} Q${bx-w*.95} ${by+h} ${bx-w} ${by-6} Z`);f(p,'#8c2233');g.save();g.clip(p);el(bx,by+h,w*.75,h*.42,'#ff8d8d');if(bw>.8)f(RR(bx-w*.7,by-14,w*1.4,15,5),'#fff');g.restore()}else li([[bx-36,by],[bx,by+24],[bx+36,by]],8,'#a2452f');
-    for(let k=0;k<7;k++){const a=-PI*.9+k*PI*.8/6;R(cos(a)*104,hy-24+sin(a)*104,k===3?40:46,k+1)}R(-60,hy-96,36,0);R(66,hy-98,36,1);R(6,hy-108,34,0);for(const q of CEJ)li(q,E.on?14:11,'#7a3d1e');gota(-118,hy-70,t,E.sud)});if(enc(mI))B(-1,mI);if(enc(M)&&!mano)B(1,M);
+    for(let k=0;k<7;k++){const a=-PI*.9+k*PI*.8/6;R(cos(a)*104,hy-24+sin(a)*104,k===3?40:46,k+1)}R(-60,hy-96,36,0);R(66,hy-98,36,1);R(6,hy-108,34,0);for(const q of CEJ)li(q,E.on?14:11,'#7a3d1e');gota(-118,hy-70,t,E.sud)});if(enc(mI))B(-1,mI);if(enc(M)&&(!mano||o.cara)){if(o.dedo)li([[M[0]-6,M[1]-8],[M[0]-22*o.dedo,M[1]-52*o.dedo]],25,PI_);B(1,M)}
   g.restore()}
 // ============ MIGAS, EL LOBO (centro del cuello en 0,0; mira a la derecha)
 const gorrito=t=>{const d=sin(t*2)*10;fv(S(`M-92 16 C-84 -80 -30 -136 50 -126 C130 -116 ${166+d} -50 ${176+d} 20 C130 -10 104 -14 88 16 Z`),'#c49be6',20,-50,140);el(178+d,34,25,25,'#f3e6ff');fv(RR(-106,0,208,42,21),'#e3cbf7',0,20,120,.2,.1)};

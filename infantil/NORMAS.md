@@ -119,7 +119,7 @@ Cinco agentes en `.claude/agents/`, solo para este canal. Revisan; no cambian na
 Si algo falla, se corrige y se repite la revisión de esa parte.
 
 ## Mapa técnico
-- **`estudio/`: biblioteca única** para todos los cuentos, en 1920×1080: `base.js` (Farolina, Migas, abuela, mamá, el caracol, decorados y cámara), `nico.js`, `emociones.js` (`emo:'tristeza'` en cualquier personaje), `ritual.js` y `ritual.py` (imagen y sonido del farolillo, iguales en todos los cuentos), `reparto.py` (voces), `pagina.py` (monta la página) y `hoja.py` (fotogramas para revisar).
+- **`estudio/`: biblioteca única** para todos los cuentos, en 1920×1080: `base.js` (Farolina, Migas, abuela, mamá, el caracol, decorados y cámara), `nico.js`, `cerditos.js` (los tres cerditos, sus casas, molinillos, viento y pajarito; se pide en `pagina.monta(..., ["cerditos.js"])`), `emociones.js` (`emo:'tristeza'` en cualquier personaje), `ritual.js` y `ritual.py` (imagen y sonido del farolillo, iguales en todos los cuentos), `reparto.py` (voces), `pagina.py` (monta la página) y `hoja.py` (fotogramas para revisar).
 - **Modelo para todos los cuentos: `cuentos/05_farolina_lobo/`.** `guion.md`, `voces.json` (voces), `arma.py` (junta escenas, tiempos y subtítulos), `planos.js` (planos propios), `planos.py` y `suena.py` (música, efectos y mezcla) y `graba.sh` (vídeo final). Sus escenas salen de `dia/2027-01-01-cuento-infantil/largo/escenas.js` y su música de `dia/2027-01-01-cuento-infantil/sonido.py`: no se borran.
 - `tiempos.py` (en la carpeta del cuento) añade pausas o recorta silencios sobre la voz aprobada (`voz_base.wav`) sin volver a grabarla. `estudio/previa.py` saca las hojas para los revisores antes de grabar.
 - `montaje_hf/graba_lienzo.mjs` graba un lienzo animado (`window.dibuja(t)`).
