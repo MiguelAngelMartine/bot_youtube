@@ -1,6 +1,6 @@
 """REPARTO DE VOCES FIJO del canal infantil y grabación de un cuento.
   python infantil/estudio/reparto.py infantil/cuentos/<cuento>   lee voces.json -> voz.wav, voz.json (frases), palabras.json (tiempos)
-voces.json: [{"quien","di","tono","pausa","semilla"?}]; «SOPLIDO» es un efecto (di = segundos). «CERDITOS» habla a coro."""
+voces.json: [{"quien","di","tono","pausa","semilla"?,"vel"?}]; «SOPLIDO» es un efecto (di = segundos). «CERDITOS» y «CABRITILLOS» hablan a coro."""
 import sys,json,subprocess,uuid
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -14,10 +14,13 @@ VOCES={"NARRADORA":{"voz":"Kore","dir":"una cuentacuentos española de 40 años 
 "ABUELA":{"voz":"Gacrux","dir":f"una abuela española de 75 años, {ES}, voz mayor, un poco ronca, pausada, sabia y muy cariñosa, en un cuento infantil","semilla":51,"semitonos":-1,"vel":1.05},
 "PAPÁ OSO":{"voz":"Charon","dir":f"un papá oso de cuento infantil, español de España, {ES}, enorme, tímido y muy tierno; voz muy grave, redonda y suave, habla despacio, nada terrorífico","semilla":81,"semitonos":-2,"vel":1},
 "MAMÁ OSA":{"voz":"Sulafat","dir":f"una mamá osa de cuento infantil, {ES}, tranquila, práctica y cariñosa, voz media, cálida y redonda","semilla":82,"semitonos":-2.5,"vel":1.03},
-"BRUNO":{"voz":"Puck","dir":f"un osito, niño español de 5 años, {ES}, voz infantil blandita, cariñosa y despistada, habla con calma y mucha ternura, en un cuento infantil","semilla":83,"semitonos":4,"limpio":1,"vel":.93}}
+"BRUNO":{"voz":"Puck","dir":f"un osito, niño español de 5 años, {ES}, voz infantil blandita, cariñosa y despistada, habla con calma y mucha ternura, en un cuento infantil","semilla":83,"semitonos":4,"limpio":1,"vel":.93},
+"MAMÁ CABRA":{"voz":"Callirrhoe","dir":f"una mamá cabra de cuento infantil, {ES}, joven, risueña y un poco cantarina, voz clara, cercana y muy cariñosa","semilla":91,"vel":1.03}}
 CORO=[{"voz":v,"dir":f"un cerdito de cuento, niño español de 4 años, {ES}, voz infantil aguda y muy alegre","semilla":71+k,"semitonos":s,"limpio":1} for k,(v,s) in enumerate((("Zephyr",2),("Leda",3.5),("Puck",5)))]
+CORO7=[{"voz":v,"dir":f"un cabritillo de cuento, niño español de 3 o 4 años, {ES}, voz infantil muy aguda, blandita y juguetona","semilla":94+k,"semitonos":s,"limpio":1} for k,(v,s) in enumerate((("Leda",4.5),("Zephyr",3.5),("Laomedeia",4)))]
+COROS={"CERDITOS":CORO,"CABRITILLOS":CORO7}
 def una(l,p):
-    x=C.V._nivel(C.V.linea(dict(l,quien="X"),{"X":p},"normal"));st,ve=p.get("semitonos",0),p.get("vel",1)
+    x=C.V._nivel(C.V.linea(dict(l,quien="X"),{"X":p},"normal"));st,ve=p.get("semitonos",0),p.get("vel",1)*l.get("vel",1)   # "vel" en la frase: esa frase más despacio (<1)
     # tono cambiando la velocidad y ritmo con atempo: nada de rubberband, que dejaba un sonido metálico (Nico y Farolina, 1-ene-2027)
     if st:x=librosa.resample(x,orig_sr=int(S*2**(st/12)),target_sr=S);ve=1 if p.get("limpio") else ve/2**(st/12)
     if abs(ve-1)>.01:
@@ -35,8 +38,8 @@ def soplido(d,g=.16):
     n=int(d*S);r=np.random.default_rng(3).standard_normal(n);u=np.arange(n)/n;a=sosfilt(butter(2,(260,900),"band",fs=S,output="sos"),r);b=sosfilt(butter(2,(900,2600),"band",fs=S,output="sos"),r);y=(a/a.std()+.45*b/b.std()*(.5+.5*np.sin(2*np.pi*3*u*d)))*np.sin(np.pi*u**.7)**1.3;return y/abs(y).max()*g*2
 def linea(l):
     if l["quien"]=="SOPLIDO":return soplido(float(l["di"]))
-    if l["quien"]!="CERDITOS":return una(l,VOCES[l["quien"]])
-    Y=[una(l,p) for p in CORO];n=int(np.median([len(y) for y in Y]));o=np.zeros(n+2400)
+    if l["quien"] not in COROS:return una(l,VOCES[l["quien"]])
+    Y=[una(l,p) for p in COROS[l["quien"]]];n=int(np.median([len(y) for y in Y]));o=np.zeros(n+2400)
     for k,y in enumerate(Y):   # los tres acaban a la vez
         y=y[:n];o[k*600:k*600+len(y)]+=y*(.62,.5,.42)[k]
     return o

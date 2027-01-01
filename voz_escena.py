@@ -29,7 +29,7 @@ def linea(l,P,var):
     for v in range(4):   # a veces lee en alto las instrucciones: una toma demasiado larga o vacía no vale
         if not k.exists():_gem(q+t,p["voz"],s+v,p.get("temp",.6),k,p.get("idioma"))
         d=sf.info(k).duration
-        if .3<d<len(t.split())*.62+2.2:break
+        if .3<d<l.get("max",len(t.split())*.62+2.2):break   # "max" en la frase: cuentas con pausas
         print("  toma descartada",round(d,1),"s:",l["di"][:30],flush=True);k.unlink()
     else:raise RuntimeError("ninguna toma vale: "+l["di"])
     return k

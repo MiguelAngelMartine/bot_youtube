@@ -74,6 +74,11 @@ def efecto(n):
         o=np.zeros(int(1.0*SR));z=sm._ruido(.45,300,1300,lambda u:np.sin(np.pi*u)**.8);x=np.arange(len(z))/SR;o[:len(z)]+=z*(.5+.5*np.sin(2*np.pi*24*x));x=t(.38);z=np.sin(2*np.pi*np.cumsum(900-260*x/.38)/SR)*np.sin(np.pi*x/.38)**1.5*.32;i=int(.52*SR);o[i:i+len(z)]+=z;return o
     if n=="sorbo":x=t(.5);r=sm._ruido(.5,700,3400,lambda u:np.sin(np.pi*u)**.6);return r[:len(x)]*(.55+.45*np.sin(2*np.pi*(18+20*x[:len(r)])*x[:len(r)]))
     if n=="cortina":x=t(.8);r=sm._ruido(.8,900,5000,lambda u:np.sin(np.pi*u)**.7);return r[:len(x)]*(.7+.3*np.sin(2*np.pi*16*x[:len(r)]))
+    if n=="tilin":   # campanilla pequeña: tres toques cortos
+        o=np.zeros(int(1.1*SR))
+        for k,(d,am) in enumerate(((0,1),(.11,.7),(.24,.9))):
+            x=t(.8);z=sum(a*np.sin(2*np.pi*f*x)*np.exp(-x*q) for f,a,q in((2093,1,6),(4210,.45,9),(6290,.2,14),(1046,.25,7)))*np.minimum(1,x/.002);i=int(d*SR);o[i:i+len(z)]+=z*am
+        return o
     if n=="clinc":return sm._gm([(0,9,91,70,.4),(.03,9,98,45,.5)],.9)
     if n=="uy":return sm._gm([(0,12,76,90,.25),(0,9,88,60,.25)],.5)
     if n=="brillo":return sm._gm([(k*.06,9,x,70,.9) for k,x in enumerate((84,88,91,96,100))],1.6)
