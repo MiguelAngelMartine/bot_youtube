@@ -2,7 +2,7 @@
 
 Los números son los del usuario y no cambian.
 
-**Orden de producción (aprobado el 1-ene-2027):** 5. Caperucita Roja (terminada) → 31. Los tres cerditos → 32. Ricitos de Oro → 7. El lobo y los siete cabritillos → el resto, por número. Blancanieves, más adelante. Los derechos de cada cuento se comprueban antes de escribirlo.
+**Orden de producción (aprobado el 1-ene-2027):** 5. Caperucita Roja (terminada) → 31. Los tres cerditos (terminada) → 32. Ricitos de Oro → 7. El lobo y los siete cabritillos → el resto, por número. Blancanieves, más adelante. Los derechos de cada cuento se comprueban antes de escribirlo.
 
 Estados: Pendiente · Guion en preparación · Guion pendiente de aprobación · Voz en preparación · Voz pendiente de aprobación · Versión española aprobada · Versión inglesa en preparación · Versión inglesa pendiente de aprobación · Vídeo en producción · Vídeo pendiente de aprobación · Vídeo finalizado · Publicado en español · Publicado en inglés.
 
@@ -50,8 +50,8 @@ Estados: Pendiente · Guion en preparación · Guion pendiente de aprobación ·
 | 28 | Las hadas | Pendiente | Pendiente |  |
 | 29 | Riquete el del copete | Pendiente | Pendiente |  |
 | 30 | El pescador y su mujer | Pendiente | Pendiente |  |
-| 31 | Los tres cerditos | Voz en preparación | Pendiente |  |
-| 32 | Ricitos de Oro y los tres osos | Pendiente | Pendiente |  |
+| 31 | Los tres cerditos | Vídeo finalizado | Pendiente | «Farolina y los tres cerditos»: guardado como 02 (OK del usuario, 1-ene-2027) |
+| 32 | Ricitos de Oro y los tres osos | Guion en preparación | Pendiente |  |
 | 33 | Juan y las habichuelas mágicas | Pendiente | Pendiente |  |
 | 34 | El flautista de Hamelín | Pendiente | Pendiente |  |
 | 35 | El príncipe feliz | Pendiente | Pendiente | Final triste: habría que suavizarlo |

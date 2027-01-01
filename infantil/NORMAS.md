@@ -27,37 +27,35 @@
 
 ## Proyecto (prompt maestro del usuario, 1-ene-2027)
 - **Objetivo:** «el cuento que el niño pide otra vez». El usuario quiere un universo reconocible que enganche y «algo profesional y bien hecho y definido desde el principio, con un estándar de calidad muy alto». Se consigue con cariño por los personajes, repetición y juego; nunca con trucos para que el niño no pueda dejarlo (cortes frenéticos, sustos, finales cortados a medias).
-- **Protagonista: Farolina, con Migas como amigo travieso.** Nico, Luna, Bruno y Mila entran de uno en uno, con su ficha aprobada; primero, Nico. Como mucho, cuatro personajes hablando por cuento. Fichas y mundo: [`UNIVERSO.md`](UNIVERSO.md). Una ficha aprobada no se cambia sin su permiso. Identidad aprobada el 1-ene-2027.
+- **Protagonista: Farolina, con Migas como amigo travieso.** Nico, Luna, Bruno y Mila entran de uno en uno, con su ficha escrita en `UNIVERSO.md`; Nico ya ha entrado. Como mucho, cuatro personajes hablando por cuento. Fichas y mundo: [`UNIVERSO.md`](UNIVERSO.md). Una ficha aprobada no se cambia sin su permiso. Identidad aprobada el 1-ene-2027.
 - **Nombre del canal: «Los cuentos de Farolina»** (aprobado el 1-ene-2027).
 - **Ritual fijo:** la primera frase plantea el problema → se enciende el farolillo con su melodía y el título (5 s como mucho) → la aventura → el farolillo se apaga con «¡FIN!».
 - **Frase de la serie:** «¡Uy, uy, uy, aquí pasa algo!», tres veces por cuento.
 - **Una o dos pausas de unos 2 segundos para participar** (señalar, contestar), dentro de la historia; nunca al final.
 - **Lo que se repite es el ritual, no la historia:** cada cuento tiene su escenario, su problema, su broma visual y su solución. 64 cuentos con la misma plantilla pueden quedarse sin anuncios («contenido repetitivo»).
 - **Ritmo tranquilo:** planos de 2 a 6 segundos, un solo movimiento importante a la vez y una idea por plano.
-- **Dos canales: español e inglés.** La española es la versión maestra. **No se empieza con el inglés hasta tener cinco cuentos en español aprobados** (1-ene-2027); después, cada uno con su vídeo español aprobado: mismas escenas y duración parecida, inglés natural (no literal), rótulos adaptados y voces nuevas. También espera su OK.
-- **Lista maestra:** [`CATALOGO.md`](CATALOGO.md). Número fijo por cuento y orden de producción aprobado (5 Farolina y el lobo, 31 Los tres cerditos, 32 Ricitos de Oro, 7 Los siete cabritillos y el resto por número); no se cambian sin permiso; no se repiten. El estado se actualiza en cada fase y nunca se pone «aprobado» sin su OK.
+- **Dos canales: español e inglés.** La española es la versión maestra. **No se empieza con el inglés hasta tener cinco cuentos en español terminados** (1-ene-2027); después, cada uno con su vídeo español terminado: mismas escenas y duración parecida, inglés natural (no literal), rótulos adaptados y voces nuevas.
+- **Lista maestra:** [`CATALOGO.md`](CATALOGO.md). Número fijo por cuento y orden de producción aprobado (5 Farolina y el lobo, 31 Los tres cerditos, 32 Ricitos de Oro, 7 Los siete cabritillos y el resto por número); no se cambian sin permiso; no se repiten. El estado se actualiza en cada fase.
 - **Derechos:** antes de cada cuento se comprueba que el original esté en dominio público en España y donde se publique. Si hay duda, «pendiente de comprobación». Nada de traducciones, versiones, diálogos ni diseños modernos.
 - **El guion lleva:** título, número, presentación, personajes, narrador y diálogos, humor y emoción, desenlace, aprendizaje y duración. El aprendizaje se ve en la historia, sin que un personaje suelte la moraleja al final (en Farolina la quitó él).
 - **Las voces de cada personaje son siempre las mismas.**
 - **Publicación, por canal:** título, descripción, palabras clave, hashtags, miniatura, lista de reproducción en orden y mención al cuento anterior y al siguiente en la descripción. Solo enlaces reales. Los vídeos «creados para niños» no admiten tarjetas ni pantalla final: el paso al siguiente cuento se hace con la lista de reproducción.
 
-## Proceso: un episodio cada vez, sin saltar fases
-1. Guion completo en español → OK. 2. Voz en español → OK. 3. Vídeo en español, revisado segundo a segundo y enviado por Telegram → OK → se guarda en `infantil/listos/español/`. 4. Versión inglesa (a partir del quinto cuento) → OK → `infantil/listos/inglés/`. 5. Publicar solo con su orden.
+## Proceso: Claude lleva la lista entera, un episodio detrás de otro
+**Decisión del usuario (1-ene-2027, al dar el OK al episodio 2): «A partir de ahora hacéis los vídeos uno detrás de otro sin mi supervisión ni aprobación. Si los agentes y tú dais el ok a la calidad que hemos fijado se graba el vídeo y se guarda en su carpeta y lo envías terminado por Telegram… no pares a preguntarme nada».** Sustituye a sus OK intermedios de guion, voz, fichas y vídeo.
+1. **Guion** en español: lo escribe el guionista, lo revisan `infantil-guion` e `infantil-psicologia`; se corrige lo que digan. 2. **Voz:** se graba, se transcribe y la revisa `infantil-sonido`; se corrige. 3. **Vídeo:** dibujo y sonido, los revisan los agentes de la tabla de abajo; si no pasa, se corrige lo que dicen y se graba. 4. Claude repasa el vídeo grabado, lo guarda en `infantil/listos/español/`, lo manda terminado por Telegram y empieza el siguiente. 5. Versión inglesa a partir del quinto cuento, → `infantil/listos/inglés/`.
+- **Publicar en YouTube sigue siendo solo con su orden.**
+- Las dudas las resuelve Claude con estas normas y las cuenta en el mensaje del vídeo; no se para la lista. Si él corrige algo, se aplica a ese vídeo y a los siguientes.
 
 **Vídeos guardados en orden** (1-ene-2027, el usuario: «Vamos a ir guardando los vídeos de farolina en orden para que cuando estén todos subirlos de golpe uno a uno… dos carpetas una para español y otra para inglés»): cada vídeo terminado se guarda, en su máxima calidad, en `infantil/listos/español/` o `infantil/listos/inglés/` con `infantil/listos/guarda.py <vídeo> "<Título>" [español|inglés]`, que le pone el número de orden (`01 - Título.mp4`) y, si se corrige, sustituye el anterior. No se sube ninguno suelto: cuando estén todos y él lo ordene, se suben uno a uno en ese orden. Estas carpetas no se borran en las limpiezas y no van a git (pesan demasiado).
-- Si falta algo esencial, se pregunta antes. La calidad va antes que la rapidez. Solo herramientas gratis.
+- La calidad va antes que la rapidez. Solo herramientas gratis.
 
 | Orden del usuario | Qué se hace |
 |---|---|
-| PASAMOS AL SIGUIENTE VÍDEO | El siguiente cuento pendiente: guion y propuesta de voz. Sin vídeo |
 | MODIFICAR GUION / MODIFICAR VOZ | Cambiarlo y volver a presentarlo |
-| GUION Y VOZ APROBADOS | Vídeo en español |
-| APROBAR VÍDEO ESPAÑOL | Empezar la versión inglesa |
-| APROBAR VÍDEO INGLÉS | Cerrar el episodio |
 | ESTADO DEL PROYECTO | Lista de episodios y avance de los dos canales |
 | REVISAR CONTINUIDAD | Comparar personajes, escenarios, voces e historia con lo anterior |
 | PREPARAR PUBLICACIÓN | Textos, miniaturas y listas de los dos canales |
-| SIGUIENTE | Avanzar solo si la fase anterior está aprobada |
 
 ## Expresión y pedagogía (1-ene-2027, el usuario: «Si a todas las mejoras… La idea es tener el producto definido desde el primer vídeo»)
 Valen para todos los cuentos, también el episodio 1.
@@ -70,7 +68,7 @@ Valen para todos los cuentos, también el episodio 1.
 - **Un solo secreto visual por cuento**, que nadie nombra (el caracol).
 - **Textura suave** en ropa, pelo y madera. Ni más velocidad, ni más cosas moviéndose, ni moralejas.
 
-**Un solo vídeo a la vez** (1-ene-2027, el usuario: «deberíamos hacer solo un vídeo a la vez para hacerlo más rápido»): no se empieza nada del siguiente cuento, ni guion ni voces, hasta que el actual esté aprobado.
+**Un solo vídeo a la vez** (1-ene-2027, el usuario: «deberíamos hacer solo un vídeo a la vez para hacerlo más rápido»): no se empieza nada del siguiente cuento, ni guion ni voces, hasta que el actual esté guardado y enviado.
 
 ## Imagen en horizontal (1-ene-2027, al pasar a lo ancho el episodio 1)
 - **Los decorados llenan los lados** con cosas de verdad (muebles, árboles, valla), nunca con pared vacía ni bordes cortados.
@@ -81,7 +79,7 @@ Valen para todos los cuentos, también el episodio 1.
 - **Árbol de los Cuentos:** título y «¡FIN!» a la izquierda; los amigos y el farolillo, a la derecha.
 
 ## Equipo de revisión (1-ene-2027, el usuario: «podemos poner agentes que comprueben la calidad… para tener un resultado final de mucha más calidad desde el principio»)
-Cinco agentes en `.claude/agents/`, solo para este canal. Revisan; no cambian nada ni aprueban en lugar del usuario.
+Cinco agentes en `.claude/agents/`, solo para este canal. Revisan y dan APTO o CORREGIR; no cambian nada.
 
 | Agente | Guion, antes de enseñarlo | Hojas de fotogramas, antes de grabar | Vídeo grabado, antes de mandarlo |
 |---|---|---|---|
@@ -91,10 +89,9 @@ Cinco agentes en `.claude/agents/`, solo para este canal. Revisan; no cambian na
 | `infantil-fotogramas` | | Sí | Sí |
 | `infantil-sonido` | | Sí (la mezcla) | |
 
-- Trabajan a la vez y por separado. **Nada se graba ni se manda con un defecto GRAVE abierto**; los MEDIOS se corrigen o se le explican.
-- Si dos no están de acuerdo, mandan estas normas; si no lo resuelven, decide el usuario.
+- Trabajan a la vez y por separado. **Nada se graba ni se manda con un defecto GRAVE abierto**; los MEDIOS se corrigen.
+- Si dos no están de acuerdo, mandan estas normas; si no lo resuelven, decide Claude.
 - Lo que se repita en más de un cuento se convierte en norma aquí, para que no vuelva a pasar.
-- Las voces y el texto aprobados no se cambian por una revisión sin su OK.
 
 **Lista de lo que encontraron en el episodio 1** (1-ene-2027). Se comprueba al dibujar cada cuento, antes de llamar a los agentes:
 - **Pausa para contestar:** tras la frase que se repite, 1,5 s con el personaje mirando al niño, y un gesto distinto cada vez.
@@ -109,7 +106,7 @@ Cinco agentes en `.claude/agents/`, solo para este canal. Revisan; no cambian na
 
 ## Estándar de calidad (nada se le manda sin cumplirlo todo)
 1. **Guion:** se entiende sin saber nada antes, frases de 10 palabras o menos siempre que se pueda, un problema y una solución, tres repeticiones, al menos una broma que se vea sin sonido y nada peligroso que imitar.
-2. **Voz:** cada personaje con su voz fija. Un programa la transcribe y no puede fallar ninguna palabra importante. Sin sonido metálico: las voces se graban solo con `estudio/reparto.py` (reparto fijo), que cambia el tono y el ritmo sin rubberband. Acento de España en todas (z y c bien pronunciadas): las voces llevan `"idioma": "es-ES"`. El usuario la oye antes de animar.
+2. **Voz:** cada personaje con su voz fija. Un programa la transcribe y no puede fallar ninguna palabra importante. Sin sonido metálico: las voces se graban solo con `estudio/reparto.py` (reparto fijo), que cambia el tono y el ritmo sin rubberband. Acento de España en todas (z y c bien pronunciadas): las voces llevan `"idioma": "es-ES"`. La revisa `infantil-sonido` antes de animar.
 3. **Personajes:** solo desde `estudio/`. Mismos colores, ropa y tamaño; dos brazos y dos piernas; nadie aparece ni desaparece sin entrar o salir.
 4. **Imagen:** se mira el cuento entero, un fotograma por segundo como mínimo, y además cada cambio de plano. Nada cortado, flotando, tapando caras ni debajo de los subtítulos.
 5. **Sin sonido** se sigue la historia; **sin imagen**, también.
