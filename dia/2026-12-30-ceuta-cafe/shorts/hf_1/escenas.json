@@ -41,13 +41,13 @@
  },
  {
   "dice": "Nos revientan la frontera",
-  "imagen": "f_mira2",
-  "pasa": "El español ve la puerta destrozada"
+  "imagen": "f_mira3",
+  "pasa": "El presentador, manos a la cabeza ante la puerta destrozada"
  },
  {
   "dice": "y encima quedamos",
-  "imagen": "f_cara2",
-  "pasa": "Cara a cara: encima le señala a él"
+  "imagen": "f_cara3",
+  "pasa": "Cara a cara: encima señala al presentador"
  },
  {
   "dice": "Y al que no le guste",
@@ -56,7 +56,7 @@
  },
  {
   "dice": "Les pedimos garantías",
-  "imagen": "f_duelo2",
-  "pasa": "Los dos bandos: GARANTÍAS o FRONTERA ABIERTA"
+  "imagen": "f_duelo3",
+  "pasa": "Presentador y viajero: GARANTÍAS o FRONTERA ABIERTA"
  }
 ]
