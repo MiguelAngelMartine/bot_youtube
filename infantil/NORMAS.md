@@ -24,9 +24,30 @@
 - Marcar cada vídeo como **«creado para niños»**: sin comentarios, avisos ni anuncios personalizados.
 - Sin marcas, juguetes ni llamadas a comprar. Cada cuento, con historia propia: nada de repetir el mismo con otro nombre.
 
-## Proceso
-- Guion → OK del usuario → vídeo → revisión segundo a segundo → Telegram → se sube solo con su orden.
-- Solo herramientas gratis.
+## Proyecto (prompt maestro del usuario, 1-ene-2027)
+- **Un universo propio con personajes fijos** que protagonizan todos los cuentos. Fichas y mundo: [`UNIVERSO.md`](UNIVERSO.md). Una ficha aprobada no se cambia sin su permiso. Hasta que confirme la identidad (estilo, personajes y mundo) **no se escribe ningún cuento nuevo**.
+- **Dos canales: español e inglés.** La española es la versión maestra. La inglesa empieza solo con el vídeo español aprobado: mismas escenas y duración parecida, inglés natural (no literal), rótulos adaptados y voces nuevas. También espera su OK.
+- **Lista maestra:** [`CATALOGO.md`](CATALOGO.md). Número fijo por cuento; ni el orden ni las historias se cambian sin permiso; no se repiten. El estado se actualiza en cada fase y nunca se pone «aprobado» sin su OK.
+- **Derechos:** antes de cada cuento se comprueba que el original esté en dominio público en España y donde se publique. Si hay duda, «pendiente de comprobación». Nada de traducciones, versiones, diálogos ni diseños modernos.
+- **El guion lleva:** título, número, presentación, personajes, narrador y diálogos, humor y emoción, desenlace, aprendizaje y duración. El aprendizaje se ve en la historia, sin que un personaje suelte la moraleja al final (en Farolina la quitó él).
+- **Las voces de cada personaje son siempre las mismas.**
+- **Publicación, por canal:** título, descripción, palabras clave, hashtags, miniatura, lista de reproducción en orden y mención al cuento anterior y al siguiente en la descripción. Solo enlaces reales. Los vídeos «creados para niños» no admiten tarjetas ni pantalla final: el paso al siguiente cuento se hace con la lista de reproducción.
+
+## Proceso: un episodio cada vez, sin saltar fases
+1. Guion completo en español → OK. 2. Voz en español → OK. 3. Vídeo en español, revisado segundo a segundo y enviado por Telegram → OK. 4. Versión inglesa → OK. 5. Publicar solo con su orden.
+- Si falta algo esencial, se pregunta antes. La calidad va antes que la rapidez. Solo herramientas gratis.
+
+| Orden del usuario | Qué se hace |
+|---|---|
+| PASAMOS AL SIGUIENTE VÍDEO | El siguiente cuento pendiente: guion y propuesta de voz. Sin vídeo |
+| MODIFICAR GUION / MODIFICAR VOZ | Cambiarlo y volver a presentarlo |
+| GUION Y VOZ APROBADOS | Vídeo en español |
+| APROBAR VÍDEO ESPAÑOL | Empezar la versión inglesa |
+| APROBAR VÍDEO INGLÉS | Cerrar el episodio |
+| ESTADO DEL PROYECTO | Lista de episodios y avance de los dos canales |
+| REVISAR CONTINUIDAD | Comparar personajes, escenarios, voces e historia con lo anterior |
+| PREPARAR PUBLICACIÓN | Textos, miniaturas y listas de los dos canales |
+| SIGUIENTE | Avanzar solo si la fase anterior está aprobada |
 
 ## Mapa técnico
 - `montaje_hf/graba_lienzo.mjs` graba un lienzo animado (`window.dibuja(t)`).
