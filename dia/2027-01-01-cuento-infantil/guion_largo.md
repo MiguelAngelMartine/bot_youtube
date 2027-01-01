@@ -1,6 +1,6 @@
 # Farolina y el lobo en la cama (versión larga)
 
-Cuento infantil (3 a 6 años, vertical, unos 2:45). Versión propia de Caperucita Roja, a partir del cuento tradicional (Perrault, 1697; Grimm, 1812). Letra de la canción, original.
+Cuento infantil (2 a 5 años, vertical, unos 2:45). Versión propia de Caperucita Roja, a partir del cuento tradicional (Perrault, 1697; Grimm, 1812). Letra de la canción, original.
 
 ## Guion
 
@@ -86,7 +86,7 @@ Cinco sitios: cocina, camino entre las dos casas, dormitorio, huerto y puerta de
 17. **Dormitorio.** Migas baja las orejas y pide perdón. Estira la manta, coloca la almohada, le da el gorro a la abuela y sale.
 18. **Puerta de la abuela.** Migas se peina, respira y llama tres veces. La abuela abre con Farolina a su lado. Migas junta las patas para pedir la galleta.
 19. **Huerto.** Mesa con galletas: la abuela sentada entre Migas y Farolina, y mamá con ellos. Migas recibe su galleta y mueve la cola.
-20. **Huerto, cerca.** Farolina mira al niño y levanta el farolillo. En la pregunta quedan detrás, sonriendo, mamá y la abuela.
+20. **Huerto, cerca.** Farolina mira al niño y levanta el farolillo. Detrás sonríen mamá y la abuela. ¡FIN!
 
 ## Duración estimada
 | Parte | Palabras | Tiempo |
