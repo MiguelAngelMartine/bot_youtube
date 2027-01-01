@@ -40,11 +40,11 @@
   },
   {
    "quien": "VIAJERO",
-   "di": "1.000 euros para un café. Si en dos horas me voy.",
+   "di": "1.000 euros para un café y un cigarro. Si en dos horas me voy.",
    "tono": "asombro e incredulidad, no se lo cree",
    "pausa": 0.15,
    "suena": {
-    "marcado": "Mel euros para un cafí. Se en dos uras me voy."
+    "marcado": "Mel euros para un cafí y un segarro. Se en dos uras me voy."
    }
   },
   {
@@ -79,7 +79,7 @@
   },
   {
    "quien": "POLICÍA",
-   "di": "Si no quieres cumplir la ley, te tomas el café en tu casa.",
+   "di": "Si no quieres cumplir la ley, te tomas el café y el cigarro en tu casa.",
    "tono": "calma total, con sorna; remate de la escena",
    "pausa": 0.45
   },
