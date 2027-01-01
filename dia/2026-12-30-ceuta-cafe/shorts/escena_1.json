@@ -1,8 +1,19 @@
 {
  "personajes": {
   "VIAJERO": {
-   "voz": "Algenib",
+   "voz": {
+    "a1": "Algenib",
+    "a2": "Algenib",
+    "a3": "Fenrir",
+    "a4": "Sadaltager",
+    "marcado": "Algenib",
+    "suave": "Algenib"
+   },
    "dir": {
+    "a1": "un hombre marroquí de Tetuán de 45 años que habla español con acento árabe marroquí muy marcado: vocales cerradas, erres muy vibradas, jotas guturales y ritmo cortado, ágil, de conversación",
+    "a2": "un hombre marroquí de Tetuán de 50 años que aprendió español de mayor y conserva un acento árabe marroquí fortísimo: vocales muy cerradas, la e casi i y la o casi u, erres muy vibradas, jotas guturales desde la garganta, hablando con fluidez y naturalidad",
+    "a3": "un hombre marroquí de Tetuán de 45 años que habla español con acento árabe marroquí muy marcado: vocales cerradas, erres muy vibradas, jotas guturales y ritmo cortado, ágil, de conversación",
+    "a4": "un hombre marroquí de Tetuán de 50 años que aprendió español de mayor y conserva un acento árabe marroquí fortísimo: vocales muy cerradas, la e casi i y la o casi u, erres muy vibradas, jotas guturales desde la garganta, hablando con fluidez y naturalidad",
     "suave": "un hombre marroquí de Tetuán de 45 años que habla bien español, con acento marroquí suave y creíble, erres vibradas y jotas guturales, ritmo ágil de conversación",
     "marcado": "un hombre marroquí de Tetuán de 45 años que habla español con acento árabe marroquí muy marcado: vocales cerradas, erres muy vibradas, jotas guturales y ritmo cortado, ágil, de conversación"
    },
@@ -28,6 +39,10 @@
    "tono": "alegre y confiado, llega sonriendo",
    "pausa": 0.15,
    "suena": {
+    "a1": "Amego. Tengo vesado y solo quero un cafí, un segarro y ver a me famelia.",
+    "a2": "Amego. Tingo visado y sulo quero un cafí, un segarro y ver a me famelia.",
+    "a3": "Amego. Tengo vesado y solo quero un cafí, un segarro y ver a me famelia.",
+    "a4": "Amego. Tingo visado y sulo quero un cafí, un segarro y ver a me famelia.",
     "marcado": "Amego. Tengo vesado y solo quero un cafí, un segarro y ver a me famelia."
    }
   },
@@ -44,6 +59,10 @@
    "tono": "asombro e incredulidad, no se lo cree",
    "pausa": 0.15,
    "suena": {
+    "a1": "Mel euros para un cafí y un segarro. Se en dos uras me voy.",
+    "a2": "Mel iuros para un cafí y un segarro. Se en dos uras me voy.",
+    "a3": "Mel euros para un cafí y un segarro. Se en dos uras me voy.",
+    "a4": "Mel iuros para un cafí y un segarro. Se en dos uras me voy.",
     "marcado": "Mel euros para un cafí y un segarro. Se en dos uras me voy."
    }
   },
@@ -59,6 +78,10 @@
    "tono": "muy ofendido, indignado",
    "pausa": 0.12,
    "suena": {
+    "a1": "Isto es una humeyación.",
+    "a2": "Isto is una humeyasión.",
+    "a3": "Isto es una humeyación.",
+    "a4": "Isto is una humeyasión.",
     "marcado": "Isto es una humeyación."
    }
   },
@@ -74,6 +97,10 @@
    "tono": "enfadado y terco, cortante",
    "pausa": 0.2,
    "suena": {
+    "a1": "Pues no inseño nada.",
+    "a2": "Bues no inseño nada.",
+    "a3": "Pues no inseño nada.",
+    "a4": "Bues no inseño nada.",
     "marcado": "Pues no inseño nada."
    }
   },

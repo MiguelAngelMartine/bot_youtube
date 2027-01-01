@@ -15,13 +15,16 @@ def _nivel(wav):
     if sr!=SR:import librosa;x=librosa.resample(x,orig_sr=sr,target_sr=SR)
     e=np.sqrt(np.convolve(x**2,np.ones(960)/960,"same"));k=np.where(e>10**(-42/20))[0];x=x[max(0,k[0]-1500):k[-1]+3500];y=np.concatenate([x]*(1+int(SR*.5/len(x)))) if len(x)<SR*.5 else x
     return x*10**((-19-pl.Meter(SR,block_size=.2).integrated_loudness(y))/20)
+def _de(p,var):
+    """Los datos del personaje en esa variante: cualquiera (voz, dir, vel, semilla…) puede ser uno fijo o {variante: valor}."""
+    return p and {k:v if not isinstance(v,dict) else v.get(var) or next(iter(v.values())) for k,v in p.items()}
 def linea(l,P,var):
-    CA.mkdir(parents=True,exist_ok=True);p=P.get(l["quien"])
+    CA.mkdir(parents=True,exist_ok=True);p=_de(P.get(l["quien"]),var)
     if not p:
         k=CA/(hashlib.md5(("tristan"+l["di"]).encode()).hexdigest()+".wav")
         if not k.exists():voz.locuta([{"di":l["di"]}],"normal",k,cola=0.0)
         return k
-    d=p["dir"];d=d if isinstance(d,str) else d.get(var) or next(iter(d.values()));t=(l.get("suena") or {}).get(var,l["di"]);s=l.get("semilla",p.get("semilla",47))
+    d=p["dir"];t=(l.get("suena") or {}).get(var,l["di"]);s=l.get("semilla",p.get("semilla",47))
     q=f"Lee como {d}, en tono {l.get('tono','natural')}. Texto:\n\n";k=CA/(hashlib.md5(f"{p['voz']}|{q}|{t}|{s}|{p.get('temp',.6)}".encode()).hexdigest()+".wav")
     for v in range(4):   # a veces lee en alto las instrucciones: una toma demasiado larga o vacía no vale
         if not k.exists():_gem(q+t,p["voz"],s+v,p.get("temp",.6),k)
@@ -50,7 +53,7 @@ def main(carpeta,n,var="normal"):
     with ThreadPoolExecutor(3) as ex:W=list(ex.map(lambda l:linea(l,P,var),L))
     X=[];t=0;M=[]
     for l,w in zip(L,W):
-        p=P.get(l["quien"],{});x=_nivel(w)
+        p=_de(P.get(l["quien"],{}),var);x=_nivel(w)
         if p.get("semitonos") or p.get("vel"):   # voz más grave o más ágil, para distinguir a los personajes
             sf.write(CA/"_a.wav",x,SR);subprocess.run([FF,"-y","-loglevel","error","-i",str(CA/"_a.wav"),"-af",f"rubberband=pitch={2**(p.get('semitonos',0)/12):.4f}:tempo={p.get('vel',1)}:pitchq=quality:formant=shifted",str(CA/"_b.wav")],check=True);x=sf.read(CA/"_b.wav")[0]
         M.append({"quien":l["quien"],"di":l["di"],"t0":round(t,3),"t1":round(t+len(x)/SR,3)});z=np.zeros(int(l.get("pausa",J.get("pausa",.2))*SR));X+=[x,z];t+=(len(x)+len(z))/SR
