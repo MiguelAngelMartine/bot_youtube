@@ -1,0 +1,6 @@
+"""Escenas de Ceuta en el MISMO sitio y con las mismas caras: esc.py <alias> "<refs con coma o ->" "<qué es cada ref>" "<escena>" """
+import sys;sys.path.insert(0,'/home/miguel/bot_youtube/montaje_hf');import decorado as d
+d.FORMA_P=("Vertical 9:16 dramatic PHOTOJOURNALISM photograph, real news-agency look, natural skin with pores, creased real clothes. Strong depth: clear foreground, middle ground and background, everything reasonably sharp (no blurred background). Low warm late-afternoon sun from one side, long hard shadows on the ground, glowing rim light on shoulders, deep blue storm clouds lit by the sun, rich contrast and saturated colour. Dynamic camera angle, never flat head-on. Faces well lit, large, expressive, in the middle third of the height; nothing important in the bottom 25%. "
+ "People are completely FICTIONAL and do not resemble any real politician, celebrity or public figure. No text, letters, numbers or logos anywhere; signs and papers are blank. The only flag allowed is a plain Spanish flag (red-yellow-red, no coat of arms) if described. No weapons, no blood. ")
+a,refs,que,esc=sys.argv[1:5];refs='' if refs=='-' else refs
+d.genera(a,(f"Reference photos in order: {que}. " if refs else "")+"Scene: "+esc,personaje=refs)
