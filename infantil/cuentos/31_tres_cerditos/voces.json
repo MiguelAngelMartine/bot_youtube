@@ -1,274 +1,47 @@
 [
- {
-  "quien": "NARRADORA",
-  "di": "Migas sopla... ¡y se cae una casa!",
-  "tono": "sorpresa y misterio divertido",
-  "pausa": 0.35
- },
- {
-  "quien": "NARRADORA",
-  "di": "¿Habrá alguna que aguante?",
-  "tono": "cómplice, con mucha curiosidad",
-  "pausa": 5.75
- },
- {
-  "quien": "NARRADORA",
-  "di": "Un día, tres cerditos hicieron sus casas en el valle.",
-  "tono": "tranquila y dulce, empieza el cuento",
-  "pausa": 0.4
- },
- {
-  "quien": "NARRADORA",
-  "di": "Pepo la hizo de paja.",
-  "tono": "alegre",
-  "pausa": 0.4
- },
- {
-  "quien": "NARRADORA",
-  "di": "Lalo, de madera.",
-  "tono": "alegre",
-  "pausa": 0.4
- },
- {
-  "quien": "NARRADORA",
-  "di": "Y Rita, de ladrillo, poquito a poco.",
-  "tono": "con cariño y paciencia",
-  "pausa": 0.7
- },
- {
-  "quien": "NARRADORA",
-  "di": "Ese día llegó también un zorro pequeño.",
-  "tono": "con ilusión, presentando a alguien",
-  "pausa": 0.35
- },
- {
-  "quien": "NICO",
-  "di": "¡Hola! Soy Nico. ¡Traigo molinillos!",
-  "tono": "niño pequeño, contentísimo de conoceros, vocalizando muy claro su nombre",
-  "pausa": 0.3
- },
- {
-  "quien": "FAROLINA",
-  "di": "¡Yo soy Farolina! Y él es Migas.",
-  "tono": "alegre y acogedora",
-  "pausa": 0.3
- },
- {
-  "quien": "NICO",
-  "di": "¿Vamos a ver si giran?",
-  "tono": "niño pequeño curioso, con muchas ganas",
-  "pausa": 0.7
- },
- {
-  "quien": "NARRADORA",
-  "di": "Pusieron un molinillo en cada puerta.",
-  "tono": "alegre",
-  "pausa": 0.4
- },
- {
-  "quien": "NARRADORA",
-  "di": "Pero no había viento. No giraba ninguno.",
-  "tono": "un poco desilusionada",
-  "pausa": 0.4
- },
- {
-  "quien": "NARRADORA",
-  "di": "Y Nico se puso triste.",
-  "tono": "tierna y bajita",
-  "pausa": 0.6
- },
- {
-  "quien": "MIGAS",
-  "di": "Es que... falta viento. ¡Pues soplo yo!",
-  "tono": "primero pensativo, luego con una idea estupenda",
-  "pausa": 0.7
- },
- {
-  "quien": "NARRADORA",
-  "di": "Migas fue a casa de Pepo.",
-  "tono": "misterio divertido",
-  "pausa": 0.35
- },
- {
-  "quien": "MIGAS",
-  "di": "¡Soplo, soplo y soplo!",
-  "tono": "cogiendo carrerilla, gracioso",
-  "pausa": 0.1,
-  "semilla": 33
- },
- {
-  "quien": "SOPLIDO",
-  "di": "1.6",
-  "tono": "",
-  "pausa": 0.9
- },
- {
-  "quien": "FAROLINA",
-  "di": "¡Uy, uy, uy, aquí pasa algo!",
-  "tono": "sorprendidísima, cantarina y juguetona",
-  "pausa": 0.5
- },
- {
-  "quien": "NARRADORA",
-  "di": "La paja voló. ¡La puerta, no!",
-  "tono": "divertida, aguantando la risa",
-  "pausa": 0.5
- },
- {
-  "quien": "FAROLINA",
-  "di": "¿Quién ha soplado?",
-  "tono": "mirando a un niño pequeño, curiosa y cómplice, esperando respuesta",
-  "pausa": 2.0
- },
- {
-  "quien": "MIGAS",
-  "di": "Es que... ha sido un pajarito.",
-  "tono": "disimulando muy mal, haciéndose el despistado",
-  "pausa": 1.2
- },
- {
-  "quien": "FAROLINA",
-  "di": "Pepo, ¡ven a casa de Lalo!",
-  "tono": "decidida y cariñosa",
-  "pausa": 0.7
- },
- {
-  "quien": "NARRADORA",
-  "di": "Pero el molinillo de Lalo tampoco giraba.",
-  "tono": "con misterio divertido",
-  "pausa": 0.35
- },
- {
-  "quien": "MIGAS",
-  "di": "¡Soplo, soplo y soplo!",
-  "tono": "con más fuerza que antes, gracioso",
-  "pausa": 0.1
- },
- {
-  "quien": "SOPLIDO",
-  "di": "1.8",
-  "tono": "",
-  "pausa": 1.0
- },
- {
-  "quien": "FAROLINA",
-  "di": "¡Uy, uy, uy, aquí pasa algo!",
-  "tono": "más sorprendida todavía, cantarina",
-  "pausa": 0.6
- },
- {
-  "quien": "NARRADORA",
-  "di": "Farolina miró la paja. Miró la madera. Miró a Migas.",
-  "tono": "despacio, como quien resuelve un misterio",
-  "pausa": 0.45
- },
- {
-  "quien": "FAROLINA",
-  "di": "Migas, ¿has sido tú?",
-  "tono": "curiosa y amable, sin enfado",
-  "pausa": 0.5,
-  "semilla": 28
- },
- {
-  "quien": "MIGAS",
-  "di": "Es que... Nico estaba triste. Quería que giraran.",
-  "tono": "sincero, bajito y tierno",
-  "pausa": 0.9
- },
- {
-  "quien": "MIGAS",
-  "di": "Perdón. Yo lo arreglo.",
-  "tono": "arrepentido y luego decidido",
-  "pausa": 0.6
- },
- {
-  "quien": "FAROLINA",
-  "di": "¡Vamos todos a casa de Rita! ¡Con ladrillos!",
-  "tono": "entusiasta, animando a todos",
-  "pausa": 0.6
- },
- {
-  "quien": "NARRADORA",
-  "di": "Migas los llevó. Farolina los puso en fila.",
-  "tono": "alegre y con ritmo",
-  "pausa": 0.4
- },
- {
-  "quien": "NARRADORA",
-  "di": "Uno, y otro, y otro más.",
-  "tono": "con ritmo, contando",
-  "pausa": 4.0
- },
- {
-  "quien": "NARRADORA",
-  "di": "¡Y salió una casa con tres puertas!",
-  "tono": "admirada y feliz",
-  "pausa": 0.35
- },
- {
-  "quien": "CERDITOS",
-  "di": "¡Una para cada uno!",
-  "tono": "muy contento, gritando de alegría",
-  "pausa": 0.8
- },
- {
-  "quien": "FAROLINA",
-  "di": "Ahora sí, Migas. ¡Sopla!",
-  "tono": "animando con entusiasmo",
-  "pausa": 0.4
- },
- {
-  "quien": "MIGAS",
-  "di": "¿Y si se cae?",
-  "tono": "preocupado y tierno",
-  "pausa": 0.5
- },
- {
-  "quien": "MIGAS",
-  "di": "¿Me ayudas? Coge mucho aire...",
-  "tono": "pidiendo ayuda a un niño pequeño, tierno y cómplice",
-  "pausa": 2.0
- },
- {
-  "quien": "MIGAS",
-  "di": "¡Soplo, soplo y soplo!",
-  "tono": "con todas sus fuerzas, gracioso",
-  "pausa": 0.1
- },
- {
-  "quien": "SOPLIDO",
-  "di": "2.4",
-  "tono": "",
-  "pausa": 1.4
- },
- {
-  "quien": "FAROLINA",
-  "di": "¡Uy, uy, uy, aquí pasa algo!",
-  "tono": "maravillada, muy bajito al principio",
-  "pausa": 0.5
- },
- {
-  "quien": "NARRADORA",
-  "di": "La casa... ¡no se cayó!",
-  "tono": "primero en suspense, luego feliz",
-  "pausa": 0.5
- },
- {
-  "quien": "NICO",
-  "di": "¡Giran! ¡Giran los molinillos!",
-  "tono": "niño pequeño loco de alegría",
-  "pausa": 0.5
- },
- {
-  "quien": "NARRADORA",
-  "di": "¡Y Nico se puso muy contento!",
-  "tono": "feliz y tierna",
-  "pausa": 1.0
- },
- {
-  "quien": "NARRADORA",
-  "di": "Esta vez, el único que se cayó... ¡fue Migas!",
-  "tono": "divertida, aguantando la risa",
-  "pausa": 0.5
- }
+ {"quien": "NARRADORA", "di": "Migas sopla... ¡y se cae una casa!", "tono": "sorpresa y misterio divertido", "pausa": 0.35},
+ {"quien": "NARRADORA", "di": "¿Habrá alguna que aguante?", "tono": "cómplice, con mucha curiosidad", "pausa": 5.75},
+ {"quien": "NARRADORA", "di": "Un día, tres cerditos hicieron sus casas en el valle.", "tono": "tranquila y dulce, empieza el cuento", "pausa": 0.4},
+ {"quien": "NARRADORA", "di": "Pepo la hizo de paja.", "tono": "alegre", "pausa": 0.4},
+ {"quien": "NARRADORA", "di": "Lalo, de madera.", "tono": "alegre", "pausa": 0.9},
+ {"quien": "NARRADORA", "di": "Y Rita, de ladrillo, poquito a poco.", "tono": "con cariño y paciencia", "pausa": 0.7},
+ {"quien": "NARRADORA", "di": "Ese día llegó también un zorro pequeño.", "tono": "con ilusión, presentando a alguien", "pausa": 0.35},
+ {"quien": "NICO", "di": "¡Hola! Soy Nico. ¡Traigo molinillos!", "tono": "niño pequeño, contentísimo de conoceros, vocalizando muy claro su nombre", "pausa": 0.3},
+ {"quien": "FAROLINA", "di": "¡Yo soy Farolina! Y él es Migas.", "tono": "alegre y acogedora", "pausa": 0.3},
+ {"quien": "NICO", "di": "¿Vamos a ver si giran?", "tono": "niño pequeño curioso, con muchas ganas", "pausa": 0.7},
+ {"quien": "NARRADORA", "di": "Pusieron un molinillo en cada puerta.", "tono": "alegre", "pausa": 0.4},
+ {"quien": "NARRADORA", "di": "Pero no había viento. No giraba ninguno.", "tono": "un poco desilusionada", "pausa": 0.4},
+ {"quien": "NARRADORA", "di": "Y Nico se puso triste.", "tono": "tierna y bajita", "pausa": 0.6},
+ {"quien": "MIGAS", "di": "Es que... falta viento. ¡Pues soplo yo!", "tono": "primero pensativo, luego con una idea estupenda", "pausa": 0.7},
+ {"quien": "NARRADORA", "di": "Migas fue a casa de Pepo.", "tono": "misterio divertido", "pausa": 0.35},
+ {"quien": "MIGAS", "di": "¡Soplo, soplo y soplo!", "tono": "cogiendo carrerilla, gracioso", "pausa": 0.1, "semilla": 33},
+ {"quien": "SOPLIDO", "di": "1.6", "tono": "", "pausa": 0.9},
+ {"quien": "FAROLINA", "di": "¡Uy, uy, uy, aquí pasa algo!", "tono": "sorprendidísima, cantarina y juguetona", "pausa": 1.5},
+ {"quien": "NARRADORA", "di": "La paja voló. ¡La puerta, no!", "tono": "divertida, aguantando la risa", "pausa": 0.5},
+ {"quien": "FAROLINA", "di": "¿Quién ha soplado?", "tono": "mirando a un niño pequeño, curiosa y cómplice, esperando respuesta", "pausa": 2.0},
+ {"quien": "MIGAS", "di": "Es que... ha sido un pajarito.", "tono": "disimulando muy mal, haciéndose el despistado", "pausa": 1.7},
+ {"quien": "FAROLINA", "di": "Pepo, ¡ven a casa de Lalo!", "tono": "decidida y cariñosa", "pausa": 0.7},
+ {"quien": "NARRADORA", "di": "Pero el molinillo de Lalo tampoco giraba.", "tono": "con misterio divertido", "pausa": 1.05},
+ {"quien": "MIGAS", "di": "¡Soplo, soplo y soplo!", "tono": "con más fuerza que antes, gracioso", "pausa": 0.1},
+ {"quien": "SOPLIDO", "di": "1.8", "tono": "", "pausa": 3.0},
+ {"quien": "FAROLINA", "di": "¡Uy, uy, uy, aquí pasa algo!", "tono": "más sorprendida todavía, cantarina", "pausa": 1.5},
+ {"quien": "NARRADORA", "di": "Farolina miró la paja. Miró la madera. Miró a Migas.", "tono": "despacio, como quien resuelve un misterio", "pausa": 0.45},
+ {"quien": "FAROLINA", "di": "Migas, ¿has sido tú?", "tono": "curiosa y amable, sin enfado", "pausa": 0.5, "semilla": 28},
+ {"quien": "MIGAS", "di": "Es que... Nico estaba triste. Quería que giraran.", "tono": "sincero, bajito y tierno", "pausa": 0.9},
+ {"quien": "MIGAS", "di": "Perdón. Yo lo arreglo.", "tono": "arrepentido y luego decidido", "pausa": 1.4},
+ {"quien": "FAROLINA", "di": "¡Vamos todos a casa de Rita! ¡Con ladrillos!", "tono": "entusiasta, animando a todos", "pausa": 0.6},
+ {"quien": "NARRADORA", "di": "Migas llevó los ladrillos. Farolina los puso en fila.", "tono": "alegre y con ritmo", "pausa": 0.4},
+ {"quien": "NARRADORA", "di": "Uno, y otro, y otro más.", "tono": "con ritmo, contando", "pausa": 3.5},
+ {"quien": "NARRADORA", "di": "¡Y salió una casa con tres puertas!", "tono": "admirada y feliz", "pausa": 0.35},
+ {"quien": "CERDITOS", "di": "¡Una para cada uno!", "tono": "muy contento, gritando de alegría", "pausa": 0.8},
+ {"quien": "FAROLINA", "di": "Ahora sí, Migas. ¡Sopla!", "tono": "animando con entusiasmo", "pausa": 0.4},
+ {"quien": "MIGAS", "di": "¿Y si se cae?", "tono": "preocupado y tierno", "pausa": 0.5},
+ {"quien": "MIGAS", "di": "¿Me ayudas? Coge mucho aire...", "tono": "pidiendo ayuda a un niño pequeño, tierno y cómplice", "pausa": 2.0},
+ {"quien": "MIGAS", "di": "¡Soplo, soplo y soplo!", "tono": "con todas sus fuerzas, gracioso", "pausa": 0.6},
+ {"quien": "SOPLIDO", "di": "2.4", "tono": "", "pausa": 0.8},
+ {"quien": "FAROLINA", "di": "¡Uy, uy, uy, aquí pasa algo!", "tono": "maravillada, muy bajito al principio", "pausa": 1.5},
+ {"quien": "NARRADORA", "di": "La casa... ¡no se cayó!", "tono": "primero en suspense, luego feliz", "pausa": 0.5},
+ {"quien": "NICO", "di": "¡Giran! ¡Giran los molinillos!", "tono": "niño pequeño loco de alegría", "pausa": 0.5},
+ {"quien": "NARRADORA", "di": "¡Y Nico se puso muy contento!", "tono": "feliz y tierna", "pausa": 1.0},
+ {"quien": "NARRADORA", "di": "Esta vez, el único que se cayó... ¡fue Migas!", "tono": "divertida, aguantando la risa", "pausa": 0.5}
 ]
