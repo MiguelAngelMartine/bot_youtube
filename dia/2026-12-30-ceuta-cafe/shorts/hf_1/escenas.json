@@ -1,62 +1,57 @@
 [
  {
   "dice": "Te invaden",
-  "imagen": "f_corren",
-  "pasa": "ANIMADA. En grupo, de espaldas, corren hacia la puerta de la frontera"
- },
- {
-  "dice": "y ahora se quejan",
-  "imagen": "f_queja",
-  "pasa": "El viajero protesta en la ventanilla del control"
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m01.jpg",
+  "pasa": "Abre el presentador, de brazos cruzados ante la frontera"
  },
  {
   "dice": "En julio decenas de miles",
-  "imagen": "f_patada1",
-  "pasa": "ANIMADA. La patada a la puerta de la frontera. Golpe fuerte"
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m02.jpg",
+  "pasa": "La puerta revienta: golpe, zapatos por el suelo y la bandera detrás"
  },
  {
-  "dice": "la puerta de la frontera",
-  "imagen": "f_rota",
-  "pasa": "La puerta cede y queda reventada"
+  "dice": "Amigo. Tengo visado",
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m03.jpg",
+  "pasa": "Entra el viajero, pasaporte en alto. Luego, primer plano"
  },
  {
-  "dice": "Ahora protestan allí",
-  "imagen": "f_llega",
-  "pasa": "El viajero llega con su visado. Es otro hombre"
+  "dice": "Enséñame unos 1.000 euros",
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m04.jpg",
+  "pasa": "El guardia le da el alto. La lista se rellena y se queda"
  },
  {
-  "dice": "Les piden enseñar",
-  "imagen": "f_mostrador",
-  "pasa": "Lista que se rellena: 1.000 €, seguro médico, alojamiento"
+  "dice": "1.000 euros para un café",
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m05.jpg",
+  "pasa": "Primer plano: no se lo cree"
  },
  {
-  "dice": "Ese dinero se exige",
-  "imagen": "f_cola",
-  "pasa": "Viajeros de todo el mundo, en la misma cola"
+  "dice": "No te los cobro",
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m06.jpg",
+  "pasa": "El guardia se lo explica con calma: se pide a cualquiera de fuera de la UE"
  },
  {
-  "dice": "Uno se siente humillado",
-  "imagen": "f_cafe",
-  "pasa": "ANIMADA. Muy ofendido, con su café"
+  "dice": "Esto es una humillación",
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m07.jpg",
+  "pasa": "Primer plano: mano en el pecho, muy ofendido"
  },
  {
-  "dice": "Nos revientan la frontera",
-  "imagen": "f_mira3",
-  "pasa": "El presentador, manos a la cabeza ante la puerta destrozada"
+  "dice": "Humillación es que te tiren",
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m08.jpg",
+  "pasa": "Detrás vuelve la puerta reventada. Golpe en «patadas»"
  },
  {
-  "dice": "y encima quedamos",
-  "imagen": "f_cara3",
-  "pasa": "Cara a cara: encima señala al presentador"
+  "dice": "Pues no enseño nada",
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m09.jpg",
+  "pasa": "Se cruza de brazos y se planta. La lista, sin marcar"
  },
  {
-  "dice": "Y al que no le guste",
-  "imagen": "f_vuelve",
-  "pasa": "Se da la vuelta con su café"
+  "dice": "Si no quieres cumplir la ley",
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m10.jpg",
+  "pasa": "Le señala el camino de vuelta y el viajero sale de la pantalla"
  },
  {
-  "dice": "Les pedimos garantías",
-  "imagen": "f_duelo3",
-  "pasa": "Presentador y viajero: GARANTÍAS o FRONTERA ABIERTA"
+  "dice": "Pedimos garantías",
+  "imagen": "dia/2026-12-30-ceuta-cafe/shorts/maquetas/m11.jpg",
+  "pasa": "Cierra el presentador, entre los dos. Pregunta para los comentarios"
  }
 ]
