@@ -1,6 +1,6 @@
-# NORMAS DEL CANAL INFANTIL (independientes de El Hoyformativo y Grada 47)
+# NORMAS DE LOS CANALES INFANTILES «LOS CUENTOS DE FAROLINA», español e inglés (independientes de El Hoyformativo y Grada 47)
 
-**Última actualización: 1-ene-2027.** Decisión del usuario: «Estos vídeos los estoy pensando para un canal nuevo infantil con sus propias normas independiente de los otros dos canales». Aquí manda SOLO este fichero: nada de `NORMAS.md` (pullas, presentador, público de 60 años, fuentes de noticias, estilo visual) se aplica, y nada de aquí se aplica a los otros dos. El canal aún no existe ni tiene nombre.
+**Última actualización: 1-ene-2027.** Decisión del usuario: «Estos vídeos los estoy pensando para un canal nuevo infantil con sus propias normas independiente de los otros dos canales». Aquí manda SOLO este fichero: nada de `NORMAS.md` (pullas, presentador, público de 60 años, fuentes de noticias, estilo visual) se aplica, y nada de aquí se aplica a los otros dos. Lo confirmó el mismo día: «Estos sí son independientes de todos los demás, tienen sus propias normas». Una norma nueva de los otros canales nunca se copia aquí, ni al revés. Los dos canales de Farolina sí comparten esta guía. Aún no están creados en YouTube.
 
 ## Decidido por el usuario
 - **Cuentos populares sin derechos de autor, con personajes propios** («Haz un cuento popular tipo Caperucita roja sin derechos de autor con estilo infantil y personajes propios»). Solo la versión antigua de dominio público (Perrault, Grimm…); nada de Disney ni de series conocidas: ni nombres, ni frases, ni canciones, ni diseños.
@@ -9,7 +9,7 @@
 - **Canciones, de momento no** (1-ene-2027): probadas cantada y recitada, y la segunda vez con la misma voz de Farolina; el usuario: «Ninguna queda bien». Si se vuelve a intentar, la voz tiene que sonar igual que en el cuento.
 - **En Farolina, sin la moraleja de contárselo a un mayor** (1-ene-2027, la quitó el usuario): el cuento acaba con la merienda y «¡FIN!».
 - **Estilo: dibujo plano animado con código** («Me ha gustado el plano animado»). La ilustración 3D con IA, descartada.
-- **Formato: horizontal, 1920×1080** (1-ene-2027, el usuario: «Son videos largos deberian ser horizontal»). Sustituye al vertical: YouTube trata como Short todo vídeo vertical de hasta 3 minutos. Cada plano se compone para el ancho de la pantalla; nunca se recorta ni se ponen bandas a uno vertical.
+- **Formato: horizontal, 1920×1080** (1-ene-2027, el usuario: «Son videos largos deberian ser horizontal»). Sustituye al vertical: YouTube trata como Short todo vídeo vertical de hasta 3 minutos. Cada plano se compone para el ancho de la pantalla; nunca se recorta ni se ponen bandas a uno vertical. Cómo se compone, en «Imagen en horizontal».
 - **Duración: entre 2 y 3 minutos** (el usuario: «quizás un poco corto»; aprobado el 1-ene-2027). Se alarga con historia y juego, nunca con relleno. Nunca de 1 a 2 minutos, lo que peor funcionaba en los canales en español comparados.
 - **El que se porta mal lo arregla antes de tener premio** (aprobado con la versión larga de Farolina): el lobo pide perdón, llama a la puerta y pide las cosas por favor.
 
@@ -35,14 +35,14 @@
 - **Lo que se repite es el ritual, no la historia:** cada cuento tiene su escenario, su problema, su broma visual y su solución. 64 cuentos con la misma plantilla pueden quedarse sin anuncios («contenido repetitivo»).
 - **Ritmo tranquilo:** planos de 2 a 6 segundos, un solo movimiento importante a la vez y una idea por plano.
 - **Dos canales: español e inglés.** La española es la versión maestra. **No se empieza con el inglés hasta tener cinco cuentos en español aprobados** (1-ene-2027); después, cada uno con su vídeo español aprobado: mismas escenas y duración parecida, inglés natural (no literal), rótulos adaptados y voces nuevas. También espera su OK.
-- **Lista maestra:** [`CATALOGO.md`](CATALOGO.md). Número fijo por cuento y orden de producción aprobado (empieza por Los tres cerditos); no se cambian sin permiso; no se repiten. El estado se actualiza en cada fase y nunca se pone «aprobado» sin su OK.
+- **Lista maestra:** [`CATALOGO.md`](CATALOGO.md). Número fijo por cuento y orden de producción aprobado (5 Farolina y el lobo, 31 Los tres cerditos, 32 Ricitos de Oro, 7 Los siete cabritillos y el resto por número); no se cambian sin permiso; no se repiten. El estado se actualiza en cada fase y nunca se pone «aprobado» sin su OK.
 - **Derechos:** antes de cada cuento se comprueba que el original esté en dominio público en España y donde se publique. Si hay duda, «pendiente de comprobación». Nada de traducciones, versiones, diálogos ni diseños modernos.
 - **El guion lleva:** título, número, presentación, personajes, narrador y diálogos, humor y emoción, desenlace, aprendizaje y duración. El aprendizaje se ve en la historia, sin que un personaje suelte la moraleja al final (en Farolina la quitó él).
 - **Las voces de cada personaje son siempre las mismas.**
 - **Publicación, por canal:** título, descripción, palabras clave, hashtags, miniatura, lista de reproducción en orden y mención al cuento anterior y al siguiente en la descripción. Solo enlaces reales. Los vídeos «creados para niños» no admiten tarjetas ni pantalla final: el paso al siguiente cuento se hace con la lista de reproducción.
 
 ## Proceso: un episodio cada vez, sin saltar fases
-1. Guion completo en español → OK. 2. Voz en español → OK. 3. Vídeo en español, revisado segundo a segundo y enviado por Telegram → OK. 4. Versión inglesa → OK. 5. Guardar en `infantil/listos/`. 6. Publicar solo con su orden.
+1. Guion completo en español → OK. 2. Voz en español → OK. 3. Vídeo en español, revisado segundo a segundo y enviado por Telegram → OK → se guarda en `infantil/listos/español/`. 4. Versión inglesa (a partir del quinto cuento) → OK → `infantil/listos/inglés/`. 5. Publicar solo con su orden.
 
 **Vídeos guardados en orden** (1-ene-2027, el usuario: «Vamos a ir guardando los vídeos de farolina en orden para que cuando estén todos subirlos de golpe uno a uno… dos carpetas una para español y otra para inglés»): cada vídeo terminado se guarda, en su máxima calidad, en `infantil/listos/español/` o `infantil/listos/inglés/` con `infantil/listos/guarda.py <vídeo> "<Título>" [español|inglés]`, que le pone el número de orden (`01 - Título.mp4`) y, si se corrige, sustituye el anterior. No se sube ninguno suelto: cuando estén todos y él lo ordene, se suben uno a uno en ese orden. Estas carpetas no se borran en las limpiezas y no van a git (pesan demasiado).
 - Si falta algo esencial, se pregunta antes. La calidad va antes que la rapidez. Solo herramientas gratis.
@@ -72,6 +72,14 @@ Valen para todos los cuentos, también el episodio 1.
 
 **Un solo vídeo a la vez** (1-ene-2027, el usuario: «deberíamos hacer solo un vídeo a la vez para hacerlo más rápido»): no se empieza nada del siguiente cuento, ni guion ni voces, hasta que el actual esté aprobado.
 
+## Imagen en horizontal (1-ene-2027, al pasar a lo ancho el episodio 1)
+- **Los decorados llenan los lados** con cosas de verdad (muebles, árboles, valla), nunca con pared vacía ni bordes cortados.
+- **Quien habla o importa se ve grande:** plano general con los personajes de cuerpo entero para situarse y plano medio o primer plano para la cara.
+- **Lo que el niño tiene que buscar se ve a la vez que quien pregunta** (la abuela en la ventana, entre la cama y Farolina).
+- **Subtítulo en una sola línea, abajo;** dos líneas solo si no cabe. Nada importante debajo: ni pies que actúan, ni el caracol, ni objetos.
+- **Rótulos grandes** («¡UY!», «TOC»): en una zona vacía, nunca sobre una cara ni cortados por el borde.
+- **Árbol de los Cuentos:** título y «¡FIN!» a la izquierda; los amigos y el farolillo, a la derecha.
+
 ## Estándar de calidad (nada se le manda sin cumplirlo todo)
 1. **Guion:** se entiende sin saber nada antes, frases de 10 palabras o menos siempre que se pueda, un problema y una solución, tres repeticiones, al menos una broma que se vea sin sonido y nada peligroso que imitar.
 2. **Voz:** cada personaje con su voz fija. Un programa la transcribe y no puede fallar ninguna palabra importante. Sin sonido metálico: las voces se graban solo con `estudio/reparto.py` (reparto fijo), que cambia el tono y el ritmo sin rubberband. Acento de España en todas (z y c bien pronunciadas): las voces llevan `"idioma": "es-ES"`. El usuario la oye antes de animar.
@@ -84,7 +92,7 @@ Valen para todos los cuentos, también el episodio 1.
 Si algo falla, se corrige y se repite la revisión de esa parte.
 
 ## Mapa técnico
-- **`estudio/`: biblioteca única** para todos los cuentos: `base.js` (Farolina, Migas, abuela, mamá, decorados), `nico.js`, `pagina.py` (monta la página), `hoja.py` (fotogramas), `emociones.js` (`emo:'tristeza'` en cualquier personaje), `reparto.py` (voces), `ritual.js` y `ritual.py` (imagen y sonido del farolillo, iguales en todos los cuentos). `presentacion/`: ritual del farolillo, su melodía y prueba de voces de Nico (`voces.py`, `monta.py`).
+- **`estudio/`: biblioteca única** para todos los cuentos, en 1920×1080: `base.js` (Farolina, Migas, abuela, mamá, el caracol, decorados y cámara), `nico.js`, `emociones.js` (`emo:'tristeza'` en cualquier personaje), `ritual.js` y `ritual.py` (imagen y sonido del farolillo, iguales en todos los cuentos), `reparto.py` (voces), `pagina.py` (monta la página) y `hoja.py` (fotogramas para revisar).
+- **Modelo para todos los cuentos: `cuentos/05_farolina_lobo/`.** `guion.md`, `voces.json` (voces), `arma.py` (junta escenas, tiempos y subtítulos), `planos.js` (planos propios), `planos.py` y `suena.py` (música, efectos y mezcla) y `graba.sh` (vídeo final). Sus escenas salen de `dia/2027-01-01-cuento-infantil/largo/escenas.js` y su música de `dia/2027-01-01-cuento-infantil/sonido.py`: no se borran.
 - `montaje_hf/graba_lienzo.mjs` graba un lienzo animado (`window.dibuja(t)`).
-- **Versión larga (2:34):** `dia/2027-01-01-cuento-infantil/largo/`: `voz.py` (voces y segundo de cada palabra), `piezas.js` (mamá, Migas de cuerpo entero, cocina, fachada, arbusto), `escenas.js` (planos), `arma.py` (lo junta todo), `hoja.py` (fotogramas para revisar), `planos.py` (sonido) y `graba.sh`. Para cambiar un trozo se regraba solo ese (`graba_lienzo.mjs`, parámetro de inicio).
-- Modelo: `dia/2027-01-01-cuento-infantil/` (`codigo/escenas.js` = planos; `completa.py` junta todo en `codigo/dibujo.js`; `sonido.py` = música y efectos; `codigo/graba.sh` = vídeo final).
+- `listos/`: vídeos terminados, en orden. `presentacion/`: pruebas aprobadas del ritual, las voces y las emociones.

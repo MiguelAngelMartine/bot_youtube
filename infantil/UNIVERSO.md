@@ -3,11 +3,13 @@
 Estado: estilo y reparto, aprobados el 1-ene-2027. Nico (dibujo y voz B limpia), el ritual del farolillo y el nombre del canal, **«Los cuentos de Farolina»**, aprobados el mismo día («Si a todo»).
 
 ## Estilo
-Referencia: el vídeo «Farolina y el lobo en la cama» (`dia/2027-01-01-cuento-infantil/largo/`). Dibujo plano hecho con código, formas redondas, sombras suaves, ojos grandes con brillo, cabeza grande y cuerpo pequeño, colores vivos y luz de día.
+Referencia: el vídeo «Farolina y el lobo en la cama» (`cuentos/05_farolina_lobo/`), en horizontal. Dibujo plano hecho con código, formas redondas, sombras suaves, ojos grandes con brillo, cabeza grande y cuerpo pequeño, colores vivos y luz de día.
 
 ## Mundo: el Valle del Farolillo (nombre provisional)
 - **Ya dibujados:** casa de Farolina (tejado naranja) con su cocina, camino, colinas con manzanos, casa de la abuela (tejado morado) con dormitorio y huerto.
 - **El Árbol de los Cuentos:** de su rama cuelga el farolillo; ahí empieza y acaba cada cuento (dibujado y aprobado).
+- **Dormitorio de la abuela, de izquierda a derecha:** mesilla con lámpara, cama, ventana redonda con cortinas rosas, estantería con juguetes y alfombra rosa. **Cocina:** alacena con platos, ventana, horno verde y nevera rosa. Siempre igual.
+- **El caracol** (concha rosa): el secreto de cada cuento. Sale al fondo, nadie lo nombra y siempre llega el último.
 - **Por dibujar:** el río con su puente, la montaña y el claro con las casas de los amigos.
 - **Seña fija:** un farolillo encendido en algún sitio de cada cuento.
 

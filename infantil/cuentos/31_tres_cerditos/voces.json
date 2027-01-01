@@ -93,7 +93,8 @@
   "quien": "MIGAS",
   "di": "¡Soplo, soplo y soplo!",
   "tono": "cogiendo carrerilla, gracioso",
-  "pausa": 0.1
+  "pausa": 0.1,
+  "semilla": 33
  },
  {
   "quien": "SOPLIDO",
@@ -165,7 +166,8 @@
   "quien": "FAROLINA",
   "di": "Migas, ¿has sido tú?",
   "tono": "curiosa y amable, sin enfado",
-  "pausa": 0.5
+  "pausa": 0.5,
+  "semilla": 24
  },
  {
   "quien": "MIGAS",
