@@ -1,6 +1,6 @@
 # Farolina y el lobo en la cama (versión larga)
 
-Cuento infantil (2 a 5 años, vertical, unos 2:45). Versión propia de Caperucita Roja, a partir del cuento tradicional (Perrault, 1697; Grimm, 1812). Letra de la canción, original.
+Cuento infantil (2 a 5 años, vertical, unos 2:30). Versión propia de Caperucita Roja, a partir del cuento tradicional (Perrault, 1697; Grimm, 1812). Sin canción ni moraleja final (las quitó el usuario el 1-ene-2027).
 
 ## Guion
 
@@ -33,17 +33,11 @@ LOBO: ¿Cola? Es... mi gato. ¡Miau!
 NARRADORA: Esa no era la abuela.
 NARRADORA: Farolina no se quedó allí. Salió corriendo a buscarla.
 
-### 3. La canción (mientras corre al huerto)
-FAROLINA: ¡Canta conmigo!
-FAROLINA (canción):
-¡Uy, uy, uy, aquí pasa algo!
-Yo no me quedo, no, no.
-¡Uy, uy, uy, aquí pasa algo!
-¡Hay que contarlo a un mayor!
+### 3. La carrera (unos 5 segundos, solo música y pasos)
 
 ### 4. La abuela de verdad
 FAROLINA: ¡Abuela! ¡Hay alguien raro en tu cama!
-ABUELA: Has hecho muy bien en contármelo. Tú, detrás de mí.
+ABUELA: Tú, detrás de mí.
 NARRADORA: La abuela entró delante. ¡La manta temblaba!
 ABUELA: ¿Quién hay ahí debajo?
 LOBO: La abuela.
@@ -57,13 +51,7 @@ LOBO: Buenas tardes. ¿Me dais una galleta, por favor?
 ABUELA: Ahora sí. ¡A merendar!
 NARRADORA: Y merendaron todos juntos en el huerto.
 
-### 5. Para acabar
-FAROLINA: Si algo te parece raro, díselo a un mayor que te cuide.
-
-## Canción: ritmo
-- Cuatro versos de ocho sílabas; riman el segundo y el cuarto (no / mayor).
-- Compás de 4/4 a unas 100 pulsaciones por minuto, un verso por compás. Un compás de entrada y cuatro de canción: unos 12 segundos.
-- Una palmada en cada «uy» y un golpe fuerte en la última sílaba de cada verso. Vale cantada o recitada.
+¡FIN!
 
 ## Escenas
 Cinco sitios: cocina, camino entre las dos casas, dormitorio, huerto y puerta de la abuela por fuera.
@@ -80,7 +68,7 @@ Cinco sitios: cocina, camino entre las dos casas, dormitorio, huerto y puerta de
 11. **Dormitorio, nariz.** Migas se frota la nariz con la manta. Sigue negra. Se la frota más deprisa.
 12. **Dormitorio, dientes.** Sonríe con una fila de dientes muy blancos, saca un cepillo enorme y se los cepilla. Sale una pompa.
 13. **Dormitorio, cola.** La cola asoma bajo la manta y se mueve sola. Migas la acaricia como a un gato. Farolina da un paso atrás y niega con la cabeza.
-14. **Puerta de la abuela y huerto (canción).** Farolina sale y corre hacia la abuela, que ya se ve al fondo. Las flores dan palmas con las hojas y cada verso sale escrito en grande. En el último llega hasta ella.
+14. **Puerta de la abuela y huerto.** Farolina sale y corre hacia la abuela, que ya se ve al fondo. Solo música alegre y pasos.
 15. **Huerto.** Farolina señala la casa. La abuela se agacha a su altura, la escucha y le da la mano.
 16. **Dormitorio.** La abuela entra delante y Farolina se queda detrás. El bulto de la manta tiembla. Migas asoma con el gorro, ve a la abuela y el gorro se le cae.
 17. **Dormitorio.** Migas baja las orejas y pide perdón. Estira la manta, coloca la almohada, le da el gorro a la abuela y sale.
@@ -88,16 +76,5 @@ Cinco sitios: cocina, camino entre las dos casas, dormitorio, huerto y puerta de
 19. **Huerto.** Mesa con galletas: la abuela sentada entre Migas y Farolina, y mamá con ellos. Migas recibe su galleta y mueve la cola.
 20. **Huerto, cerca.** Farolina mira al niño y levanta el farolillo. Detrás sonríen mamá y la abuela. ¡FIN!
 
-## Duración estimada
-| Parte | Palabras | Tiempo |
-|---|---|---|
-| 1. El olor de las galletas | 104 | 49 s |
-| 2. El disfraz | 95 | 45 s |
-| 3. La canción, con su aviso | 26 | 14 s |
-| 4. La abuela de verdad | 94 | 45 s |
-| 5. Para acabar | 18 | 9 s |
-| **Total** | **337** | **2:42, y unos 2:47 con las acciones sin voz** |
-
-Calculado con el ritmo del vídeo corto (114 palabras en 54 s). Sin grabar.
-
-Si se pasa de 2:55, quitar primero «Son para ver mejor las galletas» con su pregunta de los ojos, y después «Y el gorro se cayó al suelo», que se ve en la imagen.
+## Duración
+Unos 2:30, a partir de las voces ya grabadas.
