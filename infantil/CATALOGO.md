@@ -1,6 +1,8 @@
 # Lista maestra de cuentos
 
-Orden y números del usuario (1-ene-2027). No se cambian sin su permiso. Los derechos de cada cuento se comprueban antes de escribirlo.
+Los números son los del usuario y no cambian.
+
+**Orden de producción (aprobado el 1-ene-2027):** 5. Caperucita Roja (hecha) → 31. Los tres cerditos → 32. Ricitos de Oro → 7. El lobo y los siete cabritillos → el resto, por número. Blancanieves, más adelante. Los derechos de cada cuento se comprueban antes de escribirlo.
 
 Estados: Pendiente · Guion en preparación · Guion pendiente de aprobación · Voz en preparación · Voz pendiente de aprobación · Versión española aprobada · Versión inglesa en preparación · Versión inglesa pendiente de aprobación · Vídeo en producción · Vídeo pendiente de aprobación · Vídeo finalizado · Publicado en español · Publicado en inglés.
 

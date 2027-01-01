@@ -25,9 +25,15 @@
 - Sin marcas, juguetes ni llamadas a comprar. Cada cuento, con historia propia: nada de repetir el mismo con otro nombre.
 
 ## Proyecto (prompt maestro del usuario, 1-ene-2027)
-- **Un universo propio con personajes fijos** que protagonizan todos los cuentos. Fichas y mundo: [`UNIVERSO.md`](UNIVERSO.md). Una ficha aprobada no se cambia sin su permiso. Hasta que confirme la identidad (estilo, personajes y mundo) **no se escribe ningún cuento nuevo**.
-- **Dos canales: español e inglés.** La española es la versión maestra. La inglesa empieza solo con el vídeo español aprobado: mismas escenas y duración parecida, inglés natural (no literal), rótulos adaptados y voces nuevas. También espera su OK.
-- **Lista maestra:** [`CATALOGO.md`](CATALOGO.md). Número fijo por cuento; ni el orden ni las historias se cambian sin permiso; no se repiten. El estado se actualiza en cada fase y nunca se pone «aprobado» sin su OK.
+- **Objetivo:** «el cuento que el niño pide otra vez». El usuario quiere un universo reconocible que enganche y «algo profesional y bien hecho y definido desde el principio, con un estándar de calidad muy alto». Se consigue con cariño por los personajes, repetición y juego; nunca con trucos para que el niño no pueda dejarlo (cortes frenéticos, sustos, finales cortados a medias).
+- **Protagonista: Farolina, con Migas como amigo travieso.** Nico, Luna, Bruno y Mila entran de uno en uno, con su ficha aprobada; primero, Nico. Como mucho, cuatro personajes hablando por cuento. Fichas y mundo: [`UNIVERSO.md`](UNIVERSO.md). Una ficha aprobada no se cambia sin su permiso. Hasta que apruebe a Nico y el ritual **no se escribe ningún cuento nuevo**.
+- **Ritual fijo:** la primera frase plantea el problema → se enciende el farolillo con su melodía y el título (5 s como mucho) → la aventura → el farolillo se apaga con «¡FIN!».
+- **Frase de la serie:** «¡Uy, uy, uy, aquí pasa algo!», tres veces por cuento.
+- **Una o dos pausas de unos 2 segundos para participar** (señalar, contestar), dentro de la historia; nunca al final.
+- **Lo que se repite es el ritual, no la historia:** cada cuento tiene su escenario, su problema, su broma visual y su solución. 64 cuentos con la misma plantilla pueden quedarse sin anuncios («contenido repetitivo»).
+- **Ritmo tranquilo:** planos de 2 a 6 segundos, un solo movimiento importante a la vez y una idea por plano.
+- **Dos canales: español e inglés.** La española es la versión maestra. **No se empieza con el inglés hasta tener cinco cuentos en español aprobados** (1-ene-2027); después, cada uno con su vídeo español aprobado: mismas escenas y duración parecida, inglés natural (no literal), rótulos adaptados y voces nuevas. También espera su OK.
+- **Lista maestra:** [`CATALOGO.md`](CATALOGO.md). Número fijo por cuento y orden de producción aprobado (empieza por Los tres cerditos); no se cambian sin permiso; no se repiten. El estado se actualiza en cada fase y nunca se pone «aprobado» sin su OK.
 - **Derechos:** antes de cada cuento se comprueba que el original esté en dominio público en España y donde se publique. Si hay duda, «pendiente de comprobación». Nada de traducciones, versiones, diálogos ni diseños modernos.
 - **El guion lleva:** título, número, presentación, personajes, narrador y diálogos, humor y emoción, desenlace, aprendizaje y duración. El aprendizaje se ve en la historia, sin que un personaje suelte la moraleja al final (en Farolina la quitó él).
 - **Las voces de cada personaje son siempre las mismas.**
@@ -49,7 +55,19 @@
 | PREPARAR PUBLICACIÓN | Textos, miniaturas y listas de los dos canales |
 | SIGUIENTE | Avanzar solo si la fase anterior está aprobada |
 
+## Estándar de calidad (nada se le manda sin cumplirlo todo)
+1. **Guion:** se entiende sin saber nada antes, frases de 10 palabras o menos siempre que se pueda, un problema y una solución, tres repeticiones, al menos una broma que se vea sin sonido y nada peligroso que imitar.
+2. **Voz:** cada personaje con su voz fija. Un programa la transcribe y no puede fallar ninguna palabra importante. El usuario la oye antes de animar.
+3. **Personajes:** solo desde `estudio/`. Mismos colores, ropa y tamaño; dos brazos y dos piernas; nadie aparece ni desaparece sin entrar o salir.
+4. **Imagen:** se mira el cuento entero, un fotograma por segundo como mínimo, y además cada cambio de plano. Nada cortado, flotando, tapando caras ni debajo de los subtítulos.
+5. **Sin sonido** se sigue la historia; **sin imagen**, también.
+6. **Sonido:** -14 LUFS, la voz siempre por delante de la música, efectos suaves y ningún susto.
+7. **Técnica:** 1080×1920, 30 imágenes por segundo, sin fotogramas negros ni congelados.
+8. **Continuidad:** se compara con los cuentos anteriores (casas, ropa, voces, quién conoce a quién).
+Si algo falla, se corrige y se repite la revisión de esa parte.
+
 ## Mapa técnico
+- **`estudio/`: biblioteca única** para todos los cuentos: `base.js` (Farolina, Migas, abuela, mamá, decorados), `nico.js`, `pagina.py` (monta la página), `hoja.py` (fotogramas). `presentacion/`: ritual del farolillo, su melodía y prueba de voces de Nico (`voces.py`, `monta.py`).
 - `montaje_hf/graba_lienzo.mjs` graba un lienzo animado (`window.dibuja(t)`).
 - **Versión larga (2:34):** `dia/2027-01-01-cuento-infantil/largo/`: `voz.py` (voces y segundo de cada palabra), `piezas.js` (mamá, Migas de cuerpo entero, cocina, fachada, arbusto), `escenas.js` (planos), `arma.py` (lo junta todo), `hoja.py` (fotogramas para revisar), `planos.py` (sonido) y `graba.sh`. Para cambiar un trozo se regraba solo ese (`graba_lienzo.mjs`, parámetro de inicio).
 - Modelo: `dia/2027-01-01-cuento-infantil/` (`codigo/escenas.js` = planos; `completa.py` junta todo en `codigo/dibujo.js`; `sonido.py` = música y efectos; `codigo/graba.sh` = vídeo final).
