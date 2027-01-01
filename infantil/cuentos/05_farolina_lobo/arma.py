@@ -90,12 +90,13 @@ r(35,"s=sube(t,119,.5)","s=1");KO[34]=[.61,120,-10,250];KO[32]=[.66,140,0,250]
 LAS="FX(t,%d,{emo:['alegria',.35],quieto:1,sm:1,lado:-1,cesta:0,mir:[.8,.05]},.9,1690);"
 r(38,"sombra(690,1725,230)",LAS%1480+"FY(t,1180,{emo:['alegria',.4],quieto:1,sm:1,lado:-1,mir:[.8,.1],cab:.03*sin(t*2)},1.0,1690);sombra(600,1725,230)");r(38,"con(690,1725","con(600,1725")
 r(39,"sombra(340,1725,230)",LAS%1350+"sombra(340,1725,230)");r(39,"FY(t,870,","FY(t,975,");r(39,".6,()=>gorrito",".84,()=>gorrito");r(39,"[mix(200,258,s),mix(260,90,s)]","[mix(200,262,s),mix(200,-60,s)]")
-ca[40]=ca[40].replace("FX(t,210,{","FX(t,1400,{lado:u>.5?1:-1,").replace("cesta:0","cesta:1").replace("FY(t,430,{","FY(t,1160,{lado:u>.35?1:-1,emo:['alegria',.5],quieto:1,sm:1,manoI:u>.35?null:[-150,-300],mano:u>.35?[236,-470]:[140,-290],").replace("},.9,1660)","},.9,1660)").replace("x=mix(700,2150,u)","x=mix(560,2250,u)");KO[40]=[.76,200,80,0]
+ca[40]=ca[40].replace("FX(t,210,{","FX(t,1400,{lado:1,").replace("cesta:0","cesta:1").replace("FY(t,430,{","FY(t,1160,{lado:u>.35?1:-1,emo:['alegria',.5],quieto:1,sm:1,manoI:u>.35?null:[-150,-300],mano:u>.35?[236,-470]:[140,-290],").replace("},.9,1660)","},.9,1660)").replace("x=mix(700,2150,u)","x=mix(560,2250,u)");KO[40]=[.76,200,80,0]
 r(41,"caracol(mix(640,760,en(t,135,139.7)),1652,","caracol(mix(640,790,en(t,135,139.7)),1606,");r(41,"[1000,1290,1580][i]","[915,1190,1460][i]");r(41,"[660,625,660][i]","[690,600,690][i]")
 r(42,"con(mix(790,900,sa),mix(1598,1690,sa),0,mix(.74,.8,sa)","con(mix(845,930,sa),mix(1610,1690,sa),0,mix(.74,.8,sa)");r(42,"lado:-1,cesta:0,and:sa","lado:-1,cesta:1,and:sa");r(42,"const pu=t>141.5;","caracol(mix(mix(790,1080,en(t,139.72,140.25)),1230,en(t,140.2,143.78)),1606+20*en(t,140,141),1.15,t,{lleva:()=>estrellita()});const pu=t>141.5;")
 # Migas sale por detrás de las dos, sin taparles la cara
 z=ca[40];i=z.index("FX(t,1400");j=z.index("const x=mix(560,2250,u)");k=z.rindex("})}},");ca[40]=z[:i]+z[j:k]+";"+z[i:j]+z[k:];r(40,"sombra(x,1760,230);con(x,1760,","sombra(x,1625,230);con(x,1625,")
 r(32,"con(215,1275,0,1,()=>lobo({t,or:[1,1]}));","hasta(1520,()=>con(215,1275,0,1,()=>lobo({t,or:[1,1]})));")
+r(27,"mariposa(px+150+sin(t*5)*30,700+sin(t*7)*40","mariposa(px+440+sin(t*5)*30,560+sin(t*7)*40");r(24,"li([[345,1205],[470,1180],[x,y]],60,AZ)","li([[345,1205],[470,1180],[x,y]],74,AZO);li([[345,1205],[470,1180],[x,y]],60,AZ)")   # detalles leves de la última revisión
 r(27,"caracol(1250-(t-99.5)*330,1700,","caracol(1250-(t-99.5)*330,1775,")
 r(22,"mix(1500,1062,ce)","1062");r(25,"lado:t<95.4?1:-1","lado:1");r(25,"[.8,-.05]","[-.45,-.05]")
 for n in range(15,27):ca[n]=ca[n].replace("ABV=1;","")   # en las bromas, la abuela no sale; aparece en «¿dónde está la abuela?»

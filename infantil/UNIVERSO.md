@@ -5,6 +5,8 @@ Estado: estilo y reparto, aprobados el 1-ene-2027. Nico (dibujo y voz B limpia),
 ## Estilo
 Referencia: el vídeo «Farolina y el lobo en la cama» (`cuentos/05_farolina_lobo/`), en horizontal. Dibujo plano hecho con código, formas redondas, sombras suaves, ojos grandes con brillo, cabeza grande y cuerpo pequeño, colores vivos y luz de día.
 
+**Caras limpias (1-ene-2027, el usuario eligió «La versión A de todos»):** ningún personaje lleva marcas de pelo, pecas, puntos en el hocico ni arrugas junto a la boca. Migas, con un solo colmillo pequeño y el colorete dentro del hocico. Los personajes nuevos nacen ya así.
+
 ## Mundo: el Valle del Farolillo (nombre provisional)
 - **Ya dibujados:** casa de Farolina (tejado naranja) con su cocina, camino, colinas con manzanos, casa de la abuela (tejado morado) con dormitorio y huerto.
 - **El Árbol de los Cuentos:** de su rama cuelga el farolillo; ahí empieza y acaba cada cuento (dibujado y aprobado).

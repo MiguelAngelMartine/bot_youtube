@@ -41,7 +41,8 @@ function ojoE(x,y,rx,ry,iris,mx,my,ci,piel,E,s){
   if(E.lag>.3){const u=(performance_t*.55+(s>0?.5:0))%1;el(x+s*X*.55,y+Y*.82,9*E.lag,7*E.lag,'rgba(150,215,255,.95)');if(s>0||E.lag>.9)con(x+s*X*.62,y+Y+u*58,0,E.lag*(1-u*.35),()=>{f(S('M0 -22 C14 2 17 20 0 21 C-17 20 -14 2 0 -22 Z'),`rgba(130,205,250,${.95*(1-u)})`);el(-4,8,3,5,`rgba(255,255,255,${.8*(1-u)})`)})}}
 let performance_t=0;
 // TEXTURA suave (1-ene-2027): pelitos y costuras dentro de una forma, para que se vea más rico sin distraer
-const pelitos=(p,pts,col,l=15,w=5)=>{g.save();g.clip(p);for(const[x,y,a=0]of pts)con(x,y,a,1,()=>li([[-l*.6,0],[0,l],[l*.6,0]],w,col));g.restore()};
+// caras limpias, sin marcas de pelo ni pecas: versión A, elegida por el usuario el 1-ene-2027
+const pelitos=(p,pts,col,l=15,w=5)=>{return;g.save();g.clip(p);for(const[x,y,a=0]of pts)con(x,y,a,1,()=>li([[-l*.6,0],[0,l],[l*.6,0]],w,col));g.restore()};
 const costura=(pts,col,w=4)=>{g.save();g.setLineDash([13,13]);li(pts,w,col);g.restore()};
 const pliegue=(pts,col,w=9)=>li(pts,w,col);
 // desplazamiento de una ceja: [fuera, medio, dentro]
@@ -55,5 +56,5 @@ function bocaE(bx,by,o,E,esc,diente){
     if(E.tuer>.5){li([[bx-24*esc,by+8*esc],[bx+6*esc,by+12*esc],[bx+36*esc,by-10*esc]],8*esc,L);return true}
     li([[bx-w*.9,by+8*esc-c*9*esc],[bx,by+8*esc+c*17*esc],[bx+w*.9,by+8*esc-c*9*esc]],8*esc,L);if(c<-1)li([[bx-9*esc,by+22*esc],[bx,by+26*esc],[bx+9*esc,by+22*esc]],5*esc,'rgba(138,58,42,.4)');return true}
   const h=(12+46*ab)*esc,cy=by-c*7*esc,p=S(`M${bx-w} ${cy} Q${bx} ${by+c*10*esc} ${bx+w} ${cy} Q${bx+w*.92} ${by+h} ${bx} ${by+h} Q${bx-w*.92} ${by+h} ${bx-w} ${cy} Z`);f(p,N);g.save();g.clip(p);el(bx,by+h,w*.72,h*.42,'#ff8d8d');if(diente==='zorro')f(S(`M${bx+w*.42} ${by-4} l10 20 l11 -22 Z`),'#fff');else if(c>1)f(RR(bx-w,by-14*esc,w*2,20*esc,6),'#fff');g.restore();
-  if(c>1.3)for(const s of[-1,1])li([[bx+s*(w+1),cy+5],[bx+s*(w+9*esc),cy-4*esc],[bx+s*(w+7*esc),cy-11*esc]],5*esc,'rgba(138,58,42,.55)');return true}
+  return true}
 const gota=(x,y,t,k)=>{if(k<.3)return;const u=(t*.8)%1;con(x,y+u*50,.15,k*1.1,()=>f(S('M0 -26 C16 0 18 20 0 22 C-18 20 -16 0 0 -26 Z'),`rgba(110,195,245,${1-u*.75})`))};
