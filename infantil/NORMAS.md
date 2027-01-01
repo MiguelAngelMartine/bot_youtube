@@ -5,7 +5,8 @@
 ## Decidido por el usuario
 - **Cuentos populares sin derechos de autor, con personajes propios** («Haz un cuento popular tipo Caperucita roja sin derechos de autor con estilo infantil y personajes propios»). Solo la versión antigua de dominio público (Perrault, Grimm…); nada de Disney ni de series conocidas: ni nombres, ni frases, ni canciones, ni diseños.
 - **Estilo: dibujo plano animado con código** («Me ha gustado el plano animado»). La ilustración 3D con IA, descartada.
-- **Duración: más larga que los 57 s del primer cuento** («quizás un poco corto»). La medida exacta, por decidir.
+- **Duración: unos 2 minutos y 45 segundos, en vertical, siempre por debajo de 3 minutos** (el usuario: «quizás un poco corto»; aprobado el 1-ene-2027). Se alarga con historia, canción y juego, nunca con relleno. Nunca de 1 a 2 minutos, lo que peor funcionaba en los canales en español comparados.
+- **El que se porta mal lo arregla antes de tener premio** (aprobado con la versión larga de Farolina): el lobo pide perdón, llama a la puerta y pide las cosas por favor.
 
 ## Cómo se ha hecho el primero (modelo, «el resultado está muy bien»)
 - Niños de 3 a 6 años, español de España. Frases muy cortas, palabras de casa, todo en orden.
