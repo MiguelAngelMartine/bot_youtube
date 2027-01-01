@@ -39,7 +39,7 @@ plano('Humillación es',{fondo:'rota',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{cons
 // 9. Se planta: la lista, sin marcar
 plano('Pues no',{fondo:'puerta',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{ve(e.t0,1);cam(e.c,e.t0,e.t1+.34,1.08,1.16,.47);const p=persona(e,'v_cru_c',{x:-45,y:-360,escala:.92,libre:1});habla(p,e.t0+.2,T('enseño'));son('timbal',T('nada.'),.4);[-1,1,-.6,0].forEach((r,i)=>tl.to(L,{rotation:r*1.5,duration:.07},T('nada.')+i*.07))});
 // 10. El remate
-plano('Si no quieres',{fondo:'puerta',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{ve(e.t0,0);const t=T('te tomas')-.05,k=T('casa.');cam(e.c,e.t0,e.t1+.34,1.0,1.06);const v=persona(e,'v_cru',{x:-310,y:Y+125,escala:.5,libre:1}),w=persona(e,'v',{x:-310,y:Y+125,escala:.5,libre:1}),g=persona(e,'g',{x:310,y:Y-25,escala:.55,libre:1}),h=persona(e,'g_vue',{x:310,y:Y-25,escala:.55,libre:1});
+plano('Si no quieres',{fondo:'puerta',velo:0,camara:1,seco:1,enc:Q},(e,T)=>{ve(e.t0,0);const t=T('te tomas')-.05,k=T('casa.');cam(e.c,e.t0,e.t1+.34,1.0,1.06);const v=persona(e,'v_cru',{x:-375,y:Y+125,escala:.5,libre:1}),w=persona(e,'v',{x:-375,y:Y+125,escala:.5,libre:1}),g=persona(e,'g',{x:370,y:Y-25,escala:.55,libre:1}),h=persona(e,'g_vue',{x:370,y:Y-25,escala:.55,libre:1});
  cambia(g,h,t);cambia(v,w,t+.35);son('pop-large-in',t,.35);titulo(e,'EL CAFÉ,<br><em>EN TU CASA</em>',{tam:165,y:180,cuando:'te tomas'});golpe(e,k);tl.to(w,{x:-760,duration:.75,ease:'power1.in'},k+.12)});
 // 11. Cierra el presentador
 plano('¿Pedimos',{fondo:'puerta',velo:.05,camara:1,enc:Q},(e,T)=>{cam(e.c,e.t0,e.t1,1.0,1.06);persona(e,'v_cru',{x:-370,y:-280,escala:.46,libre:1});persona(e,'g_exp',{x:395,y:-280,escala:.46,libre:1});const p=persona(e,'p_manos',{y:-300,escala:.66,libre:1});entra(p,e.t0+.05,1);
