@@ -1,6 +1,6 @@
 # 31. Farolina y los tres cerditos
 
-Cuento infantil (2 a 5 años, vertical). Versión propia de «Los tres cerditos», a partir del cuento tradicional inglés (Halliwell, 1886; Joseph Jacobs, 1890).
+Cuento infantil (2 a 5 años, horizontal). Versión propia de «Los tres cerditos», a partir del cuento tradicional inglés (Halliwell, 1886; Joseph Jacobs, 1890).
 
 ## La idea en una línea
 Migas sopla para que giren los molinillos de su nuevo amigo Nico, pero cada soplido tira una casa; entre todos construyen una que aguanta.

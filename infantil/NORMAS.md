@@ -9,7 +9,8 @@
 - **Canciones, de momento no** (1-ene-2027): probadas cantada y recitada, y la segunda vez con la misma voz de Farolina; el usuario: «Ninguna queda bien». Si se vuelve a intentar, la voz tiene que sonar igual que en el cuento.
 - **En Farolina, sin la moraleja de contárselo a un mayor** (1-ene-2027, la quitó el usuario): el cuento acaba con la merienda y «¡FIN!».
 - **Estilo: dibujo plano animado con código** («Me ha gustado el plano animado»). La ilustración 3D con IA, descartada.
-- **Duración: entre 2 y 3 minutos, en vertical** (el usuario: «quizás un poco corto»; aprobado el 1-ene-2027). Se alarga con historia y juego, nunca con relleno. Nunca de 1 a 2 minutos, lo que peor funcionaba en los canales en español comparados.
+- **Formato: horizontal, 1920×1080** (1-ene-2027, el usuario: «Son videos largos deberian ser horizontal»). Sustituye al vertical: YouTube trata como Short todo vídeo vertical de hasta 3 minutos. Cada plano se compone para el ancho de la pantalla; nunca se recorta ni se ponen bandas a uno vertical.
+- **Duración: entre 2 y 3 minutos** (el usuario: «quizás un poco corto»; aprobado el 1-ene-2027). Se alarga con historia y juego, nunca con relleno. Nunca de 1 a 2 minutos, lo que peor funcionaba en los canales en español comparados.
 - **El que se porta mal lo arregla antes de tener premio** (aprobado con la versión larga de Farolina): el lobo pide perdón, llama a la puerta y pide las cosas por favor.
 
 ## Cómo se ha hecho el primero (modelo, «el resultado está muy bien»)
@@ -78,7 +79,7 @@ Valen para todos los cuentos, también el episodio 1.
 4. **Imagen:** se mira el cuento entero, un fotograma por segundo como mínimo, y además cada cambio de plano. Nada cortado, flotando, tapando caras ni debajo de los subtítulos.
 5. **Sin sonido** se sigue la historia; **sin imagen**, también.
 6. **Sonido:** -14 LUFS, la voz siempre por delante de la música, efectos suaves y ningún susto.
-7. **Técnica:** 1080×1920, 30 imágenes por segundo, sin fotogramas negros ni congelados.
+7. **Técnica:** 1920×1080, 30 imágenes por segundo, sin fotogramas negros ni congelados.
 8. **Continuidad:** se compara con los cuentos anteriores (casas, ropa, voces, quién conoce a quién).
 Si algo falla, se corrige y se repite la revisión de esa parte.
 

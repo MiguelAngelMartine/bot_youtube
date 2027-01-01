@@ -1,6 +1,6 @@
 # 5. Farolina y el lobo en la cama (episodio 1)
 
-Cuento infantil (2 a 5 años, vertical). Versión propia de Caperucita Roja, a partir del cuento tradicional (Perrault, 1697; Grimm, 1812).
+Cuento infantil (2 a 5 años, horizontal). Versión propia de Caperucita Roja, a partir del cuento tradicional (Perrault, 1697; Grimm, 1812).
 Parte de la versión grabada y animada (`dia/2027-01-01-cuento-infantil/largo/voz.json`). Solo cambia lo marcado: **cuatro frases NUEVAS y una CAMBIADA**. El resto, igual y en el mismo orden.
 
 ## La idea en una línea

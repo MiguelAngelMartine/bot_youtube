@@ -1,0 +1,272 @@
+[
+ {
+  "quien": "NARRADORA",
+  "di": "Migas sopla... ¡y se cae una casa!",
+  "t0": 0,
+  "t1": 4.091
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¿Habrá alguna que aguante?",
+  "t0": 4.441,
+  "t1": 6.105
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Un día, tres cerditos hicieron sus casas en el valle.",
+  "t0": 11.855,
+  "t1": 15.741
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Pepo la hizo de paja.",
+  "t0": 16.141,
+  "t1": 17.795
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Lalo, de madera.",
+  "t0": 18.195,
+  "t1": 20.028
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y Rita, de ladrillo, poquito a poco.",
+  "t0": 20.428,
+  "t1": 23.397
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Ese día llegó también un zorro pequeño.",
+  "t0": 24.097,
+  "t1": 27.441
+ },
+ {
+  "quien": "NICO",
+  "di": "¡Hola! Soy Nico. ¡Traigo molinillos!",
+  "t0": 27.791,
+  "t1": 30.822
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Yo soy Farolina! Y él es Migas.",
+  "t0": 31.122,
+  "t1": 34.136
+ },
+ {
+  "quien": "NICO",
+  "di": "¿Vamos a ver si giran?",
+  "t0": 34.436,
+  "t1": 36.091
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Pusieron un molinillo en cada puerta.",
+  "t0": 36.791,
+  "t1": 39.683
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Pero no había viento. No giraba ninguno.",
+  "t0": 40.083,
+  "t1": 43.109
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y Nico se puso triste.",
+  "t0": 43.509,
+  "t1": 45.448
+ },
+ {
+  "quien": "MIGAS",
+  "di": "Es que... falta viento. ¡Pues soplo yo!",
+  "t0": 46.048,
+  "t1": 50.872
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Migas fue a casa de Pepo.",
+  "t0": 51.572,
+  "t1": 53.925
+ },
+ {
+  "quien": "MIGAS",
+  "di": "¡Soplo, soplo y soplo!",
+  "t0": 54.275,
+  "t1": 58.125
+ },
+ {
+  "quien": "SOPLIDO",
+  "di": "1.6",
+  "t0": 58.225,
+  "t1": 59.825
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 60.725,
+  "t1": 63.64
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "La paja voló. ¡La puerta, no!",
+  "t0": 64.14,
+  "t1": 67.277
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¿Quién ha soplado?",
+  "t0": 67.777,
+  "t1": 68.849
+ },
+ {
+  "quien": "MIGAS",
+  "di": "Es que... ha sido un pajarito.",
+  "t0": 70.849,
+  "t1": 73.274
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "Pepo, ¡ven a casa de Lalo!",
+  "t0": 74.474,
+  "t1": 76.454
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Pero el molinillo de Lalo tampoco giraba.",
+  "t0": 77.154,
+  "t1": 80.098
+ },
+ {
+  "quien": "MIGAS",
+  "di": "¡Soplo, soplo y soplo!",
+  "t0": 80.448,
+  "t1": 83.402
+ },
+ {
+  "quien": "SOPLIDO",
+  "di": "1.8",
+  "t0": 83.502,
+  "t1": 85.302
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 86.302,
+  "t1": 88.697
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Farolina miró la paja. Miró la madera. Miró a Migas.",
+  "t0": 89.297,
+  "t1": 93.776
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "Migas, ¿has sido tú?",
+  "t0": 94.226,
+  "t1": 95.99
+ },
+ {
+  "quien": "MIGAS",
+  "di": "Es que... Nico estaba triste. Quería que giraran.",
+  "t0": 96.49,
+  "t1": 100.653
+ },
+ {
+  "quien": "MIGAS",
+  "di": "Perdón. Yo lo arreglo.",
+  "t0": 101.553,
+  "t1": 103.809
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Vamos todos a casa de Rita! ¡Con ladrillos!",
+  "t0": 104.409,
+  "t1": 107.308
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Migas los llevó. Farolina los puso en fila.",
+  "t0": 107.908,
+  "t1": 111.922
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Uno, y otro, y otro más.",
+  "t0": 112.322,
+  "t1": 115.809
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¡Y salió una casa con tres puertas!",
+  "t0": 119.809,
+  "t1": 123.369
+ },
+ {
+  "quien": "CERDITOS",
+  "di": "¡Una para cada uno!",
+  "t0": 123.719,
+  "t1": 125.41
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "Ahora sí, Migas. ¡Sopla!",
+  "t0": 126.21,
+  "t1": 128.415
+ },
+ {
+  "quien": "MIGAS",
+  "di": "¿Y si se cae?",
+  "t0": 128.815,
+  "t1": 130.645
+ },
+ {
+  "quien": "MIGAS",
+  "di": "¿Me ayudas? Coge mucho aire...",
+  "t0": 131.145,
+  "t1": 134.426
+ },
+ {
+  "quien": "MIGAS",
+  "di": "¡Soplo, soplo y soplo!",
+  "t0": 136.426,
+  "t1": 140.482
+ },
+ {
+  "quien": "SOPLIDO",
+  "di": "2.4",
+  "t0": 140.582,
+  "t1": 142.982
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 144.382,
+  "t1": 146.991
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "La casa... ¡no se cayó!",
+  "t0": 147.491,
+  "t1": 149.864
+ },
+ {
+  "quien": "NICO",
+  "di": "¡Giran! ¡Giran los molinillos!",
+  "t0": 150.364,
+  "t1": 152.91
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¡Y Nico se puso muy contento!",
+  "t0": 153.41,
+  "t1": 155.472
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Esta vez, el único que se cayó... ¡fue Migas!",
+  "t0": 156.472,
+  "t1": 159.7
+ }
+]

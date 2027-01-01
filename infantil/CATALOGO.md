@@ -2,7 +2,7 @@
 
 Los números son los del usuario y no cambian.
 
-**Orden de producción (aprobado el 1-ene-2027):** 5. Caperucita Roja (hecha) → 31. Los tres cerditos → 32. Ricitos de Oro → 7. El lobo y los siete cabritillos → el resto, por número. Blancanieves, más adelante. Los derechos de cada cuento se comprueban antes de escribirlo.
+**Orden de producción (aprobado el 1-ene-2027):** 5. Caperucita Roja (terminada) → 31. Los tres cerditos → 32. Ricitos de Oro → 7. El lobo y los siete cabritillos → el resto, por número. Blancanieves, más adelante. Los derechos de cada cuento se comprueban antes de escribirlo.
 
 Estados: Pendiente · Guion en preparación · Guion pendiente de aprobación · Voz en preparación · Voz pendiente de aprobación · Versión española aprobada · Versión inglesa en preparación · Versión inglesa pendiente de aprobación · Vídeo en producción · Vídeo pendiente de aprobación · Vídeo finalizado · Publicado en español · Publicado en inglés.
 
@@ -14,7 +14,7 @@ Estados: Pendiente · Guion en preparación · Guion pendiente de aprobación ·
 | 2 | Hansel y Gretel | Pendiente | Pendiente |  |
 | 3 | Cenicienta | Pendiente | Pendiente |  |
 | 4 | Rapunzel | Pendiente | Pendiente |  |
-| 5 | Caperucita Roja | Vídeo en producción | Pendiente | «Farolina y el lobo en la cama»: se rehace con emociones, voces nuevas y cinco retoques de guion |
+| 5 | Caperucita Roja | Vídeo finalizado | Pendiente | «Farolina y el lobo en la cama»: guardado en `listos/español/` como 01, en vertical: falta pasarlo a horizontal; «Continúa con el siguiente vídeo» (1-ene-2027) |
 | 6 | El sastrecillo valiente | Pendiente | Pendiente |  |
 | 7 | El lobo y los siete cabritillos | Pendiente | Pendiente |  |
 | 8 | Los músicos de Bremen | Pendiente | Pendiente |  |
@@ -50,7 +50,7 @@ Estados: Pendiente · Guion en preparación · Guion pendiente de aprobación ·
 | 28 | Las hadas | Pendiente | Pendiente |  |
 | 29 | Riquete el del copete | Pendiente | Pendiente |  |
 | 30 | El pescador y su mujer | Pendiente | Pendiente |  |
-| 31 | Los tres cerditos | Voz en pausa hasta acabar el 5 | Pendiente |  |
+| 31 | Los tres cerditos | Voz en preparación | Pendiente |  |
 | 32 | Ricitos de Oro y los tres osos | Pendiente | Pendiente |  |
 | 33 | Juan y las habichuelas mágicas | Pendiente | Pendiente |  |
 | 34 | El flautista de Hamelín | Pendiente | Pendiente |  |
