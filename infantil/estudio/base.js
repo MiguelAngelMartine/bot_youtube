@@ -44,7 +44,7 @@ function farolina(o){const{t,and=0,mir=[0,0],b=[1,0],ceja=0,mano=null,cesta=1,la
   const bI=[-118+sin(F)*40*am,-292-abs(sin(F))*12*am],bD=[138-sin(F)*16*am,-300],libre=!cesta&&!o.farolMano&&!mano,mI=o.manoI||(E.man&&emano(E.man[0],bI))||bI,eD=libre&&E.man?emano(E.man[1],bD):null,enc=m=>E.on&&m[1]<-440;if(!enc(mI))B(-1,mI);
   // capa por delante
   const del=s=>{fv(S(s<0?`M-20 -478 C-120 -470 -150 -380 ${-196-v} -175 Q-150 -150 ${-112-v} -172 C-96 -300 -70 -400 -14 -452 Z`:`M20 -478 C120 -470 140 -380 ${180-v} -175 Q140 -150 ${108-v} -172 C96 -300 70 -400 14 -452 Z`),NAR,s*110,-320,170);pliegue([[s*62,-430],[s*112,-330],[s*(128-v*s*.5),-196]],'rgba(170,70,0,.2)');pliegue([[s*84,-438],[s*142,-330],[s*(166-v*s*.5),-200]],'rgba(255,225,170,.28)',7);costura([[s*(190-v*s),-196],[s*(150-v*s),-178],[s*(116-v*s),-190]],'rgba(255,236,200,.85)')};del(-1);if(!mano&&!(eD&&eD[1]<-340))del(1);else fv(S('M20 -478 C120 -470 150 -400 160 -330 Q130 -330 104 -350 C80 -400 50 -430 14 -452 Z'),NAR,90,-400,120);
-  const M=mano||eD||bD;if(!o.cara&&(!enc(M)||mano))B(1,M);
+  const M=mano||eD||bD;if(o.brazos2){for(const[s,m]of[[-1,mI],[1,M]]){li([[s*80,-430],[(s*80+m[0])/2+s*26,(-430+m[1])/2+44],m],56,'#cfae7c');el(m[0],m[1],31,31,'#e0a878');g.lineWidth=46;li([[s*80,-430],[(s*80+m[0])/2+s*26,(-430+m[1])/2+44],m],46,'#fff6e2');el(m[0],m[1],27,27,PI_)}}else if(!o.cara&&(!enc(M)||mano))B(1,M);
   if(o.farolMano)con(M[0],M[1],sin(t*2.4)*.08,1.15,()=>{li([[0,0],[0,26]],6,'#5c3a28');farol(t,.75);el(0,-2,25,25,PI_)});
   else if(cesta)con(M[0],M[1],sin(F+1)*.1*am,1,()=>{canasta();el(0,-4,27,27,PI_)});
   // capucha caída y lazo

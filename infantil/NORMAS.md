@@ -16,7 +16,7 @@
 ## Cómo se ha hecho el primero (modelo, «el resultado está muy bien»)
 - Español de España. Frases muy cortas, palabras de casa, todo en orden.
 - La primera frase plantea el problema. Una frase se repite tres veces para que el niño la diga. Cierra con un final alegre y «¡FIN!».
-- El malo asusta un poquito y hace gracia; sin violencia ni armas. Nada que un niño no deba imitar: siempre hay un mayor a la vista o cerca.
+- El malo asusta un poquito y hace gracia; sin violencia ni armas. Nada que un niño no deba imitar: siempre hay un mayor a la vista o cerca. Nada tapa nunca la nariz o la boca de un personaje (almohadas, mantas, bolsas), ni como broma; nadie salta de una cama ni se encierra en un mueble.
 - Personajes: **Farolina** (rizos, capa naranja, botas verdes, farolillo), **Migas, el lobo** (azul, gorro lila, bufanda verde) y **la abuela** (moño blanco, gafas, vestido lila). Siempre iguales.
 - Voces de Gemini (reparto en `estudio/reparto.py`): narradora Kore (acento de España), Farolina Leda (+2,5 semitonos), lobo Algenib (-1).
 - Boca que sigue la voz, movimiento en todos los planos, subtítulos grandes y música propia suave.
@@ -116,7 +116,7 @@ Cinco agentes en `.claude/agents/`, solo para este canal. Revisan y dan APTO o C
 Si algo falla, se corrige y se repite la revisión de esa parte.
 
 ## Mapa técnico
-- **`estudio/`: biblioteca única** para todos los cuentos, en 1920×1080: `base.js` (Farolina, Migas, abuela, mamá, el caracol, decorados y cámara), `nico.js`, `cerditos.js` (los tres cerditos, sus casas, molinillos, viento y pajarito; se pide en `pagina.monta(..., ["cerditos.js"])`), `emociones.js` (`emo:'tristeza'` en cualquier personaje), `ritual.js` y `ritual.py` (imagen y sonido del farolillo, iguales en todos los cuentos), `reparto.py` (voces), `pagina.py` (monta la página) y `hoja.py` (fotogramas para revisar).
+- **`estudio/`: biblioteca única** para todos los cuentos, en 1920×1080: `base.js` (Farolina, Migas, abuela, mamá, el caracol, decorados y cámara), `nico.js`, `cerditos.js` (los tres cerditos, sus casas, molinillos, viento y pajarito; se pide en `pagina.monta(..., ["cerditos.js"])`), `osos.js` (la familia de osos, Ricitos, su casa por dentro y por fuera, tazones, sillas y camas), `emociones.js` (`emo:'tristeza'` en cualquier personaje), `ritual.js` y `ritual.py` (imagen y sonido del farolillo, iguales en todos los cuentos), `reparto.py` (voces), `pagina.py` (monta la página) y `hoja.py` (fotogramas para revisar).
 - **Modelo para todos los cuentos: `cuentos/05_farolina_lobo/`.** `guion.md`, `voces.json` (voces), `arma.py` (junta escenas, tiempos y subtítulos), `planos.js` (planos propios), `planos.py` y `suena.py` (música, efectos y mezcla) y `graba.sh` (vídeo final). Sus escenas salen de `dia/2027-01-01-cuento-infantil/largo/escenas.js` y su música de `dia/2027-01-01-cuento-infantil/sonido.py`: no se borran.
 - `tiempos.py` (en la carpeta del cuento) añade pausas o recorta silencios sobre la voz aprobada (`voz_base.wav`) sin volver a grabarla. `estudio/previa.py` saca las hojas para los revisores antes de grabar.
 - `montaje_hf/graba_lienzo.mjs` graba un lienzo animado (`window.dibuja(t)`).

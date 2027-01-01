@@ -1,0 +1,302 @@
+[
+ {
+  "quien": "NARRADORA",
+  "di": "¡Crac! ¡Se rompió la silla de un osito!",
+  "t0": 0,
+  "t1": 3.497
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¿Quién se habrá sentado?",
+  "t0": 3.847,
+  "t1": 5.688
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Farolina fue a conocer a sus nuevos vecinos.",
+  "t0": 11.438,
+  "t1": 15.161
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Hola! ¡Soy Farolina!",
+  "t0": 15.461,
+  "t1": 17.368
+ },
+ {
+  "quien": "PAPÁ OSO",
+  "di": "Yo soy papá oso, el grande.",
+  "t0": 17.668,
+  "t1": 21.295
+ },
+ {
+  "quien": "MAMÁ OSA",
+  "di": "Yo soy mamá osa, la mediana.",
+  "t0": 21.595,
+  "t1": 23.914
+ },
+ {
+  "quien": "BRUNO",
+  "di": "¡Y yo soy Bruno, el pequeño!",
+  "t0": 24.214,
+  "t1": 26.546
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Había tres tazones de sopa en la mesa.",
+  "t0": 27.046,
+  "t1": 30.202
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Uno grande, uno mediano y uno pequeño.",
+  "t0": 30.502,
+  "t1": 34.565
+ },
+ {
+  "quien": "BRUNO",
+  "di": "¡Anda! ¿Cuál es mi tazón?",
+  "t0": 34.965,
+  "t1": 36.922
+ },
+ {
+  "quien": "BRUNO",
+  "di": "¡Ese! ¡El pequeño!",
+  "t0": 38.922,
+  "t1": 40.462
+ },
+ {
+  "quien": "MAMÁ OSA",
+  "di": "La sopa quema. ¡Vamos de paseo!",
+  "t0": 40.862,
+  "t1": 43.261
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y Bruno se dejó la puerta abierta.",
+  "t0": 43.661,
+  "t1": 47.774
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Entonces llegó Ricitos, una ovejita muy pequeñita.",
+  "t0": 48.374,
+  "t1": 52.993
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Tenía hambre y sueño.",
+  "t0": 53.293,
+  "t1": 55.822
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Vio la puerta abierta... ¡y entró sin llamar!",
+  "t0": 56.222,
+  "t1": 59.39
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "La sopa ya no quemaba.",
+  "t0": 59.99,
+  "t1": 62.049
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "El tazón grande, no.",
+  "t0": 62.449,
+  "t1": 64.62
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "El mediano, no.",
+  "t0": 65.12,
+  "t1": 66.265
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¡El pequeño, sí!",
+  "t0": 66.765,
+  "t1": 68.888
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "La silla grande, no.",
+  "t0": 69.588,
+  "t1": 71.286
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "La mediana, no.",
+  "t0": 71.786,
+  "t1": 73.338
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¡La pequeña, sí!",
+  "t0": 73.838,
+  "t1": 75.251
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y la pequeña hizo... ¡crac!",
+  "t0": 75.651,
+  "t1": 77.756
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Quiso arreglarla... pero ¡qué sueño!",
+  "t0": 78.756,
+  "t1": 83.399
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "La cama grande, no.",
+  "t0": 83.999,
+  "t1": 85.947
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "La mediana, no.",
+  "t0": 86.447,
+  "t1": 87.867
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "La pequeña... ¡buenas noches!",
+  "t0": 88.367,
+  "t1": 90.628
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Los osos y Farolina volvieron.",
+  "t0": 91.628,
+  "t1": 93.658
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 94.058,
+  "t1": 97.058
+ },
+ {
+  "quien": "PAPÁ OSO",
+  "di": "¡Alguien ha tocado mi sopa!",
+  "t0": 98.558,
+  "t1": 100.764
+ },
+ {
+  "quien": "MAMÁ OSA",
+  "di": "¡Y la mía!",
+  "t0": 101.014,
+  "t1": 102.051
+ },
+ {
+  "quien": "BRUNO",
+  "di": "¡Anda! ¡Y la mía no está!",
+  "t0": 102.301,
+  "t1": 104.153
+ },
+ {
+  "quien": "BRUNO",
+  "di": "¡Anda! ¡Mi silla está rota!",
+  "t0": 104.553,
+  "t1": 106.51
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Bruno se puso muy triste.",
+  "t0": 106.91,
+  "t1": 110.012
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 111.612,
+  "t1": 114.344
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¡Alguien roncaba!",
+  "t0": 115.844,
+  "t1": 117.601
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¿En qué cama está?",
+  "t0": 119.601,
+  "t1": 120.848
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Ahí! ¡En la pequeña!",
+  "t0": 122.848,
+  "t1": 124.476
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Ricitos se despertó... y se asustó un poquito.",
+  "t0": 124.976,
+  "t1": 128.378
+ },
+ {
+  "quien": "BRUNO",
+  "di": "¡Hola! ¿Tú también eres pequeña?",
+  "t0": 129.878,
+  "t1": 131.88
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Quiere arreglar la silla!",
+  "t0": 134.88,
+  "t1": 136.463
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Papá y Ricitos arreglaron la silla.",
+  "t0": 136.863,
+  "t1": 139.329
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¡Y Ricitos hizo un cojín con sus rizos!",
+  "t0": 139.629,
+  "t1": 143.902
+ },
+ {
+  "quien": "MAMÁ OSA",
+  "di": "Y este tazón, para ti.",
+  "t0": 144.902,
+  "t1": 148.242
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Grande, mediano, pequeño... ¡y pequeñito!",
+  "t0": 148.542,
+  "t1": 153.231
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y esta vez, Bruno cerró la puerta.",
+  "t0": 153.831,
+  "t1": 157.962
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 158.962,
+  "t1": 161.847
+ },
+ {
+  "quien": "BRUNO",
+  "di": "¡Anda! ¡Me he quedado fuera!",
+  "t0": 164.147,
+  "t1": 165.778
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¡Y comieron todos con la puerta cerrada!",
+  "t0": 166.978,
+  "t1": 169.929
+ }
+]

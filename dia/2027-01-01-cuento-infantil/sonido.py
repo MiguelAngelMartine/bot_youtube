@@ -64,6 +64,16 @@ def efecto(n):
     if n.startswith("runrun"):   # molinillos girando: runrun_<segundos>
         d=float(n.split("_")[1]);x=t(d);v=np.minimum(1,x/2);r=sm._ruido(d,350,1500,lambda u:np.ones_like(u))[:len(x)];k=min(len(r),len(x));x,v=x[:k],v[:k];return r[:k]*(.45+.55*np.sin(np.pi*np.cumsum(5+8*v)/SR)**2)*np.minimum(1,x/1.2)*np.minimum(1,(d-x)/.8)
     if n=="roce":x=t(1.5);r=sm._ruido(1.5,250,2200,lambda u:np.sin(np.pi*u)**.5);return r[:len(x)]*(.5+.5*np.sin(2*np.pi*13*x))
+    if n=="crac":   # madera que cede, sin susto: un chasquido y dos crujiditos
+        o=np.zeros(int(.7*SR))
+        for a,f0,g in((.0,420,1),(.06,300,.7),(.2,250,.45),(.34,200,.35)):x=t(.16);z=(np.sin(2*np.pi*f0*x)+.5*np.sin(2*np.pi*f0*2.3*x))*np.exp(-x*34)*g;i=int(a*SR);o[i:i+len(z)]+=z;z=sm._ruido(.05,700,4200,lambda u:np.exp(-u*6))*g*.7;o[i:i+len(z)]+=z
+        return o
+    if n=="bee":   # balido suave de ovejita
+        x=t(.75);f0=520+30*np.sin(np.pi*x/.75);ph=2*np.pi*np.cumsum(f0*(1+.035*np.sin(2*np.pi*11*x)))/SR;y=sum(a*np.sin(k*ph) for k,a in((1,.5),(2,1),(3,.7),(4,.35),(5,.15)));return y*(.68+.32*np.sin(2*np.pi*11*x))*np.minimum(1,x/.05)*np.minimum(1,(.75-x)/.25)
+    if n=="ronca":   # ronquido pequeñito: aire que entra y silbidito al salir
+        o=np.zeros(int(1.0*SR));z=sm._ruido(.45,300,1300,lambda u:np.sin(np.pi*u)**.8);x=np.arange(len(z))/SR;o[:len(z)]+=z*(.5+.5*np.sin(2*np.pi*24*x));x=t(.38);z=np.sin(2*np.pi*np.cumsum(900-260*x/.38)/SR)*np.sin(np.pi*x/.38)**1.5*.32;i=int(.52*SR);o[i:i+len(z)]+=z;return o
+    if n=="sorbo":x=t(.5);r=sm._ruido(.5,700,3400,lambda u:np.sin(np.pi*u)**.6);return r[:len(x)]*(.55+.45*np.sin(2*np.pi*(18+20*x[:len(r)])*x[:len(r)]))
+    if n=="cortina":x=t(.8);r=sm._ruido(.8,900,5000,lambda u:np.sin(np.pi*u)**.7);return r[:len(x)]*(.7+.3*np.sin(2*np.pi*16*x[:len(r)]))
     if n=="clinc":return sm._gm([(0,9,91,70,.4),(.03,9,98,45,.5)],.9)
     if n=="uy":return sm._gm([(0,12,76,90,.25),(0,9,88,60,.25)],.5)
     if n=="brillo":return sm._gm([(k*.06,9,x,70,.9) for k,x in enumerate((84,88,91,96,100))],1.6)

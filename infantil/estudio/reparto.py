@@ -11,7 +11,10 @@ VOCES={"NARRADORA":{"voz":"Kore","dir":"una cuentacuentos española de 40 años 
 "MIGAS":{"voz":"Algenib","dir":"un lobo de cuento infantil, español de España, grandote, gracioso y mal mentiroso, voz grave y blandita, cómico, nada terrorífico","semilla":31,"semitonos":-1,"vel":1.05},
 "NICO":{"voz":"Laomedeia","dir":f"un niño español de 5 años, {ES}, voz infantil aguda, curiosa, entusiasta y con chispa, en un cuento infantil","semilla":61,"semitonos":1,"limpio":1},
 "MAMÁ":{"voz":"Aoede","dir":f"una madre española de 35 años, {ES}, voz joven, clara y cariñosa, en un cuento infantil","semilla":41,"vel":1.05},
-"ABUELA":{"voz":"Gacrux","dir":f"una abuela española de 75 años, {ES}, voz mayor, un poco ronca, pausada, sabia y muy cariñosa, en un cuento infantil","semilla":51,"semitonos":-1,"vel":1.05}}
+"ABUELA":{"voz":"Gacrux","dir":f"una abuela española de 75 años, {ES}, voz mayor, un poco ronca, pausada, sabia y muy cariñosa, en un cuento infantil","semilla":51,"semitonos":-1,"vel":1.05},
+"PAPÁ OSO":{"voz":"Charon","dir":f"un papá oso de cuento infantil, español de España, {ES}, enorme, tímido y muy tierno; voz muy grave, redonda y suave, habla despacio, nada terrorífico","semilla":81,"semitonos":-2,"vel":1},
+"MAMÁ OSA":{"voz":"Sulafat","dir":f"una mamá osa de cuento infantil, {ES}, tranquila, práctica y cariñosa, voz media, cálida y redonda","semilla":82,"semitonos":-2.5,"vel":1.03},
+"BRUNO":{"voz":"Puck","dir":f"un osito, niño español de 5 años, {ES}, voz infantil blandita, cariñosa y despistada, habla con calma y mucha ternura, en un cuento infantil","semilla":83,"semitonos":4,"limpio":1,"vel":.93}}
 CORO=[{"voz":v,"dir":f"un cerdito de cuento, niño español de 4 años, {ES}, voz infantil aguda y muy alegre","semilla":71+k,"semitonos":s,"limpio":1} for k,(v,s) in enumerate((("Zephyr",2),("Leda",3.5),("Puck",5)))]
 def una(l,p):
     x=C.V._nivel(C.V.linea(dict(l,quien="X"),{"X":p},"normal"));st,ve=p.get("semitonos",0),p.get("vel",1)

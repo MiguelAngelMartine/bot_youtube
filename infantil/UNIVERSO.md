@@ -40,8 +40,16 @@ Siempre en este orden, de izquierda a derecha: Pepo, Lalo, Rita. Hablan a coro, 
 - **Rita:** gafas redondas azules, lazo rojo y vestido rojo con botones. Puerta roja. Lo comprueba todo.
 - **El pajarito azul:** solo para desmentir con la cabeza una excusa de Migas.
 
+## La familia de osos y Ricitos (episodio 3, dibujados en `estudio/osos.js`)
+Siempre en este orden: grande, mediano, pequeño. Cada uno tiene su color en el tazón, la silla y la cama.
+- **Papá oso (azul):** enorme, marrón oscuro, chaleco vaquero con dos botones amarillos. Tímido y tierno. Voz: Charon, -2.
+- **Mamá osa (mostaza):** marrón claro, chaqueta mostaza, falda morada y margarita junto a la oreja. Acogedora. Voz: Sulafat, -2,5.
+- **Bruno, el osito (rojo):** jersey rojo, un calcetín amarillo y otro azul, tres pelos de punta. Cariñoso y despistado: se deja la puerta abierta. Dice «¡Anda!». Voz: Puck, +4, con `limpio`. Se queda como amigo de Farolina.
+- **Ricitos (dorado):** ovejita muy pequeñita, sin voz (solo «bee»), con rizos dorados en espiral que se le van cayendo. Su mamá es la oveja grande del prado.
+- **La casa de los osos:** tejado verde azulado, puerta de arco, farolillo y ventana redonda con flores. Dentro, de izquierda a derecha: puerta, mesa de cuadros rojos, ventana redonda, tres sillas, cortina verde y tres camas.
+
 ## Amigos que entrarán después (sin dibujar)
-| | Luna, conejita | Bruno, osito | Mila, ardillita |
-|---|---|---|---|
-| Carácter | Inteligente, creativa, observadora | Cariñoso, divertido, despistado | Valiente, activa, divertida |
-| Ropa (propuesta) | Peto azul y lápiz en la oreja | Jersey rojo y calcetines distintos | Pañuelo amarillo y cinturón con bolsitas |
+| | Luna, conejita | Mila, ardillita |
+|---|---|---|
+| Carácter | Inteligente, creativa, observadora | Valiente, activa, divertida |
+| Ropa (propuesta) | Peto azul y lápiz en la oreja | Pañuelo amarillo y cinturón con bolsitas |
