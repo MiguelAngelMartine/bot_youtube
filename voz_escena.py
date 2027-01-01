@@ -25,21 +25,21 @@ def linea(l,P,var):
         if not k.exists():voz.locuta([{"di":l["di"]}],"normal",k,cola=0.0)
         return k
     d=p["dir"];t=(l.get("suena") or {}).get(var,l["di"]);s=l.get("semilla",p.get("semilla",47))
-    q=f"Lee como {d}, en tono {l.get('tono','natural')}. Texto:\n\n";k=CA/(hashlib.md5(f"{p['voz']}|{q}|{t}|{s}|{p.get('temp',.6)}".encode()).hexdigest()+".wav")
+    q=f"Lee como {d}, en tono {l.get('tono','natural')}. Texto:\n\n";k=CA/(hashlib.md5(f"{p['voz']}|{q}|{t}|{s}|{p.get('temp',.6)}{'|'+p['idioma'] if p.get('idioma') else ''}".encode()).hexdigest()+".wav")
     for v in range(4):   # a veces lee en alto las instrucciones: una toma demasiado larga o vacía no vale
-        if not k.exists():_gem(q+t,p["voz"],s+v,p.get("temp",.6),k)
+        if not k.exists():_gem(q+t,p["voz"],s+v,p.get("temp",.6),k,p.get("idioma"))
         d=sf.info(k).duration
         if .3<d<len(t.split())*.62+2.2:break
         print("  toma descartada",round(d,1),"s:",l["di"][:30],flush=True);k.unlink()
     else:raise RuntimeError("ninguna toma vale: "+l["di"])
     return k
-def _gem(texto,nombre,semilla,temp,wav):
+def _gem(texto,nombre,semilla,temp,wav,idioma=None):
     """Gemini TTS en Vertex, con el crédito gratuito de Google (la API gratis solo da 10 tomas al día)."""
     import base64,time,requests
     kv=dict(q.split("=",1) for q in (R/".env").read_text(encoding="utf-8").splitlines() if "=" in q and not q.startswith("#"));e=""
     for i in range(6):
         for m in MODELOS:
-            r=requests.post(f"https://aiplatform.googleapis.com/v1/projects/{kv['VERTEX_PROYECTO'].strip()}/locations/global/publishers/google/models/{m}:generateContent",params={"key":kv["VERTEX_API_KEY"].strip()},timeout=90,json={"contents":[{"role":"user","parts":[{"text":texto}]}],"generationConfig":{"responseModalities":["AUDIO"],"temperature":temp,"seed":semilla,"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":nombre}}}}})
+            r=requests.post(f"https://aiplatform.googleapis.com/v1/projects/{kv['VERTEX_PROYECTO'].strip()}/locations/global/publishers/google/models/{m}:generateContent",params={"key":kv["VERTEX_API_KEY"].strip()},timeout=90,json={"contents":[{"role":"user","parts":[{"text":texto}]}],"generationConfig":{"responseModalities":["AUDIO"],"temperature":temp,"seed":semilla,"speechConfig":{**({"languageCode":idioma} if idioma else {}),"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":nombre}}}}})
             try:b=base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
             except (KeyError,IndexError,ValueError,TypeError):e=f"{m} {r.status_code}";continue
             if b[:4]==b"RIFF":Path(wav).write_bytes(b)
