@@ -4,12 +4,13 @@
   "voz": "Leda",
   "dir": "una niña española de 6 años, acento castellano de España, voz infantil aguda, curiosa, viva y muy expresiva, en un cuento infantil",
   "semilla": 21,
-  "semitonos": 2.5
+  "semitonos": 2.5,
+  "vel": 1.05
  },
  "versos": [
   {
    "di": "¡Uy, uy, uy, aquí pasa algo!",
-   "tono": "cantando una canción infantil alegre, con ritmo de palmas, sílabas muy claras",
+   "tono": "más extrañada, y el uy uy uy cantarín y juguetón",
    "silabas": [
     [
      "uy",
@@ -65,11 +66,34 @@
     "C",
     "F",
     "C"
+   ],
+   "de": "¡Qué nariz tan negra! ¡Uy, uy, uy, aquí pasa algo!",
+   "trozos": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     1.3
+    ],
+    [
+     3,
+     4,
+     3
+    ]
    ]
   },
   {
    "di": "Yo no me quedo, no, no.",
-   "tono": "cantando una canción infantil alegre, con ritmo de palmas, sílabas muy claras",
+   "tono": "sorprendidísima, cantarina y juguetona",
    "silabas": [
     [
      "yo",
@@ -119,11 +143,29 @@
     "F",
     "C",
     "C"
+   ],
+   "de": "Yo no me quedo, no, no.",
+   "trozos": [
+    [
+     0,
+     0,
+     3.2
+    ],
+    [
+     5,
+     4,
+     1
+    ],
+    [
+     6,
+     5.5,
+     1.2
+    ]
    ]
   },
   {
    "di": "¡Uy, uy, uy, aquí pasa algo!",
-   "tono": "cantando una canción infantil alegre, con ritmo de palmas, sílabas muy claras y más fuerte",
+   "tono": "sorprendidísima, y el uy uy uy cantarín y juguetón",
    "silabas": [
     [
      "uy",
@@ -179,11 +221,34 @@
     "C",
     "F",
     "C"
+   ],
+   "de": "¡Qué cola tan peluda! ¡Uy, uy, uy, aquí pasa algo!",
+   "trozos": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     1.3
+    ],
+    [
+     3,
+     4,
+     3
+    ]
    ]
   },
   {
    "di": "¡Hay que contarlo a un mayor!",
-   "tono": "cantando una canción infantil alegre, con ritmo de palmas, sílabas muy claras, final triunfal",
+   "tono": "contenta y cantarina, vocalizando muy claro cada palabra",
    "silabas": [
     [
      "hay",
@@ -233,8 +298,17 @@
     "G",
     "C",
     "C"
-   ]
+   ],
+   "de": "¡Hay que contarlo a un mayor!",
+   "trozos": [
+    [
+     0,
+     0,
+     5.6
+    ]
+   ],
+   "semilla": 80
   }
  ],
- "transpone": -4
+ "transpone": -5
 }
