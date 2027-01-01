@@ -80,6 +80,22 @@ Valen para todos los cuentos, también el episodio 1.
 - **Rótulos grandes** («¡UY!», «TOC»): en una zona vacía, nunca sobre una cara ni cortados por el borde.
 - **Árbol de los Cuentos:** título y «¡FIN!» a la izquierda; los amigos y el farolillo, a la derecha.
 
+## Equipo de revisión (1-ene-2027, el usuario: «podemos poner agentes que comprueben la calidad… para tener un resultado final de mucha más calidad desde el principio»)
+Cinco agentes en `.claude/agents/`, solo para este canal. Revisan; no cambian nada ni aprueban en lugar del usuario.
+
+| Agente | Guion, antes de enseñarlo | Hojas de fotogramas, antes de grabar | Vídeo grabado, antes de mandarlo |
+|---|---|---|---|
+| `infantil-guion` | Sí | | |
+| `infantil-psicologia` | Sí | Sí | |
+| `infantil-composicion` | | Sí | |
+| `infantil-fotogramas` | | Sí | Sí |
+| `infantil-sonido` | | Sí (la mezcla) | |
+
+- Trabajan a la vez y por separado. **Nada se graba ni se manda con un defecto GRAVE abierto**; los MEDIOS se corrigen o se le explican.
+- Si dos no están de acuerdo, mandan estas normas; si no lo resuelven, decide el usuario.
+- Lo que se repita en más de un cuento se convierte en norma aquí, para que no vuelva a pasar.
+- Las voces y el texto aprobados no se cambian por una revisión sin su OK.
+
 ## Estándar de calidad (nada se le manda sin cumplirlo todo)
 1. **Guion:** se entiende sin saber nada antes, frases de 10 palabras o menos siempre que se pueda, un problema y una solución, tres repeticiones, al menos una broma que se vea sin sonido y nada peligroso que imitar.
 2. **Voz:** cada personaje con su voz fija. Un programa la transcribe y no puede fallar ninguna palabra importante. Sin sonido metálico: las voces se graban solo con `estudio/reparto.py` (reparto fijo), que cambia el tono y el ritmo sin rubberband. Acento de España en todas (z y c bien pronunciadas): las voces llevan `"idioma": "es-ES"`. El usuario la oye antes de animar.

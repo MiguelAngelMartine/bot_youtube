@@ -93,180 +93,180 @@
   "quien": "MIGAS",
   "di": "¡Soplo, soplo y soplo!",
   "t0": 54.275,
-  "t1": 58.125
+  "t1": 57.645
  },
  {
   "quien": "SOPLIDO",
   "di": "1.6",
-  "t0": 58.225,
-  "t1": 59.825
+  "t0": 57.745,
+  "t1": 59.345
  },
  {
   "quien": "FAROLINA",
   "di": "¡Uy, uy, uy, aquí pasa algo!",
-  "t0": 60.725,
-  "t1": 63.64
+  "t0": 60.245,
+  "t1": 63.16
  },
  {
   "quien": "NARRADORA",
   "di": "La paja voló. ¡La puerta, no!",
-  "t0": 64.14,
-  "t1": 67.277
+  "t0": 63.66,
+  "t1": 66.797
  },
  {
   "quien": "FAROLINA",
   "di": "¿Quién ha soplado?",
-  "t0": 67.777,
-  "t1": 68.849
+  "t0": 67.297,
+  "t1": 68.369
  },
  {
   "quien": "MIGAS",
   "di": "Es que... ha sido un pajarito.",
-  "t0": 70.849,
-  "t1": 73.274
+  "t0": 70.369,
+  "t1": 72.793
  },
  {
   "quien": "FAROLINA",
   "di": "Pepo, ¡ven a casa de Lalo!",
-  "t0": 74.474,
-  "t1": 76.454
+  "t0": 73.993,
+  "t1": 75.974
  },
  {
   "quien": "NARRADORA",
   "di": "Pero el molinillo de Lalo tampoco giraba.",
-  "t0": 77.154,
-  "t1": 80.098
+  "t0": 76.674,
+  "t1": 79.618
  },
  {
   "quien": "MIGAS",
   "di": "¡Soplo, soplo y soplo!",
-  "t0": 80.448,
-  "t1": 83.402
+  "t0": 79.968,
+  "t1": 82.922
  },
  {
   "quien": "SOPLIDO",
   "di": "1.8",
-  "t0": 83.502,
-  "t1": 85.302
+  "t0": 83.022,
+  "t1": 84.822
  },
  {
   "quien": "FAROLINA",
   "di": "¡Uy, uy, uy, aquí pasa algo!",
-  "t0": 86.302,
-  "t1": 88.697
+  "t0": 85.822,
+  "t1": 88.217
  },
  {
   "quien": "NARRADORA",
   "di": "Farolina miró la paja. Miró la madera. Miró a Migas.",
-  "t0": 89.297,
-  "t1": 93.776
+  "t0": 88.817,
+  "t1": 93.295
  },
  {
   "quien": "FAROLINA",
   "di": "Migas, ¿has sido tú?",
-  "t0": 94.226,
-  "t1": 95.99
+  "t0": 93.745,
+  "t1": 95.449
  },
  {
   "quien": "MIGAS",
   "di": "Es que... Nico estaba triste. Quería que giraran.",
-  "t0": 96.49,
-  "t1": 100.653
+  "t0": 95.949,
+  "t1": 100.112
  },
  {
   "quien": "MIGAS",
   "di": "Perdón. Yo lo arreglo.",
-  "t0": 101.553,
-  "t1": 103.809
+  "t0": 101.012,
+  "t1": 103.268
  },
  {
   "quien": "FAROLINA",
   "di": "¡Vamos todos a casa de Rita! ¡Con ladrillos!",
-  "t0": 104.409,
-  "t1": 107.308
+  "t0": 103.868,
+  "t1": 106.767
  },
  {
   "quien": "NARRADORA",
   "di": "Migas los llevó. Farolina los puso en fila.",
-  "t0": 107.908,
-  "t1": 111.922
+  "t0": 107.367,
+  "t1": 111.381
  },
  {
   "quien": "NARRADORA",
   "di": "Uno, y otro, y otro más.",
-  "t0": 112.322,
-  "t1": 115.809
+  "t0": 111.781,
+  "t1": 115.268
  },
  {
   "quien": "NARRADORA",
   "di": "¡Y salió una casa con tres puertas!",
-  "t0": 119.809,
-  "t1": 123.369
+  "t0": 119.268,
+  "t1": 122.827
  },
  {
   "quien": "CERDITOS",
   "di": "¡Una para cada uno!",
-  "t0": 123.719,
-  "t1": 125.41
+  "t0": 123.177,
+  "t1": 124.869
  },
  {
   "quien": "FAROLINA",
   "di": "Ahora sí, Migas. ¡Sopla!",
-  "t0": 126.21,
-  "t1": 128.415
+  "t0": 125.669,
+  "t1": 127.874
  },
  {
   "quien": "MIGAS",
   "di": "¿Y si se cae?",
-  "t0": 128.815,
-  "t1": 130.645
+  "t0": 128.274,
+  "t1": 130.104
  },
  {
   "quien": "MIGAS",
   "di": "¿Me ayudas? Coge mucho aire...",
-  "t0": 131.145,
-  "t1": 134.426
+  "t0": 130.604,
+  "t1": 133.885
  },
  {
   "quien": "MIGAS",
   "di": "¡Soplo, soplo y soplo!",
-  "t0": 136.426,
-  "t1": 140.482
+  "t0": 135.885,
+  "t1": 139.941
  },
  {
   "quien": "SOPLIDO",
   "di": "2.4",
-  "t0": 140.582,
-  "t1": 142.982
+  "t0": 140.041,
+  "t1": 142.441
  },
  {
   "quien": "FAROLINA",
   "di": "¡Uy, uy, uy, aquí pasa algo!",
-  "t0": 144.382,
-  "t1": 146.991
+  "t0": 143.841,
+  "t1": 146.45
  },
  {
   "quien": "NARRADORA",
   "di": "La casa... ¡no se cayó!",
-  "t0": 147.491,
-  "t1": 149.864
+  "t0": 146.95,
+  "t1": 149.323
  },
  {
   "quien": "NICO",
   "di": "¡Giran! ¡Giran los molinillos!",
-  "t0": 150.364,
-  "t1": 152.91
+  "t0": 149.823,
+  "t1": 152.369
  },
  {
   "quien": "NARRADORA",
   "di": "¡Y Nico se puso muy contento!",
-  "t0": 153.41,
-  "t1": 155.472
+  "t0": 152.869,
+  "t1": 154.931
  },
  {
   "quien": "NARRADORA",
   "di": "Esta vez, el único que se cayó... ¡fue Migas!",
-  "t0": 156.472,
-  "t1": 159.7
+  "t0": 155.931,
+  "t1": 159.159
  }
 ]
