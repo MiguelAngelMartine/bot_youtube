@@ -19,7 +19,7 @@
  "categoria": "OPINIÓN",
  "sintetico": true,
  "contexto": "Marroquíes con visado se quejan de que en la frontera de Ceuta les piden unos 1.000 euros, seguro médico y reserva de hotel o invitación, según El Faro de Ceuta y El Español. El control se ha endurecido tras la entrada de decenas de miles de personas a finales de julio, según vecinos de la zona; el Gobierno no lo ha confirmado.",
- "nota": "Ironía y opinión: «te invaden» es la opinión del canal sobre la entrada masiva en Ceuta de finales de julio. Quienes se quejan son viajeros marroquíes con visado en vigor; no consta que sean los mismos que entraron en Ceuta en julio. El afectado que escribió a la Policía contó que solo quería entrar una o dos horas para tomar un café y visitar a su familia, y que los agentes le trataron con educación y respeto. España exige con carácter general a los extranjeros de fuera de la Unión Europea acreditar medios económicos: en 2026, un mínimo de 1.098,90 euros.",
+ "nota": "Escena interpretada: los diálogos entre el viajero y el guardia civil son inventados a partir de lo publicado. Ironía y opinión: «te invaden» es la opinión del canal sobre la entrada masiva en Ceuta de finales de julio. Quienes se quejan son viajeros marroquíes con visado en vigor; no consta que sean los mismos que entraron en Ceuta en julio. El afectado que escribió a la Policía contó que solo quería entrar una o dos horas para tomar un café y visitar a su familia, y que los agentes le trataron con educación y respeto. España exige con carácter general a los extranjeros de fuera de la Unión Europea acreditar medios económicos: en 2026, un mínimo de 1.098,90 euros.",
  "pregunta": "¿Pedimos garantías o abrimos la frontera?",
  "fuente": "El Faro de Ceuta, El Español y Ministerio de Asuntos Exteriores.",
  "creditos": [],
@@ -46,13 +46,29 @@
  "dictado_por_el_usuario": true,
  "semilla": "2026-12-30-ceuta-cafe",
  "miniatura": {
-  "fondo": "k_perdon_l",
+  "fondo": "f_puerta",
   "encuadre": [
-   1.12,
-   60,
-   0
+   1.15,
+   80,
+   60
   ],
-  "brillo": 1.0,
+  "brillo": 0.95,
+  "objetos": [
+   [
+    "Imagenes/Personajes/g_serio_c.png",
+    860,
+    360,
+    760,
+    0
+   ],
+   [
+    "Imagenes/Personajes/w_ofendido_c.png",
+    860,
+    -130,
+    850,
+    0
+   ]
+  ],
   "lineas": [
    [
     "TE INVADEN",
@@ -72,5 +88,6 @@
  "fuente_visible": {
   "texto": "El Faro de Ceuta",
   "cuando": "Enséñame unos 1.000"
- }
+ },
+ "voz_unida": "voz_escena_datos.js"
 }

@@ -1,19 +1,6 @@
-{
- "decorados": {
-  "patada": "k_patada2",
-  "puerta": "k_puerta",
-  "ofendido": "k_ofendido_l",
-  "papeles": "k_papeles_l",
-  "frontera": "k_frontera",
-  "cadena": "k_cadena",
-  "humillado": "k_humillado_l",
-  "cafe": "k_cafe_l",
-  "timbre": "k_timbre_l",
-  "cerrojos": "k_cerrojos",
-  "cerrojos_2": "k_cerrojos_2_l",
-  "perdon": "k_perdon_l",
-  "ensucasa": "k_ensucasa_l",
-  "final": "k_final_l"
- },
- "figuras": {}
-}
+{"decorados":{"puerta":"f_puerta","rota":"f_rota"},
+"figuras":{
+"p_brazos":"presentador:brazos_cruzados|entero","p_manos":"presentador:manos_abiertas|entero","p_senala":"presentador:señala|entero",
+"v":"personaje:w_a|entero","v_pas":"personaje:w_pasaporte|entero","v_aso":"personaje:w_asombro|entero","v_cru":"personaje:w_cruzado|entero",
+"v_aso_c":"personaje:w_asombro_c|entero","v_ofe_c":"personaje:w_ofendido_c|entero","v_cru_c":"personaje:w_cruzado_c|entero",
+"g":"personaje:g_a|entero","g_exp":"personaje:g_explica|entero","g_vue":"personaje:g_vuelta|entero","g_ser_c":"personaje:g_serio_c|entero"}}

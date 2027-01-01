@@ -66,6 +66,8 @@ class Short:
             if nom.startswith("presentador:"):
                 pose=nom.split(":",1)[1].strip().lower();pose="manos_abiertas" if pose=="encoge_hombros" else pose;c=[q for b in (os.environ["EH_IMAGENES"],"Imagenes") for q in sorted((RAIZ/b/"Presentador").glob("Presentador*.png")) if re.sub(r"^Presentador\d+_?","",q.stem).lower()==pose]
                 src,per=(c[0] if c else None),"presentador"
+            elif nom.startswith("personaje:"):   # personaje inventado recortado (personaje.py), de Imagenes/Personajes
+                q=RAIZ/"Imagenes/Personajes"/f"{nom.split(':',1)[1]}.png";src,per=(q if q.exists() else None),nom
             elif foto:
                 src,per=RAIZ/"Imagenes/Libres"/f"{foto}.png",nom
                 if not src.exists() or nom not in json.loads((src.parent/"creditos.json").read_text(encoding="utf-8")).get(foto,{}).get("persona",""):fallos.append(f"la foto «{foto}» no es de {nom} o no existe");continue
