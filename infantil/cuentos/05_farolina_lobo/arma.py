@@ -50,9 +50,27 @@ r(14,"flores(t,80)})","{const c=en(t,54.35,54.85),s=en(t,55.15,55.5);caracol(mix
 r(25,"b:[.5,t<95.2?.25:.45],","")
 r(29,"b:t>106?[.55,.6]:[1,0],","")
 r(27,"FX(t,px,","caracol(1180-(t-99.9)*640,1688,1.3,t,{lleva:()=>estrellita()});FX(t,px,")
-r(41,"T.forEach((a,i)=>{if","caracol(mix(640,760,en(t,135,139.7)),1728,1.15,t,{lleva:()=>estrellita()});T.forEach((a,i)=>{if")
+r(41,"T.forEach((a,i)=>{if","caracol(mix(640,760,en(t,135,139.7)),1652,1.15,t,{lleva:()=>estrellita()});T.forEach((a,i)=>{if")
 r(2,"if(t<T0+.35){","if(0){")
-js="const AN="+json.dumps([[round(a,3),round(b,3)] for a,b in AN])+f",RI={RI},RF={RF},FINC={FINC},CARA={CARA};\n"+"""
+# --- horizontal (1-ene-2027): encuadre de cada plano [zoom, dx, dy, personajes de la derecha] y retoques de sitio
+KO={0:[.74,230,60,0],1:[.74,190,60,0],2:[.76,60,60,0],3:[.72,40,-10,0],4:[.76,0,110,0],5:[.76,90,10,0],6:[.74,0,0,0],7:[.7,0,30,0],8:[.74,20,20,0],9:[.78,60,-60,0],10:[.76,60,30,0],11:[.76,120,-30,0],12:[.76,150,110,0],13:[.68,0,40,0],14:[.68,60,30,0],
+15:[.77,220,130,330],16:[.74,200,80,0],17:[.77,210,120,330],18:[.74,150,60,0],19:[.77,220,100,330],20:[.74,160,50,0],21:[.77,210,120,330],22:[.74,170,50,0],23:[.79,210,120,330],24:[.76,160,100,0],25:[.74,360,-20,420],26:[.77,210,130,330],27:[.7,0,30,0],28:[.78,60,150,0],29:[.71,20,-75,0],30:[.72,20,-10,0],
+31:[.8,230,110,300],32:[.69,200,0,250],33:[.74,170,50,0],34:[.67,190,20,250],35:[.8,190,40,0],36:[.74,180,50,0],37:[.77,230,110,280],38:[.76,210,70,0],39:[.74,160,90,0],40:[.77,230,110,0],41:[.76,130,20,0],42:[.72,90,10,0],43:[.72,90,10,0],44:[.88,0,20,0]}
+r(1,"mix(1500,560,en(t,5.35,6.1))","mix(2100,1180,en(t,5.35,6.1))");r(1,"mix(gx+190,540,gr),mix(820+sin(t*4)*14,960,gr)","mix(gx+190,960,gr),mix(470+sin(t*4)*14,540,gr)")
+for n,x in((4,"tierra(t,x);casa"),(28,"huerto(t,260+u*60)")):
+    assert ca[n].count(x)==1;ca[n]=ca[n].replace(x,"cam(540,960,1,()=>{"+x);z=ca[n];j=z.rindex("}},");ca[n]=z[:j]+"})"+z[j:]
+r(4,"casa(300-x,1420,'#fff0d2','#ef7a5a',0);","casa(300-x,1420,'#fff0d2','#ef7a5a',0);")
+r(10,"if(t>38.9){const x=mix(1230,120,(t-38.9)/3.3)","{const x=mix(1950,300,(t-37.85)/4.3)")
+r(23,"con(655,1640","con(915,1590")
+r(25,"con(-330,0,0,1","con(0,0,0,1");r(26,"mix(790,1500,an*an)","mix(790,1900,an*an)");r(28,"mix(40,410,u)","mix(-450,410,u)")
+r(32,"con(-90,0,0,1","con(0,0,0,1")
+r(34,"cuarto(t);FX","cuarto(t);cama(t);con(215,1160,0,1,()=>lobo({t,emo:'miedo',quieto:1,or:[1,1],mir:[.9,-.2],sudor:1}));colcha(t,165);zarpas(t,155);pies();FX")
+r(40,"mix(640,1420,u)","mix(700,2150,u)");r(40,"(t-132.8)*1.15","(t-132.8)*1.7")
+r(41,"[420,340,420][i]","[660,625,660][i]");r(41,"[300,545,790][i]","[1000,1290,1580][i]")
+assert ve.count("f(RR(-300,-300,1700,2400,0)")==1 and ve.count("for(let k=0;k<22;k++)f(RR((k*263)%1200-60")==1 and ve.count("f(RR(-300,1640,1700,500,0)")==1
+# la pared de fuera de la cocina, a lo ancho, con arbustos a los lados
+ve=ve.replace("f(RR(-300,-300,1700,2400,0)","f(RR(-1400,-300,4600,2400,0)").replace("for(let k=0;k<22;k++)f(RR((k*263)%1200-60","for(let k=0;k<56;k++)f(RR((k*263)%3300-1100").replace("f(RR(-300,1640,1700,500,0),'#79c561');","f(RR(-1400,1640,4600,700,0),'#79c561');arbusto(-420,1690,1.5,t);arbusto(1640,1700,1.4,t);for(const x of[-640,-180,1330,1840])fl(x,1700,1.8,['#ff7a9c','#fff'][abs(x)%3?1:0],t,x);")
+js="const KO="+json.dumps([KO[i] for i in range(45)])+",AN="+json.dumps([[round(a,3),round(b,3)] for a,b in AN])+f",RI={RI},RF={RF},FINC={FINC},CARA={CARA};\n"+"""
 // reloj del cuento: del segundo nuevo al de la escena original
 const TT=t=>{for(let i=1;i<AN.length;i++)if(t<AN[i][0]){const[a,x]=AN[i-1],[b,y]=AN[i];return x+(t-a)*(y-x)/(b-a)}return 250};
 let TN=0;const MI=i=>i<24?i:i<32?i+3:i+4,wo=(i,k)=>TT(PW[MI(i)][k][0]),ho=(t,i)=>h(TN,MI(i));
@@ -69,7 +87,7 @@ for i,m in enumerate(V):
         if k==len(W)-1 or (fin and (n>12 or resto>30)) or (p[0].endswith(",") and n>20 and resto>14) or (n>34 and resto>12 and W[k+1][0] in("y","por","en","con","desde")):tr.append(a);a=[]
     for k,a in enumerate(tr):
         x=" ".join(q[0] for q in a)
-        if len(x)>24:
+        if len(x)>48:
             c=min((j for j,ch in enumerate(x) if ch==" "),key=lambda j:abs(j-len(x)/2)+(0 if x[j-1] in ",.!?" else 2)+(6 if re.search(r" (la|el|una|un|de|su|a|se|y|mi|tan|los)$"," "+x[:j]) else 0));x=x[:c]+"|"+x[c+1:]
         SUB.append([round(a[0][1]-.06,2),round(tr[k+1][0][1]-.08 if k+1<len(tr) else min(m["t1"]+.25,V[i+1]["t0"]-.02 if i+1<len(V) else 999),2),x])
 pagina.monta(A,{"PAL":P,"LN":LN,"PW":PW,"SUB":SUB})
