@@ -50,7 +50,7 @@ Estados: Pendiente · Guion en preparación · Guion pendiente de aprobación ·
 | 28 | Las hadas | Pendiente | Pendiente |  |
 | 29 | Riquete el del copete | Pendiente | Pendiente |  |
 | 30 | El pescador y su mujer | Pendiente | Pendiente |  |
-| 31 | Los tres cerditos | Guion pendiente de aprobación | Pendiente |  |
+| 31 | Los tres cerditos | Voz en preparación | Pendiente |  |
 | 32 | Ricitos de Oro y los tres osos | Pendiente | Pendiente |  |
 | 33 | Juan y las habichuelas mágicas | Pendiente | Pendiente |  |
 | 34 | El flautista de Hamelín | Pendiente | Pendiente |  |

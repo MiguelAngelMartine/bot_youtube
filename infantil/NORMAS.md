@@ -58,7 +58,7 @@
 
 ## Estándar de calidad (nada se le manda sin cumplirlo todo)
 1. **Guion:** se entiende sin saber nada antes, frases de 10 palabras o menos siempre que se pueda, un problema y una solución, tres repeticiones, al menos una broma que se vea sin sonido y nada peligroso que imitar.
-2. **Voz:** cada personaje con su voz fija. Un programa la transcribe y no puede fallar ninguna palabra importante. Sin sonido metálico: en las voces nuevas el tono se sube con la opción `limpio` de `voz_escena.py`. El usuario la oye antes de animar.
+2. **Voz:** cada personaje con su voz fija. Un programa la transcribe y no puede fallar ninguna palabra importante. Sin sonido metálico: las voces se graban solo con `estudio/reparto.py` (reparto fijo), que cambia el tono y el ritmo sin rubberband. El usuario la oye antes de animar.
 3. **Personajes:** solo desde `estudio/`. Mismos colores, ropa y tamaño; dos brazos y dos piernas; nadie aparece ni desaparece sin entrar o salir.
 4. **Imagen:** se mira el cuento entero, un fotograma por segundo como mínimo, y además cada cambio de plano. Nada cortado, flotando, tapando caras ni debajo de los subtítulos.
 5. **Sin sonido** se sigue la historia; **sin imagen**, también.
