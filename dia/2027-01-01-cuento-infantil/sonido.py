@@ -1,0 +1,55 @@
+"""Sonido del cuento: música de caja propia (tres partes: misterio divertido, huerto alegre y cierre tierno), efectos suaves y la voz delante. -14 LUFS."""
+import json,re,subprocess,sys
+from pathlib import Path
+import numpy as np,soundfile as sf
+A=Path(__file__).resolve().parent;R=A.parents[1];sys.path[:0]=[str(R),str(R/"montaje_hf"),str(A)]
+import recita,tinysoundfont as tsf,importlib.util,librosa
+q=importlib.util.spec_from_file_location("sm",R/"montaje_hf/sonido.py");sm=importlib.util.module_from_spec(q);q.loader.exec_module(sm)
+SR=44100;FF="/home/miguel/animacion/bin/ffmpeg"
+def musica(D,cortes):
+    s=tsf.Synth(samplerate=SR);i=s.sfload(str(R/"cache/sf2/GeneralUser-GS.sf2"))
+    for c,p in enumerate((45,8,70,48,10,73)):s.program_select(c,i,0,p)   # pizzicato, celesta, fagot, cuerdas, caja de música, flauta
+    a,b=cortes;ev=[];t=0;n=0;r=np.random.default_rng(4)
+    ALE=[(48,(64,67,72)),(53,(65,69,72)),(55,(62,67,71)),(48,(64,67,72)),(57,(64,69,72)),(50,(65,69,74)),(55,(65,67,71)),(48,(64,67,72))];MIS=[(45,(60,64,69)),(45,(60,64,69)),(50,(62,65,69)),(52,(59,64,68))]
+    mel=[(2,1,2),(1,0,1),(0,1,2),(2,None,1)]
+    while t<D-2.2:
+        mis=a<=t<b;B=.46 if mis else .42;ba,ac=(MIS if mis else ALE)[n%(4 if mis else 8)];nb=4 if mis else 3
+        if mis:
+            ev+=[(t,0,ba-5,80,.2),(t+2*B,0,ba,66,.2),(t,2,ba,58,B*.5),(t+1.5*B,2,ba+3 if n%4<2 else ba+2,46,B*.4),(t+3*B,2,ba+1,50,B*.4)]+[(t+(k*2+1)*B,0,x,44,.15) for k in range(2) for x in ac]
+            if n%2:ev+=[(t+k*B/2,1,ac[m]+12,46,.3) for k,m in((1,0),(3,1),(6,2))]
+        else:
+            ev+=[(t,0,ba,78,.3)]+[(t+k*B,0,x,48,.2) for k in(1,2) for x in ac]+[(t,3,x,34,B*3) for x in ac]
+            ev+=[(t+k*B,4 if t>=b else 1,ac[m]+12,62,B*1.2) for k,m in enumerate(mel[n%4]) if m is not None]
+            if t>b and n%2==0:ev+=[(t,5,ac[2],40,B*2.6)]
+        t+=B*nb;n+=1
+    ev+=[(t,0,48,80,1.5)]+[(t+k*.07,4,x,62,2) for k,x in enumerate((72,76,79,84))]
+    return recita._toca(ev,D,(s,i)).mean(1)
+def efecto(n):
+    t=lambda d:np.arange(int(d*SR))/SR
+    if n=="crece":x=t(.7);return np.sin(2*np.pi*np.cumsum(260+620*(x/.7)**1.5+18*np.sin(2*np.pi*9*x))/SR)*np.minimum(1,x/.03)*np.minimum(1,(.7-x)/.15)
+    if n=="boing":x=t(.55);return np.sin(2*np.pi*np.cumsum(210+120*np.exp(-x*6)*np.sin(2*np.pi*14*x)+90*np.exp(-x*9))/SR)*np.exp(-x*6)
+    if n=="olfateo":
+        o=np.zeros(int(.8*SR))
+        for k in range(3):z=sm._ruido(.16,900,4200,lambda u:np.sin(np.pi*u)**.8*(.5+.5*u));a=int((.02+k*.23)*SR);o[a:a+len(z)]+=z
+        return o
+    if n=="cola":
+        o=np.zeros(int(.9*SR))
+        for k in range(3):z=sm._ruido(.2,250,1400,lambda u:np.sin(np.pi*u)**2);a=int(k*.26*SR);o[a:a+len(z)]+=z
+        return o
+    if n=="pasos":
+        o=np.zeros(int(1.5*SR))
+        for k in range(6):z=sm._ruido(.07,200,1100,lambda u:np.exp(-u*6));a=int(k*.22*SR);o[a:a+len(z)]+=z
+        return o
+    if n=="uy":return sm._gm([(0,12,76,90,.25),(0,9,88,60,.25)],.5)
+    if n=="brillo":return sm._gm([(k*.06,9,x,70,.9) for k,x in enumerate((84,88,91,96,100))],1.6)
+    if n=="alivio":return sm._gm([(0,11,67,70,1),(.14,11,72,75,1),(.28,11,76,80,1.4)],2)
+    f=R/"canal/sfx"/f"{n}.wav";return librosa.load(f,sr=SR,mono=True)[0] if f.exists() else sm.propio(n)
+if __name__=="__main__":   # sonido.py [carpeta con su planos.py]: deja ahí mezcla.wav
+    if len(sys.argv)>1:A=Path(sys.argv[1]).resolve();sys.path.insert(0,str(A))
+    import planos
+    D=planos.FIN;m=musica(D,planos.MISTERIO);fx=np.zeros(int(D*SR));v=np.zeros(int(D*SR));x=librosa.load(planos.VOZ,sr=SR,mono=True)[0];v[:len(x)]=x
+    for n,t,g in planos.SONIDOS:
+        e=efecto(n);e=e/(abs(e).max()+1e-9)*g;a=int(t*SR);k=min(len(e),len(fx)-a);fx[a:a+k]+=e[:k]
+    for n,y in(("v",v),("m",m[:len(v)]),("f",fx)):sf.write(A/f"_{n}.wav",y/(abs(y).max()+1e-9)*.8 if n!="f" else y,SR)
+    f=("[0:a]highpass=f=75,acompressor=threshold=0.12:ratio=2:attack=8:release=120:makeup=1.3,aresample=48000,asplit=2[v][k];[1:a]aresample=48000,equalizer=f=2500:t=q:w=1.4:g=-4,volume=0.34[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=3:attack=10:release=260[m];[2:a]aresample=48000,volume=0.5[e];[v][m][e]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[o]")
+    subprocess.run([FF,"-y","-loglevel","error","-i",str(A/"_v.wav"),"-i",str(A/"_m.wav"),"-i",str(A/"_f.wav"),"-filter_complex",f,"-map","[o]","-ac","2","-ar","48000",str(A/"mezcla.wav")],check=True);[(A/f"_{n}.wav").unlink() for n in "vmf"];print("mezcla",round(D,1),"s")

@@ -701,6 +701,11 @@ y no se usa hasta nueva orden del usuario.**
   `shorts/short_N_miniatura.jpg`, vertical, con el estilo de las portadas (marca, 2-4 palabras, nombre y protagonista en grande); `subir.py` la pone
   sola si existe. Se hace con `montaje_hf/miniatura_short.py` (campo «miniatura» del JSON del Short). Lo ya subido no se rehace.
 
+### Cuentos infantiles (A PRUEBA desde el 1-ene-2027; canal nuevo por decidir, nunca en El Hoyformativo ni en Grada 47)
+- El usuario: «Haz un cuento popular tipo Caperucita roja sin derechos de autor con estilo infantil y personajes propios». Solo cuentos de dominio público (Perrault, Grimm), con versión y personajes inventados por nosotros; nada de Disney ni de series conocidas.
+- No valen aquí las normas de noticias (pullas, presentador, público de 60 años, prohibición de dibujos). Niños de 3 a 6 años: frases cortas, una lección, una frase que se repite tres veces y nada que un niño no deba imitar.
+- Dos estilos en comparación, a la espera de que elija: animado con código (`montaje_hf/graba_lienzo.mjs`, modelo en `dia/2027-01-01-cuento-infantil/codigo/`) o ilustración 3D con IA.
+
 ## 7. Monetización (todo lo que se sube tiene que serlo)
 - **Riesgo n.º 1: «contenido no auténtico».** Guion original cada día con narrativa propia, estructura variable, imágenes que
   no se repiten, metadatos únicos.

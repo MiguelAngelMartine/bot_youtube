@@ -1,0 +1,19 @@
+{"personajes":{
+"NARRADOR":{"voz":"Sulafat","dir":"una cuentacuentos española de 40 años, acento castellano de España, voz cálida, dulce y expresiva, que cuenta un cuento a niños de 4 años, despacio, con misterio y sonrisa","semilla":11},
+"FAROLINA":{"voz":"Leda","dir":"una niña española de 6 años, acento castellano de España, voz infantil aguda, curiosa, viva y muy expresiva, en un cuento infantil","semilla":21,"semitonos":2.5},
+"LOBO":{"voz":"Algenib","dir":"un lobo de cuento infantil, español de España, grandote, gracioso y mal mentiroso, voz grave y blandita que finge ser una abuelita, cómico, nada terrorífico","semilla":31,"semitonos":-1}},
+"pausa":0.35,"lineas":[
+{"quien":"NARRADOR","di":"¡Hay un lobo en la cama de la abuela!","tono":"sorpresa y misterio divertido","pausa":0.5},
+{"quien":"NARRADOR","di":"Farolina no lo sabe. Le trae galletas desde la casa de al lado.","tono":"cómplice, tierno","pausa":0.5},
+{"quien":"FAROLINA","di":"¡Qué orejas tan largas! ¡Uy, uy, uy, aquí pasa algo!","tono":"asombro, y el uy uy uy cantarín y juguetón","pausa":0.3},
+{"quien":"LOBO","di":"Son para oírte mejor.","tono":"meloso, fingiendo voz de abuelita","pausa":0.45},
+{"quien":"FAROLINA","di":"¡Qué nariz tan negra! ¡Uy, uy, uy, aquí pasa algo!","tono":"más extrañada, y el uy uy uy cantarín y juguetón","pausa":0.3},
+{"quien":"LOBO","di":"Es para oler tus galletas.","tono":"goloso, se relame","pausa":0.45},
+{"quien":"FAROLINA","di":"¡Qué cola tan peluda! ¡Uy, uy, uy, aquí pasa algo!","tono":"muy sorprendida, y el uy uy uy cantarín y juguetón","pausa":0.3},
+{"quien":"LOBO","di":"¿Cola? ¿Qué cola?","tono":"nervioso, pillado, disimulando muy mal","pausa":0.55},
+{"quien":"NARRADOR","di":"Farolina no se queda. Corre al huerto y se lo cuenta a la abuela.","tono":"con energía y decisión","pausa":0.45},
+{"quien":"NARRADOR","di":"La abuela entra y el lobo se quita el gorro.","tono":"expectación suave","pausa":0.4},
+{"quien":"LOBO","di":"Perdón. Solo quería una galleta.","tono":"arrepentido, tierno, avergonzado, con su voz normal","pausa":0.5},
+{"quien":"NARRADOR","di":"Y meriendan los tres juntos.","tono":"feliz, aliviada","pausa":0.5},
+{"quien":"NARRADOR","di":"Si algo te parece raro, díselo a un mayor que te cuide.","tono":"cariñoso, claro y despacio","pausa":0.5},
+{"quien":"NARRADOR","di":"¿Y tú, a quién se lo dirías?","tono":"pregunta dulce, hablando al niño","pausa":0}]}
