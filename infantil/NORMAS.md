@@ -26,7 +26,8 @@
 
 ## Proyecto (prompt maestro del usuario, 1-ene-2027)
 - **Objetivo:** «el cuento que el niño pide otra vez». El usuario quiere un universo reconocible que enganche y «algo profesional y bien hecho y definido desde el principio, con un estándar de calidad muy alto». Se consigue con cariño por los personajes, repetición y juego; nunca con trucos para que el niño no pueda dejarlo (cortes frenéticos, sustos, finales cortados a medias).
-- **Protagonista: Farolina, con Migas como amigo travieso.** Nico, Luna, Bruno y Mila entran de uno en uno, con su ficha aprobada; primero, Nico. Como mucho, cuatro personajes hablando por cuento. Fichas y mundo: [`UNIVERSO.md`](UNIVERSO.md). Una ficha aprobada no se cambia sin su permiso. Hasta que apruebe a Nico y el ritual **no se escribe ningún cuento nuevo**.
+- **Protagonista: Farolina, con Migas como amigo travieso.** Nico, Luna, Bruno y Mila entran de uno en uno, con su ficha aprobada; primero, Nico. Como mucho, cuatro personajes hablando por cuento. Fichas y mundo: [`UNIVERSO.md`](UNIVERSO.md). Una ficha aprobada no se cambia sin su permiso. Identidad aprobada el 1-ene-2027.
+- **Nombre del canal: «Los cuentos de Farolina»** (aprobado el 1-ene-2027).
 - **Ritual fijo:** la primera frase plantea el problema → se enciende el farolillo con su melodía y el título (5 s como mucho) → la aventura → el farolillo se apaga con «¡FIN!».
 - **Frase de la serie:** «¡Uy, uy, uy, aquí pasa algo!», tres veces por cuento.
 - **Una o dos pausas de unos 2 segundos para participar** (señalar, contestar), dentro de la historia; nunca al final.
@@ -67,7 +68,7 @@
 Si algo falla, se corrige y se repite la revisión de esa parte.
 
 ## Mapa técnico
-- **`estudio/`: biblioteca única** para todos los cuentos: `base.js` (Farolina, Migas, abuela, mamá, decorados), `nico.js`, `pagina.py` (monta la página), `hoja.py` (fotogramas). `presentacion/`: ritual del farolillo, su melodía y prueba de voces de Nico (`voces.py`, `monta.py`).
+- **`estudio/`: biblioteca única** para todos los cuentos: `base.js` (Farolina, Migas, abuela, mamá, decorados), `nico.js`, `pagina.py` (monta la página), `hoja.py` (fotogramas), `ritual.js` y `ritual.py` (imagen y sonido del farolillo, iguales en todos los cuentos). `presentacion/`: ritual del farolillo, su melodía y prueba de voces de Nico (`voces.py`, `monta.py`).
 - `montaje_hf/graba_lienzo.mjs` graba un lienzo animado (`window.dibuja(t)`).
 - **Versión larga (2:34):** `dia/2027-01-01-cuento-infantil/largo/`: `voz.py` (voces y segundo de cada palabra), `piezas.js` (mamá, Migas de cuerpo entero, cocina, fachada, arbusto), `escenas.js` (planos), `arma.py` (lo junta todo), `hoja.py` (fotogramas para revisar), `planos.py` (sonido) y `graba.sh`. Para cambiar un trozo se regraba solo ese (`graba_lienzo.mjs`, parámetro de inicio).
 - Modelo: `dia/2027-01-01-cuento-infantil/` (`codigo/escenas.js` = planos; `completa.py` junta todo en `codigo/dibujo.js`; `sonido.py` = música y efectos; `codigo/graba.sh` = vídeo final).

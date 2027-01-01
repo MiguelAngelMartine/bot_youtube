@@ -4,9 +4,14 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2];A=Path(__file__).parent;sys.path[:0]=[str(R/"infantil/estudio"),str(R/"infantil"),str(R),str(R/"montaje_hf"),str(R/"dia/2027-01-01-cuento-infantil")]
 import canta as C,pagina,numpy as np,soundfile as sf,librosa,recita,tinysoundfont as tsf,importlib.util
 q=importlib.util.spec_from_file_location("sonido_cuento",R/"dia/2027-01-01-cuento-infantil/sonido.py");sc=importlib.util.module_from_spec(q);q.loader.exec_module(sc)
-S=C.SR;FIN=20.;v=sf.read(A/"nico_A.wav")[0];N=int(FIN*S);voz=np.zeros(N);T=["¡Hola! ¡Soy Nico!","¿Vamos a ver?","¡Uy, uy, uy, aquí pasa algo!"];D=[1.61,1.14,2.89];P=[];LN=[];PW=[];c=0
-for i,(d,t0) in enumerate(zip(D,(6.55,8.95,11.0))):
-    y=v[int(c*S):int((c+d)*S)];c+=d+.45;a=int(t0*S);voz[a:a+len(y)]+=y;W=T[i].split();I,F,_=C.alinea(y.astype(np.float32),W);LN.append([t0,t0+d]);p=[[W[k],round(t0+I[k],2),round(t0+max(F[k],I[k]+.12),2),i] for k in range(len(W))];P+=p;PW.append([[z[1],z[2]] for z in p])
+S=C.SR;FIN=20.;v=sf.read(A/"nico_B_limpia.wav")[0];N=int(FIN*S);voz=np.zeros(N);T=["¡Hola! ¡Soy Nico!","¿Vamos a ver?","¡Uy, uy, uy, aquí pasa algo!"];D=None;P=[];LN=[];PW=[];c=0
+K=np.convolve(abs(v),np.ones(480)/480,'same')>.004;Z=np.flatnonzero(np.diff(np.r_[0,K,0]));U=[[Z[0],Z[1]]]
+for p0,p1 in zip(Z[2::2],Z[3::2]):
+    if p0-U[-1][1]<.42*S:U[-1][1]=p1
+    else:U.append([p0,p1])
+assert len(U)==3,[(a/S,b/S) for a,b in U]
+for i,((u0,u1),t0) in enumerate(zip(U,(6.55,8.95,11.0))):
+    y=v[u0:u1];d=len(y)/S;a=int(t0*S);voz[a:a+len(y)]+=y;W=T[i].split();I,F,_=C.alinea(y.astype(np.float32),W);LN.append([t0,t0+d]);p=[[W[k],round(t0+I[k],2),round(t0+max(F[k],I[k]+.12),2),i] for k in range(len(W))];P+=p;PW.append([[z[1],z[2]] for z in p])
 pagina.monta(A,{"PAL":P,"LN":LN,"PW":PW,"SUB":[[LN[0][0]-.05,LN[0][1]+.3,T[0]],[LN[1][0]-.05,LN[1][1]+.4,T[1]],[LN[2][0]-.05,LN[2][1]+.5,"¡Uy, uy, uy,|aquí pasa algo!"]]})
 # melodía del farolillo: seis notes propias; subiendo al encenderse, bajando al apagarse
 s=tsf.Synth(samplerate=44100);f=s.sfload(str(R/"cache/sf2/GeneralUser-GS.sf2"));[s.program_select(k,f,0,p) for k,p in enumerate((10,45,48,73,8))]
