@@ -2,6 +2,8 @@
 
 **Última actualización: 1-ene-2027** (la noticia interpretada, a prueba, y fuera las fotos naturales, §6; cada bando se reconoce de un vistazo, §6; LA IDEA DEL VÍDEO NO SE PIERDE NUNCA y la controversia, muy evidente, §4; HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
 
+**Esta guía es de El Hoyformativo y Grada 47.** El canal infantil (1-ene-2027, en preparación) es independiente y tiene la suya: [`infantil/NORMAS.md`](infantil/NORMAS.md).
+
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
 - **Si algo de otro fichero (un agente, un prompt, CLAUDE.md, un comentario de código) contradice esta guía, manda esta guía.**
@@ -700,11 +702,6 @@ y no se usa hasta nueva orden del usuario.**
   En YouTube, **con miniatura cuando el usuario la pide** (28-dic-2026: «haz una miniatura para subir también igual que hacías antes»):
   `shorts/short_N_miniatura.jpg`, vertical, con el estilo de las portadas (marca, 2-4 palabras, nombre y protagonista en grande); `subir.py` la pone
   sola si existe. Se hace con `montaje_hf/miniatura_short.py` (campo «miniatura» del JSON del Short). Lo ya subido no se rehace.
-
-### Cuentos infantiles (A PRUEBA desde el 1-ene-2027; canal nuevo por decidir, nunca en El Hoyformativo ni en Grada 47)
-- El usuario: «Haz un cuento popular tipo Caperucita roja sin derechos de autor con estilo infantil y personajes propios». Solo cuentos de dominio público (Perrault, Grimm), con versión y personajes inventados por nosotros; nada de Disney ni de series conocidas.
-- No valen aquí las normas de noticias (pullas, presentador, público de 60 años, prohibición de dibujos). Niños de 3 a 6 años: frases cortas, una lección, una frase que se repite tres veces y nada que un niño no deba imitar.
-- **Estilo: dibujo plano animado con código** (1-ene-2027, el usuario: «Me ha gustado el plano animado»): los personajes se dibujan con formas y cada parte se mueve (andar, boca que sigue la voz, ojos, brazos). Se graba con `montaje_hf/graba_lienzo.mjs`; modelo, con Farolina, el lobo, la abuela, el dormitorio y el huerto para reutilizar: `dia/2027-01-01-cuento-infantil/codigo/` (`escenas.js` + `completa.py` -> `dibujo.js`). La ilustración 3D con IA, descartada.
 
 ## 7. Monetización (todo lo que se sube tiene que serlo)
 - **Riesgo n.º 1: «contenido no auténtico».** Guion original cada día con narrativa propia, estructura variable, imágenes que
