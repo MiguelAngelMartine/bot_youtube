@@ -21,7 +21,7 @@ Referencia: el vídeo «Farolina y el lobo en la cama» (`dia/2027-01-01-cuento-
 | Dice | «¡Uy, uy, uy, aquí pasa algo!» | «Es que...» | «¿Vamos a ver?» |
 | Gesto | Levanta el farolillo | Se toca la tripa | Mueve la cola |
 | Papel | Se da cuenta de que algo pasa | Mete la pata | Corre a mirar el primero |
-| Voz | Leda, +2,5 | Algenib, -1 | Puck, +4,5 (A) o Laomedeia, +1 (B), por elegir |
+| Voz | Leda, +2,5 | Algenib, -1 | Laomedeia, +1, con `limpio` (elegida por el usuario el 1-ene-2027: «La voz B, pero quita lo que suena a metálico»); arreglo pendiente de su OK |
 
 Farolina y Migas se hicieron amigos en «Farolina y el lobo en la cama».
 

@@ -54,6 +54,8 @@ def main(carpeta,n,var="normal"):
     X=[];t=0;M=[]
     for l,w in zip(L,W):
         p=_de(P.get(l["quien"],{}),var);x=_nivel(w)
+        if p.get("limpio") and p.get("semitonos"):   # sube el tono sin rubberband, que dejaba un sonido metálico (Nico, 1-ene-2027); dura un poco menos
+            import librosa;x=librosa.resample(x,orig_sr=int(SR*2**(p["semitonos"]/12)),target_sr=SR);p={**p,"semitonos":0}
         if p.get("semitonos") or p.get("vel"):   # voz más grave o más ágil, para distinguir a los personajes
             sf.write(CA/"_a.wav",x,SR);subprocess.run([FF,"-y","-loglevel","error","-i",str(CA/"_a.wav"),"-af",f"rubberband=pitch={2**(p.get('semitonos',0)/12):.4f}:tempo={p.get('vel',1)}:pitchq=quality:formant=shifted",str(CA/"_b.wav")],check=True);x=sf.read(CA/"_b.wav")[0]
         M.append({"quien":l["quien"],"di":l["di"],"t0":round(t,3),"t1":round(t+len(x)/SR,3)});z=np.zeros(int(l.get("pausa",J.get("pausa",.2))*SR));X+=[x,z];t+=(len(x)+len(z))/SR
