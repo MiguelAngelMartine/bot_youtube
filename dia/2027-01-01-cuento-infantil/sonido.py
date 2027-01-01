@@ -50,6 +50,19 @@ def efecto(n):
         for a,g,d in((.0,1,.05),(.07,.6,.04),(.15,.75,.06),(.22,.35,.05)):z=sm._ruido(d,900,5200,lambda u:np.exp(-u*5))*g;i=int(a*SR);o[i:i+len(z)]+=z
         return o
     if n=="agua":x=t(2.2);r=sm._ruido(2.2,1400,6000,lambda u:np.sin(np.pi*u)**.4);return r[:len(x)]*(.55+.45*np.abs(np.sin(2*np.pi*3.1*x)*np.sin(2*np.pi*7.3*x)))
+    if n=="paja":   # paja que se levanta y cae, blandita
+        x=t(1.7);r=sm._ruido(1.7,1800,7000,lambda u:np.sin(np.pi*u)**.6);q=np.random.default_rng(3).random(90);e=np.repeat(.35+.65*q,int(1.7*SR/90)+1)[:len(r)];e=np.convolve(e,np.ones(300)/300,"same");return r*e
+    if n=="tablas":   # tablas que se abren y se tumban en la hierba
+        o=np.zeros(int(2.4*SR))
+        for a,f0,g in((.0,330,.35),(.28,300,.4),(.62,350,.45),(1.0,260,.6),(1.3,290,.7),(1.52,240,.8),(1.72,270,.6),(1.95,230,.45)):x=t(.2);z=(np.sin(2*np.pi*f0*x)+.5*np.sin(2*np.pi*f0*2.7*x))*np.exp(-x*30)*g;i=int(a*SR);o[i:i+len(z)]+=z[:len(o)-i]
+        return o
+    if n=="pio":
+        o=np.zeros(int(.6*SR))
+        for a in(.0,.2):x=t(.13);z=np.sin(2*np.pi*np.cumsum(2300+900*np.sin(np.pi*x/.13))/SR)*np.sin(np.pi*x/.13);i=int(a*SR);o[i:i+len(z)]+=z
+        return o
+    if n=="aspira":x=t(1.9);return sm._ruido(1.9,500,2600,lambda u:u**1.4*np.minimum(1,(1-u)/.08))[:len(x)]
+    if n.startswith("runrun"):   # molinillos girando: runrun_<segundos>
+        d=float(n.split("_")[1]);x=t(d);v=np.minimum(1,x/2);r=sm._ruido(d,350,1500,lambda u:np.ones_like(u))[:len(x)];k=min(len(r),len(x));x,v=x[:k],v[:k];return r[:k]*(.45+.55*np.sin(np.pi*np.cumsum(5+8*v)/SR)**2)*np.minimum(1,x/1.2)*np.minimum(1,(d-x)/.8)
     if n=="roce":x=t(1.5);r=sm._ruido(1.5,250,2200,lambda u:np.sin(np.pi*u)**.5);return r[:len(x)]*(.5+.5*np.sin(2*np.pi*13*x))
     if n=="clinc":return sm._gm([(0,9,91,70,.4),(.03,9,98,45,.5)],.9)
     if n=="uy":return sm._gm([(0,12,76,90,.25),(0,9,88,60,.25)],.5)
@@ -59,7 +72,9 @@ def efecto(n):
 if __name__=="__main__":   # sonido.py [carpeta con su planos.py]: deja ahí mezcla.wav
     if len(sys.argv)>1:A=Path(sys.argv[1]).resolve();sys.path.insert(0,str(A))
     import planos
-    D=planos.FIN;m=musica(D,planos.MISTERIO);fx=np.zeros(int(D*SR));v=np.zeros(int(D*SR));x=librosa.load(planos.VOZ,sr=SR,mono=True)[0];v[:len(x)]=x
+    D=planos.FIN;m=musica(D,planos.MISTERIO)
+    if getattr(planos,"CALLA",None):m=m*np.interp(np.arange(len(m))/SR,*zip(*planos.CALLA))   # tramos en los que calla la música
+    fx=np.zeros(int(D*SR));v=np.zeros(int(D*SR));x=librosa.load(planos.VOZ,sr=SR,mono=True)[0];v[:len(x)]=x
     for n,t,g in planos.SONIDOS:
         e=efecto(n);e=e/(abs(e).max()+1e-9)*g;a=int(t*SR);k=min(len(e),len(fx)-a);fx[a:a+k]+=e[:k]
     for n,y in(("v",v),("m",m[:len(v)]),("f",fx)):sf.write(A/f"_{n}.wav",y/(abs(y).max()+1e-9)*.8 if n!="f" else y,SR)
