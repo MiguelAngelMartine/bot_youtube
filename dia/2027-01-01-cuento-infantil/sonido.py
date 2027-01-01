@@ -9,11 +9,11 @@ SR=44100;FF="/home/miguel/animacion/bin/ffmpeg"
 def musica(D,cortes):
     s=tsf.Synth(samplerate=SR);i=s.sfload(str(R/"cache/sf2/GeneralUser-GS.sf2"))
     for c,p in enumerate((45,8,70,48,10,73)):s.program_select(c,i,0,p)   # pizzicato, celesta, fagot, cuerdas, caja de música, flauta
-    a,b=cortes;ev=[];t=0;n=0;r=np.random.default_rng(4)
+    L=[cortes] if isinstance(cortes[0],(int,float)) else list(cortes);b=L[-1][1];ev=[];t=0;n=0;r=np.random.default_rng(4)
     ALE=[(48,(64,67,72)),(53,(65,69,72)),(55,(62,67,71)),(48,(64,67,72)),(57,(64,69,72)),(50,(65,69,74)),(55,(65,67,71)),(48,(64,67,72))];MIS=[(45,(60,64,69)),(45,(60,64,69)),(50,(62,65,69)),(52,(59,64,68))]
     mel=[(2,1,2),(1,0,1),(0,1,2),(2,None,1)]
     while t<D-2.2:
-        mis=a<=t<b;B=.46 if mis else .42;ba,ac=(MIS if mis else ALE)[n%(4 if mis else 8)];nb=4 if mis else 3
+        mis=any(x<=t<y for x,y in L);B=.46 if mis else .42;ba,ac=(MIS if mis else ALE)[n%(4 if mis else 8)];nb=4 if mis else 3
         if mis:
             ev+=[(t,0,ba-5,80,.2),(t+2*B,0,ba,66,.2),(t,2,ba,58,B*.5),(t+1.5*B,2,ba+3 if n%4<2 else ba+2,46,B*.4),(t+3*B,2,ba+1,50,B*.4)]+[(t+(k*2+1)*B,0,x,44,.15) for k in range(2) for x in ac]
             if n%2:ev+=[(t+k*B/2,1,ac[m]+12,46,.3) for k,m in((1,0),(3,1),(6,2))]
@@ -40,6 +40,10 @@ def efecto(n):
         o=np.zeros(int(1.5*SR))
         for k in range(6):z=sm._ruido(.07,200,1100,lambda u:np.exp(-u*6));a=int(k*.22*SR);o[a:a+len(z)]+=z
         return o
+    if n=="toc":x=t(.16);return (np.sin(2*np.pi*190*x)+.6*np.sin(2*np.pi*420*x))*np.exp(-x*38)+sm._ruido(.16,300,2200,lambda u:np.exp(-u*22))[:len(x)]*.5
+    if n=="golpe":x=t(.3);return np.sin(2*np.pi*np.cumsum(90+70*np.exp(-x*30))/SR)*np.exp(-x*16)
+    if n=="tripa":x=t(1.0);return np.sin(2*np.pi*np.cumsum(85+35*np.sin(2*np.pi*2.3*x)+22*np.sin(2*np.pi*13*x))/SR)*(.6+.4*np.sin(2*np.pi*17*x))*np.sin(np.pi*x/1.0)**.7
+    if n=="puerta":x=t(.55);return np.sin(2*np.pi*np.cumsum(300+190*(x/.55)+60*np.sin(2*np.pi*23*x))/SR)*np.sin(np.pi*x/.55)*(.5+.5*np.sign(np.sin(2*np.pi*31*x)))*.6
     if n=="uy":return sm._gm([(0,12,76,90,.25),(0,9,88,60,.25)],.5)
     if n=="brillo":return sm._gm([(k*.06,9,x,70,.9) for k,x in enumerate((84,88,91,96,100))],1.6)
     if n=="alivio":return sm._gm([(0,11,67,70,1),(.14,11,72,75,1),(.28,11,76,80,1.4)],2)

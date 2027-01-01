@@ -30,4 +30,5 @@
 
 ## Mapa técnico
 - `montaje_hf/graba_lienzo.mjs` graba un lienzo animado (`window.dibuja(t)`).
+- **Versión larga (2:34):** `dia/2027-01-01-cuento-infantil/largo/`: `voz.py` (voces y segundo de cada palabra), `piezas.js` (mamá, Migas de cuerpo entero, cocina, fachada, arbusto), `escenas.js` (planos), `arma.py` (lo junta todo), `hoja.py` (fotogramas para revisar), `planos.py` (sonido) y `graba.sh`. Para cambiar un trozo se regraba solo ese (`graba_lienzo.mjs`, parámetro de inicio).
 - Modelo: `dia/2027-01-01-cuento-infantil/` (`codigo/escenas.js` = planos; `completa.py` junta todo en `codigo/dibujo.js`; `sonido.py` = música y efectos; `codigo/graba.sh` = vídeo final).

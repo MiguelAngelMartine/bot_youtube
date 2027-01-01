@@ -1,0 +1,10 @@
+import json
+from pathlib import Path
+L=Path(__file__).parent;P=json.loads((L/"palabras.json").read_text());w=lambda i,k:[p for p in P if p[3]==i][k][1]
+FIN=154.4;VOZ=str(L/"voz.wav");MISTERIO=[(0,7.2),(42.1,99.3),(109.6,121.0)]
+UY=[w(i,k) for i in(13,17,21) for k in((6,7,8) if i==13 else (4,5,6))];TOC=[w(35,k) for k in(5,6,7)]
+SONIDOS=[("olfateo",.02,.12),("boing",.42,.5),("boing",.56,.35),("whoosh-medium-soft",5.35,.25),("whoosh-medium-soft",6.7,.35)]+[("pop-medium-in",t,.16) for t in(8.1,9.1,10.1)]+[("crece",14.4,.16),("olfateo",20.9,.4),("olfateo",22.15,.3),("boing",22.1,.35)]+[("pop-medium-in",23.55+k*.12,.2) for k in range(3)]+[("tripa",w(6,4),.5),("tripa",w(6,4)+1.1,.4),
+("boing",31.55,.3),("pop-medium-in",33.5,.3),("brillo",w(8,3),.3)]+[("pop-medium-in",t,.18) for t in(39,40.3,41.6)]+[("pasos",t,.1) for t in(38.9,40.4)]+[("pasos",42.15,.2),("puerta",43.1,.4),("whoosh-medium-soft",44.5,.3),("golpe",45.0,.3),("pop-medium-in",w(11,3)-.1,.35),("boing",w(11,5)-.2,.5),("golpe",w(11,5)+.5,.35),
+("pasos",51.3,.18),("pajaros",51.3,.25),("pasos",52.8,.18),("pasos",54.3,.16),("crece",w(13,3)-.1,.34),("crece",w(15,1)-.1,.3),("crece",w(17,1)-.1,.34),("olfateo",76,.25),("olfateo",76.9,.25),("brillo",w(19,1),.3),("cola",81.2,.3),("cola",82.0,.3),("cola",82.8,.3),("boing",84.15,.4),("cola",84.8,.3),("cola",89.9,.22),("cola",90.8,.22),
+("pasos",97.5,.3),("pasos",99.5,.34),("pasos",100.9,.34),("pasos",102.3,.3),("pop-large-in",105.45,.3),("pasos",109.8,.25),("golpe",112.0,.12),("pop-medium-in",115.25,.35),("whoosh-medium-soft",w(31,4)-.2,.25),("boing",w(31,4)+.42,.5),
+("cola",129.7,.28),("cola",130.5,.28),("brillo",131.1,.25),("pop-medium-in",132.3,.3),("pasos",132.9,.25),("pasos",135.1,.2),("puerta",139.72,.35),("alivio",144.1,.3),("brillo",144.95,.3),("pajaros",146.5,.22),("pop-medium-in",148,.2),("brillo",150.8,.4),("pop-large-in",150.75,.35)]+[("toc",t,.75) for t in TOC]+[("uy",t,.45) for t in UY]+[("whoosh-medium-soft",t,.25) for t in(14.08,30.34,37.85,51.1,56.6,121.0,135.05,146.15,150.0)]

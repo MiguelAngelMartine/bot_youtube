@@ -1,0 +1,236 @@
+[
+ {
+  "quien": "NARRADORA",
+  "di": "¡Hay un lobo en la cama de la abuela!",
+  "t0": 0,
+  "t1": 2.034
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¿Y sabes cómo llegó hasta allí? Pues por una galleta.",
+  "t0": 2.434,
+  "t1": 7.046
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Un día, Farolina y su mamá hicieron galletas.",
+  "t0": 7.606,
+  "t1": 11.382
+ },
+ {
+  "quien": "MAMÁ",
+  "di": "Yo las saco del horno, que quema.",
+  "t0": 11.702,
+  "t1": 13.879
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "El olor salió por la ventana. Voló, voló... y llegó a una nariz muy negra.",
+  "t0": 14.279,
+  "t1": 21.798
+ },
+ {
+  "quien": "LOBO",
+  "di": "¡Mmm! ¡Galletas!",
+  "t0": 22.118,
+  "t1": 24.851
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Era Migas, el lobo. Y le sonaba la tripa.",
+  "t0": 25.211,
+  "t1": 30.14
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Estas son para la abuela!",
+  "t0": 30.54,
+  "t1": 33.065
+ },
+ {
+  "quien": "LOBO",
+  "di": "¿Para la abuela? ¡Pues yo seré la abuela!",
+  "t0": 33.385,
+  "t1": 37.698
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "La abuela estaba en el huerto, cogiendo tomates.",
+  "t0": 38.138,
+  "t1": 41.946
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y Migas se coló en su casa sin llamar.",
+  "t0": 42.226,
+  "t1": 45.097
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Se puso el gorro, se metió en la cama y se tapó hasta la nariz.",
+  "t0": 45.377,
+  "t1": 50.683
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Farolina cruzó el camino con su cesta. Mamá la miraba desde la puerta.",
+  "t0": 51.243,
+  "t1": 56.323
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Hola, abuela! ¡Qué orejas tan largas! ¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 56.723,
+  "t1": 62.537
+ },
+ {
+  "quien": "LOBO",
+  "di": "Son para oírte mejor.",
+  "t0": 62.777,
+  "t1": 64.995
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Qué ojos tan grandes!",
+  "t0": 65.355,
+  "t1": 67.45
+ },
+ {
+  "quien": "LOBO",
+  "di": "Son para ver mejor las galletas.",
+  "t0": 67.69,
+  "t1": 71.141
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Qué nariz tan negra! ¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 71.501,
+  "t1": 74.944
+ },
+ {
+  "quien": "LOBO",
+  "di": "Es que... me he manchado de chocolate.",
+  "t0": 75.184,
+  "t1": 78.471
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Qué dientes tan grandes!",
+  "t0": 78.831,
+  "t1": 80.811
+ },
+ {
+  "quien": "LOBO",
+  "di": "Es que... me los lavo mucho.",
+  "t0": 81.051,
+  "t1": 83.718
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Qué cola tan peluda! ¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 84.078,
+  "t1": 88.121
+ },
+ {
+  "quien": "LOBO",
+  "di": "¿Cola? Es... mi gato. ¡Miau!",
+  "t0": 88.361,
+  "t1": 92.321
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Esa no era la abuela.",
+  "t0": 92.801,
+  "t1": 95.238
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Farolina no se quedó allí. Salió corriendo a buscarla.",
+  "t0": 95.518,
+  "t1": 99.203
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Abuela! ¡Hay alguien raro en tu cama!",
+  "t0": 104.603,
+  "t1": 106.963
+ },
+ {
+  "quien": "ABUELA",
+  "di": "Tú, detrás de mí.",
+  "t0": 107.203,
+  "t1": 109.292
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "La abuela entró delante. ¡La manta temblaba!",
+  "t0": 109.692,
+  "t1": 113.351
+ },
+ {
+  "quien": "ABUELA",
+  "di": "¿Quién hay ahí debajo?",
+  "t0": 113.711,
+  "t1": 115.075
+ },
+ {
+  "quien": "LOBO",
+  "di": "La abuela.",
+  "t0": 115.355,
+  "t1": 116.505
+ },
+ {
+  "quien": "ABUELA",
+  "di": "La abuela soy yo.",
+  "t0": 116.785,
+  "t1": 118.742
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y el gorro se cayó al suelo.",
+  "t0": 119.102,
+  "t1": 120.847
+ },
+ {
+  "quien": "LOBO",
+  "di": "Perdón. Olían tan bien las galletas...",
+  "t0": 121.207,
+  "t1": 125.433
+ },
+ {
+  "quien": "ABUELA",
+  "di": "En una casa no se entra sin llamar.",
+  "t0": 125.793,
+  "t1": 129.386
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Migas hizo la cama, devolvió el gorro y salió a la calle.",
+  "t0": 129.786,
+  "t1": 134.887
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Entonces llamó a la puerta. Toc, toc, toc.",
+  "t0": 135.247,
+  "t1": 139.516
+ },
+ {
+  "quien": "LOBO",
+  "di": "Buenas tardes. ¿Me dais una galleta, por favor?",
+  "t0": 139.876,
+  "t1": 143.571
+ },
+ {
+  "quien": "ABUELA",
+  "di": "Ahora sí. ¡A merendar!",
+  "t0": 143.931,
+  "t1": 146.017
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y merendaron todos juntos en el huerto.",
+  "t0": 146.337,
+  "t1": 149.665
+ }
+]
