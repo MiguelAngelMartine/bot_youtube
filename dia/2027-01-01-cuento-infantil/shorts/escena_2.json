@@ -1,0 +1,288 @@
+{
+ "personajes": {
+  "NARRADORA": {
+   "voz": "Sulafat",
+   "dir": "una cuentacuentos española de 40 años, acento castellano de España, voz cálida, dulce y expresiva, que cuenta un cuento a niños de 3 años, con misterio y sonrisa",
+   "semilla": 11,
+   "vel": 1.08
+  },
+  "FAROLINA": {
+   "voz": "Leda",
+   "dir": "una niña española de 6 años, acento castellano de España, voz infantil aguda, curiosa, viva y muy expresiva, en un cuento infantil",
+   "semilla": 21,
+   "semitonos": 2.5,
+   "vel": 1.05
+  },
+  "LOBO": {
+   "voz": "Algenib",
+   "dir": "un lobo de cuento infantil, español de España, grandote, gracioso y mal mentiroso, voz grave y blandita, cómico, nada terrorífico",
+   "semilla": 31,
+   "semitonos": -1,
+   "vel": 1.05
+  },
+  "MAMÁ": {
+   "voz": "Aoede",
+   "dir": "una madre española de 35 años, acento castellano de España, voz joven, clara y cariñosa, en un cuento infantil",
+   "semilla": 41,
+   "vel": 1.05
+  },
+  "ABUELA": {
+   "voz": "Gacrux",
+   "dir": "una abuela española de 75 años, acento castellano de España, voz mayor, un poco ronca, pausada, sabia y muy cariñosa, en un cuento infantil",
+   "semilla": 51,
+   "semitonos": -1,
+   "vel": 1.05
+  }
+ },
+ "pausa": 0.4,
+ "lineas": [
+  {
+   "quien": "NARRADORA",
+   "di": "¡Hay un lobo en la cama de la abuela!",
+   "tono": "sorpresa y misterio divertido",
+   "pausa": 0.4
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "¿Y sabes cómo llegó hasta allí? Pues por una galleta.",
+   "tono": "cómplice, divertida",
+   "pausa": 0.56
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Un día, Farolina y su mamá hicieron galletas.",
+   "tono": "alegre, empieza el cuento",
+   "pausa": 0.32
+  },
+  {
+   "quien": "MAMÁ",
+   "di": "Yo las saco del horno, que quema.",
+   "tono": "cariñosa, tranquila, vocalizando muy claro",
+   "pausa": 0.4,
+   "semilla": 61
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "El olor salió por la ventana. Voló, voló... y llegó a una nariz muy negra.",
+   "tono": "soñadora, alargando el voló voló",
+   "pausa": 0.32
+  },
+  {
+   "quien": "LOBO",
+   "di": "¡Mmm! ¡Galletas!",
+   "tono": "delicia, goloso, con su voz normal",
+   "pausa": 0.36
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Era Migas, el lobo. Y le sonaba la tripa.",
+   "tono": "divertida",
+   "pausa": 0.4
+  },
+  {
+   "quien": "FAROLINA",
+   "di": "¡Estas son para la abuela!",
+   "tono": "contenta, orgullosa",
+   "pausa": 0.32
+  },
+  {
+   "quien": "LOBO",
+   "di": "¿Para la abuela? ¡Pues yo seré la abuela!",
+   "tono": "se le ocurre una idea traviesa, en voz baja y luego triunfal",
+   "pausa": 0.44
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "La abuela estaba en el huerto, cogiendo tomates.",
+   "tono": "tranquila",
+   "pausa": 0.28
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Y Migas se coló en su casa sin llamar.",
+   "tono": "en susurro travieso",
+   "pausa": 0.28
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Se puso el gorro, se metió en la cama y se tapó hasta la nariz.",
+   "tono": "cada vez más rápido y divertido",
+   "pausa": 0.56
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Farolina cruzó el camino con su cesta. Mamá la miraba desde la puerta.",
+   "tono": "alegre, paso de paseo",
+   "pausa": 0.4
+  },
+  {
+   "quien": "FAROLINA",
+   "di": "¡Hola, abuela! ¡Qué orejas tan largas! ¡Uy, uy, uy, aquí pasa algo!",
+   "tono": "saluda alegre, luego asombro, y el uy uy uy cantarín y juguetón",
+   "pausa": 0.24
+  },
+  {
+   "quien": "LOBO",
+   "di": "Son para oírte mejor.",
+   "tono": "meloso, fingiendo voz de abuelita",
+   "pausa": 0.36
+  },
+  {
+   "quien": "FAROLINA",
+   "di": "¡Qué ojos tan grandes!",
+   "tono": "asombrada",
+   "pausa": 0.24
+  },
+  {
+   "quien": "LOBO",
+   "di": "Son para ver mejor las galletas.",
+   "tono": "meloso y goloso, fingiendo voz de abuelita",
+   "pausa": 0.36
+  },
+  {
+   "quien": "FAROLINA",
+   "di": "¡Qué nariz tan negra! ¡Uy, uy, uy, aquí pasa algo!",
+   "tono": "más extrañada, y el uy uy uy cantarín y juguetón",
+   "pausa": 0.24
+  },
+  {
+   "quien": "LOBO",
+   "di": "Es que... me he manchado de chocolate.",
+   "tono": "nervioso, inventando una excusa",
+   "pausa": 0.36
+  },
+  {
+   "quien": "FAROLINA",
+   "di": "¡Qué dientes tan grandes!",
+   "tono": "muy sorprendida",
+   "pausa": 0.24
+  },
+  {
+   "quien": "LOBO",
+   "di": "Es que... me los lavo mucho.",
+   "tono": "muy nervioso, excusa malísima",
+   "pausa": 0.36
+  },
+  {
+   "quien": "FAROLINA",
+   "di": "¡Qué cola tan peluda! ¡Uy, uy, uy, aquí pasa algo!",
+   "tono": "sorprendidísima, y el uy uy uy cantarín y juguetón",
+   "pausa": 0.24
+  },
+  {
+   "quien": "LOBO",
+   "di": "¿Cola? Es... mi gato. ¡Miau!",
+   "tono": "pillado, desesperado, y maúlla fatal imitando a un gato",
+   "pausa": 0.48
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Esa no era la abuela.",
+   "tono": "en voz baja pero muy clara, con complicidad, vocalizando bien",
+   "pausa": 0.28,
+   "semilla": 71
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Farolina no se quedó allí. Salió corriendo a buscarla.",
+   "tono": "con energía y decisión",
+   "pausa": 0.4
+  },
+  {
+   "quien": "FAROLINA",
+   "di": "¡Canta conmigo!",
+   "tono": "entusiasmada",
+   "pausa": 0.24
+  },
+  {
+   "quien": "FAROLINA",
+   "di": "¡Abuela! ¡Hay alguien raro en tu cama!",
+   "tono": "sin aliento, con urgencia",
+   "pausa": 0.24
+  },
+  {
+   "quien": "ABUELA",
+   "di": "Has hecho muy bien en contármelo. Tú, detrás de mí.",
+   "tono": "cariñosa y luego firme",
+   "pausa": 0.4
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "La abuela entró delante. ¡La manta temblaba!",
+   "tono": "intriga divertida",
+   "pausa": 0.36
+  },
+  {
+   "quien": "ABUELA",
+   "di": "¿Quién hay ahí debajo?",
+   "tono": "firme, sin enfadarse",
+   "pausa": 0.28
+  },
+  {
+   "quien": "LOBO",
+   "di": "La abuela.",
+   "tono": "vocecita de abuelita fingida, temblorosa",
+   "pausa": 0.28
+  },
+  {
+   "quien": "ABUELA",
+   "di": "La abuela soy yo.",
+   "tono": "tranquila, con sorna cariñosa",
+   "pausa": 0.36
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Y el gorro se cayó al suelo.",
+   "tono": "divertida",
+   "pausa": 0.36
+  },
+  {
+   "quien": "LOBO",
+   "di": "Perdón. Olían tan bien las galletas...",
+   "tono": "arrepentido y tierno, con su voz normal",
+   "pausa": 0.36
+  },
+  {
+   "quien": "ABUELA",
+   "di": "En una casa no se entra sin llamar.",
+   "tono": "explica con cariño y firmeza",
+   "pausa": 0.4
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Migas hizo la cama, devolvió el gorro y salió a la calle.",
+   "tono": "amable",
+   "pausa": 0.36
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Entonces llamó a la puerta. Toc, toc, toc.",
+   "tono": "expectación, el toc toc toc marcado",
+   "pausa": 0.36
+  },
+  {
+   "quien": "LOBO",
+   "di": "Buenas tardes. ¿Me dais una galleta, por favor?",
+   "tono": "muy educado y un poco tímido",
+   "pausa": 0.36
+  },
+  {
+   "quien": "ABUELA",
+   "di": "Ahora sí. ¡A merendar!",
+   "tono": "contenta",
+   "pausa": 0.32
+  },
+  {
+   "quien": "NARRADORA",
+   "di": "Y merendaron todos juntos en el huerto.",
+   "tono": "feliz",
+   "pausa": 0.48
+  },
+  {
+   "quien": "FAROLINA",
+   "di": "Si algo te parece raro, díselo a un mayor que te cuide.",
+   "tono": "cariñosa, clara y despacio, hablando a otro niño",
+   "pausa": 0.0
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "ppm": 132,
+ "personaje": {
+  "voz": "Leda",
+  "dir": "una niña española de 6 años, acento castellano de España, voz infantil aguda, curiosa, viva y muy expresiva, en un cuento infantil",
+  "semilla": 21,
+  "semitonos": 2.5
+ },
+ "versos": [
+  {
+   "di": "¡Uy, uy, uy, aquí pasa algo!",
+   "tono": "cantando una canción infantil alegre, con ritmo de palmas, sílabas muy claras",
+   "silabas": [
+    [
+     "uy",
+     0,
+     1,
+     67
+    ],
+    [
+     "uy",
+     1,
+     1,
+     69
+    ],
+    [
+     "uy",
+     2,
+     2,
+     67
+    ],
+    [
+     "a",
+     4,
+     0.5,
+     72
+    ],
+    [
+     "quí",
+     4.5,
+     0.5,
+     72
+    ],
+    [
+     "pa",
+     5,
+     0.5,
+     71
+    ],
+    [
+     "sal",
+     5.5,
+     0.5,
+     69
+    ],
+    [
+     "go",
+     6,
+     2,
+     67
+    ]
+   ],
+   "acordes": [
+    "C",
+    "C",
+    "F",
+    "C"
+   ]
+  },
+  {
+   "di": "Yo no me quedo, no, no.",
+   "tono": "cantando una canción infantil alegre, con ritmo de palmas, sílabas muy claras",
+   "silabas": [
+    [
+     "yo",
+     0,
+     0.5,
+     67
+    ],
+    [
+     "no",
+     0.5,
+     0.5,
+     67
+    ],
+    [
+     "me",
+     1,
+     1,
+     69
+    ],
+    [
+     "que",
+     2,
+     1,
+     72
+    ],
+    [
+     "do",
+     3,
+     1,
+     69
+    ],
+    [
+     "no",
+     4,
+     2,
+     67
+    ],
+    [
+     "no",
+     6,
+     2,
+     64
+    ]
+   ],
+   "acordes": [
+    "C",
+    "F",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "di": "¡Uy, uy, uy, aquí pasa algo!",
+   "tono": "cantando una canción infantil alegre, con ritmo de palmas, sílabas muy claras y más fuerte",
+   "silabas": [
+    [
+     "uy",
+     0,
+     1,
+     67
+    ],
+    [
+     "uy",
+     1,
+     1,
+     69
+    ],
+    [
+     "uy",
+     2,
+     2,
+     67
+    ],
+    [
+     "a",
+     4,
+     0.5,
+     72
+    ],
+    [
+     "quí",
+     4.5,
+     0.5,
+     72
+    ],
+    [
+     "pa",
+     5,
+     0.5,
+     71
+    ],
+    [
+     "sal",
+     5.5,
+     0.5,
+     69
+    ],
+    [
+     "go",
+     6,
+     2,
+     67
+    ]
+   ],
+   "acordes": [
+    "C",
+    "C",
+    "F",
+    "C"
+   ]
+  },
+  {
+   "di": "¡Hay que contarlo a un mayor!",
+   "tono": "cantando una canción infantil alegre, con ritmo de palmas, sílabas muy claras, final triunfal",
+   "silabas": [
+    [
+     "hay",
+     0,
+     0.5,
+     72
+    ],
+    [
+     "que",
+     0.5,
+     0.5,
+     72
+    ],
+    [
+     "con",
+     1,
+     0.5,
+     74
+    ],
+    [
+     "tar",
+     1.5,
+     1,
+     74
+    ],
+    [
+     "loaun",
+     2.5,
+     1,
+     71
+    ],
+    [
+     "ma",
+     3.5,
+     0.5,
+     71
+    ],
+    [
+     "yor",
+     4,
+     3.4,
+     72
+    ]
+   ],
+   "acordes": [
+    "C",
+    "G",
+    "C",
+    "C"
+   ]
+  }
+ ],
+ "transpone": -4
+}
