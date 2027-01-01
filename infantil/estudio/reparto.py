@@ -6,7 +6,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 R=Path(__file__).resolve().parents[2];sys.path[:0]=[str(R/"infantil"),str(R)];import canta as C,numpy as np,soundfile as sf,librosa
 S=C.SR;ES="acento castellano de España"
-VOCES={"NARRADORA":{"voz":"Sulafat","dir":f"una cuentacuentos española de 40 años, {ES}, voz cálida, dulce y expresiva, que cuenta un cuento a niños de 3 años, con misterio y sonrisa","semilla":11,"vel":1.08},
+VOCES={"NARRADORA":{"voz":"Kore","dir":"una cuentacuentos española de 40 años nacida en Valladolid, con acento castellano del norte de España muy marcado: pronuncia la z y la c como en Madrid, con la lengua entre los dientes, y la s castellana; entonación de España, nada latinoamericana. Voz cálida, dulce y expresiva, que cuenta un cuento a niños de 3 años, con misterio y sonrisa","semilla":11,"vel":1.05,"idioma":"es-ES"},   # elegida por el usuario el 1-ene-2027
 "FAROLINA":{"voz":"Leda","dir":f"una niña española de 6 años, {ES}, voz infantil aguda, curiosa, viva y muy expresiva, en un cuento infantil","semilla":21,"semitonos":2.5,"vel":1.05},
 "MIGAS":{"voz":"Algenib","dir":"un lobo de cuento infantil, español de España, grandote, gracioso y mal mentiroso, voz grave y blandita, cómico, nada terrorífico","semilla":31,"semitonos":-1,"vel":1.05},
 "NICO":{"voz":"Laomedeia","dir":f"un niño español de 5 años, {ES}, voz infantil aguda, curiosa, entusiasta y con chispa, en un cuento infantil","semilla":61,"semitonos":1,"limpio":1},

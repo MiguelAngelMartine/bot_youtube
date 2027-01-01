@@ -1,0 +1,4 @@
+// LÁMINA DE EMOCIONES: t=0.5 Farolina, 1.5 Migas, 2.5 Nico, 3.5 mamá y abuela
+const LE=[['alegria','ALEGRÍA','#ffe9a8'],['tristeza','TRISTEZA','#cfe3f7'],['enfado','ENFADO','#ffd0c4'],['miedo','MIEDO','#ddd3f2'],['sorpresa','SORPRESA','#ffe0bd'],['duda','DUDA','#d3efd8']];
+const QU=[['FAROLINA',(t,e)=>con(0,296,0,.6,()=>farolina({t,cesta:0,emo:e}))],['MIGAS',(t,e)=>con(-20,298,0,.51,()=>migas({t,gorro:0,emo:e,mir:[.1,0]}))],['NICO',(t,e)=>con(0,292,0,.8,()=>nico({t,emo:e}))]];
+const PL=[{a:0,b:99,p(t){const i=min(2,Math.floor(t)),[n,fn]=QU[i];f(RR(0,0,1080,1920,0),'#fff8ea');rot(n,540,86,104,'#ffb03b');LE.forEach(([e,x,col],k)=>{const cx=282+(k%2)*516,cy=468+Math.floor(k/2)*580,p=RR(cx-246,cy-300,492,560,44);f(p,col);g.save();g.clip(p);sombra(cx,cy+206,170);con(cx,cy-92,0,1,()=>fn(t,e));g.restore();g.font='46px Titan';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#3b1d5a';g.fillText(x,cx,cy+232)})}}];

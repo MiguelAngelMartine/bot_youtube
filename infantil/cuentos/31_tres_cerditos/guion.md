@@ -117,3 +117,22 @@ Estimado, sin grabar.
 - Ninguna frase pasa de 10 palabras.
 - Sin moraleja, pregunta final, canción, fuego, chimenea ni olla. Nadie quiere comerse a nadie y nadie se hace daño.
 - Migas pide perdón y trabaja antes de recibir su molinillo.
+
+## Emociones por escena
+«Primer plano» quiere decir la cara en grande, quieta y al menos 1,5 s. Las frases no cambian.
+
+| Escena | Emoción de cada uno | Primer plano |
+|---|---|---|
+| 1. El problema | Migas: esfuerzo y luego sorpresa, con la pata en la boca | Migas, al ver caer la casa |
+| 3. Tres casas | Pepo, perezoso y satisfecho. Lalo, orgulloso. Rita, concentrada, con la lengua fuera | No |
+| 4. Llega Nico | Nico, entusiasmado. Farolina, acogedora. Migas, curioso | Nico, en «¡Traigo molinillos!» |
+| 5. No hay viento | Nico pasa de la ilusión a la tristeza: primero mira el molinillo quieto, después bajan orejas y cola. Migas, conmovido y luego decidido | Nico, en «se puso triste»; Migas, al tener la idea |
+| 6. La paja | Migas, con ganas y luego disimulando. Pepo, tan tranquilo y luego extrañado. Farolina, sorprendida | Farolina, al buscar y mirar al niño en la pausa; Migas, al disimular |
+| 7. La madera | Lalo y Pepo, pasmados. Farolina, pensativa y luego comprensiva. Migas, avergonzado. Nico, enternecido | Farolina, en «Miró a Migas»; Migas, en «Perdón» |
+| 8. La casa de ladrillo | Todos, animados. Rita, exigente y feliz. Migas, aplicado | Los tres cerditos, en «¡Una para cada uno!» |
+| 9. El ladrillo | Migas, con miedo a que se caiga y luego valiente. Los cerditos, encogidos. Nico pasa de los ojos cerrados a la alegría | Migas, al mirar al niño en la pausa; Nico, en «¡Giran!» |
+| 10. El único que se cae | Migas, sorprendido y luego muerto de risa. Nico, feliz. Todos, contentos | Migas, al recibir su molinillo |
+
+**Causa y efecto:** tras cada soplido se espera medio segundo antes de que caiga nada; primero se mueve la casa, después cae y al final cambian las caras.
+
+**Secreto visual:** el caracol del episodio 1. En la escena 4 cae un molinillo diminuto de la mochila de Nico y el caracol se lo pone en la concha. Cruza despacio el fondo en las escenas 5, 7 y 8, siempre con el molinillo quieto. En la 9 gira con los otros tres y en la 10 llega junto a la casa. Nadie lo nombra.

@@ -17,7 +17,7 @@
 - La primera frase plantea el problema. Una frase se repite tres veces para que el niño la diga. Cierra con un final alegre y «¡FIN!».
 - El malo asusta un poquito y hace gracia; sin violencia ni armas. Nada que un niño no deba imitar: siempre hay un mayor a la vista o cerca.
 - Personajes: **Farolina** (rizos, capa naranja, botas verdes, farolillo), **Migas, el lobo** (azul, gorro lila, bufanda verde) y **la abuela** (moño blanco, gafas, vestido lila). Siempre iguales.
-- Voces de Gemini (`voz_escena.py`): narradora Sulafat, Farolina Leda (+2,5 semitonos), lobo Algenib (-1).
+- Voces de Gemini (reparto en `estudio/reparto.py`): narradora Kore (acento de España), Farolina Leda (+2,5 semitonos), lobo Algenib (-1).
 - Boca que sigue la voz, movimiento en todos los planos, subtítulos grandes y música propia suave.
 
 ## Obligatorio para publicar (normas de YouTube)
@@ -56,6 +56,17 @@
 | PREPARAR PUBLICACIÓN | Textos, miniaturas y listas de los dos canales |
 | SIGUIENTE | Avanzar solo si la fase anterior está aprobada |
 
+## Expresión y pedagogía (1-ene-2027, el usuario: «Si a todas las mejoras… La idea es tener el producto definido desde el primer vídeo»)
+Valen para todos los cuentos, también el episodio 1.
+- **Seis emociones muy marcadas** (alegría, tristeza, enfado, miedo, sorpresa y duda) con párpados, cejas, boca, orejas, manos y postura: `estudio/emociones.js`. Nadie pasa un plano entero con la misma cara si en la historia ocurre algo.
+- **Primer plano de la cara** en cada momento emocionante, quieta al menos 1,5 s para que dé tiempo a leerla.
+- **La emoción se nombra mientras se ve**, dos o tres veces por cuento.
+- **Las pausas las hace un personaje que mira al niño, pregunta, espera 2 s y reacciona.**
+- **Una palabra nueva por cuento**, dicha tres o cuatro veces y siempre con su imagen.
+- **Causa y efecto separados:** primero una cosa y después la otra, nunca a la vez.
+- **Un solo secreto visual por cuento**, que nadie nombra (el caracol).
+- **Textura suave** en ropa, pelo y madera. Ni más velocidad, ni más cosas moviéndose, ni moralejas.
+
 ## Estándar de calidad (nada se le manda sin cumplirlo todo)
 1. **Guion:** se entiende sin saber nada antes, frases de 10 palabras o menos siempre que se pueda, un problema y una solución, tres repeticiones, al menos una broma que se vea sin sonido y nada peligroso que imitar.
 2. **Voz:** cada personaje con su voz fija. Un programa la transcribe y no puede fallar ninguna palabra importante. Sin sonido metálico: las voces se graban solo con `estudio/reparto.py` (reparto fijo), que cambia el tono y el ritmo sin rubberband. Acento de España en todas (z y c bien pronunciadas): las voces llevan `"idioma": "es-ES"`. El usuario la oye antes de animar.
@@ -68,7 +79,7 @@
 Si algo falla, se corrige y se repite la revisión de esa parte.
 
 ## Mapa técnico
-- **`estudio/`: biblioteca única** para todos los cuentos: `base.js` (Farolina, Migas, abuela, mamá, decorados), `nico.js`, `pagina.py` (monta la página), `hoja.py` (fotogramas), `ritual.js` y `ritual.py` (imagen y sonido del farolillo, iguales en todos los cuentos). `presentacion/`: ritual del farolillo, su melodía y prueba de voces de Nico (`voces.py`, `monta.py`).
+- **`estudio/`: biblioteca única** para todos los cuentos: `base.js` (Farolina, Migas, abuela, mamá, decorados), `nico.js`, `pagina.py` (monta la página), `hoja.py` (fotogramas), `emociones.js` (`emo:'tristeza'` en cualquier personaje), `reparto.py` (voces), `ritual.js` y `ritual.py` (imagen y sonido del farolillo, iguales en todos los cuentos). `presentacion/`: ritual del farolillo, su melodía y prueba de voces de Nico (`voces.py`, `monta.py`).
 - `montaje_hf/graba_lienzo.mjs` graba un lienzo animado (`window.dibuja(t)`).
 - **Versión larga (2:34):** `dia/2027-01-01-cuento-infantil/largo/`: `voz.py` (voces y segundo de cada palabra), `piezas.js` (mamá, Migas de cuerpo entero, cocina, fachada, arbusto), `escenas.js` (planos), `arma.py` (lo junta todo), `hoja.py` (fotogramas para revisar), `planos.py` (sonido) y `graba.sh`. Para cambiar un trozo se regraba solo ese (`graba_lienzo.mjs`, parámetro de inicio).
 - Modelo: `dia/2027-01-01-cuento-infantil/` (`codigo/escenas.js` = planos; `completa.py` junta todo en `codigo/dibujo.js`; `sonido.py` = música y efectos; `codigo/graba.sh` = vídeo final).

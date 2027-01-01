@@ -26,7 +26,7 @@ Referencia: el vídeo «Farolina y el lobo en la cama» (`dia/2027-01-01-cuento-
 Farolina y Migas se hicieron amigos en «Farolina y el lobo en la cama».
 
 ## Familia
-La abuela (Gacrux, -1): moño blanco, gafas, vestido lila. La mamá (Aoede): moño castaño, vestido azul, delantal amarillo. Narradora: Sulafat, **acento por corregir** («suena un poco latina»); tres pruebas enviadas el 1-ene-2027.
+La abuela (Gacrux, -1): moño blanco, gafas, vestido lila. La mamá (Aoede): moño castaño, vestido azul, delantal amarillo. Narradora: Kore, con acento de España (elegida por el usuario el 1-ene-2027).
 
 ## Amigos que entrarán después (sin dibujar)
 | | Luna, conejita | Bruno, osito | Mila, ardillita |

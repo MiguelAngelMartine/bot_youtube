@@ -14,7 +14,7 @@ Estados: Pendiente · Guion en preparación · Guion pendiente de aprobación ·
 | 2 | Hansel y Gretel | Pendiente | Pendiente |  |
 | 3 | Cenicienta | Pendiente | Pendiente |  |
 | 4 | Rapunzel | Pendiente | Pendiente |  |
-| 5 | Caperucita Roja | Vídeo pendiente de aprobación | Pendiente | Ya hecho como «Farolina y el lobo en la cama» (2:34) |
+| 5 | Caperucita Roja | Guion pendiente de aprobación | Pendiente | «Farolina y el lobo en la cama»: se rehace con emociones, voces nuevas y cinco retoques de guion |
 | 6 | El sastrecillo valiente | Pendiente | Pendiente |  |
 | 7 | El lobo y los siete cabritillos | Pendiente | Pendiente |  |
 | 8 | Los músicos de Bremen | Pendiente | Pendiente |  |
