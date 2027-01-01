@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 31-dic-2026** (LA IDEA DEL VÍDEO NO SE PIERDE NUNCA y la controversia, muy evidente, §4; HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
+**Última actualización: 1-ene-2027** (cada bando se reconoce de un vistazo, §6; LA IDEA DEL VÍDEO NO SE PIERDE NUNCA y la controversia, muy evidente, §4; HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
 
 Esta es **la única guía del canal**. La siguen todos por igual: Claude (sesiones y agentes de `.claude/agents/`), Gemini y
 freellmpool en `jornada.py`/`agente_gemini.py`, y cualquier script que genere guion, imagen o vídeo.
@@ -566,6 +566,7 @@ Vale para los Shorts y los largos de los dos canales. **Modelo: el Short de Trum
 
 ### El personaje es el de la noticia (31-dic-2026, el usuario, sobre la prueba natural de Ceuta: «los personajes tienen que estar relacionados con la noticia; si habla de marroquís, incorporar un personaje marroquí en las escenas»)
 - Quien sale en pantalla es quien protagoniza la noticia (el viajero marroquí, el autónomo, el jubilado…), siempre inventado, el mismo en todas sus escenas y con la cara que toca: si se queja, quejándose. Nada de un figurante cualquiera.
+- **Cada bando se reconoce de un vistazo** (1-ene-2027, los dos canales, el usuario, sobre el vecino español de Ceuta: «que tenga un aspecto más español, que también parece moro»): si hay dos bandos, sus personajes se distinguen sin texto por la ropa, los colores y los complementos (en Ceuta, el español con boina y jersey granate; el viajero, con gabardina clara y maleta). Nunca en caricatura.
 - A cada personaje, solo lo que la noticia dice de él. Si la fuente no dice que sean los mismos (en Ceuta, quienes se quejan tienen visado y no consta que entraran en julio), no se usa la misma cara para las dos cosas.
 
 ### Personajes inventados y lista fija (30-dic-2026, el usuario, sobre el Short de las ayudas a Marruecos: «se pierde el foco y no se retiene la idea. Yo lo haría en plan lista que se vaya rellenando con los items visibles con su precio» y «echo de menos que salgan personajes aunque sean inventados, identifica mejor lo que está pasando»)

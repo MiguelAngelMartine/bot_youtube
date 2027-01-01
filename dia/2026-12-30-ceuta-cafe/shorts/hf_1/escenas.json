@@ -41,12 +41,12 @@
  },
  {
   "dice": "Nos revientan la frontera",
-  "imagen": "f_mira",
+  "imagen": "f_mira2",
   "pasa": "El español ve la puerta destrozada"
  },
  {
   "dice": "y encima quedamos",
-  "imagen": "f_cara",
+  "imagen": "f_cara2",
   "pasa": "Cara a cara: encima le señala a él"
  },
  {
@@ -56,7 +56,7 @@
  },
  {
   "dice": "Les pedimos garantías",
-  "imagen": "f_duelo",
+  "imagen": "f_duelo2",
   "pasa": "Los dos bandos: GARANTÍAS o FRONTERA ABIERTA"
  }
 ]
