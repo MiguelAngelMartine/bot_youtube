@@ -61,7 +61,7 @@
  },
  {
   "quien": "NARRADORA",
-  "di": "Pusieron uno en cada puerta.",
+  "di": "Pusieron un molinillo en cada puerta.",
   "tono": "alegre",
   "pausa": 0.4
  },
@@ -114,9 +114,9 @@
   "pausa": 0.5
  },
  {
-  "quien": "NARRADORA",
+  "quien": "FAROLINA",
   "di": "¿Quién ha soplado?",
-  "tono": "preguntando a niños pequeños, con complicidad",
+  "tono": "mirando a un niño pequeño, curiosa y cómplice, esperando respuesta",
   "pausa": 2.0
  },
  {
@@ -222,9 +222,9 @@
   "pausa": 0.5
  },
  {
-  "quien": "NARRADORA",
-  "di": "¿Le ayudas? Coge mucho aire...",
-  "tono": "invitando a niños pequeños, con complicidad",
+  "quien": "MIGAS",
+  "di": "¿Me ayudas? Coge mucho aire...",
+  "tono": "pidiendo ayuda a un niño pequeño, tierno y cómplice",
   "pausa": 2.0
  },
  {
@@ -253,8 +253,14 @@
  },
  {
   "quien": "NICO",
-  "di": "¡Giran! ¡Giran los tres!",
+  "di": "¡Giran! ¡Giran los molinillos!",
   "tono": "niño pequeño loco de alegría",
+  "pausa": 0.5
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¡Y Nico se puso muy contento!",
+  "tono": "feliz y tierna",
   "pausa": 1.0
  },
  {

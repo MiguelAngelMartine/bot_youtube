@@ -40,7 +40,7 @@ NICO: ¿Vamos a ver si giran?
 *Se ve:* Nico llega con la mochila roja llena de molinillos de colores y mueve la cola. Farolina le saluda con el farolillo y Migas, con las dos patas.
 
 ### 5. No hay viento. Claro
-NARRADORA: Pusieron uno en cada puerta.
+NARRADORA: Pusieron un molinillo en cada puerta.
 NARRADORA: Pero no había viento. No giraba ninguno.
 NARRADORA: Y Nico se puso triste.
 MIGAS: Es que... falta viento. ¡Pues soplo yo!
@@ -52,7 +52,7 @@ MIGAS: ¡Soplo, soplo y soplo! ¡Fuuuu!
 *Se ve:* la paja vuela hacia un montón junto a la casa de Rita. Quedan la puerta, con su molinillo quieto, y Pepo en su sofá, tan tranquilo. Se levanta, abre la puerta y sale por ella, aunque ya no hay paredes. **Broma visual.**
 FAROLINA: ¡Uy, uy, uy, aquí pasa algo!
 NARRADORA: La paja voló. ¡La puerta, no!
-NARRADORA: ¿Quién ha soplado?
+FAROLINA: ¿Quién ha soplado?
 **[Pausa de 2 s para que el niño señale]**
 *Se ve:* Farolina busca a un lado y a otro. Detrás de ella, muy grande, Migas mira al cielo con una paja en la nariz.
 MIGAS: Es que... ha sido un pajarito.
@@ -83,14 +83,15 @@ CERDITOS: ¡Una para cada uno!
 ### 9. Tercer soplido: el ladrillo. Claro
 FAROLINA: Ahora sí, Migas. ¡Sopla!
 MIGAS: ¿Y si se cae?
-NARRADORA: ¿Le ayudas? Coge mucho aire...
+MIGAS: ¿Me ayudas? Coge mucho aire...
 **[Pausa de 2 s para que el niño coja aire y sople]**
 *Se ve:* Migas mira al niño e hincha los mofletes. Los cerditos se agarran el sombrero, los tirantes y el lazo.
 MIGAS: ¡Soplo, soplo y soplo! ¡Fuuuu!
 *Se ve:* todos cierran los ojos. Silencio. Abren uno.
 FAROLINA: ¡Uy, uy, uy, aquí pasa algo!
 NARRADORA: La casa... ¡no se cayó!
-NICO: ¡Giran! ¡Giran los tres!
+NICO: ¡Giran! ¡Giran los molinillos!
+NARRADORA: ¡Y Nico se puso muy contento!
 *Se ve:* los tres molinillos giran y llenan la fachada de colores. Nico salta y mueve la cola.
 
 ### 10. El único que se cae. Claro y Árbol de los Cuentos

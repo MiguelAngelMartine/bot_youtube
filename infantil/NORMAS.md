@@ -67,6 +67,8 @@ Valen para todos los cuentos, también el episodio 1.
 - **Un solo secreto visual por cuento**, que nadie nombra (el caracol).
 - **Textura suave** en ropa, pelo y madera. Ni más velocidad, ni más cosas moviéndose, ni moralejas.
 
+**Un solo vídeo a la vez** (1-ene-2027, el usuario: «deberíamos hacer solo un vídeo a la vez para hacerlo más rápido»): no se empieza nada del siguiente cuento, ni guion ni voces, hasta que el actual esté aprobado.
+
 ## Estándar de calidad (nada se le manda sin cumplirlo todo)
 1. **Guion:** se entiende sin saber nada antes, frases de 10 palabras o menos siempre que se pueda, un problema y una solución, tres repeticiones, al menos una broma que se vea sin sonido y nada peligroso que imitar.
 2. **Voz:** cada personaje con su voz fija. Un programa la transcribe y no puede fallar ninguna palabra importante. Sin sonido metálico: las voces se graban solo con `estudio/reparto.py` (reparto fijo), que cambia el tono y el ritmo sin rubberband. Acento de España en todas (z y c bien pronunciadas): las voces llevan `"idioma": "es-ES"`. El usuario la oye antes de animar.
