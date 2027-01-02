@@ -53,6 +53,13 @@ Siempre en este orden: grande, mediano, pequeño. Cada uno tiene su color en el 
 - **Los siete cabritillos:** iguales, de mayor a menor, siempre en este orden: rojo, naranja, verde, turquesa, azul, morado y amarillo (el pequeño, mucho más bajito). Hablan a coro (`CABRITILLOS`).
 - **La casa de las cabras:** paredes lilas con corazoncitos por dentro y rosa por fuera, puerta de arco con una rendija abajo, farolillo y huerto de lechugas con valla. Dentro, de izquierda a derecha: maceta, ventana, cortina azul, sillón rosa, mesa alta, cojín, cesta de lanas, silla y puerta.
 
+## Hansel, Gretel y su tía (episodio 5, dibujados en `estudio/bosque.js`)
+- **Hansel:** 5 años. Pelo liso color paja, con flequillo recto y remolino, ojos azules, camisa crema y peto granate.
+- **Gretel:** 4 años, un poco más bajita. Dos trenzas pelirrojas, ojos verdes, vestido azul petróleo y cesta de mimbre.
+- **La tía:** repostera, alta y redondita. Pelo corto, rizado y castaño oscuro, mejillas coloradas, gorro alto, vestido canela y delantal blanco con bolsillo de corazón.
+- **El bosque:** camino ancho, árboles gruesos, tocones con una hoja limpia, y por encima de las copas la chimenea, un palo de canela con humo en espiral. **La casa de galleta:** tejado de glaseado, puerta de chocolate, ventanas de caramelo y farolillo junto a la puerta.
+- Voces de la tía y de los hermanos: sin grabar todavía.
+
 ## Amigos que entrarán después (sin dibujar)
 | | Luna, conejita | Mila, ardillita |
 |---|---|---|
