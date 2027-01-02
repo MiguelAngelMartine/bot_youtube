@@ -36,13 +36,15 @@ def linea(l,P,var):
 def _gem(texto,nombre,semilla,temp,wav,idioma=None):
     """Gemini TTS en Vertex, DE PAGO (céntimos por vídeo, ver pago_google.py; la API gratis solo da 10 tomas al día)."""
     import base64,time,requests
-    import pago_google;pago_google.exige("voz, céntimos por cuento")
+    import pago_google;pago_google.exige("voz, céntimos por cuento","voz")
     kv=dict(q.split("=",1) for q in (R/".env").read_text(encoding="utf-8").splitlines() if "=" in q and not q.startswith("#"));e=""
     for i in range(6):
         for m in MODELOS:
             r=requests.post(f"https://aiplatform.googleapis.com/v1/projects/{kv['VERTEX_PROYECTO'].strip()}/locations/global/publishers/google/models/{m}:generateContent",params={"key":kv["VERTEX_API_KEY"].strip()},timeout=90,json={"contents":[{"role":"user","parts":[{"text":texto}]}],"generationConfig":{"responseModalities":["AUDIO"],"temperature":temp,"seed":semilla,"speechConfig":{**({"languageCode":idioma} if idioma else {}),"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":nombre}}}}})
-            try:pago_google.apunta(m,r.json().get("usageMetadata"))   # lo que cuesta de verdad
-            except ValueError:pass
+            if r.status_code==200:   # lo que cuesta de verdad
+                try:u=r.json().get("usageMetadata")
+                except ValueError:u=None
+                pago_google.apunta(m,u)
             try:b=base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
             except (KeyError,IndexError,ValueError,TypeError):e=f"{m} {r.status_code}";continue
             if b[:4]==b"RIFF":Path(wav).write_bytes(b)

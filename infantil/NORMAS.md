@@ -58,9 +58,11 @@
 | PREPARAR PUBLICACIÓN | Textos, miniaturas y listas de los dos canales |
 
 ## Gasto (2-ene-2027, el usuario: «¿Se puede poner un agente que revise el coste real de cada vídeo de Farolina?»)
-- **Las voces de Google se pagan** (céntimos por cuento) y solo se graban con permiso del usuario. El dibujo, el sonido y la grabación no cuestan nada.
-- **Contador en cada cuento** (`pago_google.py`): apunta cada toma, también las que no valen, con los tokens que devuelve Google y su tarifa. Al llegar a 0,30 € se para y se avisa.
-- **El coste se dice al enviar cada episodio por Telegram** y se anota en `CATALOGO.md`. Es el cálculo sin descuentos; lo cobrado de verdad solo sale en el panel de Google, y se compara una vez al mes con una captura del usuario.
+- **Permiso del usuario (2-ene-2027):** «Seguimos con las voces de ahora, pero pon a un agente a revisar el coste al finalizar cada vídeo; no quiero volver a tener sorpresas. Esto es muy importante». Vale solo para las **voces de Farolina**: `EH_GOOGLE_PAGO=voz` delante de `reparto.py`. Imágenes y canciones de pago, cerradas.
+- **Límites en el programa** (`pago_google.py`): 0,30 € por cuento y 3 € al mes. Al llegar, se para y se avisa al usuario; no se sube el límite sin su permiso.
+- **Contador:** apunta cada toma, también las que no valen, en `archivo/gasto_google.tsv`, a precio completo con IVA y sin descuentos.
+- **Agente `infantil-coste`, obligatorio al terminar cada vídeo** y antes de enviarlo: revisa todo lo que ha podido costar dinero y da CUADRA o AVISAR. Sin su CUADRA, el vídeo no se da por cerrado, y si dice AVISAR se cuenta al usuario ese mismo día.
+- **El coste se dice al enviar cada episodio por Telegram** y se anota en `CATALOGO.md`. Lo cobrado de verdad solo sale en el panel de Google: se compara con una captura del usuario cuando la mande.
 
 ## Expresión y pedagogía (1-ene-2027, el usuario: «Si a todas las mejoras… La idea es tener el producto definido desde el primer vídeo»)
 Valen para todos los cuentos, también el episodio 1.

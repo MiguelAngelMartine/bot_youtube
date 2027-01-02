@@ -15,10 +15,12 @@ VOCES={"NARRADORA":{"voz":"Kore","dir":"una cuentacuentos española de 40 años 
 "PAPÁ OSO":{"voz":"Charon","dir":f"un papá oso de cuento infantil, español de España, {ES}, enorme, tímido y muy tierno; voz muy grave, redonda y suave, habla despacio, nada terrorífico","semilla":81,"semitonos":-2,"vel":1},
 "MAMÁ OSA":{"voz":"Sulafat","dir":f"una mamá osa de cuento infantil, {ES}, tranquila, práctica y cariñosa, voz media, cálida y redonda","semilla":82,"semitonos":-2.5,"vel":1.03},
 "BRUNO":{"voz":"Puck","dir":f"un osito, niño español de 5 años, {ES}, voz infantil blandita, cariñosa y despistada, habla con calma y mucha ternura, en un cuento infantil","semilla":83,"semitonos":4,"limpio":1,"vel":.93},
-"MAMÁ CABRA":{"voz":"Callirrhoe","dir":f"una mamá cabra de cuento infantil, {ES}, joven, risueña y un poco cantarina, voz clara, cercana y muy cariñosa","semilla":91,"vel":1.03}}
+"MAMÁ CABRA":{"voz":"Callirrhoe","dir":f"una mamá cabra de cuento infantil, {ES}, joven, risueña y un poco cantarina, voz clara, cercana y muy cariñosa","semilla":91,"vel":1.03},
+"TÍA":{"voz":"Autonoe","dir":f"una tía repostera de cuento infantil, española de 50 años, {ES}, jovial, redonda y de risa fácil, voz media tirando a grave, cálida y muy viva","semilla":101,"semitonos":-1,"vel":1.05}}
 CORO=[{"voz":v,"dir":f"un cerdito de cuento, niño español de 4 años, {ES}, voz infantil aguda y muy alegre","semilla":71+k,"semitonos":s,"limpio":1} for k,(v,s) in enumerate((("Zephyr",2),("Leda",3.5),("Puck",5)))]
 CORO7=[{"voz":v,"dir":f"un cabritillo de cuento, niño español de 3 o 4 años, {ES}, voz infantil muy aguda, blandita y juguetona","semilla":94+k,"semitonos":s,"limpio":1} for k,(v,s) in enumerate((("Leda",4.5),("Zephyr",3.5),("Laomedeia",4)))]
-COROS={"CERDITOS":CORO,"CABRITILLOS":CORO7}
+CORO2=[{"voz":v,"dir":f"{d}, {ES}, voz infantil natural, alegre y muy clara, en un cuento infantil","semilla":111+k,"semitonos":s,"limpio":1} for k,(v,d,s) in enumerate((("Puck","un niño español de 5 años",4),("Zephyr","una niña española de 4 años",2.5)))]
+COROS={"CERDITOS":CORO,"CABRITILLOS":CORO7,"HERMANOS":CORO2}
 def una(l,p):
     x=C.V._nivel(C.V.linea(dict(l,quien="X"),{"X":p},"normal"));st,ve=p.get("semitonos",0),p.get("vel",1)*l.get("vel",1)   # "vel" en la frase: esa frase más despacio (<1)
     # tono cambiando la velocidad y ritmo con atempo: nada de rubberband, que dejaba un sonido metálico (Nico y Farolina, 1-ene-2027)

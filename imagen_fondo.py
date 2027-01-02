@@ -106,7 +106,7 @@ def miniatura_openai(gancho, contexto, destino, hueco=False):
 
 def _gemini(prompt, destino):
     import os
-    if os.environ.get("EH_GOOGLE_PAGO") != "1":             # 2-ene-2027: Google cobra las imágenes (pago_google.py)
+    if os.environ.get("EH_GOOGLE_PAGO") != "imagen":             # 2-ene-2027: Google cobra las imágenes (pago_google.py)
         raise RuntimeError("Gemini cobra las imágenes: falta permiso")
     import gem
     for k in gem._claves():
