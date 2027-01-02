@@ -35,19 +35,23 @@
   "quien": "FAROLINA",
   "di": "¡Y siete!",
   "tono": "termina la misma cuenta, contentísima, y ahora sí cierra la frase",
-  "pausa": 0.9
+  "pausa": 0.7
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "Voy aquí al lado, al huerto.",
-  "tono": "cariñosa y tranquila",
-  "pausa": 0.3
+  "tono": "cantarina, aguda y tranquila, despacio, pronunciando muy claro la palabra huerto",
+  "pausa": 0.3,
+  "semilla": 41,
+  "vel": 0.95
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "Abrid solo a mamá.",
-  "tono": "cariñosa y muy clara",
-  "pausa": 0.3
+  "tono": "cariñosa, despacio y muy clara, marcando la palabra mamá",
+  "pausa": 0.3,
+  "semilla": 42,
+  "vel": 0.92
  },
  {
   "quien": "MAMÁ CABRA",
@@ -83,7 +87,7 @@
   "quien": "MIGAS",
   "di": "¡Y a lo mejor hay merienda!",
   "tono": "goloso, ilusionado y gracioso",
-  "pausa": 0.9
+  "pausa": 0.7
  },
  {
   "quien": "NARRADORA",
@@ -101,13 +105,13 @@
   "quien": "FAROLINA",
   "di": "¡Uy, uy, uy, aquí pasa algo!",
   "tono": "extrañada, cantarina y juguetona",
-  "pausa": 1.5
+  "pausa": 1.2
  },
  {
   "quien": "FAROLINA",
   "di": "Primero miramos quién es.",
   "tono": "tranquila y decidida",
-  "pausa": 0.8
+  "pausa": 0.6
  },
  {
   "quien": "NARRADORA",
@@ -163,7 +167,7 @@
   "quien": "NARRADORA",
   "di": "Y Migas esperó, esperó... ¡y se durmió!",
   "tono": "cada vez más despacio y bajito, y al final divertida",
-  "pausa": 1.2
+  "pausa": 0.9
  },
  {
   "quien": "NARRADORA",
@@ -174,50 +178,54 @@
  {
   "quien": "MAMÁ CABRA",
   "di": "¡Abrid! ¡Soy mamá!",
-  "tono": "alegre, al otro lado de la puerta",
-  "pausa": 0.4
+  "tono": "alegre y cantarina, llamando desde fuera, pronunciando muy claro mamá",
+  "pausa": 0.4,
+  "semilla": 43,
+  "vel": 1
  },
  {
   "quien": "CABRITILLOS",
   "di": "¡Pero no suena tilín!",
-  "tono": "desconfiados y graciosos",
-  "pausa": 0.6
+  "tono": "extrañados, despacio y muy claro, con una pausa pequeña antes de tilín",
+  "pausa": 0.6,
+  "semilla": 44,
+  "vel": 0.92
  },
  {
   "quien": "FAROLINA",
   "di": "¡Uy, uy, uy, aquí pasa algo!",
   "tono": "muy extrañada, cantarina",
-  "pausa": 1.5
+  "pausa": 1.2
  },
  {
   "quien": "FAROLINA",
   "di": "Vamos a mirar por la ventana.",
   "tono": "decidida, con una buena idea",
-  "pausa": 1.6
+  "pausa": 1.5
  },
  {
   "quien": "FAROLINA",
   "di": "¡Sí! ¡Es mamá!",
   "tono": "contentísima y aliviada",
-  "pausa": 1.5
+  "pausa": 1.2
  },
  {
   "quien": "NARRADORA",
   "di": "Farolina abrió la puerta.",
   "tono": "contenta y tranquila",
-  "pausa": 1.0
+  "pausa": 0.8
  },
  {
   "quien": "NARRADORA",
   "di": "Y Migas le dio la campanilla a mamá.",
   "tono": "feliz y tierna",
-  "pausa": 1.2
+  "pausa": 1.0
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "¡Gracias, Migas! ¿Y mis cabritillos?",
   "tono": "agradecida y luego juguetona, mirando alrededor",
-  "pausa": 0.8
+  "pausa": 0.7
  },
  {
   "quien": "MAMÁ CABRA",
@@ -241,7 +249,7 @@
   "quien": "FAROLINA",
   "di": "¡Uy, uy, uy, aquí pasa algo!",
   "tono": "intrigada y divertida",
-  "pausa": 1.5
+  "pausa": 1.2
  },
  {
   "quien": "MAMÁ CABRA",
@@ -271,26 +279,30 @@
   "quien": "NARRADORA",
   "di": "El pequeño ya no tenía miedo.",
   "tono": "tierna y bajita",
-  "pausa": 1.0
+  "pausa": 0.8
  },
  {
   "quien": "CABRITILLOS",
   "di": "¡Otra vez! ¡Que se esconda Migas!",
-  "tono": "entusiasmados, pidiendo jugar más",
-  "pausa": 0.8
+  "tono": "entusiasmados, pero despacio y pronunciando muy claro cada palabra",
+  "pausa": 0.6,
+  "semilla": 45,
+  "vel": 0.93
  },
  {
   "quien": "NARRADORA",
   "di": "Y Migas se escondió... detrás de una maceta.",
   "tono": "en suspense y luego aguantando la risa",
-  "pausa": 1.5,
+  "pausa": 1.1,
   "semilla": 12
  },
  {
   "quien": "MIGAS",
   "di": "Es que... ¡no me veis!",
-  "tono": "convencidísimo, susurrando, muy gracioso",
-  "pausa": 1.0
+  "tono": "convencidísimo, susurrando, muy gracioso, acabando bien la última palabra",
+  "pausa": 0.8,
+  "semilla": 47,
+  "vel": 1
  },
  {
   "quien": "CABRITILLOS",

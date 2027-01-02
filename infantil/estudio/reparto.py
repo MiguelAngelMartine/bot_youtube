@@ -22,7 +22,7 @@ COROS={"CERDITOS":CORO,"CABRITILLOS":CORO7}
 def una(l,p):
     x=C.V._nivel(C.V.linea(dict(l,quien="X"),{"X":p},"normal"));st,ve=p.get("semitonos",0),p.get("vel",1)*l.get("vel",1)   # "vel" en la frase: esa frase más despacio (<1)
     # tono cambiando la velocidad y ritmo con atempo: nada de rubberband, que dejaba un sonido metálico (Nico y Farolina, 1-ene-2027)
-    if st:x=librosa.resample(x,orig_sr=int(S*2**(st/12)),target_sr=S);ve=1 if p.get("limpio") else ve/2**(st/12)
+    if st:x=librosa.resample(x,orig_sr=int(S*2**(st/12)),target_sr=S);ve=l.get("vel",1) if p.get("limpio") else ve/2**(st/12)
     if abs(ve-1)>.01:
         a=C.V.CA/f"_{uuid.uuid4().hex}.wav";b=a.with_suffix(".b.wav");sf.write(a,x,S);subprocess.run([C.FF,"-y","-loglevel","error","-i",str(a),"-af",f"atempo={ve:.4f}",str(b)],check=True);x=sf.read(b)[0];a.unlink();b.unlink()
     return aprieta(x)
@@ -39,9 +39,10 @@ def soplido(d,g=.16):
 def linea(l):
     if l["quien"]=="SOPLIDO":return soplido(float(l["di"]))
     if l["quien"] not in COROS:return una(l,VOCES[l["quien"]])
-    Y=[una(l,p) for p in COROS[l["quien"]]];n=int(np.median([len(y) for y in Y]));o=np.zeros(n+2400)
-    for k,y in enumerate(Y):   # los tres acaban a la vez
-        y=y[:n];o[k*600:k*600+len(y)]+=y*(.62,.5,.42)[k]
+    Y=[una(l,p) for p in COROS[l["quien"]]];n=len(Y[0]);o=np.zeros(n+2400)
+    for k,y in enumerate(Y):   # el primero lleva la frase y los demás se ajustan a su ritmo: así se entiende lo que dicen
+        if k:y=librosa.effects.time_stretch(y,rate=float(np.clip(len(y)/n,.75,1.35)))[:n]
+        o[k*300:k*300+len(y)]+=y*(.92,.3,.26)[k]
     return o
 if __name__=="__main__":
     A=Path(sys.argv[1]);L=json.loads((A/"voces.json").read_text())

@@ -38,265 +38,265 @@
  {
   "quien": "MAMÁ CABRA",
   "di": "Voy aquí al lado, al huerto.",
-  "t0": 28.748,
-  "t1": 30.71
+  "t0": 28.548,
+  "t1": 31.008
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "Abrid solo a mamá.",
-  "t0": 31.01,
-  "t1": 32.376
+  "t0": 31.308,
+  "t1": 33.315
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "Mi campanilla suena así.",
-  "t0": 32.676,
-  "t1": 34.924
+  "t0": 33.615,
+  "t1": 35.862
  },
  {
   "quien": "CABRITILLOS",
   "di": "¡Tilín, tilín!",
-  "t0": 35.824,
-  "t1": 37.26
+  "t0": 36.762,
+  "t1": 37.988
  },
  {
   "quien": "NARRADORA",
   "di": "Pero la campanilla se cayó.",
-  "t0": 38.06,
-  "t1": 40.09
+  "t0": 38.788,
+  "t1": 40.817
  },
  {
   "quien": "NARRADORA",
   "di": "Y la encontró Migas.",
-  "t0": 40.69,
-  "t1": 42.552
+  "t0": 41.417,
+  "t1": 43.279
  },
  {
   "quien": "MIGAS",
   "di": "¡Es de mamá cabra! ¡Voy a devolverla!",
-  "t0": 42.952,
-  "t1": 46.12
+  "t0": 43.679,
+  "t1": 46.847
  },
  {
   "quien": "MIGAS",
   "di": "¡Y a lo mejor hay merienda!",
-  "t0": 46.42,
-  "t1": 49.151
+  "t0": 47.147,
+  "t1": 49.879
  },
  {
   "quien": "NARRADORA",
   "di": "Toc, toc. ¡Tilín, tilín!",
-  "t0": 50.051,
-  "t1": 52.127
+  "t0": 50.579,
+  "t1": 52.655
  },
  {
   "quien": "CABRITILLOS",
   "di": "¡Es mamá!",
-  "t0": 52.527,
-  "t1": 53.486
+  "t0": 53.055,
+  "t1": 54.088
  },
  {
   "quien": "FAROLINA",
   "di": "¡Uy, uy, uy, aquí pasa algo!",
-  "t0": 54.086,
-  "t1": 57.086
+  "t0": 54.688,
+  "t1": 57.688
  },
  {
   "quien": "FAROLINA",
   "di": "Primero miramos quién es.",
-  "t0": 58.586,
-  "t1": 59.99
+  "t0": 58.888,
+  "t1": 60.293
  },
  {
   "quien": "NARRADORA",
   "di": "Debajo de la puerta había unas patas azules.",
-  "t0": 60.79,
-  "t1": 65.091
+  "t0": 60.893,
+  "t1": 65.193
  },
  {
   "quien": "FAROLINA",
   "di": "¿Son las patas de mamá?",
-  "t0": 65.691,
-  "t1": 67.947
+  "t0": 65.793,
+  "t1": 68.049
  },
  {
   "quien": "CABRITILLOS",
   "di": "¡No! ¡No abrimos!",
-  "t0": 69.947,
-  "t1": 71.448
+  "t0": 70.049,
+  "t1": 71.555
  },
  {
   "quien": "MIGAS",
   "di": "Es que... soy Migas. Traigo una cosa.",
-  "t0": 72.048,
-  "t1": 76.175
+  "t0": 72.155,
+  "t1": 76.283
  },
  {
   "quien": "NARRADORA",
   "di": "Les dio un poquito de miedo... ¡y a esconderse!",
-  "t0": 76.875,
-  "t1": 80.122
+  "t0": 76.983,
+  "t1": 80.229
  },
  {
   "quien": "NARRADORA",
   "di": "Detrás de la cortina. Debajo de la mesa.",
-  "t0": 81.122,
-  "t1": 84.378
+  "t0": 81.229,
+  "t1": 84.486
  },
  {
   "quien": "FAROLINA",
   "di": "Migas es mi amigo. Pero hay que esperar a mamá.",
-  "t0": 84.878,
-  "t1": 88.149
+  "t0": 84.986,
+  "t1": 88.257
  },
  {
   "quien": "MIGAS",
   "di": "Vale. Yo espero.",
-  "t0": 88.649,
-  "t1": 90.824
+  "t0": 88.757,
+  "t1": 90.931
  },
  {
   "quien": "NARRADORA",
   "di": "Y Migas esperó, esperó... ¡y se durmió!",
-  "t0": 92.324,
-  "t1": 97.075
+  "t0": 92.431,
+  "t1": 97.183
  },
  {
   "quien": "NARRADORA",
   "di": "Al rato, llamaron otra vez. Toc, toc.",
-  "t0": 98.275,
-  "t1": 101.449
+  "t0": 98.083,
+  "t1": 101.256
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "¡Abrid! ¡Soy mamá!",
-  "t0": 101.849,
-  "t1": 103.58
+  "t0": 101.656,
+  "t1": 103.508
  },
  {
   "quien": "CABRITILLOS",
   "di": "¡Pero no suena tilín!",
-  "t0": 103.98,
-  "t1": 105.366
+  "t0": 103.908,
+  "t1": 106.106
  },
  {
   "quien": "FAROLINA",
   "di": "¡Uy, uy, uy, aquí pasa algo!",
-  "t0": 105.966,
-  "t1": 108.679
+  "t0": 106.706,
+  "t1": 109.42
  },
  {
   "quien": "FAROLINA",
   "di": "Vamos a mirar por la ventana.",
-  "t0": 110.179,
-  "t1": 111.965
+  "t0": 110.62,
+  "t1": 112.406
  },
  {
   "quien": "FAROLINA",
   "di": "¡Sí! ¡Es mamá!",
-  "t0": 113.565,
-  "t1": 115.508
+  "t0": 113.906,
+  "t1": 115.849
  },
  {
   "quien": "NARRADORA",
   "di": "Farolina abrió la puerta.",
-  "t0": 117.008,
-  "t1": 118.939
+  "t0": 117.049,
+  "t1": 118.98
  },
  {
   "quien": "NARRADORA",
   "di": "Y Migas le dio la campanilla a mamá.",
-  "t0": 119.939,
-  "t1": 123.089
+  "t0": 119.78,
+  "t1": 122.93
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "¡Gracias, Migas! ¿Y mis cabritillos?",
-  "t0": 124.289,
-  "t1": 127.236
+  "t0": 123.93,
+  "t1": 126.877
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "Uno, dos...",
-  "t0": 128.036,
-  "t1": 130.578
+  "t0": 127.577,
+  "t1": 130.119
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "Tres, cuatro...",
-  "t0": 131.278,
-  "t1": 133.136
+  "t0": 130.819,
+  "t1": 132.677
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "Cinco, seis...",
-  "t0": 133.836,
-  "t1": 136.596
+  "t0": 133.377,
+  "t1": 136.136
  },
  {
   "quien": "FAROLINA",
   "di": "¡Uy, uy, uy, aquí pasa algo!",
-  "t0": 137.296,
-  "t1": 140.268
+  "t0": 136.836,
+  "t1": 139.808
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "¡Falta el pequeño!",
-  "t0": 141.768,
-  "t1": 143.141
+  "t0": 141.008,
+  "t1": 142.381
  },
  {
   "quien": "FAROLINA",
   "di": "¿Dónde está?",
-  "t0": 143.541,
-  "t1": 144.41
+  "t0": 142.781,
+  "t1": 143.651
  },
  {
   "quien": "FAROLINA",
   "di": "¡Ahí! ¡Detrás de Migas!",
-  "t0": 146.41,
-  "t1": 147.847
+  "t0": 145.651,
+  "t1": 147.087
  },
  {
   "quien": "MAMÁ CABRA",
   "di": "¡Y siete!",
-  "t0": 148.347,
-  "t1": 150.656
+  "t0": 147.587,
+  "t1": 149.896
  },
  {
   "quien": "NARRADORA",
   "di": "El pequeño ya no tenía miedo.",
-  "t0": 151.656,
-  "t1": 154.402
+  "t0": 150.896,
+  "t1": 153.643
  },
  {
   "quien": "CABRITILLOS",
   "di": "¡Otra vez! ¡Que se esconda Migas!",
-  "t0": 155.402,
-  "t1": 157.447
+  "t0": 154.443,
+  "t1": 157.211
  },
  {
   "quien": "NARRADORA",
   "di": "Y Migas se escondió... detrás de una maceta.",
-  "t0": 158.247,
-  "t1": 161.903
+  "t0": 157.811,
+  "t1": 161.467
  },
  {
   "quien": "MIGAS",
   "di": "Es que... ¡no me veis!",
-  "t0": 163.403,
-  "t1": 164.95
+  "t0": 162.567,
+  "t1": 164.87
  },
  {
   "quien": "CABRITILLOS",
   "di": "¡Te vemos!",
-  "t0": 165.95,
-  "t1": 166.884
+  "t0": 165.67,
+  "t1": 166.605
  },
  {
   "quien": "NARRADORA",
   "di": "Merendaron los siete cabritillos. ¡Y Migas comió por siete!",
-  "t0": 167.684,
-  "t1": 172.366
+  "t0": 167.405,
+  "t1": 172.087
  }
 ]

@@ -48,6 +48,11 @@ Siempre en este orden: grande, mediano, pequeño. Cada uno tiene su color en el 
 - **Ricitos (dorado):** ovejita muy pequeñita, sin voz (solo «bee»), con rizos dorados en espiral que se le van cayendo. Su mamá es la oveja grande del prado.
 - **La casa de los osos:** tejado verde azulado, puerta de arco, farolillo y ventana redonda con flores. Dentro, de izquierda a derecha: puerta, mesa de cuadros rojos, ventana redonda, tres sillas, cortina verde y tres camas.
 
+## La familia de cabras (episodio 4, dibujados en `estudio/cabras.js`)
+- **Mamá cabra:** blanca, cuernos cortos y redondeados, flequillo, vestido verde menta con delantal y campanilla dorada con lazo rojo al cuello, que suena «tilín, tilín». Risueña. Voz: Callirrhoe.
+- **Los siete cabritillos:** iguales, de mayor a menor, siempre en este orden: rojo, naranja, verde, turquesa, azul, morado y amarillo (el pequeño, mucho más bajito). Hablan a coro (`CABRITILLOS`).
+- **La casa de las cabras:** paredes lilas con corazoncitos por dentro y rosa por fuera, puerta de arco con una rendija abajo, farolillo y huerto de lechugas con valla. Dentro, de izquierda a derecha: maceta, ventana, cortina azul, sillón rosa, mesa alta, cojín, cesta de lanas, silla y puerta.
+
 ## Amigos que entrarán después (sin dibujar)
 | | Luna, conejita | Mila, ardillita |
 |---|---|---|
