@@ -46,7 +46,7 @@ def linea(l):
     o[n-3400:n]*=np.linspace(1,0,3400);o[n:]=0   # sin corte seco al final
     return o
 if __name__=="__main__":
-    A=Path(sys.argv[1]);L=json.loads((A/"voces.json").read_text())
+    A=Path(sys.argv[1]);import os;os.environ.setdefault("EH_VIDEO",A.resolve().name);L=json.loads((A/"voces.json").read_text())
     with ThreadPoolExecutor(4) as e:Y=list(e.map(linea,L))
     T=[];o=[];t=0;P=[]
     for i,(l,y) in enumerate(zip(L,Y)):

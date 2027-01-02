@@ -25,7 +25,7 @@ function cabra(o){const{t,q=0,and=0,lado=1,mir=[0,0],b=[1,0],incl=0,salto=0,sien
   con(0,-206+E.enc*12,(o.cab||0)+E.cab+sin(t*1.5+sd)*.02,ma?.86:1,()=>{const hy=-88,dx=mir[0]*13,dy=mir[1]*8;
     // cuernecitos como botones y orejas tumbadas
     for(const s of[-1,1]){const k=ma?1.5:1;fv(S(`M${s*26-15} ${hy-76} Q${s*30-14*k} ${hy-96-20*k} ${s*36} ${hy-100-20*k} Q${s*40+14*k} ${hy-96-14*k} ${s*26+17} ${hy-72} Z`),CUE,s*34,hy-104,26,.3,.16);if(ma)for(const y of[-96,-110])li([[s*30-11,hy+y],[s*32+13,hy+y+4]],4,CUO);
-      con(s*88,hy-26,s*(.28+E.orj*.7)+((t+s+sd*.7)%3.3<.18?.18*sin((t+s+sd*.7)%3.3/.18*PI):0),1,()=>{fv(S(`M0 -18 Q${s*60} -30 ${s*82} 4 Q${s*54} 30 0 20 Z`),PC,s*36,0,46,.1,.14);f(S(`M${s*10} -8 Q${s*52} -16 ${s*66} 4 Q${s*44} 18 ${s*10} 10 Z`),'#ffc2b8')})}
+      con(s*88,hy-26,s*(.28+E.orj*.7+(o.oreja||0))+((t+s+sd*.7)%3.3<.18?.18*sin((t+s+sd*.7)%3.3/.18*PI):0),1,()=>{fv(S(`M0 -18 Q${s*60} -30 ${s*82} 4 Q${s*54} 30 0 20 Z`),PC,s*36,0,46,.1,.14);f(S(`M${s*10} -8 Q${s*52} -16 ${s*66} 4 Q${s*44} 18 ${s*10} 10 Z`),'#ffc2b8')})}
     const ca=S(`M0 ${hy-90} C74 ${hy-90} 106 ${hy-44} 104 ${hy+6} C102 ${hy+66} 62 ${hy+100} 0 ${hy+100} C-62 ${hy+100} -102 ${hy+66} -104 ${hy+6} C-106 ${hy-44} -74 ${hy-90} 0 ${hy-90} Z`);fv(ca,PC,0,hy,126,.15,.14);
     fv(EL(dx*1.3,hy+52+dy,50,38),HOC,dx*1.3,hy+48+dy,52,.2,.06);
     for(const s of[-1,1])el(s*72+dx,hy+34+dy,21,14,'rgba(255,110,120,.36)');
@@ -39,7 +39,7 @@ function cabra(o){const{t,q=0,and=0,lado=1,mir=[0,0],b=[1,0],incl=0,salto=0,sien
     gota(-88,hy-40,t,E.sud)});
   if(ar(mI))A(-1,mI);if(ar(mD))A(1,mD);g.restore()}
 // ============ LA CASA DE LAS CABRAS, por dentro. Suelo en 1470; de izquierda a derecha: ventana, maceta, sillón, mesa (reloj encima), cojín, cesta, silla baja y puerta
-const CX={ven:-950,cor:-640,mac:-1330,sil:-120,mesa:440,coj:940,ces:1260,sib:1560,pue:2080};
+const CX={ven:-950,cor:-640,mac:-1330,sil:-60,mesa:440,coj:940,ces:1260,sib:1560,pue:2080};
 const maceta=(x,y,e,t)=>con(x,y,0,e,()=>{sombra(0,2,70,.2);li([[0,-78],[sin(t*1.3)*3,-120]],8,'#4f9c46');for(const s of[-1,1])fv(S(`M0 -84 Q${s*34} -112 ${s*44} -86 Q${s*26} -70 0 -84 Z`),'#5cb85f',s*20,-90,24);con(sin(t*1.3)*3,-130,sin(t*1.3)*.06,1,()=>{for(let k=0;k<6;k++)el(cos(k*PI/3)*17,sin(k*PI/3)*17,12,12,'#ff7a9c');el(0,0,11,11,'#ffd94d')});fv(S('M-38 -74 L38 -74 L28 0 L-28 0 Z'),'#d9774a',0,-40,44,.2,.2);f(RR(-44,-86,88,22,8),'#c4653a')});
 const sillonC=(x,y)=>con(x,y,0,1,()=>{sombra(0,6,300,.22);for(const s of[-1,1])f(RR(s*150-18,-30,36,34,8),'#8a532d');fv(RR(-180,-430,360,360,90),'#f08aa0',0,-260,260,.2,.14);fv(RR(-150,-190,300,130,40),'#f7a8b8',0,-130,180,.2,.1);for(const s of[-1,1])fv(RR(s*190-50,-240,100,220,46),'#e4738c',s*190,-130,120,.2,.16);for(const[a,b]of[[-70,-330],[70,-330],[0,-270]])el(a,b,10,10,'#d95f7b')});
 const mesaC=(x,y,o={})=>con(x,y,0,1,()=>{const w_=o.w||330,H_=o.h||0;sombra(0,6,w_,.2);for(const s of[-1,1])li([[s*(w_-70),-170-H_],[s*(w_-50),0]],26,'#9a5c30');g.translate(0,-H_);const p=new Path2D();p.moveTo(-w_,-226);p.lineTo(w_,-226);p.lineTo(w_,-150);const n=Math.round(w_/33);for(let i=0;i<n;i++)p.quadraticCurveTo(w_-(i+.5)*2*w_/n,-118,w_-(i+1)*2*w_/n,-150);p.closePath();fv(p,'#fff8ee',0,-180,w_,.05,.08);g.save();g.clip(p);for(let i=0;i<n*2;i++)f(RR(-w_+i*w_/n,-230,w_/n/2,130,0),'rgba(90,190,160,.28)');f(RR(-w_,-196,2*w_,22,0),'rgba(90,190,160,.28)');g.restore();f(RR(-w_-14,-244,2*w_+28,30,13),'#fffdf6')});

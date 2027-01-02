@@ -57,6 +57,11 @@
 | REVISAR CONTINUIDAD | Comparar personajes, escenarios, voces e historia con lo anterior |
 | PREPARAR PUBLICACIÓN | Textos, miniaturas y listas de los dos canales |
 
+## Gasto (2-ene-2027, el usuario: «¿Se puede poner un agente que revise el coste real de cada vídeo de Farolina?»)
+- **Las voces de Google se pagan** (céntimos por cuento) y solo se graban con permiso del usuario. El dibujo, el sonido y la grabación no cuestan nada.
+- **Contador en cada cuento** (`pago_google.py`): apunta cada toma, también las que no valen, con los tokens que devuelve Google y su tarifa. Al llegar a 0,30 € se para y se avisa.
+- **El coste se dice al enviar cada episodio por Telegram** y se anota en `CATALOGO.md`. Es el cálculo sin descuentos; lo cobrado de verdad solo sale en el panel de Google, y se compara una vez al mes con una captura del usuario.
+
 ## Expresión y pedagogía (1-ene-2027, el usuario: «Si a todas las mejoras… La idea es tener el producto definido desde el primer vídeo»)
 Valen para todos los cuentos, también el episodio 1.
 - **Seis emociones muy marcadas** (alegría, tristeza, enfado, miedo, sorpresa y duda) con párpados, cejas, boca, orejas, manos y postura: `estudio/emociones.js`. Nadie pasa un plano entero con la misma cara si en la historia ocurre algo.
