@@ -88,6 +88,8 @@ def arregla(prompt, audio, salida):
 def vertex(prompt, salida, modelo="lyria-3-pro-preview"):
     """Lyria en Vertex AI (24-dic-2026): proyecto «elhoyformativo», pagado con el crédito gratuito de Google Cloud.
     Clave VERTEX_API_KEY (ligada a la cuenta de servicio con el rol Usuario de Vertex AI). Solo texto (sin base)."""
+    import pago_google
+    pago_google.exige("canción")
     kv = dict(l.split("=", 1) for l in (gem.RAIZ / ".env").read_text(encoding="utf-8").splitlines()
               if "=" in l and not l.startswith("#"))
     k, proy = kv["VERTEX_API_KEY"].strip(), kv["VERTEX_PROYECTO"].strip()

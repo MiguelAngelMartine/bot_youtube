@@ -271,7 +271,10 @@ def genera(nombre, fotos, estilo, n=1, ropa=ROPA):
 def _vertex(prompt, imagenes, modelo="gemini-2.5-flash-image"):
     """26-dic-2026 (el usuario: Maíllo hablaba en el Short y no salía su personaje; El Hoyformativo no puede usar OpenAI):
     la misma figura con Gemini Image en Vertex AI, pagado con el crédito gratuito de Google Cloud (VERTEX_API_KEY,
-    proyecto VERTEX_PROYECTO; la clave nunca se imprime)."""
+    proyecto VERTEX_PROYECTO; la clave nunca se imprime).
+    2-ene-2027: NO es gratis, Google lo cobra; solo con permiso (pago_google.py)."""
+    import pago_google
+    pago_google.exige("figura")
     kv = dict(l.split("=", 1) for l in (RAIZ / ".env").read_text(encoding="utf-8").splitlines()
               if "=" in l and not l.startswith("#"))
     k, proy = kv["VERTEX_API_KEY"].strip(), kv["VERTEX_PROYECTO"].strip()

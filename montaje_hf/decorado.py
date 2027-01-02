@@ -1,5 +1,5 @@
 """DECORADOS PROPIOS (a prueba, versión D del 27-dic-2026): una foto vertical pensada para UN plano, con su hueco para la persona y el texto, una sola luz
-y, si hace falta, el objeto ya dentro. Gratis con Gemini en Vertex. Sitios genéricos, sin personas ni textos. Se guarda en Imagenes/Decorados/<alias>.png
+y, si hace falta, el objeto ya dentro. DE PAGO con Gemini en Vertex (unos 0,12 € por imagen): solo con permiso del usuario, ver pago_google.py. Sitios genéricos, sin personas ni textos. Se guarda en Imagenes/Decorados/<alias>.png
   python montaje_hf/decorado.py <alias> "<escena en inglés>" [alias de base]
 PERSONAJES INVENTADOS (30-dic-2026, NORMAS §6): para que la noticia se entienda, con la MISMA cara en todas las escenas
   python montaje_hf/decorado.py <alias> "<escena en inglés>" --personaje [alias de su retrato, para repetir a la misma persona; dos retratos, con coma: a,b]"""
@@ -18,6 +18,7 @@ def genera(alias,desc,base=None,intentos=6,personaje=None):
     from PIL import Image
     sal=DIR/f"{alias}.png"
     if sal.exists():return sal
+    sys.path.insert(0,str(RAIZ));import pago_google;pago_google.exige("imagen, unos 0,12 €")
     kv=dict(l.split("=",1) for l in (RAIZ/".env").read_text(encoding="utf-8").splitlines() if "=" in l and not l.startswith("#"))
     M=list(MODELOS)
     ref=base or personaje;pide=("Edit this photograph. Keep the room, camera, framing and light exactly the same. Change only this: " if base else FORMA)+desc

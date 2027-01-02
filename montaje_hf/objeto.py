@@ -12,6 +12,7 @@ def genera(alias,desc,prop="1:1",fondo="light grey",intentos=5):
     from PIL import Image
     sal=DIR/f"{alias}.png"
     if sal.exists():return sal
+    sys.path.insert(0,str(RAIZ));import pago_google;pago_google.exige("imagen, unos 0,12 €")
     kv=dict(l.split("=",1) for l in (RAIZ/".env").read_text(encoding="utf-8").splitlines() if "=" in l and not l.startswith("#"))
     u=f"https://aiplatform.googleapis.com/v1/projects/{kv['VERTEX_PROYECTO'].strip()}/locations/global/publishers/google/models/gemini-2.5-flash-image:generateContent"
     for _ in range(intentos):

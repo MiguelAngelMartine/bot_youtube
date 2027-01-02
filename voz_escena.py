@@ -36,6 +36,7 @@ def linea(l,P,var):
 def _gem(texto,nombre,semilla,temp,wav,idioma=None):
     """Gemini TTS en Vertex, con el crédito gratuito de Google (la API gratis solo da 10 tomas al día)."""
     import base64,time,requests
+    import pago_google;pago_google.exige("voz, céntimos por cuento")
     kv=dict(q.split("=",1) for q in (R/".env").read_text(encoding="utf-8").splitlines() if "=" in q and not q.startswith("#"));e=""
     for i in range(6):
         for m in MODELOS:

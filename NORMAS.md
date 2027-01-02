@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 1-ene-2027** (la noticia interpretada, a prueba, y fuera las fotos naturales, §6; cada bando se reconoce de un vistazo, §6; LA IDEA DEL VÍDEO NO SE PIERDE NUNCA y la controversia, muy evidente, §4; HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
+**Última actualización: 2-ene-2027** (Google Cloud cobra: nada de pago sin permiso, §9; la noticia interpretada, a prueba, y fuera las fotos naturales, §6; cada bando se reconoce de un vistazo, §6; LA IDEA DEL VÍDEO NO SE PIERDE NUNCA y la controversia, muy evidente, §4; HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
 
 **Esta guía es de El Hoyformativo y Grada 47.** El canal infantil (1-ene-2027, en preparación) es independiente y tiene la suya: [`infantil/NORMAS.md`](infantil/NORMAS.md).
 
@@ -571,7 +571,7 @@ Vale para los Shorts y los largos de los dos canales. **Modelo: el Short de Trum
 - **Imagen: el formato de siempre** (modelo Trump y los chips): figuras recortadas sobre el decorado, como el presentador, sin integrarlas en la foto. **Descartado el aspecto de foto de móvil** (se veía «muy plano»).
 - **Los personajes se enseñan antes de montar** (1-ene-2027, el usuario: «ahora muéstrame a los personajes antes de hacer el vídeo»): cuerpo entero, sin fondo, con un gesto por frase (`montaje_hf/personaje.py`, recortes en `Imagenes/Personajes/`), por Telegram y con su OK; después, la hoja de escenas. En Ceuta, el viajero lleva barba larga, ropa humilde y desaliñada y aspecto amenazante: lo dan la mirada y el gesto, nunca armas, cicatrices ni ropa religiosa. El agente es un guardia civil con su uniforme de verdad y la bandera de España a la vista. Si el usuario manda la foto de una persona real como ejemplo, se coge el tipo (barba, ropa), nunca su cara. Voz aprobada del viajero: la `a1`.
 - **Lo que dicen los personajes sale de la noticia:** solo requisitos, cifras y argumentos reales. Nunca se ponen como cita literal (sin «» ni nombre) y nunca habla así una persona real. «Escena interpretada» a la vista y en la descripción.
-- **Una voz por personaje** (`voz_escena.py`): el presentador, Tristán; los demás, voces de Gemini con el crédito gratuito de Google, que se distingan de oído. **El acento del personaje, el suyo** (1-ene-2027, el usuario pide para el viajero acento marroquí, «amego» por «amigo»): creíble y que se entienda todo. Los subtítulos, siempre bien escritos.
+- **Una voz por personaje** (`voz_escena.py`): el presentador, Tristán; los demás, voces de Gemini (de pago, céntimos por vídeo; permiso en §9), que se distingan de oído. **El acento del personaje, el suyo** (1-ene-2027, el usuario pide para el viajero acento marroquí, «amego» por «amigo»): creíble y que se entienda todo. Los subtítulos, siempre bien escritos.
 - **El humor va al argumento, no al origen:** el acento sitúa al personaje, nunca es el chiste. Nada de imitar ni clonar la voz de una persona real.
 
 ### El personaje es el de la noticia (31-dic-2026, el usuario, sobre la prueba natural de Ceuta: «los personajes tienen que estar relacionados con la noticia; si habla de marroquís, incorporar un personaje marroquí en las escenas»)
@@ -737,6 +737,7 @@ y no se usa hasta nueva orden del usuario.**
 - Música propia: sin reclamaciones de Content ID.
 
 ## 9. Proceso y control de calidad
+- **GOOGLE CLOUD COBRA: nada de pago sin permiso** (2-ene-2027, llegó un cargo de unos 42 € por las imágenes de `decorado.py` de diciembre, que se daban por gratis). Cuestan unos 0,12 € por imagen. `decorado.py`, `objeto.py`, `figura_ia` con Vertex, `lyria.py vertex` y `voz_escena.py` llevan un candado (`pago_google.py`): solo funcionan con `EH_GOOGLE_PAGO=1`, que se pone cuando el usuario da su permiso para ese caso, diciéndole antes cuánto cuesta. Sin permiso, primero lo que ya está en `Imagenes/` y después FLUX (gratis). Ningún servicio se llama «gratis» sin comprobarlo en su factura.
 - **Consentimiento permanente para lo técnico** (24-dic-2026, el usuario: «hazlo tú, no me preguntes más… tienes mi
   consentimiento siempre para hacer lo necesario para que los vídeos salgan adelante y las pruebas también»). Claude no
   pregunta para instalar herramientas gratis, usar las cuentas y claves del canal (Hugging Face, Azure, Gemini…) sin
