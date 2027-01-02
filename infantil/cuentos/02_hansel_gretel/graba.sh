@@ -1,5 +1,5 @@
 #!/bin/bash
-# graba.sh [trozos]: los siete cabritillos completo -> cuento_02_h.mp4
+# graba.sh [trozos]: los siete Hansel y Gretel completo -> cuento_02_h.mp4
 set -e; cd /home/miguel/bot_youtube; A=infantil/cuentos/02_hansel_gretel; FIN=$(cd $A && python3 -c "import tiempos;print(tiempos.FIN)")
 .venv/bin/python $A/arma.py; .venv/bin/python -c "
 import sys,subprocess;sys.path.insert(0,'montaje_hf');import hf

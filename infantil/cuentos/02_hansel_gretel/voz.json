@@ -183,84 +183,84 @@
   "quien": "NARRADORA",
   "di": "Pero esta vez, primero preguntó.",
   "t0": 108.245,
-  "t1": 110.762
+  "t1": 110.691
  },
  {
   "quien": "MIGAS",
   "di": "¿Puedo comer un poquito, por favor?",
-  "t0": 111.162,
-  "t1": 114.738
+  "t0": 111.091,
+  "t1": 114.667
  },
  {
   "quien": "TÍA",
   "di": "¡La casa no! ¡Que vivimos dentro!",
-  "t0": 115.138,
-  "t1": 118.183
+  "t0": 115.067,
+  "t1": 118.112
  },
  {
   "quien": "TÍA",
   "di": "Toma, galletas de canela.",
-  "t0": 118.783,
-  "t1": 120.697
+  "t0": 118.712,
+  "t1": 121.187
  },
  {
   "quien": "NARRADORA",
   "di": "Y merendaron muy contentos. ¡Migas, a dos patas!",
-  "t0": 121.497,
-  "t1": 125.906
+  "t0": 121.987,
+  "t1": 126.396
  },
  {
   "quien": "NARRADORA",
   "di": "Luego, la tía acompañó a Farolina a casa.",
-  "t0": 126.906,
-  "t1": 130.365
+  "t0": 127.396,
+  "t1": 130.856
  },
  {
   "quien": "FAROLINA",
   "di": "Ahora, un camino de piñas.",
-  "t0": 130.865,
-  "t1": 133.157
+  "t0": 131.356,
+  "t1": 133.648
  },
  {
   "quien": "HERMANOS",
   "di": "¡Eso no se come!",
-  "t0": 133.957,
-  "t1": 135.132
+  "t0": 134.448,
+  "t1": 135.623
  },
  {
   "quien": "NARRADORA",
   "di": "Pero al mirar atrás... ¡no había piñas!",
-  "t0": 135.832,
-  "t1": 138.45
+  "t0": 136.973,
+  "t1": 139.591
  },
  {
   "quien": "FAROLINA",
   "di": "¡Uy, uy, uy, aquí pasa algo!",
-  "t0": 139.15,
-  "t1": 141.741
+  "t0": 140.291,
+  "t1": 142.881
  },
  {
   "quien": "HERMANOS",
   "di": "¿Otra vez Migas?",
-  "t0": 143.241,
-  "t1": 144.887
+  "t0": 144.381,
+  "t1": 146.027
  },
  {
   "quien": "MIGAS",
   "di": "Es que... ¡se os caían todas!",
-  "t0": 145.587,
-  "t1": 148.736
+  "t0": 146.727,
+  "t1": 149.876
  },
  {
   "quien": "MIGAS",
   "di": "¡Y las he recogido!",
-  "t0": 149.036,
-  "t1": 151.136
+  "t0": 150.176,
+  "t1": 152.277
  },
  {
   "quien": "NARRADORA",
   "di": "¡Menos mal que la tía conocía el camino!",
-  "t0": 152.536,
-  "t1": 155.302
+  "t0": 154.577,
+  "t1": 157.343
  }
 ]

@@ -46,7 +46,7 @@ def linea(l):
         if k:y=librosa.effects.time_stretch(y,rate=float(np.clip(len(y)/n,.75,1.35)))[:n]
         o[k*300:k*300+len(y)]+=y*(.92,.3,.26)[k]
     o[n-3400:n]*=np.linspace(1,0,3400);o[n:]=0   # sin corte seco al final
-    return o
+    return o*(1.14 if l["quien"]=="HERMANOS" else 1)   # dos voces solas quedaban algo flojas
 if __name__=="__main__":
     A=Path(sys.argv[1]);import os;os.environ.setdefault("EH_VIDEO",A.resolve().name);L=json.loads((A/"voces.json").read_text())
     with ThreadPoolExecutor(4) as e:Y=list(e.map(linea,L))
