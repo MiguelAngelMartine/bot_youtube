@@ -39,7 +39,8 @@
   en los Shorts, LTX, caricaturas IA, voces de OpenAI/ElevenLabs, voz propia o clonada de personas reales (24-dic-2026: sí se permite convertir con un timbre sintético para canciones, NORMAS §4), estilo tablero, fondos borrosos, emojis animados (12-dic-2026: «no quedan profesionales»), filo de luz de color detrás de los personajes y escenas del pasado en blanco y negro (12-dic-2026).
 
 ## Mapa técnico (dónde está cada cosa)
-- **SIN VÍDEOS AUTOMÁTICOS (29-dic-2026, NORMAS §5):** las jornadas de los dos canales están pausadas en el cron (`#PAUSADO_29DIC`); el usuario elige cada noticia. No lanzarlas sin su orden. Lo que sigue describe cómo funcionan si se reactivan.
+- **EL HOYFORMATIVO Y GRADA 47, PARADOS HASTA NUEVA ORDEN (2-ene-2027, NORMAS §5):** no se hace ningún vídeo en estos dos canales, tampoco a demanda, hasta que el usuario lo ordene. Solo sigue el canal infantil.
+- **Si se reactivan, sin vídeos automáticos (29-dic-2026, NORMAS §5):** las jornadas de los dos canales están pausadas en el cron (`#PAUSADO_29DIC`); el usuario elige cada noticia. No lanzarlas sin su orden. Lo que sigue describe cómo funcionan si se reactivan.
 - **Jornada:** cron del servidor → `jornada.sh lanza --si-hora 10` (10:30 Madrid) → `jornada.py` (fases con programas y
   Gemini en cada puesto; Opus para escaleta, guiones y Shorts; Claude de respaldo). Si no termina, `claude -p
   "/edicion-diaria"` retoma (`.claude/skills/edicion-diaria/`). `jornada.sh vigila --si-hora 14` avisa si no hay vídeo.

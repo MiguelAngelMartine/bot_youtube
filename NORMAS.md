@@ -1,6 +1,6 @@
 # GUÍA ÚNICA DE *El Hoyformativo* — normas que se cumplen SIEMPRE
 
-**Última actualización: 2-ene-2027** (Google Cloud cobra: nada de pago sin permiso, §9; la noticia interpretada, a prueba, y fuera las fotos naturales, §6; cada bando se reconoce de un vistazo, §6; LA IDEA DEL VÍDEO NO SE PIERDE NUNCA y la controversia, muy evidente, §4; HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
+**Última actualización: 2-ene-2027** (LOS DOS CANALES, PARADOS hasta nueva orden, §5; Google Cloud cobra: nada de pago sin permiso, §9; la noticia interpretada, a prueba, y fuera las fotos naturales, §6; cada bando se reconoce de un vistazo, §6; LA IDEA DEL VÍDEO NO SE PIERDE NUNCA y la controversia, muy evidente, §4; HOJA DE ESCENAS antes de montar y FUENTE VISIBLE en todos los Shorts, §6; las normas de los largos y de `presentador.py`, a su anexo; el personaje, el de la noticia, y el protagonista, siempre a la vista, §6). Las fechas anteriores están en `oficina/HISTORIAL_DECISIONES.md`.
 
 **Esta guía es de El Hoyformativo y Grada 47.** El canal infantil (1-ene-2027, en preparación) es independiente y tiene la suya: [`infantil/NORMAS.md`](infantil/NORMAS.md).
 
@@ -501,7 +501,8 @@ Fuera de la paleta, para siempre: «zasca» en cualquier forma, «ladrillazo va,
 `archivo/palabras_vetadas.json`.
 
 ## 5. Formatos y producción diaria
-- **SIN VÍDEOS AUTOMÁTICOS, en los dos canales, hasta nueva orden** (29-dic-2026, el usuario: «de momento no se hacen los vídeos
+- **CANALES PARADOS: EL HOYFORMATIVO Y GRADA 47** (2-ene-2027, el usuario: «quedan parados hasta nueva orden, no se hace ningún vídeo más en estos dos canales»). Ni automáticos ni a demanda: no se escriben guiones, no se graban voces, no se montan ni se suben vídeos, y no se proponen noticias. El fichero `archivo/CANALES_PARADOS` impide que arranquen las jornadas. Solo los reactiva una orden expresa del usuario; entonces vale lo de abajo. No afecta al canal infantil.
+- **Cuando se reactiven: SIN VÍDEOS AUTOMÁTICOS, en los dos canales** (29-dic-2026, el usuario: «de momento no se hacen los vídeos
   automáticos; yo seleccionaré las noticias de las que quiero los vídeos de ambos canales»): ni largos ni Shorts salen solos. Las
   jornadas (`jornada.sh`, `jornada_futbol.sh`) y su aviso de las 14:30 están pausados en el cron (líneas `#PAUSADO_29DIC`) y no se lanzan sin su
   orden. Cada vídeo: noticia que elige el usuario → comprobar los hechos → guion del guionista → OK → voz (`voz_prueba.py`) por Telegram → OK → hoja de escenas por Telegram → OK → montaje →

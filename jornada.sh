@@ -10,6 +10,7 @@
 set -u
 RAIZ="$(cd "$(dirname "$0")" && pwd)"
 cd "$RAIZ" || exit 1
+[ -f archivo/CANALES_PARADOS ] && { echo "Canales parados por orden del usuario (NORMAS §5)"; exit 0; }
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 export TZ=Europe/Madrid
 
