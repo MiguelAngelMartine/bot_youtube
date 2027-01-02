@@ -2,7 +2,7 @@
 
 Los números son los del usuario y no cambian.
 
-**Orden de producción (aprobado el 1-ene-2027):** 5. Caperucita Roja (terminada) → 31. Los tres cerditos (terminada) → 32. Ricitos de Oro (terminada) → 7. El lobo y los siete cabritillos → el resto, por número. Blancanieves, más adelante. Los derechos de cada cuento se comprueban antes de escribirlo.
+**Orden de producción (aprobado el 1-ene-2027):** 5. Caperucita Roja (terminada) → 31. Los tres cerditos (terminada) → 32. Ricitos de Oro (terminada) → 7. El lobo y los siete cabritillos (terminada) → 2. Hansel y Gretel → el resto, por número. Blancanieves, más adelante. Los derechos de cada cuento se comprueban antes de escribirlo.
 
 Estados: Pendiente · Guion en preparación · Guion pendiente de aprobación · Voz en preparación · Voz pendiente de aprobación · Versión española aprobada · Versión inglesa en preparación · Versión inglesa pendiente de aprobación · Vídeo en producción · Vídeo pendiente de aprobación · Vídeo finalizado · Publicado en español · Publicado en inglés.
 
@@ -16,7 +16,7 @@ Estados: Pendiente · Guion en preparación · Guion pendiente de aprobación ·
 | 4 | Rapunzel | Pendiente | Pendiente |  |
 | 5 | Caperucita Roja | Vídeo finalizado | Pendiente | «Farolina y el lobo en la cama»: guardado en `listos/español/` como 01, en horizontal; «Continúa con el siguiente vídeo» (1-ene-2027) |
 | 6 | El sastrecillo valiente | Pendiente | Pendiente |  |
-| 7 | El lobo y los siete cabritillos | Pendiente | Pendiente |  |
+| 7 | El lobo y los siete cabritillos | Vídeo finalizado | Pendiente | Guardado como 04 |
 | 8 | Los músicos de Bremen | Pendiente | Pendiente |  |
 | 9 | El rey rana | Pendiente | Pendiente |  |
 | 10 | Los duendecillos y el zapatero | Pendiente | Pendiente |  |
