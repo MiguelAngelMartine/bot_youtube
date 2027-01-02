@@ -1,0 +1,242 @@
+[
+ {
+  "quien": "NARRADORA",
+  "di": "¡Un zapato se ha quedado solo!",
+  "t0": 0,
+  "t1": 2.781
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¡Y alguien lleva un pie descalzo!",
+  "t0": 3.181,
+  "t1": 6.364
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Había baile en el jardín del hada.",
+  "t0": 12.114,
+  "t1": 14.697
+ },
+ {
+  "quien": "HADA",
+  "di": "¡Pasad, pasad! ¡Pasa, Cenicienta!",
+  "t0": 15.097,
+  "t1": 18.315
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Empezó la música. ¡Y todos corrieron a bailar!",
+  "t0": 20.515,
+  "t1": 24.142
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Pero un zapato se quedó en el camino.",
+  "t0": 25.642,
+  "t1": 28.7
+ },
+ {
+  "quien": "MIGAS",
+  "di": "¡Mirad! ¡Un gorro para mí!",
+  "t0": 29.9,
+  "t1": 33.148
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 34.148,
+  "t1": 37.148
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Migas, eso es un zapato!",
+  "t0": 38.648,
+  "t1": 40.791
+ },
+ {
+  "quien": "MIGAS",
+  "di": "Es que... ¡me queda muy bien!",
+  "t0": 41.291,
+  "t1": 44.32
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¿De quién será? ¡Que se lo prueben todos!",
+  "t0": 44.92,
+  "t1": 47.419
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Migas se lo probó el primero.",
+  "t0": 48.319,
+  "t1": 50.536
+ },
+ {
+  "quien": "MIGAS",
+  "di": "Es que... ¡solo me cabe un dedo!",
+  "t0": 51.436,
+  "t1": 54.89
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "La abuela lleva dos zapatos. Uno, dos.",
+  "t0": 55.69,
+  "t1": 60.736
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "Y yo llevo dos botas. Una, dos.",
+  "t0": 61.136,
+  "t1": 65.275
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¿A quién le falta este zapato?",
+  "t0": 65.875,
+  "t1": 67.617
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "Pues yo no sé quién es.",
+  "t0": 69.617,
+  "t1": 71.012
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Todos volvieron a bailar. Menos Cenicienta.",
+  "t0": 72.212,
+  "t1": 75.381
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 76.381,
+  "t1": 79.242
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Tenías razón! Es Cenicienta.",
+  "t0": 80.742,
+  "t1": 83.47
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Cenicienta se puso muy colorada.",
+  "t0": 84.47,
+  "t1": 87.173
+ },
+ {
+  "quien": "CENICIENTA",
+  "di": "Ese zapato es mío. Me da vergüenza.",
+  "t0": 88.273,
+  "t1": 91.645
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Entonces, Farolina se quitó una bota.",
+  "t0": 93.245,
+  "t1": 96.871
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Mira! ¡Yo también!",
+  "t0": 97.671,
+  "t1": 99.456
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Y hace cosquillas!",
+  "t0": 100.256,
+  "t1": 101.558
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y a Cenicienta se le pasó la vergüenza.",
+  "t0": 102.258,
+  "t1": 105.129
+ },
+ {
+  "quien": "MIGAS",
+  "di": "Toma, es tuyo. Adiós, gorrito.",
+  "t0": 106.129,
+  "t1": 110.076
+ },
+ {
+  "quien": "CENICIENTA",
+  "di": "¡Ahora, todos con un pie descalzo!",
+  "t0": 111.476,
+  "t1": 114.151
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y la abuela se quitó un zapato.",
+  "t0": 114.951,
+  "t1": 118.08
+ },
+ {
+  "quien": "MIGAS",
+  "di": "Es que... ¡yo también quiero un zapato!",
+  "t0": 119.28,
+  "t1": 123.355
+ },
+ {
+  "quien": "HADA",
+  "di": "¡Eso lo arreglo yo! Dos calabazas y... ¡plin!",
+  "t0": 124.155,
+  "t1": 128.518
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "¡Unos zapatos de calabaza!",
+  "t0": 129.518,
+  "t1": 131.38
+ },
+ {
+  "quien": "MIGAS",
+  "di": "¡Gracias!",
+  "t0": 131.88,
+  "t1": 133.352
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Empezó otra vez el baile.",
+  "t0": 134.152,
+  "t1": 135.804
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Pero algo sonaba muy raro.",
+  "t0": 136.604,
+  "t1": 139.174
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Uy, uy, uy, aquí pasa algo!",
+  "t0": 140.974,
+  "t1": 143.612
+ },
+ {
+  "quien": "FAROLINA",
+  "di": "¡Migas! ¿Dónde está tu otro zapato?",
+  "t0": 145.112,
+  "t1": 147.731
+ },
+ {
+  "quien": "MIGAS",
+  "di": "Es que... ¡es mi gorro!",
+  "t0": 149.731,
+  "t1": 152.012
+ },
+ {
+  "quien": "CENICIENTA",
+  "di": "¡Tú también! ¡Con un pie descalzo!",
+  "t0": 152.912,
+  "t1": 155.358
+ },
+ {
+  "quien": "NARRADORA",
+  "di": "Y todos bailaron así: ¡pom, plas, pom, plas!",
+  "t0": 156.558,
+  "t1": 161.204
+ }
+]
