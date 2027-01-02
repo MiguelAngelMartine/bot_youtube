@@ -10,7 +10,7 @@
 - **En Farolina, sin la moraleja de contárselo a un mayor** (1-ene-2027, la quitó el usuario): el cuento acaba con la merienda y «¡FIN!».
 - **Estilo: dibujo plano animado con código** («Me ha gustado el plano animado»). La ilustración 3D con IA, descartada.
 - **Formato: horizontal, 1920×1080** (1-ene-2027, el usuario: «Son videos largos deberian ser horizontal»). Sustituye al vertical: YouTube trata como Short todo vídeo vertical de hasta 3 minutos. Cada plano se compone para el ancho de la pantalla; nunca se recorta ni se ponen bandas a uno vertical. Cómo se compone, en «Imagen en horizontal».
-- **Duración: entre 2 y 3 minutos** (el usuario: «quizás un poco corto»; aprobado el 1-ene-2027). Se alarga con historia y juego, nunca con relleno. Nunca de 1 a 2 minutos, lo que peor funcionaba en los canales en español comparados.
+- **Duración: entre 4 y 5 minutos** (2-ene-2027, el usuario: «Habíamos quedado en llevar los videos a 4 - 5 minutos, quita el limite de 3 minutos para los próximos videos»). Vale desde el episodio 6, Cenicienta; los cinco primeros se quedan como están. Se alarga con historia y juego, nunca con relleno: cada 20-25 segundos pasa algo nuevo que se ve.
 - **El que se porta mal lo arregla antes de tener premio** (aprobado con la versión larga de Farolina): el lobo pide perdón, llama a la puerta y pide las cosas por favor.
 
 ## Cómo se ha hecho el primero (modelo, «el resultado está muy bien»)
@@ -109,7 +109,7 @@ Cinco agentes en `.claude/agents/`, solo para este canal. Revisan y dan APTO o C
 - **Nadie tapa una cara al cruzar:** se pasa por detrás. Nadie pisa al caracol.
 - **El premio del final dura:** la alegría se ve al menos 1 s antes de cambiar de plano, y la merienda o celebración, 3 s con todos dentro.
 - **Ningún efecto tapa la palabra que el niño aprende,** y toda acción clara suena (morder, regar, temblar).
-- **Máximo, 3 minutos,** con las pausas incluidas.
+- **Entre 4 y 5 minutos,** con las pausas incluidas.
 
 ## Estándar de calidad (nada se le manda sin cumplirlo todo)
 1. **Guion:** se entiende sin saber nada antes, frases de 10 palabras o menos siempre que se pueda, un problema y una solución, tres repeticiones, al menos una broma que se vea sin sonido y nada peligroso que imitar.
