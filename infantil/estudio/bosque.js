@@ -70,8 +70,8 @@ const arbolG=(x,y,e,t,s)=>con(x,y,0,e,()=>{sombra(0,4,190,.16);fv(S('M-78 0 Q-11
 const copas=(y,r,col,x,v,t)=>{for(let k=0;k<26;k++){const q=((k*190-x*v)%4940+4940)%4940-1700;fv(EL(q,y+rnd(k+r)*50,r*(.9+rnd(k)*.3),r*(1+rnd(k+5)*.25)),k%2?col[0]:col[1],q,y,r,.12,.08)}f(RR(-1700,y,5000,900,0),col[2])};
 // o: {chi:[x,y,e] chimenea, lejos(): entre las copas y los troncos (gorro de la tía), sin: no dibuja troncos en [a,b]}
 const bosque=(t,x=0,o={})=>{f(RR(-2200,-700,6400,2600,0),grad(100,1150,'#7fcdf5','#fff3cf'));for(const[a,b,e]of[[-700,420,1.2],[300,300,1],[1250,440,1.1],[2300,330,1.2]])nub(a-x*.05+t*5,b,e);
-  const c=o.chi||[1500,900,.62];if(c)chimenea(c[0],c[1],c[2],t);
-  copas(930,150,['#9ed98c','#8fd07e','#8acb78'],x,.18,t);copas(1090,130,['#82c972','#74bd66','#74bd66'],x,.34,t);o.lejos&&o.lejos();
+  const c=o.chi===undefined?[1500,900,.62]:o.chi;if(c)chimenea(c[0],c[1],c[2],t);
+  copas(930,150,['#9ed98c','#8fd07e','#8acb78'],x,.18,t);o.lejos&&o.lejos();copas(1090,130,['#82c972','#74bd66','#74bd66'],x,.34,t);
   for(let k=0;k<7;k++){const q=((k*760+150-x*.62)%5320+5320)%5320-1700;if(o.sin&&q>o.sin[0]&&q<o.sin[1])continue;arbolG(q,1420,.82+.12*(k%2),t,k)}
   for(let k=0;k<30;k++){const q=((k*178-x*.8)%5340+5340)%5340-1700;fv(EL(q,1380,112+rnd(k)*34,70+rnd(k+4)*44),k%2?'#67b25a':'#70bb62',q,1370,120,.14,.08)}f(RR(-2200,1370,6400,1200,0),grad(1370,1900,'#8ed36f','#63b552'));for(let k=0;k<50;k++){const q=((k*173-x)%5200+5200)%5200-1700;li([[q,1410+rnd(k)*50],[q+sin(t*2+k)*4,1382+rnd(k)*50]],6,'#57a846')}
   g.save();g.translate(0,0);g.beginPath();g.moveTo(-2200,1500);for(let i=-2200;i<=4200;i+=30)g.lineTo(i,1494+12*sin((i+x)*.011));g.lineTo(4200,1770);for(let i=4200;i>=-2200;i-=30)g.lineTo(i,1756+14*sin((i+x)*.01));g.closePath();g.fillStyle='#f6dda8';g.fill();for(let k=0;k<30;k++){const q=((k*211-x)%5200+5200)%5200-1700;el(q,1550+rnd(k)*170,20+rnd(k+9)*16,8,'rgba(200,155,90,.4)')}g.restore();
@@ -93,6 +93,6 @@ const casaG=(t,o={})=>{const Y=1560;sombra(760,Y+10,900,.16);chimenea(1180,520,.
   for(const[x,c]of[[170,'#e5484f'],[1350,'#3fae6b']]){li([[x,Y+14],[x,1400]],17,'#fffaf0');fv(EL(x,1352,60,60),c,x,1352,66,.25,.14);g.beginPath();for(let k=0;k<=34;k++){const a=k*.36,r=4+k*1.35;k?g.lineTo(x+cos(a)*r,1352+sin(a)*r):g.moveTo(x+r,1352)}g.lineWidth=9;g.strokeStyle='#fffaf0';g.stroke()}
   con(1030,960,sin(t*1.5)*.04,1,()=>{li([[0,-60],[0,10]],6,'#5c3a28');farol(t,.75)})};
 // claro del bosque con la casa: o.x mueve la casa; o.mesa(): lo que va entre la casa y la mesa
-const claro=(t,o={})=>{bosque(t,0,{chi:null,sin:[-300,1900],...o});g.save();g.translate(o.dx||0,0);casaG(t);g.restore()};
+const claro=(t,o={})=>{bosque(t,0,{chi:null,sin:[-300,1900],...o});g.save();g.translate(o.dx||0,0);g.translate(760,1560);g.scale(.88,.88);g.translate(-760,-1560);casaG(t);g.restore()};
 // mesa larga de fuera, con mantel; superficie en y-250
 const mesaL=(x,y,w_=560)=>con(x,y,0,1,()=>{sombra(0,6,w_*1.05,.18);for(const s of[-1,1])li([[s*(w_-60),-190],[s*(w_-44),0]],30,'#9a5c30');const p=new Path2D();p.moveTo(-w_,-250);p.lineTo(w_,-250);p.lineTo(w_,-150);const n=Math.round(w_/36);for(let i=0;i<n;i++)p.quadraticCurveTo(w_-(i+.5)*2*w_/n,-112,w_-(i+1)*2*w_/n,-150);p.closePath();fv(p,'#fff8ee',0,-190,w_,.05,.08);g.save();g.clip(p);for(let i=0;i<n*2;i++)f(RR(-w_+i*w_/n,-250,w_/n/2,150,0),'rgba(240,120,110,.26)');f(RR(-w_,-214,2*w_,24,0),'rgba(240,120,110,.26)');g.restore();f(RR(-w_-16,-268,2*w_+32,32,14),'#fffdf6')});
