@@ -31,7 +31,7 @@
 - **Nombre del canal: «Los cuentos de Farolina»** (aprobado el 1-ene-2027).
 - **Ritual fijo:** la primera frase plantea el problema → se enciende el farolillo con su melodía y el título (5 s como mucho) → la aventura → el farolillo se apaga con «¡FIN!».
 - **Frase de la serie:** «¡Uy, uy, uy, aquí pasa algo!», tres veces por cuento.
-- **Una o dos pausas de unos 2 segundos para participar** (señalar, contestar), dentro de la historia; nunca al final.
+- **De tres a cuatro pausas de 2-3 segundos para participar en los cuentos de 4-5 minutos (una o dos en los cortos)** (señalar, contestar), dentro de la historia; nunca al final.
 - **Lo que se repite es el ritual, no la historia:** cada cuento tiene su escenario, su problema, su broma visual y su solución. 64 cuentos con la misma plantilla pueden quedarse sin anuncios («contenido repetitivo»).
 - **Ritmo tranquilo:** planos de 2 a 6 segundos, un solo movimiento importante a la vez y una idea por plano.
 - **Dos canales: español e inglés.** La española es la versión maestra. **No se empieza con el inglés hasta tener cinco cuentos en español terminados** (1-ene-2027); después, cada uno con su vídeo español terminado: mismas escenas y duración parecida, inglés natural (no literal), rótulos adaptados y voces nuevas.

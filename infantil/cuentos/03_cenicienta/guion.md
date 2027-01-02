@@ -7,6 +7,13 @@ Aparece un zapato solo en mitad del baile: alguien va con un pie descalzo y no s
 
 **Idea (quién, qué y cómo se resuelve):** Migas encuentra el zapato y cree que es un gorro. Farolina busca a quién le falta. El niño lo ve antes que ella: es Cenicienta, que tiene vergüenza. Farolina se quita una bota para acompañarla y al final bailan todos con un pie descalzo.
 
+**Retoques tras la segunda revisión (2-ene-2027), mandan sobre lo que sigue:**
+- Escena 3: Farolina y Cenicienta no chocan las manos: se agarran de las dos manos, mirándose a la cara, y dan tres saltitos y una vuelta. Los zapatos amarillos se ven en un plano aparte, solo para el niño, y el derecho se afloja un poco. Al sonar la música, cada una corre por su lado.
+- Calabaza: «¿O sí?» lo dice mirando al niño, con 2 s para que conteste, mientras los dedos asoman por abajo y ella mira por arriba.
+- Cuando Cenicienta dice que el zapato es suyo, Migas se lo ofrece enseguida; ella esconde el pie y dice que no con la cabeza.
+- Al quitarse la bota, primero la abuela asiente. Farolina se ríe mirando su propio pie, nunca a Cenicienta.
+- En el juego de «pom, plas» solo Farolina marca el ritmo, 3 s; Migas se equivoca después.
+
 ## Reparto
 Cuatro voces, además de la narradora: Farolina, Migas, Cenicienta y el hada.
 - **Farolina:** cuenta zapatos, se da cuenta tarde y acompaña a Cenicienta en vez de señalarla.
@@ -50,6 +57,19 @@ HADA: ¡Pasad, pasad! ¡Pasa, Cenicienta! [2,2]
 - **Quién y dónde:** el hada, junto al arco. Entran la abuela, Farolina, Cenicienta y, el último, Migas.
 - **Emociones:** todos alegres; Cenicienta, tímida y contenta.
 
+FAROLINA: ¡Hola, Cenicienta! ¿Bailamos? [0,6] **(nueva)**
+CENICIENTA: Es mi primer baile. No sé bailar. [0,8] **(nueva)**
+- **Se ve:** junto al arco, las dos de cintura para arriba. Cenicienta se agarra los bolsillos. Detrás, la abuela y el hada charlan.
+
+FAROLINA: ¡Es muy fácil! ¡Da tres saltitos! [0,8] **(nueva)**
+NARRADORA: Dieron tres saltitos. ¡Uno, dos y tres! [1,5] **(nueva)**
+- **Se ve:** primer plano de las manos: una palmada por número. En la pausa, plano bajo: **los dos zapatos amarillos dan saltitos de alegría**. Lo ve el niño; Farolina no, porque le mira la cara y las manos.
+- **Sonido:** tres palmadas suaves, una detrás de cada número.
+
+CENICIENTA: ¡Ya sé bailar! ¡Qué divertido! [1] **(nueva)**
+- **Se ve:** primer plano de Cenicienta, riéndose. El hada levanta la varita y todos miran hacia el prado.
+- **Emociones:** Cenicienta, de tímida a feliz. Farolina, encantada.
+
 NARRADORA: Empezó la música. ¡Y todos corrieron a bailar! [1,5]
 NARRADORA: Pero un zapato se quedó en el camino. [1,2]
 - **Se ve:** la caja de música se abre en la mesa. Otra vez solo los pies, deprisa, todos hacia la derecha. El zapato amarillo roza la guía de la calabaza y se sale solo: «¡plop!». **Nadie tropieza ni se para.** Se van los pies y el zapato queda quieto. No se ve la cara de quién lo pierde.
@@ -85,8 +105,27 @@ FAROLINA: ¿A quién le falta este zapato? [2, para que el niño conteste]
 - **Se ve:** Farolina, a la izquierda, mira al niño y espera. Migas está fuera del plano: **solo asoma su pata, que enseña el zapato amarillo** junto a ella. En el centro, la abuela y el hada, con sus dos zapatos a la vista. A la derecha, sentada junto a la calabaza grande, **Cenicienta: un zapato amarillo y un pie descalzo que mueve los dedos**. Farolina no la ve porque le da la espalda.
 
 FAROLINA: Pues yo no sé quién es. [1,2]
-- **Se ve:** Farolina busca detrás de la mesa y mira dentro de la regadera. **Broma visual.** Detrás, **el hada ve a Cenicienta, sonríe a Farolina y le hace que sí con la cabeza:** va bien, que siga buscando. Después, ya sin bromas en el plano, Cenicienta esconde el pie, despacio. Nadie se ríe.
+- **Se ve:** Farolina mira a un lado y a otro, pero no detrás. **El hada ve a Cenicienta, sonríe a Farolina y le hace que sí con la cabeza:** va bien, que siga buscando. Después, ya sin nadie más en el plano, Cenicienta esconde el pie, despacio, y se arrima a la calabaza. Nadie se ríe.
 - **Emociones:** Farolina, con duda; Cenicienta, apurada; el hada, tranquila.
+
+### 5 bis. Las ideas de Migas. Prado (escena nueva)
+Tres pruebas, cada vez más cerca de Cenicienta. La abuela y el hada, siempre al fondo.
+
+NARRADORA: Migas tuvo una idea. [0,6] **(nueva)**
+MIGAS: ¡Es de la mesa! ¡Tiene cuatro patas! [1] **(nueva)**
+FAROLINA: ¡Las mesas no bailan, Migas! [0,7] **(nueva)**
+- **Prueba 1, la mesa.** Migas arrima el zapato a una pata de la mesa, sin moverla, y espera a que baile. No baila. **Broma visual.** Cenicienta se ve lejos, pequeña, al fondo a la derecha.
+
+MIGAS: Pues... ¡será de la regadera! [0,8] **(nueva)**
+NARRADORA: Le puso el zapato... ¡y parecía una nariz! [1,5] **(nueva)**
+FAROLINA: ¡Qué graciosa! Pero no es suyo. [0,8] **(nueva)**
+- **Prueba 2, la regadera.** Está vacía. Migas cuelga el zapato del pitorro: con el asa y dos gotas pintadas, la regadera parece una cara con la nariz amarilla. Migas la saluda con la pata. **Broma visual.** Cenicienta se ve más cerca: asoma su melena por detrás de la calabaza.
+
+NARRADORA: Solo quedaba la calabaza grande. [1] **(nueva)**
+FAROLINA: ¡Las calabazas no tienen pies! ¿O sí? [1,8] **(nueva)**
+- **Prueba 3, la calabaza.** Farolina y Migas, delante, la miran por arriba, muy serios. Después de la frase, **por el lado de abajo asoman cinco dedos que se mueven:** parece que la calabaza sí tiene un pie. El niño lo ve; ellos miran hacia otro sitio y se van. El pie se esconde, despacio. **Broma visual.** Nadie se ríe de Cenicienta: ella no sabe que se le ve.
+- **Emociones:** Migas, convencidísimo tres veces. Farolina, divertida y cada vez más perdida.
+- **Sonido:** «toc» en la mesa, «clin» en la regadera y silencio en la calabaza, para que se fije en los dedos.
 
 ### 6. Cenicienta no baila. Prado
 NARRADORA: Todos volvieron a bailar. Menos Cenicienta. [1]
@@ -100,16 +139,27 @@ FAROLINA: ¡Tenías razón! Es Cenicienta. [1]
 - **Se ve:** se lo dice al niño, bajito. Hace una seña a Migas y se acercan los dos, despacio. Nadie la señala ni para el baile. Al fondo, el hada los mira y vuelve a decir que sí.
 
 NARRADORA: Cenicienta se puso muy colorada. [1,1]
-CENICIENTA: Ese zapato es mío. Me da vergüenza. [1,6]
-- **Se ve:** Cenicienta ve su zapato en la pata de Migas. Primer plano, con las mejillas coloradas y la mirada baja. Saca un poquito el pie. En la pausa, **Farolina mira a la abuela, que toca la hierba con la mano y asiente:** está limpia y blandita.
+CENICIENTA: Ese zapato es mío. Me da vergüenza. [1,3]
+- **Se ve:** Cenicienta ve su zapato en la pata de Migas. Primer plano, con las mejillas coloradas y la mirada baja. Saca un poquito el pie.
 - **Emoción:** vergüenza, con nombre y a la vista.
+
+### 6 bis. Las dos sentadas. Prado (escena nueva)
+FAROLINA: Me siento aquí, a tu lado. [0,8] **(nueva)**
+NARRADORA: Se quedaron un ratito juntas, sin decir nada. [2,5] **(nueva)**
+- **Se ve:** Farolina se sienta a su lado, en la hierba, apoyadas las dos en la calabaza grande. Cuelga su farolillo de la guirnalda, a su altura, y la luz les da en la cara. Migas se sienta también, un poco apartado, con el zapato en las patas y muy quieto. En la pausa, plano general tranquilo: los farolillos se mecen y **el caracol cruza despacio por delante**.
+- **Sonido:** la caja de música, muy bajita, y la brisa. Nada más.
+
+CENICIENTA: ¿Y si se ríen de mi pie? [0,9] **(nueva)**
+FAROLINA: Yo me quedo contigo. [1,8] **(nueva)**
+- **Se ve:** primer plano de las dos. Cenicienta la mira por primera vez a los ojos. Farolina le da la mano. En la pausa, **Farolina mira a la abuela, que toca la hierba con la mano y asiente:** está limpia y blandita.
+- **Emociones:** Cenicienta, con un poco de miedo y luego más tranquila; Farolina, cariñosa.
 
 ### 7. Yo también. Prado
 NARRADORA: Entonces, Farolina se quitó una bota. [0,8]
 FAROLINA: ¡Mira! ¡Yo también! [0,8]
 FAROLINA: ¡Y hace cosquillas! [0,7]
 NARRADORA: Y a Cenicienta se le pasó la vergüenza. [1]
-- **Se ve:** Farolina se sienta a su lado, se quita la bota derecha y la deja junto a la calabaza. Enseña el pie. En la pausa lo pone en la hierba; entonces siente las cosquillas y se ríe. Cenicienta prueba también y se ríe con ella. Primer plano de los dos pies, que mueven los dedos a la vez.
+- **Se ve:** Farolina, sentada a su lado, se quita la bota derecha y la deja junto a la calabaza. Enseña el pie. En la pausa lo pone en la hierba; entonces siente las cosquillas y se ríe. Cenicienta prueba también y se ríe con ella. Primer plano de los dos pies, que mueven los dedos a la vez.
 - **Emociones:** Farolina, cariñosa y luego muerta de risa; Cenicienta, sorprendida y después contenta.
 - **Sonido:** hierba y risas.
 
@@ -119,7 +169,11 @@ MIGAS: Toma, es tuyo. Adiós, gorrito. [1,4]
 ### 8. El baile del pie descalzo. Prado
 CENICIENTA: ¡Ahora, todos con un pie descalzo! [0,8]
 NARRADORA: Y la abuela se quitó un zapato. [1,2]
-- **Se ve:** Cenicienta se pone de pie y los llama. La abuela, sentada, deja su zapato en la fila, mueve los dedos y abre mucho los ojos. El hada llega **ya descalza de un pie**, con su zapato en la fila. Queda así: bota verde, zapato amarillo, zapato lila y zapato marrón.
+- **Se ve:** Cenicienta se pone de pie y los llama. La abuela, sentada, deja su zapato en la fila, mueve los dedos y abre mucho los ojos.
+
+HADA: ¡Yo ya estoy lista! [0,9] **(nueva)**
+NARRADORA: Una bota y tres zapatos, todos en fila. [1,5] **(nueva)**
+- **Se ve:** el hada llega **ya descalza de un pie**, con el zapato en la mano, y lo deja el último. La cámara recorre la fila, despacio: bota verde, zapato amarillo, zapato lila y zapato marrón. Al final, asomado, el caracol.
 - **Emociones:** Cenicienta, decidida y feliz; la abuela, divertida.
 - **Sonido:** un «toc» suave.
 
@@ -147,28 +201,39 @@ MIGAS: Es que... ¡es mi gorro! [0,9]
 CENICIENTA: ¡Tú también! ¡Con un pie descalzo! [1,2]
 - **Se ve:** Migas se mira el pie, mueve los dedos, le hace cosquillas la hierba y se ríe él primero. Después, todos.
 
+MIGAS: ¡Mi baile suena muy bien! [0,7] **(nueva)**
+- **Se ve:** Migas lo enseña, despacio: zapato de calabaza, «pom»; pie descalzo, «plas».
+
+FAROLINA: ¡Ahora tú! ¡Palmadas en las rodillas! [0,5] **(nueva)**
+FAROLINA: ¡Pom, plas! ¡Pom, plas! [2, para que el niño lo haga] **(nueva)**
+- **Se ve:** Farolina, sentada en la hierba y de frente, mira al niño y se da una palmada en cada rodilla, una por sílaba. En la pausa sigue dándolas, en silencio, y lo anima con la cabeza: el niño lo hace con ella. Migas, a su lado, lo intenta al revés y se corrige.
+- **Sonido:** en la pausa, solo el ritmo, suave: «pom, plas, pom, plas».
+
+HADA: ¡Muy bien! ¡Todos a la vez! [0,8] **(nueva)**
+- **Se ve:** el hada se lo dice al niño y luego a los demás. Se ponen en corro.
+
 NARRADORA: Y todos bailaron así: ¡pom, plas, pom, plas! [0,5]
-1. **Celebración (unos 3 s):** los cinco en el prado, bailando de la mano, con pasos suaves y un pie descalzo cada uno. Siguen el «pom, plas». Migas, con su gorro. Delante, a un lado, la fila de zapatos. Farolina ha colgado su farolillo encendido en la guirnalda. **Secreto:** el caracol duerme dentro del zapato amarillo.
+1. **Celebración (unos 3 s):** los cinco en el prado, bailando de la mano, con pasos suaves y un pie descalzo cada uno. Siguen el «pom, plas». Migas, con su gorro. Delante, a un lado, la fila de zapatos. El farolillo de Farolina sigue encendido, colgado donde lo dejó. **Secreto:** el caracol duerme dentro del zapato amarillo.
 2. **Farolillo (4,5 s), Árbol de los Cuentos:** se apaga. **¡FIN!**
 
 ## Duración estimada
-Calculada con el ritmo real del episodio 4: unos 0,51 s por palabra.
+Norma nueva del usuario: entre 4 y 5 minutos. Las 40 frases de antes ya están grabadas y se conservan; las 24 nuevas se calculan con el ritmo real de cada voz en `voz.json`.
 
 | Parte | Tiempo |
 |---|---|
-| Voz (235 palabras, 40 frases) | 120,6 s |
-| Pausas de `voces.json`, con el farolillo del principio | 46,6 s |
-| **Voz y pausas** | **unos 167 s** |
-| Celebración y farolillo que se apaga | unos 7 s |
-| **Total** | **unos 174 s (2:54)** |
+| Lo ya grabado, de principio a fin del vídeo | unos 169 s (2:49) |
+| Voz de las 24 frases nuevas (130 palabras) | unos 65 s |
+| Pausas de las frases nuevas | 26 s |
+| **Total (64 frases)** | **unos 259 s (4:19)** |
 
-Estimado, sin grabar. El tope es 2:55. Si se pasa, se recortan los silencios de acción (escenas 3, 7 y 8), nunca los del niño.
+Ritmo usado, en segundos por palabra: Farolina 0,43; narradora y Cenicienta 0,46; Migas 0,57; hada 0,63. Las frases nuevas, sin grabar.
 
 ## Repaso contra las normas
 - La primera frase ya es el problema: un zapato se ha quedado solo.
 - **El niño lo resuelve antes:** ha visto los zapatos amarillos al entrar y ve el pie descalzo mientras Farolina busca por otro lado. Después, ella le da la razón.
 - «¡Uy, uy, uy, aquí pasa algo!»: tres veces (escenas 4, 6 y 9), con 1,5 s y gestos nuevos en la serie: manos en las rodillas, mano en el corazón y dos palmadas en las rodillas.
-- Dos pausas de 2 s, las dos de Farolina: «¿A quién le falta este zapato?» (5) y «¿Dónde está tu otro zapato?» (9).
+- Tres pausas de 2 s, las tres de Farolina: «¿A quién le falta este zapato?» (5), «¿Dónde está tu otro zapato?» (9) y el juego de las rodillas (9), que se hace sentado y antes del final.
+- **Cada 20-25 segundos, algo nuevo que ver:** entrada de los pies, palmadas, zapato perdido, gorro, dedo, cuentas, mesa, regadera, calabaza con pie, encuentro, ratito sentadas, bota, fila de zapatos, zapatones, gorro nuevo y juego de ritmo.
 - Palabra nueva: «descalzo», tres veces (escenas 1, 8 y 9), siempre con un pie descalzo a la vista.
 - Emoción con nombre: «vergüenza», dos veces, cuando llega y cuando se pasa. La tristeza de Cenicienta y la de Migas se ven en la cara.
 - Causa y efecto: suena la música → corren → el zapato se sale → Cenicienta se queda sin él y no baila.
@@ -190,12 +255,14 @@ Estimado, sin grabar. El tope es 2:55. Si se pasa, se recortan los silencios de 
 | 3. ¡A bailar! | Todos, alegres. Cenicienta, tímida y contenta | Los pies, no las caras |
 | 4. El gorro de Migas | Migas, orgulloso y luego decepcionado. Farolina, sorprendida y divertida | Migas, con el zapato entre las orejas |
 | 5. ¿A quién le falta? | Migas, esforzado. Farolina, con duda. Cenicienta, apurada. El hada, tranquila | Los pies, al contar |
+| 5 bis. Las ideas de Migas | Migas, convencidísimo. Farolina, divertida | La regadera con nariz; los dedos junto a la calabaza |
+| 6 bis. Las dos sentadas | Cenicienta, con un poco de miedo y luego tranquila. Farolina, cariñosa. Migas, quieto | Las dos, en «Yo me quedo contigo» |
 | 6. Cenicienta no baila | Cenicienta, triste y avergonzada. Farolina, preocupada y cariñosa | Farolina, en la pausa del «¡Uy!»; Cenicienta, en «colorada» |
 | 7. Yo también | Cenicienta, sorprendida y luego contenta. Farolina, muerta de risa. Migas, resignado | Cenicienta, al reírse |
 | 8. El baile del pie descalzo | Cenicienta, decidida. Migas, triste y luego feliz. El hada, risueña | Migas, al bajar las orejas |
 | 9. Pom, plas | Farolina, intrigada. Migas, orgullosísimo. Todos, muertos de risa | Farolina, en la pausa del «¡Uy!»; Migas, con su gorro |
 
-**Secreto visual:** el caracol quiere el zapato. En la escena 3 está junto a la mata donde se sale. En la 5 cruza el prado, al fondo, siguiéndolo. En la 8 llega a la fila de zapatos y en la celebración duerme dentro del amarillo. Nadie lo nombra ni lo pisa.
+**Secreto visual:** el caracol quiere el zapato. En la escena 3 está junto a la mata donde se sale. En la 5 cruza el prado, al fondo, siguiéndolo. En la 6 bis pasa despacio por delante de las dos, cuando están calladas. En la 8 llega a la fila de zapatos y en la celebración duerme dentro del amarillo. Nadie lo nombra ni lo pisa.
 
 ## Sonido
 - Caja de música suave para el baile, siempre la misma melodía, propia y sin letra. Baja cuando Cenicienta está triste.
@@ -206,14 +273,14 @@ Estimado, sin grabar. El tope es 2:55. Si se pasa, se recortan los silencios de 
 ## Hay que dibujar
 - **Personajes nuevos, dos:** Cenicienta y el hada. Gestos: andar, bailar, sentarse, saludar, ponerse colorada, abrazar el zapato, reírse y, el hada, decir que sí y usar la varita.
 - **Pies descalzos** que mueven los dedos: Cenicienta, Farolina, la abuela y el hada.
-- **Migas:** zapato pequeño entre las orejas, un dedo dentro del zapato, la pata sola que lo enseña, diciendo adiós a un zapato, abrazando los zapatones, y bailando con uno en la pata y otro en la cabeza.
-- **Farolina:** manos en las rodillas, mano en el corazón, palmadas en las rodillas, mirando dentro de la regadera y con una sola bota.
+- **Migas:** zapato pequeño entre las orejas, un dedo dentro del zapato, la pata sola que lo enseña, arrimándolo a la mesa, colgándolo de la regadera, sentado y quieto, diciendo adiós a un zapato, abrazando los zapatones, y bailando con uno en la pata y otro en la cabeza.
+- **Farolina:** manos en las rodillas, mano en el corazón, palmadas en las rodillas (de pie y sentada), chocando las manos con Cenicienta, sentada a su lado, dándole la mano y con una sola bota.
 - **La abuela:** bailando, tocando la hierba, diciendo que sí, sentada y con un pie descalzo.
 - **Plano de pies** pasando de uno en uno, reutilizable para la entrada y la carrera.
 - **Decorados, dos:** el camino de las calabazas (con arco) y el prado del baile.
-- **Objetos:** zapato amarillo con botón rojo, zapatos lilas y marrones, calabazas y su guía en forma de muelle, calabaza grande, regadera grande, caja de música con mesa, guirnalda de farolillos, varita de avellano, chispas, zapatos de calabaza y números 1 y 2.
+- **Objetos:** zapato amarillo con botón rojo, zapatos lilas y marrones, calabazas y su guía en forma de muelle, calabaza grande, regadera grande, caja de música con mesa, guirnalda de farolillos, varita de avellano, chispas, zapatos de calabaza y números 1 y 2. La versión larga no añade ningún objeto.
 
 ## Voces nuevas
-Farolina, Migas y la narradora ya están. La abuela no habla. En `estudio/reparto.py` faltan dos, porque ninguna de las que hay es de niña tímida ni de hada adulta:
+Farolina, Migas y la narradora ya están. La abuela no habla. Las frases nuevas usan las mismas voces con las que ya se grabaron las demás. Así se pidieron las dos nuevas:
 - **`CENICIENTA`:** niña española de 6 años, dulce, un poco tímida y con risa fácil; algo más suave y menos aguda que Farolina, para que no se confundan.
 - **`HADA`:** mujer española de unos 45 años, alegre, clara y con chispa, de campo; más ligera que la tía y más adulta que mamá cabra.
